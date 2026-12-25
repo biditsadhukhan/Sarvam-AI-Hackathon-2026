@@ -78,7 +78,8 @@ test("Marathi, Telugu and Tamil words count with their endings, and look-alikes 
 
 test("spellings Saaras really used for the right word count", () => {
   for (const [language, id, said] of [["bn", "plate", "রিকাবি।"], ["bn", "phone", "মুঠো phone."], ["hi", "doctor", "वैद्या।"], ["mr", "bicycle", "द्विचक्र्री."],
-    ["te", "pen", "కలమ్."], ["te", "pen", "సంచి కలముందా?"], ["te", "bicycle", "ద్విచక్రవాహనమ్."], ["te", "plate", "పల్లెం."], ["te", "doctor", "వైద్యుడి పేరు"], ["ta", "computer", "கணிணி."]] as const)
+    ["te", "pen", "కలమ్."], ["te", "pen", "సంచి కలముందా?"], ["te", "bicycle", "ద్విచక్రవాహనమ్."], ["te", "plate", "పల్లెం."], ["te", "doctor", "వైద్యుడి పేరు"], ["ta", "computer", "கணிணி."],
+    ["mr", "key", "किल्या."], ["mr", "bicycle", "द्विचकरी."], ["ta", "window", "ஜனல்."], ["ta", "fan", "விசிரி."]] as const)
     assert.ok(judge((bank[language] as Item[]).find((i) => i.id === id)!, said).right, said);
 });
 test("hints decide only what the transcript without them leaves open", () => {
