@@ -1,11 +1,5 @@
-import type { CSSProperties } from "react";
+import { box, M, oval, Strokes, type Stroke } from "../Strokes";
 
-/* Manim's own colour names. Each picture is a list of outlines, drawn one after another and then tinted, like DrawBorderThenFill. */
-export const M = { white: "#ffffff", grey: "#9a9a9a", blue: "#58c4dd", teal: "#5cd0b3", green: "#83c167", yellow: "#ffee58", gold: "#f0ac5f", red: "#fc6255", purple: "#b189c6" };
-type Stroke = [d: string, color: string, tint?: number];
-
-const box = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}z`;
-const oval = (x: number, y: number, a: number, b = a) => `M${x - a} ${y}a${a} ${b} 0 1 1 ${2 * a} 0a${a} ${b} 0 1 1 ${-2 * a} 0z`;
 const { white: W, grey: S, blue: B, teal: T, green: G, yellow: Y, gold: O, red: R, purple: P } = M;
 
 /* Named by concept rather than by word, so a picture never gives the answer away. */
@@ -33,7 +27,4 @@ const ART: Record<string, Stroke[]> = {
   calendar: [[box(26, 34, 148, 146), W, .06], [box(26, 34, 148, 36), R, .4], ["M62 20v28M138 20v28", W], ["M26 98h148M26 125h148M26 152h148M63 70v110M100 70v110M137 70v110", S], [oval(118, 111, 11), Y, .4]],
 };
 
-const at = (i: number, n: number) => ({ "--at": (i / n).toFixed(2) }) as CSSProperties;
-export const Strokes = ({ of }: { of: Stroke[] }) => <>{of.map(([d, color, tint], i) =>
-  <path key={i} className="stroke" d={d} pathLength={1} stroke={color} fill={tint ? color : "none"} fillOpacity={tint ?? 0} style={at(i, of.length)} />)}</>;
 export const GamePicture = ({ id, label }: { id: string; label: string }) => <svg className="pic" viewBox="0 0 200 200" role="img" aria-label={label}><Strokes of={ART[id] ?? []} /></svg>;

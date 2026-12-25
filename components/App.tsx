@@ -134,43 +134,51 @@ export function App({ game }: { game: boolean }) {
 
   const pageView = (p: Page) => (
     <article className="sheet">
-      <button className="sheet-letter" onClick={() => play(p.letter)}>{p.letter}</button>
+      <button className="sheet-letter write" onClick={() => play(p.letter)}>{p.letter}</button>
       <div className="sheet-words">{p.words.map((w) => (
         <button key={w.text} onClick={() => play(phrase(w.text))}><Picture word={w.text} drawing={w.drawing} /><span>{w.text}</span></button>))}</div>
       {p.rhyme && <button className="rhyme" onClick={() => play(p.rhyme)}>{p.rhyme}{listenIcon}</button>}
     </article>);
 
   return (
-    <main ref={top} className={`app ${color}`} aria-busy={busy}>
+    <main ref={top} className={`scene at-${screen} ${color}`} aria-busy={busy}>
       {screen === "home" && <>
+        <div className="half">
         <header className="home-head">
           <h1>বর্ণখাতা</h1>
           <button className="text" lang={english ? "bn" : "en"} onClick={() => { localStorage.setItem("borno-khata-en", english ? "0" : "1"); setEnglish(!english); }}>{english ? "বাংলা" : "English"}</button>
         </header>
         <p className="lead">{t("আজ যা যা হল, তার থেকেই একটা অক্ষর।", "One Bengali letter a day, from what your child did today.")}</p>
-        {loaded && <button className="start" onClick={startToday}>
+        {loaded && <button className="start grid" onClick={startToday}>
           {needsWarmUp
-            ? <><span className="start-letter">{latest!.letter}</span><span><b>{t("আজ শুরু করি", "Start today")}</b><small>{t("আগে গতবারের অক্ষর", "First, last time's letter")}</small></span></>
+            ? <><span className="start-letter write">{latest!.letter}</span><span><b>{t("আজ শুরু করি", "Start today")}</b><small>{t("আগে গতবারের অক্ষর", "First, last time's letter")}</small></span></>
             : <><Picture word="গল্প" /><span><b>{t("আজকের গল্প বলুন", "Tell today's story")}</b><small>{t("বাবা-মা বলবেন, খুদে শিখবে", "You tell it, your child learns from it")}</small></span></>}
         </button>}
+        </div>
+        <div className="half">
         <h2>{t("তৈরি অক্ষর", "Ready letters")}</h2>
         <div className="tiles">{STARTERS.map((s) => (
           <button key={s.letter} className={`tile ${paper(s.letter)}`} onClick={() => starter(s.letter)} aria-label={`${s.letter}: ${s.words.join(", ")}`}>
             <span>{s.letter}</span><Picture word={s.words[0]} /></button>))}</div>
         <button className="wide" onClick={() => { setOpen(null); go("book"); }}>{t("অক্ষরের খাতা", "Letter book")}{pages.length > 0 && ` · ${pages.length.toLocaleString(english ? "en" : "bn")}`}</button>
         {game && <a className="wide link" href="/game">{t("শব্দের খেলা", "Word game")}</a>}
+        </div>
       </>}
 
       {screen === "tell" && <>
         <header>{back()}<h1>{t("আজ ও কী কী করল?", "What did your child do today?")}</h1></header>
+        <div className="half">
         <p className="lead">{t("কী খেল, কী দেখল, কী নিয়ে খেলল? দু-তিনটে কথা বাংলায় বলুন।", "What did they eat, see or play with? Say two or three things in Bengali.")}</p>
         <HoldToTalk label={t("চেপে ধরে বলুন", "Hold and speak")} holding={t("শুনছি… শেষ হলে ছেড়ে দিন", "Listening… let go when done")} busy={t("লিখছি…", "Writing it down…")}
           onProblem={(c) => setProblem(PROBLEMS[c] ? c : "other")} onText={(x) => { setProblem(""); setNote((n) => (n ? `${n} ${x}` : x).slice(0, 400)); }} />
+        </div>
+        <div className="half">
         <label className="field">{t("বা এখানে লিখুন", "Or type it here")}
           <textarea rows={4} maxLength={400} value={note} onChange={(e) => setNote(e.target.value)} placeholder="আজ পার্কে বল খেলেছে, একটা বক দেখেছে…" lang="bn" /></label>
         {say2}
         <button className="go" disabled={busy || note.trim().length < 3} onClick={makeDraft}>{busy ? t("অক্ষর খুঁজছি…", "Finding a letter…") : t("অক্ষর খুঁজুন", "Find a letter")}</button>
         <p className="small">{t("মাইক শুধু বোতাম চেপে ধরলে চলে, আপনার কথা লেখার জন্য। কথাটা লেখা হয় Sarvam AI দিয়ে। শিশুর গলা রেকর্ড করবেন না, নাম বলারও দরকার নেই।", "The microphone is on only while you hold the button, for your own voice. Sarvam AI turns it into text. Please don't record your child or say their name.")}</p>
+        </div>
       </>}
 
       {screen === "check" && draft && (() => {
@@ -208,12 +216,14 @@ export function App({ game }: { game: boolean }) {
         return <>
           <header>{back()}<h1 className="quiet">{lesson.review ? t("গতবারের অক্ষর", "Last time's letter") : t("ছুঁয়ে শুনি", "Tap to listen")}</h1></header>
           <button key={step} className="card" onClick={() => play(text)} aria-label={text}>
-            {w ? <><Picture word={w.text} drawing={w.drawing} /><span className="card-word"><b>{w.text[0]}</b>{w.text.slice(1)}</span></> : <span className="big">{letter}</span>}
+            {w ? <><Picture word={w.text} drawing={w.drawing} /><span className="card-word write"><b>{w.text[0]}</b>{w.text.slice(1)}</span></> : <span className="big write">{letter}</span>}
             {listenIcon}
           </button>
+          <div className="half">
           {say2}
           <div className="parent"><p>{t(`বাবা-মা: “${text}” বলতে বলুন`, `Parent: ask your child to say “${text}”`)}</p>
             <div><button onClick={() => play(text)}>{t("আবার", "Again")}</button><button className="yes" onClick={saidIt}>{t("বলেছে!", "Said it!")}</button></div></div>
+          </div>
         </>;
       })()}
 
