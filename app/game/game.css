@@ -25,7 +25,7 @@ body:has(.scene-root) { background: #000; }
 .scene .go, .scene .wide { min-height: 3.5rem; padding: .5rem 1.25rem; border: 2px solid var(--hue); border-radius: 4px; font-size: 1.25rem; font-weight: 400; transition: background .2s, color .2s; }
 .scene .go { background: color-mix(in srgb, var(--hue) 28%, #000); color: var(--white); }
 .scene .go:disabled { opacity: 1; border-color: var(--rule); background: none; color: var(--grey); }
-.scene .tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; } .scene .tabs button { min-height: 2.9rem; padding: 0 .1rem; color: var(--grey); border-bottom: 2px solid transparent; transition: color .2s; }
+.scene .tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; } .scene .tabs button { min-height: 2.9rem; padding: 0 .1rem; color: var(--grey); border-bottom: 2px solid transparent; transition: color .2s; }
 .scene .tabs [aria-pressed="true"] { color: var(--white); border-color: var(--hue); } .scene .tabs button:disabled { opacity: .5; }
 @media (hover: hover) {
   .scene .go:not(:disabled):hover, .scene .wide:hover { background: color-mix(in srgb, var(--hue) 50%, #000); } .scene .tabs button:hover { color: var(--white); }
@@ -38,8 +38,8 @@ body:has(.scene-root) { background: #000; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background: repeating-linear-gradient(90deg, var(--blue-deep) 0 1px, transparent 1px 2.5rem) center / 2.5rem 100%, repeating-linear-gradient(var(--blue-deep) 0 1px, transparent 1px 2.5rem) center / 100% 2.5rem;
   mask: radial-gradient(closest-side, #000 30%, transparent); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); }
 .scene .hero .pic { width: min(52vw, 13rem); } .hero .brace { width: min(62vw, 15rem); margin: .75rem 0 .25rem; }
-.hero p { display: flex; align-items: center; justify-content: center; gap: .9rem; font-size: 2rem; line-height: 1.5; } .hero span { font-style: italic; } .hero b { font-weight: 400; color: var(--yellow); }
-.hero .arrow { width: 3.4rem; flex: none; } .scene .hero .brace .stroke { animation-delay: 1.2s; } .hero span.write { animation-delay: 1.6s; } .scene .hero .arrow .stroke { animation-delay: 2.2s; } .hero b.write { animation-delay: 2.8s; }
+.hero p { display: flex; align-items: center; justify-content: center; gap: .75rem; font-size: clamp(1.4rem, 7vw, 2rem); line-height: 1.5; } .hero span { font-style: italic; } .hero b { font-weight: 400; color: var(--yellow); }
+.hero .arrow { width: 2.8rem; flex: none; } .scene .hero .brace .stroke { animation-delay: 1.2s; } .hero span.write { animation-delay: 1.6s; } .scene .hero .arrow .stroke { animation-delay: 2.2s; } .hero b.write { animation-delay: 2.8s; }
 .modes { display: grid; gap: .75rem; }
 .modes button { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: center; padding: .9rem 1rem; text-align: left; border: 2px solid var(--hue); border-radius: 4px; transition: background .2s; }
 .modes .icon { grid-row: span 2; width: 3rem; overflow: visible; } .modes b { font-size: 1.35rem; font-weight: 400; line-height: 1.4; } .modes small { font-size: 1rem; line-height: 1.45; color: var(--grey); }
