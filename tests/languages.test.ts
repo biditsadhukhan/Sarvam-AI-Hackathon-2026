@@ -7,6 +7,7 @@ import { LANGUAGE_LIST, LANGUAGES, nameIn } from "@/lib/game/languages";
 import { repeated } from "@/lib/game/repeat";
 import { ABC, findChoices, fits, phrase, wordsInNote } from "@/lib/letters";
 import { fill } from "@/lib/messages";
+import { loan } from "@/lib/mirror/loans";
 import { split } from "@/lib/mirror/read";
 import { example } from "@/lib/mirror/speech";
 
@@ -34,10 +35,11 @@ for (const l of LANGUAGE_LIST) {
     assert.ok(letters.every((x) => [...x].length === 1 && own.test(x)));
     assert.ok(wordsInNote(starters.flatMap((s) => s.words).join(" "), l).size >= starters.length - 1);
   });
-  test(`${l}: the mirror's example has three words to turn, and enough to count`, () => {
+  test(`${l}: the mirror's example has words to turn, and enough to count`, () => {
     const words = example(l);
     assert.ok(words.length > 10);
-    assert.equal(words.filter((w) => w.swap && own.test(w.swap.text)).length, 3);
+    assert.ok(words.filter((w) => w.swap && own.test(w.swap.text)).length >= 3);
+    assert.ok(words.every((w) => !w.swap || !loan(w.swap.text, l)), "a borrowed word is offered as native");
     assert.ok(words.every((w) => !/[[\]=]/.test(w.text)));
   });
 }

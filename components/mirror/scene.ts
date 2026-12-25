@@ -1,4 +1,5 @@
-import { count, english, excerpt, stem, type Word } from "@/lib/mirror/read";
+import { count, excerpt, loans, stem, type Word } from "@/lib/mirror/read";
+import type { Origin } from "@/lib/mirror/loans";
 import { M } from "../Strokes";
 import { morph } from "./morph";
 
@@ -6,7 +7,7 @@ import { morph } from "./morph";
 export const W = 720, H = 1280;
 const SIDE = 56, SHOWN = 5; // words that get a change of their own
 
-export type Labels = { title: string; app: string; native: string; english: string; percent: string; many: string; say: (n: number) => string; roman: boolean };
+export type Labels = { title: string; app: string; native: string; loans: string; from: Record<Origin, string>; percent: string; many: string; say: (n: number) => string; roman: boolean };
 export type Scene = { length: number; draw: (pen: CanvasRenderingContext2D, t: number) => void };
 
 type Spot = { x: number; y: number; size: number };
@@ -19,7 +20,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 const blend = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return x.map((v, i) => Math.round(mix(v, y[i], t))) as [number, number, number]; };
 const css = (c: [number, number, number]) => `rgb(${c.join()})`;
-const COLORS = { native: M.blue, english: M.gold, unsure: M.grey, skip: M.grey };
+const COLORS = { native: M.blue, loan: M.gold, unsure: M.grey, skip: M.grey };
 
 /** Lays words out in centred lines inside a box, at the largest size that fits. */
 function flow(pen: CanvasRenderingContext2D, font: (px: number) => string, texts: string[], top: number, height: number, max: number): Spot[] {
@@ -46,7 +47,7 @@ function flow(pen: CanvasRenderingContext2D, font: (px: number) => string, texts
 /** The page's own fonts, loaded for every script the scene needs. */
 export async function fonts(words: Word[], labels: Labels) {
   const family = getComputedStyle(document.body).fontFamily;
-  const text = words.map((w) => w.text + (w.swap ? w.swap.text + w.swap.roman : "")).join(" ") + Object.values(labels).join(" ") + labels.say(1234567890);
+  const text = words.map((w) => w.text + (w.swap ? w.swap.text + w.swap.roman : "")).join(" ") + Object.values(labels).join(" ") + Object.values(labels.from).join(" ") + labels.say(1234567890);
   await Promise.all([document.fonts.load(`40px ${family}`, text), document.fonts.load(`italic 40px ${family}`, text)]).catch(() => {});
   return family;
 }
@@ -57,7 +58,7 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
   const font = (px: number, style = "") => `${style} ${px}px ${family}`;
   const plain = (px: number) => font(px);
   const words = excerpt(all), sum = count(all);
-  const pairs = english(words).filter((w) => w.swap).slice(0, SHOWN);
+  const pairs = loans(words).filter((w) => w.swap).slice(0, SHOWN);
 
   // Where every word stands: in the sentence, then among its own kind.
   const start = flow(pen, plain, words.map((w) => w.text), 220, 800, 62);
@@ -66,11 +67,11 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
     const spots = flow(pen, plain, mine.map((i) => words[i].text), top, height, max);
     return new Map(mine.map((i, n) => [i, spots[n]]));
   };
-  const homes = new Map([...group("native", 220, 370, 50), ...group("english", 820, 280, 58)]);
+  const homes = new Map([...group("native", 220, 370, 50), ...group("loan", 820, 280, 58)]);
   const cast: Actor[] = words.map((word, i) => ({ word, text: word.text, start: start[i], home: homes.get(i) ?? null, color: COLORS[word.kind] }));
-  // One actor for each change: the first time its English word was said.
+  // One actor for each change: the first time its borrowed word was said.
   const changes = pairs.map((p) => {
-    const actor = cast.find((a) => a.word.kind === "english" && stem(a.text).toLowerCase() === p.said.toLowerCase())!;
+    const actor = cast.find((a) => a.word.kind === "loan" && stem(a.text).toLowerCase() === p.said.toLowerCase())!;
     const fit = (text: string, max: number) => { pen.font = plain(100); return Math.min(max, Math.floor((100 * (W - 2 * SIDE - 24)) / pen.measureText(text).width)); };
     const sizes: [number, number] = [fit(p.said, 124), fit(p.swap!.text, 136)];
     return { ...p, swap: p.swap!, actor, sizes, turn: morph(p.said, p.swap!.text, plain, sizes) };
@@ -103,7 +104,7 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
     pen.restore();
   };
   const bar = (pen: CanvasRenderingContext2D, y: number, t: number) => { // native and English shares of one line
-    const total = sum.native + sum.english;
+    const total = sum.native + sum.loans;
     if (t <= 0 || !total) return;
     const cut = SIDE + ((W - 2 * SIDE) * sum.native) / total;
     const now = mix(SIDE, W - SIDE, smooth(t));
@@ -147,7 +148,7 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
     if (t > parted && stay > 0) {
       pen.globalAlpha = stay;
       write(pen, `${labels.native}  ${labels.say(sum.native)}`, W / 2, 206, 36, M.blue, (t - parted - .8) / .8);
-      write(pen, `${labels.english}  ${labels.say(sum.english)}`, W / 2, 796, 36, M.gold, (t - parted - .8) / .8);
+      write(pen, `${labels.loans}  ${labels.say(sum.loans)}`, W / 2, 796, 36, M.gold, (t - parted - .8) / .8);
       pen.globalAlpha = 1;
       if (sum.percent !== null) {
         const k = smooth((t - counted) / 1.2);
@@ -159,7 +160,7 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
       bar(pen, 718, (t - counted) / 1.2); pen.restore();
     }
 
-    // Each English word in turn becomes the native one.
+    // Each borrowed word in turn becomes the native one.
     if (now >= 0 && t < ending + .6) {
       const c = changes[now], s = t - changing - now * BEAT, last = now === changes.length - 1;
       const out = last ? over : smooth((s - (BEAT - .4)) / .4);
@@ -173,7 +174,7 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
       } else c.turn(pen, W / 2, y, turn, blend(M.gold, M.yellow, turn));
       const lit = pen.globalAlpha;
       if (s > 1.2) write(pen, c.swap.roman, W / 2, y + 120, 40, M.white, (s - 1.2) / .5, "italic");
-      if (s > .3) { pen.globalAlpha = lit * .9; write(pen, c.said, W / 2, y - 210, 40, M.gold, (s - .6) / .5); pen.globalAlpha = lit; }
+      if (s > .3) { pen.globalAlpha = lit * .9; write(pen, c.said, W / 2, y - 250, 40, M.gold, (s - .6) / .5); write(pen, labels.from[c.from], W / 2, y - 206, 28, M.grey, (s - .6) / .5); pen.globalAlpha = lit; }
       if (s > .7) line(pen, [[W / 2, y - 180], [W / 2, y - 140], [W / 2 - 10, y - 152], [W / 2, y - 140], [W / 2 + 10, y - 152]], M.white, 3, (s - .7) / .5);
       pen.globalAlpha = 1;
       changes.forEach((_, i) => { pen.beginPath(); pen.arc(W / 2 + (i - (changes.length - 1) / 2) * 34, 1130, 6, 0, 7); pen.strokeStyle = pen.fillStyle = i <= now ? M.yellow : M.grey; pen.lineWidth = 2; pen.globalAlpha = 1 - over; if (i <= now) pen.fill(); else pen.stroke(); });

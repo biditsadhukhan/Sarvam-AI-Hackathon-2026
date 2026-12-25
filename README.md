@@ -1,10 +1,10 @@
 # Akshara
 
-Learn a language of India by listening and speaking. Akshara (अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ) means "letter" in nearly every one of them.
+We think we speak one language, and mix in many. Talk for half a minute, and Akshara shows which languages your words came from and says the older word behind each borrowed one. It also teaches letters, words and sentences. Akshara (अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ) means "letter" in nearly every one of them.
 
+- **Language mirror** at `/game`, the main part: talk, and see which languages your words came from.
 - **Letters** at `/`: a letter a day for children of 3 to 5, from what they did that day.
 - **Listen and repeat** at `/learn`: hear a word or a sentence and say it back.
-- **Language mirror** at `/game`: talk, and see which of your words came from English.
 - **Word games** at `/game/play`: see a picture, say its native word.
 
 All four work in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
@@ -45,10 +45,11 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 
 ## Language mirror
 
-- **What it does**: talk for half a minute, or upload up to 3 minutes. The words split into native and English ones, and up to five English ones turn native. The result can be saved or shared as a silent video.
+- **What it does**: talk for half a minute, or upload up to 3 minutes. The words split into native and borrowed ones. Each borrowed word is listed with where it came from and, when there is one, a native word to hear. Up to five turn native in an animation that can be saved or shared as a silent video.
 - **Sorting** is in `lib/mirror`. Saaras writes down the speech, with English words in Latin script. Sarvam Prism (`sarvam-prism`) and `gemma4` then each label every word. Where they disagree the word is shown as unsure, is not counted, and the speaker can settle it. The game's word bank overrules both.
-- **What counts as English**: words that came through English, in either script. Older loans such as জানালা (Portuguese) and कलम (Arabic) count as native. Names and numbers are left out. A percentage needs more than 10 words.
-- **Native words** for the English ones come from the word bank, or are proposed by `gemma4` and checked by `sarvam-105b`. They are not reviewed by a person, so the screen says so and each can be left out.
+- **What counts as borrowed**: words from English; Persian, Arabic or Turkish (shown together, since most arrived in Persian); Portuguese; another Indian language; or anywhere else. Words from Sanskrit count as native. Names and numbers are left out. A percentage needs more than 10 words.
+- **Older loans** such as জানালা (Portuguese) are in `data/loans.json`, with a native word where one is known. Claude wrote that list and no native speaker has checked it. For words not on it, `gemma4` and Sarvam Prism must both name the same origin; otherwise the word counts as native. No word on the list is ever offered as a native one, even if the word game accepts it.
+- **Native words** come from the word bank or `data/loans.json`, or are proposed and then checked by `gemma4`. They are not reviewed by a person, so the screen says so and each can be left out.
 - **Own voice**: after a recording made in the app (not an upload), an adult can agree to hear their richest sentence in their own voice, with the native words put in. Sarvam's instant voice cloning gets 12 seconds of that recording with the one request, so no voice is saved. The server signs the words it heard with a fingerprint of the recording (`lib/mirror/voice.ts`), so the voice can say nothing else. They agree again each time.
 - **Check**: `npm run mirror-test` has Bulbul say 10 Bengali sentences and reports how they were sorted; `npm run mirror-test -- all` tries one sentence in each of the other languages. It needs `SARVAM_API_KEY`.
 - **Animation**: `components/mirror/scene.ts` draws the scene as a function of time, for the screen and the video alike. `morph.ts` blends the outlines of two words, in any script. `clip.ts` makes the video in the browser with Mediabunny (MPL-2.0).

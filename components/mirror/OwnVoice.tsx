@@ -2,12 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { hush } from "@/lib/audio";
 import { send } from "@/lib/game/mic";
-import type { english } from "@/lib/mirror/read";
+import type { loans } from "@/lib/mirror/read";
 import type { T } from "@/lib/messages";
 import { PROBLEMS } from "../game/shared";
 
 /** One sentence the speaker said, in their own voice, with the native words put in. They agree to it each time, and nothing is kept. */
-export function OwnVoice({ audio, pass, words, t }: { audio: Blob; pass: string; words: ReturnType<typeof english>; t: T }) {
+export function OwnVoice({ audio, pass, words, t }: { audio: Blob; pass: string; words: ReturnType<typeof loans>; t: T }) {
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");

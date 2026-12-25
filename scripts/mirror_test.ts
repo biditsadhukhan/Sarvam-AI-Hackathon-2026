@@ -9,7 +9,7 @@ import { hear } from "@/lib/game/hear";
 import type { Item } from "@/lib/game/judge";
 import { LANGUAGE_LIST, LANGUAGES, type Language } from "@/lib/game/languages";
 import { mirror } from "@/lib/mirror/ask";
-import { count, english } from "@/lib/mirror/read";
+import { count, loans } from "@/lib/mirror/read";
 import { example } from "@/lib/mirror/speech";
 import { sarvam } from "@/lib/server";
 
@@ -31,9 +31,9 @@ const SAID: [string, number][] = [
 async function one([text, want, language = "bn"]: [string, number, Language?]) {
   const { audios } = await sarvam("/text-to-speech", { text, language_code: LANGUAGES[language].code, model: "bulbul:v4-flash", speaker: LANGUAGES[language].voice, output_audio_codec: "wav" });
   const heard = await hear(new File([Buffer.from(audios[0], "base64")], "say.wav", { type: "audio/wav" }), language);
-  const began = Date.now(), words = await mirror(heard, language, bank[language] as Item[]), n = count(words);
-  const ok = n.english <= want && n.english + n.unsure >= want;
-  console.log(`${ok ? "ok " : "BAD"} ${n.english} English, ${n.unsure} unsure, should be ${want}; ${n.percent}%, ${((Date.now() - began) / 1000).toFixed(1)}s: ${heard}\n      ${english(words).map((w) => `${w.said} → ${w.swap ? `${w.swap.text} (${w.swap.roman})${w.swap.bank ? "*" : ""}` : "-"}`).join(", ")}${n.unsure ? ` | unsure: ${words.filter((w) => w.kind === "unsure").map((w) => w.text).join(" ")}` : ""}`);
+  const began = Date.now(), words = await mirror(heard, language, bank[language] as Item[]), n = count(words), en = words.filter((w) => w.kind === "loan" && w.from === "en").length;
+  const ok = en <= want && en + n.unsure >= want;
+  console.log(`${ok ? "ok " : "BAD"} ${en} English, ${n.unsure} unsure, should be ${want}; ${n.percent}%, ${((Date.now() - began) / 1000).toFixed(1)}s: ${heard}\n      ${loans(words).map((w) => `${w.said} [${w.from}] → ${w.swap ? `${w.swap.text} (${w.swap.roman})${w.swap.bank ? "*" : ""}` : "-"}`).join(", ")}${n.unsure ? ` | unsure: ${words.filter((w) => w.kind === "unsure").map((w) => w.text).join(" ")}` : ""}`);
   return ok;
 }
 async function main() {

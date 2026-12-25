@@ -74,7 +74,7 @@ a.back { display: grid; place-items: center start; } .back svg { stroke-width: 1
   mask: radial-gradient(closest-side, #000 30%, transparent); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); }
 .start { display: grid; justify-items: center; gap: .75rem; padding: 1.25rem; border: 2px solid var(--blue); border-radius: 4px; text-align: center; transition: background .2s; }
 .start .pic { width: 9rem; } .start-letter { font-size: 6.5rem; line-height: 1.4; color: var(--yellow); } .start b { display: block; font-size: 1.6rem; line-height: 1.4; } .start small { font-size: 1.05rem; color: var(--grey); }
-.start.link { text-decoration: none; } .start-word { font-size: 4rem; line-height: 1.6; color: var(--yellow); }
+.start.link { text-decoration: none; color: inherit; } .start-turn { display: grid; } .start-turn i { font-style: normal; font-size: 1.6rem; color: var(--gold); text-decoration: line-through 2px; } .start.link { grid-template-columns: minmax(0, 1fr); } .start-word { font-size: 3rem; line-height: 1.6; color: var(--yellow); }
 .ways { display: grid; gap: .75rem; } .ways .wide { justify-items: start; text-align: left; padding: .7rem 1.1rem; } .ways small { font-size: 1rem; color: var(--grey); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
 .tile { display: flex; flex-direction: column; align-items: center; padding: .4rem .5rem .9rem; border: 2px solid var(--hue); border-radius: 4px; transition: background .2s; } .tile span { font-size: 2.8rem; line-height: 1.5; color: var(--hue); } .tile .pic { width: 74%; } .tile b { margin: auto; font-size: 1.4rem; } .tile small { font-size: 1rem; color: var(--grey); }
