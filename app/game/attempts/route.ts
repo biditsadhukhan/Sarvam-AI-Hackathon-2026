@@ -3,7 +3,10 @@ import { isLanguage, liveItems, liveLines } from "@/lib/game/bank";
 import { board, hasDb, known, record } from "@/lib/game/db";
 import { hear, MAX_FORM, recording } from "@/lib/game/hear";
 import { judge, judgeLine, points } from "@/lib/game/judge";
+import { report } from "@/lib/game/report";
 import { cleanName, isId } from "@/lib/game/player";
+
+const unheard = (e: unknown) => (/busy|429/.test((e as Error).message) ? fail("busy", 429) : fail("sarvam", 502));
 
 /** One spoken answer. The recording is passed to Sarvam and never stored. */
 export async function POST(req: Request) {
@@ -15,8 +18,14 @@ export async function POST(req: Request) {
   catch { return fail("bad_request", 400); }
 
   const language = form.get("language"), mode = form.get("mode"), userId = form.get("userId"), nickname = cleanName(form.get("nickname"));
-  if (!isLanguage(language) || !isId(userId) || !nickname) return fail("bad_request", 400);
+  if (!isLanguage(language)) return fail("bad_request", 400);
   const items = liveItems(language);
+  if (mode === "talk" || mode === "upload") { // never ranked, so it needs no player; an upload comes in pieces
+    const audio = recording(form.get("audio"));
+    if (!audio) return fail("bad_audio", 400);
+    try { return Response.json(report(items, await hear(audio, language))); } catch (e) { return unheard(e); }
+  }
+  if (!isId(userId) || !nickname) return fail("bad_request", 400);
   const itemId = form.get("itemId");
   const item = mode === "name" ? items.find((i) => i.id === itemId) : undefined;
   const line = mode === "swap" ? liveLines(language).find((l) => l.id === itemId) : undefined;
@@ -26,7 +35,7 @@ export async function POST(req: Request) {
 
   let transcript: string;
   try { transcript = await hear(audio, language, item ? [item] : items.filter((i) => line!.words.some((w) => w.item === i.id))); }
-  catch (e) { return /busy|429/.test((e as Error).message) ? fail("busy", 429) : fail("sarvam", 502); }
+  catch (e) { return unheard(e); }
 
   let answer;
   if (item) {

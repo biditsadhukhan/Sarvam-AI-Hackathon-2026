@@ -6,6 +6,8 @@ export const PROBLEMS: Record<string, [string, string]> = {
   bad_audio: ["কিছু শোনা যায়নি। আবার বলুন।", "Nothing was recorded. Try again."],
   busy: ["এখন অনেকে খেলছেন। একটু পরে আবার বলুন।", "Many people are playing right now. Try again in a moment."],
   offline: ["ইন্টারনেট পাওয়া যাচ্ছে না।", "No connection."],
+  bad_file: ["এই ফাইলটা পড়া গেল না। mp3, m4a বা wav দিয়ে দেখুন।", "This file could not be read. Try an mp3, m4a or wav."],
+  too_long: ["রেকর্ডিংটা তিন মিনিটের বেশি। একটু ছোট করে দিন।", "The recording is longer than 3 minutes. Choose a shorter one."],
   no_db: ["সেরাদের তালিকা এখনও চালু হয়নি।", "The leaderboard is not set up yet."],
   other: ["এখন হল না। একটু পরে আবার চেষ্টা করুন।", "That did not work. Try again in a moment."],
 };
