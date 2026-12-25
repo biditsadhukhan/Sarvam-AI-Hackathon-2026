@@ -1,6 +1,6 @@
 import "server-only";
 import { sarvam } from "@/lib/server";
-import type { Item } from "./judge";
+import { unsettled, type Heard, type Item } from "./judge";
 import { LANGUAGES, type Language } from "./languages";
 
 const TYPES: Record<string, string> = { "audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg", "audio/wav": "wav" };
@@ -42,7 +42,7 @@ export function recording(value: FormDataEntryValue | null) {
   return TYPES[type] ? new File([value], `say.${TYPES[type]}`, { type }) : null;
 }
 
-/** English words come back in Latin script. Hints always hold the native and the borrowed forms, so neither gets a head start. */
+/** English words come back in Latin script. Hints are native words only; Sarvam takes 50. */
 export async function hear(audio: File, language: Language, hints: Item[] = []) {
   await room();
   const form = new FormData();
@@ -50,8 +50,17 @@ export async function hear(audio: File, language: Language, hints: Item[] = []) 
   form.set("model", "saaras:v4");
   form.set("mode", "codemix");
   form.set("language_code", LANGUAGES[language].code);
-  const terms = hints.flatMap((i) => [...i.native.map((f) => f.text), ...i.borrowed]);
-  if (terms.length && terms.length <= 50) form.set("keyterms", JSON.stringify(terms)); // Sarvam takes 50 at most
+  const terms = [...new Set(hints.flatMap((i) => i.native.map((f) => f.text)))].slice(0, 50);
+  if (terms.length) form.set("keyterms", JSON.stringify(terms));
   const { transcript } = await sarvam("/speech-to-text", form);
   return String(transcript ?? "").trim().slice(0, 1500);
+}
+
+/**
+ * Listens without hints, and again with them only if that settles nothing. Hints rescue rare words (কেদারা came back as "কে দ্বারা"),
+ * but they also make Saaras write a native word when the borrowed one was said ("table" came back as மேஜை), so they never overrule it.
+ */
+export async function hearAnswer(audio: File, language: Language, asked: Item[], items: Item[]): Promise<Heard> {
+  const plain = await hear(audio, language);
+  return unsettled(asked, plain) ? { plain, hinted: await hear(audio, language, [...asked, ...items]) } : { plain };
 }

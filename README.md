@@ -34,7 +34,7 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Words** are in `data/game-words.json`. A word goes live once a native speaker has checked it and put their name in `reviewer`.
 - **Swap it lines** are in `data/game-lines.json`, reviewed the same way. A line also waits for every word it swaps.
 - **Speech test** is at `/game/speech-test`, wherever draft words are on. Say each native and borrowed word; it shows what Saaras heard, with and without word hints, and how often the game was right.
-- **Generated-speech check**: `npm run speech-test -- results.json` has Bulbul say every word and line and reports what the game got wrong. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
+- **Generated-speech check**: `npm run speech-test -- bn results.json` has Bulbul say every word and line of a language and reports what the game got wrong, in about 4 minutes. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 - **Points**: 100, 150 or 200 by difficulty, plus up to 20 for speed. Swap it gives 100 × words swapped ÷ words marked. Only the first try at a word or line each day (India time) counts, and a player's total adds up their best score on each word.
 - **Moving on**: in Name it, a pause of 1.5 seconds after speaking ends the answer, and a right answer moves to the next picture. In Swap it, a line with every word swapped moves to the next line.
 - **Free talk and upload** report how much of the speech is Bengali: 100 × (1 − borrowed words ÷ all words), above 10 words. They earn no points and nothing is stored. The browser cuts an upload of up to 3 minutes into pieces of at most 25 seconds, because Sarvam's quick endpoint takes 30.

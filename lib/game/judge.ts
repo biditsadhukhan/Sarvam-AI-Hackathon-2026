@@ -6,6 +6,9 @@ export type Item = { id: string; difficulty: "easy" | "medium" | "hard"; native:
 /** A line to read aloud. Words with an item are the borrowed ones to swap. */
 export type Line = { id: string; reviewer: string | null; words: { text: string; roman: string; item?: string }[] };
 
+/** One recording as Saaras wrote it down without word hints and, when that was not enough, with them. */
+export type Heard = { plain: string; hinted?: string };
+
 export const LIMIT_MS = 10_000;
 export const LINE_LIMIT_MS = 20_000;
 const POINTS = { easy: 100, medium: 150, hard: 200 };
@@ -14,11 +17,15 @@ const POINTS = { easy: 100, medium: 150, hard: 200 };
  * Letters that sound the same are written as one, so a spelling variant is not marked wrong. Hindi and Marathi: dots under letters
  * (फ़ोन, फोन) and the ways to write a nasal (संगणक, सङ्गणक) make no difference. Telugu nasals work the same way.
  */
-const SAME: Record<string, string> = { "ঈ": "ই", "ী": "ি", "ঊ": "উ", "ূ": "ু", "ণ": "ন", "শ": "স", "ষ": "স", "ৎ": "ত" };
-export const fold = (s: string) => s.normalize("NFC").toLowerCase()
+const SAME: Record<string, string> = { "ঈ": "ই", "ী": "ি", "ঊ": "উ", "ূ": "ু", "ণ": "ন", "শ": "স", "ষ": "স", "ৎ": "ত", "ళ": "ల", "ண": "ன" };
+/** Whole words Saaras spells its own way when it plainly heard the right one. */
+const SPELLED: [RegExp, string][] = ([["রিকাবি", "রেকাবি"], ["মুঠো phone", "মুঠোফোন"], ["वैद्या", "वैद्य"]] as const)
+  .map(([heard, form]) => [new RegExp(`(?<![\\p{L}\\p{M}])${heard}(?![\\p{L}\\p{M}])`, "gu"), form]);
+export const fold = (s: string) => SPELLED.reduce((t, [heard, form]) => t.replace(heard, form), s.normalize("NFC").toLowerCase())
   .replace(/[ড\u09a2]\u09bc/g, "র").replace(/য(?!\u09bc)/g, "জ").replace(/[\u0981\u200c\u200d]/g, "")
   .replace(/\u093c/g, "").replace(/\u0901|[ङञणनम]\u094d(?=[क-ह])/g, "\u0902")
-  .replace(/[ఙఞణనమ]\u0c4d(?=[క-న])/g, "\u0c02")
+  .replace(/[ఙఞణనమ]\u0c4d(?=[క-న])|మ\u0c4d(?!\p{L})/gu, "\u0c02").replace(/ుడి/g, "ుడు")
+  .replace(/(\u094dर)\1/g, "$1")
   .replace(/./gu, (c) => SAME[c] ?? c);
 export const tokens = (s: string) => fold(s).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
 
@@ -43,6 +50,13 @@ export function judge(item: Item, transcript: string) {
   return { right: native.length > 0, borrowed: search(item.borrowed) };
 }
 
+/** Whether a transcript made without hints leaves it open what was said: some item has neither its native nor its borrowed word in it. */
+export const unsettled = (asked: Item[], transcript: string) =>
+  asked.some((item) => { const { right, borrowed } = judge(item, transcript); return !right && !borrowed.length; });
+
+/** Judges what was heard without hints, and turns to what was heard with them only for an item that leaves open. */
+export const judgeHeard = (item: Item, { plain, hinted }: Heard) => judge(item, hinted !== undefined && unsettled([item], plain) ? hinted : plain);
+
 /** 100, 150 or 200 by difficulty and up to 20 for speed. The browser reports the time, so it can only ever move those 20. */
 export function points(item: Item, right: boolean, tookMs: number) {
   if (!right) return 0;
@@ -51,10 +65,10 @@ export function points(item: Item, right: boolean, tookMs: number) {
 }
 
 /** Swap it: which of the line's borrowed words were said in their native form, and 100 × swapped ÷ highlighted. */
-export function judgeLine(line: Line, items: Item[], transcript: string) {
+export function judgeLine(line: Line, items: Item[], heard: Heard) {
   const words = line.words.filter((w) => w.item).map((w) => {
     const item = items.find((i) => i.id === w.item)!;
-    return { text: w.text, roman: w.roman, swapped: judge(item, transcript).right, native: item.native };
+    return { text: w.text, roman: w.roman, swapped: judgeHeard(item, heard).right, native: item.native };
   });
   return { words, score: Math.round((100 * words.filter((w) => w.swapped).length) / words.length) };
 }
