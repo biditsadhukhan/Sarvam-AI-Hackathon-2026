@@ -1,0 +1,62 @@
+{
+ "bn": [
+  {"id": "say-1", "text": "এটা আমার বাড়ি।", "roman": "eta amar bari", "en": "This is my house", "reviewer": null},
+  {"id": "say-2", "text": "তোমার নাম কী?", "roman": "tomar naam ki?", "en": "What is your name?", "reviewer": null},
+  {"id": "say-3", "text": "আমার জল চাই।", "roman": "amar jol chai", "en": "I want water", "reviewer": null},
+  {"id": "say-4", "text": "জানালাটা খোলো।", "roman": "janalata kholo", "en": "Open the window", "reviewer": null},
+  {"id": "say-5", "text": "চাবিটা কোথায়?", "roman": "chabita kothay?", "en": "Where is the key?", "reviewer": null},
+  {"id": "say-6", "text": "আজ খুব ভালো দিন।", "roman": "aaj khub bhalo din", "en": "Today is a very good day", "reviewer": null},
+  {"id": "say-7", "text": "বাইরে বৃষ্টি পড়ছে।", "roman": "baire brishti porchhe", "en": "It is raining outside", "reviewer": null},
+  {"id": "say-8", "text": "এসো, এখানে বসো।", "roman": "esho, ekhane bosho", "en": "Come, sit here", "reviewer": null},
+  {"id": "say-9", "text": "আমার আম ভালো লাগে।", "roman": "amar aam bhalo lage", "en": "I like mangoes", "reviewer": null},
+  {"id": "say-10", "text": "কাল আবার দেখা হবে।", "roman": "kal abar dekha hobe", "en": "See you tomorrow", "reviewer": null}
+ ],
+ "hi": [
+  {"id": "say-1", "text": "यह मेरा घर है।", "roman": "yah mera ghar hai", "en": "This is my house", "reviewer": null},
+  {"id": "say-2", "text": "तुम्हारा नाम क्या है?", "roman": "tumhara naam kya hai?", "en": "What is your name?", "reviewer": null},
+  {"id": "say-3", "text": "मुझे पानी चाहिए।", "roman": "mujhe paani chahiye", "en": "I want water", "reviewer": null},
+  {"id": "say-4", "text": "खिड़की खोलो।", "roman": "khidki kholo", "en": "Open the window", "reviewer": null},
+  {"id": "say-5", "text": "चाबी कहाँ है?", "roman": "chabi kahan hai?", "en": "Where is the key?", "reviewer": null},
+  {"id": "say-6", "text": "आज बहुत अच्छा दिन है।", "roman": "aaj bahut achchha din hai", "en": "Today is a very good day", "reviewer": null},
+  {"id": "say-7", "text": "बाहर बारिश हो रही है।", "roman": "bahar barish ho rahi hai", "en": "It is raining outside", "reviewer": null},
+  {"id": "say-8", "text": "आओ, यहाँ बैठो।", "roman": "aao, yahan baitho", "en": "Come, sit here", "reviewer": null},
+  {"id": "say-9", "text": "मुझे आम पसंद हैं।", "roman": "mujhe aam pasand hain", "en": "I like mangoes", "reviewer": null},
+  {"id": "say-10", "text": "कल फिर मिलेंगे।", "roman": "kal phir milenge", "en": "See you tomorrow", "reviewer": null}
+ ],
+ "mr": [
+  {"id": "say-1", "text": "हे माझे घर आहे", "roman": "he majhe ghar aahe", "en": "This is my house", "reviewer": null},
+  {"id": "say-2", "text": "तुझे नाव काय आहे?", "roman": "tujhe naav kaay aahe?", "en": "What is your name?", "reviewer": null},
+  {"id": "say-3", "text": "मला पाणी हवे आहे", "roman": "mala paani have aahe", "en": "I want water", "reviewer": null},
+  {"id": "say-4", "text": "खिडकी उघड", "roman": "khidki ughad", "en": "Open the window", "reviewer": null},
+  {"id": "say-5", "text": "चावी कुठे आहे?", "roman": "chavi kuthe aahe?", "en": "Where is the key?", "reviewer": null},
+  {"id": "say-6", "text": "आज खूप चांगला दिवस आहे", "roman": "aaj khoop changla divas aahe", "en": "Today is a very good day", "reviewer": null},
+  {"id": "say-7", "text": "बाहेर पाऊस पडत आहे", "roman": "baher paus padat aahe", "en": "It is raining outside", "reviewer": null},
+  {"id": "say-8", "text": "ये, इथे बस", "roman": "ye, ithe bas", "en": "Come, sit here", "reviewer": null},
+  {"id": "say-9", "text": "मला आंबे आवडतात", "roman": "mala aambe aavadtaat", "en": "I like mangoes", "reviewer": null},
+  {"id": "say-10", "text": "उद्या पुन्हा भेटू", "roman": "udya punha bhetu", "en": "See you tomorrow", "reviewer": null}
+ ],
+ "te": [
+  {"id": "say-1", "text": "ఇది నా ఇల్లు", "roman": "idi naa illu", "en": "This is my house", "reviewer": null},
+  {"id": "say-2", "text": "నీ పేరు ఏమిటి?", "roman": "nee peru emiti?", "en": "What is your name?", "reviewer": null},
+  {"id": "say-3", "text": "నాకు నీళ్ళు కావాలి", "roman": "naaku neellu kaavaali", "en": "I want water", "reviewer": null},
+  {"id": "say-4", "text": "కిటికీ తెరువు", "roman": "kitiki teruvu", "en": "Open the window", "reviewer": null},
+  {"id": "say-5", "text": "తాళంచెవి ఎక్కడ ఉంది?", "roman": "thalamchevi ekkada undi?", "en": "Where is the key?", "reviewer": null},
+  {"id": "say-6", "text": "ఈ రోజు చాలా మంచి రోజు", "roman": "ee roju chaala manchi roju", "en": "Today is a very good day", "reviewer": null},
+  {"id": "say-7", "text": "బయట వర్షం పడుతోంది", "roman": "bayata varsham padutondi", "en": "It is raining outside", "reviewer": null},
+  {"id": "say-8", "text": "రా, ఇక్కడ కూర్చో", "roman": "raa, ikkada koorcho", "en": "Come, sit here", "reviewer": null},
+  {"id": "say-9", "text": "నాకు మామిడి పండ్లు ఇష్టం", "roman": "naaku maamidi pandlu ishtam", "en": "I like mangoes", "reviewer": null},
+  {"id": "say-10", "text": "రేపు మళ్ళీ కలుద్దాం", "roman": "repu malli kaluddaam", "en": "See you tomorrow", "reviewer": null}
+ ],
+ "ta": [
+  {"id": "say-1", "text": "இது என் வீடு", "roman": "idhu en veedu", "en": "This is my house", "reviewer": null},
+  {"id": "say-2", "text": "உன் பெயர் என்ன?", "roman": "un peyar enna?", "en": "What is your name?", "reviewer": null},
+  {"id": "say-3", "text": "எனக்கு தண்ணீர் வேண்டும்", "roman": "enakku thanneer vendum", "en": "I want water", "reviewer": null},
+  {"id": "say-4", "text": "சாளரத்தைத் திற", "roman": "saalarathai thira", "en": "Open the window", "reviewer": null},
+  {"id": "say-5", "text": "சாவி எங்கே?", "roman": "saavi enge?", "en": "Where is the key?", "reviewer": null},
+  {"id": "say-6", "text": "இன்று மிக நல்ல நாள்", "roman": "indru miga nalla naal", "en": "Today is a very good day", "reviewer": null},
+  {"id": "say-7", "text": "வெளியே மழை பெய்கிறது", "roman": "veliye mazhai peygiradhu", "en": "It is raining outside", "reviewer": null},
+  {"id": "say-8", "text": "வா, இங்கே உட்கார்", "roman": "vaa, inge utkaar", "en": "Come, sit here", "reviewer": null},
+  {"id": "say-9", "text": "எனக்கு மாம்பழம் பிடிக்கும்", "roman": "enakku maambazham pidikkum", "en": "I like mangoes", "reviewer": null},
+  {"id": "say-10", "text": "நாளை மீண்டும் சந்திப்போம்", "roman": "naalai meendum sandhippom", "en": "See you tomorrow", "reviewer": null}
+ ]
+}
