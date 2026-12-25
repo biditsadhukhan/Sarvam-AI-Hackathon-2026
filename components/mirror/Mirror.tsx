@@ -12,6 +12,7 @@ import { PROBLEMS as SHARED } from "../game/shared";
 import { AppLanguage } from "../Pickers";
 import { useSettings } from "../useSettings";
 import { canClip, clip } from "./clip";
+import { OwnVoice } from "./OwnVoice";
 import { build, fonts, H, W, type Labels, type Scene } from "./scene";
 
 const LANGUAGE = "bn", AGREED = "borno-khata-mirror-agreed";
@@ -59,6 +60,7 @@ export function Mirror() {
   const [problem, setProblem] = useState("");
   const [part, setPart] = useState<number | null>(null); // how much of the clip is made
   const [film, setFilm] = useState<{ file: File; url: string } | null>(null);
+  const [voice, setVoice] = useState<{ audio: Blob; pass: string } | null>(null); // what is needed to speak in the speaker's own voice
   const mic = useRef<MediaStream | null>(null);
   const take = useRef<ReturnType<typeof record> | null>(null);
   const timer = useRef(0);
@@ -115,21 +117,29 @@ export function Mirror() {
     if (!current) return;
     take.current = null;
     clearTimeout(timer.current);
-    check(async () => { const audio = await current.stop(); close(mic.current); mic.current = null; return [audio]; });
+    check(async () => {
+      const audio = await current.stop();
+      close(mic.current); mic.current = null;
+      return pieces(audio, 30).catch(() => [audio]); // one piece: Sarvam takes 30 seconds
+    }, true);
   }
-  async function check(sound: () => Promise<Blob[]>) {
+  async function check(sound: () => Promise<Blob[]>, live = false) {
     const mine = visit.current;
-    setProblem(""); setPhase("checking");
+    setProblem(""); setVoice(null); setPhase("checking");
     try {
       const all = await sound(), out: Word[] = [];
+      let own: typeof voice = null;
       for (let i = 0; i < all.length; i += 3) { // three at a time
-        for (const p of await Promise.all(all.slice(i, i + 3).map((a) => send("/game/mirror", { language: LANGUAGE }, a)))) out.push(...p.words);
+        for (const p of await Promise.all(all.slice(i, i + 3).map((a) => send("/game/mirror", { language: LANGUAGE, ...(live ? { live: "1" } : {}) }, a)))) {
+          out.push(...p.words);
+          if (p.pass && all.length === 1) own = { audio: all[0], pass: p.pass };
+        }
         if (mine !== visit.current) return;
       }
-      setWords(out); setPhase("result"); window.scrollTo(0, 0);
+      setWords(out); setVoice(own); setPhase("result"); window.scrollTo(0, 0);
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
   }
-  const again = () => { shut(); setProblem(""); setPhase("ready"); };
+  const again = () => { shut(); setVoice(null); setProblem(""); setPhase("ready"); };
   const agree = (yes: boolean) => { setAgreed(yes); try { localStorage.setItem(AGREED, yes ? "1" : "0"); } catch {} };
 
   const alike = (w: Word, said: string) => stem(w.text).toLowerCase() === said.toLowerCase();
@@ -199,6 +209,7 @@ export function Mirror() {
             <button onClick={() => say(w.swap!.text, LANGUAGE).catch(trouble)} aria-label={t(`${w.swap!.text}, শুনুন`, `Hear ${w.swap!.roman}`)}>{w.swap!.text} <small>{w.swap!.roman}</small></button>
             <button className="drop" onClick={() => drop(w.said)} aria-label={t(`${w.swap!.text} বাদ দিন`, `Leave out ${w.swap!.roman}`)}>×</button></li>)}</ul>
           <p className="small">{t("বাংলা শব্দগুলো AI-এর প্রস্তাব, ভুল হতে পারে। যেটা মানায় না, × দিয়ে বাদ দিন।", "The Bengali words are suggested by AI and can be wrong. Tap × to leave one out.")}</p></section>}
+        {voice && swapped.length > 0 && <OwnVoice key={swapped.map((w) => w.said).join()} {...voice} words={swapped} t={t} />}
         {kept.length > 0 && <p className="small">{t("এগুলোও ইংরেজি থেকে", "Also from English")}: {kept.map((w) => w.said).join(", ")}</p>}
         {alert}
         {film ? <><div className="along"><div className="pair">

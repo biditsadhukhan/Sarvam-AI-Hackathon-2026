@@ -67,3 +67,5 @@
 .on-mirror summary { min-height: 3rem; align-content: center; cursor: pointer; color: var(--grey); }
 .on-mirror.at-listening > *, .on-mirror.at-checking > * { width: 100%; max-width: 46rem; margin-inline: auto; }
 @media (min-width: 60rem) { .mirror-pair { grid-template-columns: 1fr 1fr; gap: 5rem; } .mirror-pair .film { position: sticky; top: 2rem; } .at-result .mirror-side { padding-top: 1rem; } }
+.own { padding: 1rem; border: 2px solid var(--rule); border-radius: 4px; } .mirror-side .own { gap: .8rem; } .own audio { width: 100%; } .own-said { color: var(--grey); } .own-text { font-size: 1.5rem; line-height: 1.6; } .own-text .new { color: var(--yellow); }
+.own .wide:disabled { border-color: var(--rule); color: var(--grey); cursor: default; }

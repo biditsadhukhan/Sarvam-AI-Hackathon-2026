@@ -32,12 +32,13 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 ## Language mirror
 
 - **What it does**: talk for half a minute, or upload up to 3 minutes. The words split into Bengali and English, and up to five English ones turn into Bengali words. The result can be saved or shared as a silent video.
-- **Sorting** is in `lib/mirror`. Saaras writes down the speech, with English words in Latin script. `sarvam-105b` and `gemma4` then each label every word. Where they disagree the word is shown as unsure, is not counted, and the speaker can settle it. The game's word bank overrules both.
+- **Sorting** is in `lib/mirror`. Saaras writes down the speech, with English words in Latin script. Sarvam Prism (`sarvam-prism`) and `gemma4` then each label every word. Where they disagree the word is shown as unsure, is not counted, and the speaker can settle it. The game's word bank overrules both.
 - **What counts as English**: words that came through English, in either script. Older loans such as জানালা (Portuguese) and কলম (Arabic) count as Bengali. Names and numbers are left out. A percentage needs more than 10 words.
-- **Bengali words** for the English ones come from the word bank, or are proposed by one model and checked by the other. They are not reviewed by a person, so the screen says so and each can be left out.
+- **Bengali words** for the English ones come from the word bank, or are proposed by `gemma4` and checked by `sarvam-105b`. They are not reviewed by a person, so the screen says so and each can be left out.
+- **Own voice**: after a recording made in the app (not an upload), an adult can agree to hear their richest sentence in their own voice, with the Bengali words put in. Sarvam's instant voice cloning gets 12 seconds of that recording with the one request, so no voice is saved. The server signs the words it heard with a fingerprint of the recording (`lib/mirror/voice.ts`), so the voice can say nothing else. They agree again each time.
 - **Check**: `npm run mirror-test` has Bulbul say 10 sentences and reports how they were sorted. It needs `SARVAM_API_KEY`.
 - **Animation**: `components/mirror/scene.ts` draws the scene as a function of time, for the screen and the video alike. `morph.ts` blends the outlines of two words, in any script. `clip.ts` makes the video in the browser with Mediabunny (MPL-2.0).
-- **Privacy**: `POST /game/mirror` passes the recording and its text to Sarvam and stores neither. The video is made on the device.
+- **Privacy**: `POST /game/mirror` and `POST /game/mirror/voice` pass the recording and its text to Sarvam and store neither. The video is made on the device.
 
 ## Word game
 

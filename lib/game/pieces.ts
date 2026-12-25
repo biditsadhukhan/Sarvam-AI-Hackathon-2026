@@ -1,14 +1,14 @@
 import { UPLOAD_LIMIT_S } from "./report";
 
-const RATE = 16_000, LONGEST = 25 * RATE, SHORTEST = 20 * RATE, STEP = RATE / 50;
+const RATE = 16_000, SHORTEST = 20 * RATE, STEP = RATE / 50;
 
-/** Where to cut speech so that each piece is 20 to 25 seconds long: at the quietest fifth of a second in that range. */
-export function cuts(sound: Float32Array) {
+/** Where to cut speech so that each piece is 20 seconds to `longest`: at the quietest fifth of a second in that range. */
+export function cuts(sound: Float32Array, longest = 25 * RATE) {
   const at = [0];
-  while (sound.length - at.at(-1)! > LONGEST) {
+  while (sound.length - at.at(-1)! > longest) {
     const from = at.at(-1)!;
-    let best = from + LONGEST, quiet = Infinity;
-    for (let i = from + SHORTEST; i + 10 * STEP <= from + LONGEST; i += STEP) {
+    let best = from + longest, quiet = Infinity;
+    for (let i = from + SHORTEST; i + 10 * STEP <= from + longest; i += STEP) {
       let loud = 0;
       for (let k = i; k < i + 10 * STEP; k += 4) loud += Math.abs(sound[k]);
       if (loud < quiet) { quiet = loud; best = i + 5 * STEP; }
@@ -30,7 +30,7 @@ function wav(sound: Float32Array) {
 }
 
 /** Reads any sound file the browser can play and cuts it into small pieces, so nothing long has to be stored on a server. */
-export async function pieces(file: File) {
+export async function pieces(file: Blob, longestS = 25) {
   if (file.size > 40_000_000) throw new Error("too_long");
   let audio: AudioBuffer;
   try { audio = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await file.arrayBuffer()); } catch { throw new Error("bad_file"); }
@@ -38,6 +38,6 @@ export async function pieces(file: File) {
   const sound = audio.getChannelData(0).slice();
   for (let c = 1; c < audio.numberOfChannels; c++) audio.getChannelData(c).forEach((x, i) => { sound[i] += x; });
   if (audio.numberOfChannels > 1) sound.forEach((x, i) => { sound[i] = x / audio.numberOfChannels; });
-  const at = cuts(sound);
+  const at = cuts(sound, longestS * RATE);
   return at.slice(1).map((end, i) => wav(sound.subarray(at[i], end)));
 }
