@@ -3,11 +3,12 @@
 We think we speak one language, and mix in many. Talk for half a minute, and Akshara shows which languages your words came from and says the older word behind each borrowed one. It also teaches letters, words and sentences. Akshara (अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ) means "letter" in nearly every one of them.
 
 - **Language mirror** at `/`, the main part and the first thing anyone sees: talk, and see which languages your words came from.
+- **Explain** at `/explain`, for health workers and people who write health messages: pick a listener, explain something, and see which words they may miss.
 - **Letters** at `/letters`: a letter a day for children of 3 to 5, from what they did that day.
 - **Listen and repeat** at `/learn`: hear a word or a sentence and say it back.
 - **Word games** at `/game/play`: see a picture, say its native word.
 
-All four work in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
+All five work in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
 
 Nobody is asked anything before the first page. The app starts in English, and the language to learn starts as an Indian language among the browser's own, or Hindi. The landing page changes it in one tap; the button at the top of each part opens both choices. Both are kept in the browser (`components/useSettings.ts`). The app's name is in `lib/brand.ts`.
 
@@ -62,6 +63,16 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Check**: `npm run mirror-test` has Bulbul say 10 Bengali sentences and reports how they were sorted; `npm run mirror-test -- all` tries one sentence in each of the other languages. It needs `SARVAM_API_KEY`.
 - **Animation**: `components/mirror/scene.ts` draws the scene as a function of time, for the screen and the video alike. `morph.ts` blends the outlines of two words, in any script. `clip.ts` makes the video in the browser with Mediabunny (MPL-2.0).
 - **Privacy**: `POST /game/mirror` and `POST /game/mirror/voice` pass the recording and its text to Sarvam and store neither. The video is made on the device.
+
+## Explain: will they understand you?
+
+- **What it does**: pick who you are talking to (a patient in a village, a grandmother, or radio news listeners) and a health topic, then say it or paste a written message. The words that listener may miss are marked, each with easier words to hear when there are safe ones. Then say it again and watch the count drop.
+- **Hard is not the same as borrowed**: औषधि is hard for a patient and BP is not. For news it is the other way round: formal words stay, and English ones are marked.
+- **Did you say it all?** Each topic has points the listener has to take away (`lib/explain/topics.ts`), so dropping half the message does not count as a better try.
+- **Where the easier words come from**: `data/health-words.json` first (Hindi and Bengali), then `gemma4`, which proposes words and checks them in a second call. A word without a clear yes stays marked with nothing offered. The screen says which are unchecked. Claude wrote the list; put a name in `reviewer` once a health worker who speaks the language has checked an entry.
+- **Limits kept in code** (`lib/explain/find.ts`): numbers and the words next to them are never touched, so no dose changes, and the app never rewrites a message by itself.
+- **Privacy**: `POST /explain/check` passes the recording or the text to Sarvam and stores neither.
+- **Check**: `npm run explain-test` reads 16 typed sentences and reports hard words missed and words marked for nothing. It needs `SARVAM_API_KEY`.
 
 ## Word game
 

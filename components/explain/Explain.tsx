@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { hush, say } from "@/lib/audio";
 import type { Heard } from "@/lib/explain/ask";
 import { LISTENERS, once, type By, type Hard, type Listener } from "@/lib/explain/find";
-import { topic as find, TOPICS } from "@/lib/explain/topics";
+import { EXAMPLE, topic as find, TOPICS } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
@@ -155,10 +155,12 @@ export function Explain() {
 
     {phase === "write" && <>{task}
       <label className="field">{t("Your message")}<textarea lang={tag} rows={5} maxLength={LONGEST} value={draft} onChange={(e) => setDraft(e.target.value)} /></label>
+      {EXAMPLE[language] && !draft.trim() && <button className="text" onClick={() => { setAbout("bp"); setDraft(EXAMPLE[language]!); }}>{t("Fill in an example")}</button>}
       <p className="small">{t("The text goes to Sarvam AI. This app does not keep it. Leave out names and anything private.")}</p>
       {alert}<button className="main" disabled={!draft.trim()} onClick={checkText}>{t("Check it")}</button></>}
 
     {phase === "listening" && <>{task}
+      {hard.some((h) => h.easy) && <p className="kept" lang={tag}>{hard.filter((h) => h.easy).map((h) => <span key={h.from}>{h.easy!.text}</span>)}</p>}
       <VoiceGraph stream={mic.current} /><NumberLine ms={TALK_LIMIT_MS} num={num} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… explain it to them")}</p>
       <button className="main" onClick={finish}>{t("Done")}</button></>}
