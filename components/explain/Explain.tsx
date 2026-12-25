@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { hush, say } from "@/lib/audio";
 import type { Heard } from "@/lib/explain/ask";
-import { LISTENERS, once, type By, type Hard, type Listener } from "@/lib/explain/find";
-import { EXAMPLE, topic as find, TOPICS } from "@/lib/explain/topics";
+import { LISTENERS, lost, once, type By, type Hard, type Listener } from "@/lib/explain/find";
+import { example, topic as find, topicsFor } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
@@ -18,17 +18,18 @@ import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 
 const AGREED = "borno-khata-mirror-agreed"; // the same agreement as the mirror's: the same recording, sent to the same place
-const WHO: Record<Listener, Text> = { patient: "A patient in a village", grandmother: "A grandmother", news: "Radio news listeners" };
-const BY: Record<By, Text> = { person: "Checked by a person", list: "From our health list, not checked yet", ai: "Suggested by AI, not checked" };
+const WHO: Record<Listener, Text> = { patient: "A patient in a village", grandmother: "A grandmother", customer: "A first-time insurance customer", news: "Radio news listeners" };
+const BY: Record<By, Text> = { person: "Checked by a person", list: "From our own list, not checked yet", ai: "Suggested by AI, not checked" };
 
 type Phase = "ready" | "agree" | "write" | "listening" | "checking" | "result";
 
-/** What was said, with the hard words marked. */
-function Told({ words, hard }: { words: string[]; hard: Hard[] }) {
+const LOCK = /\p{N}/u;
+/** What was said, with the hard words marked, and for a policy the numbers that have to stay as they are. */
+function Told({ words, hard, locked }: { words: string[]; hard: Hard[]; locked: boolean }) {
   const out: ReactNode[] = [];
   for (let i = 0; i < words.length; i++) {
     const h = hard.find((x) => x.from === i);
-    out.push(h ? <mark key={i}>{words.slice(h.from, h.to + 1).join(" ")}</mark> : words[i], " ");
+    out.push(!h && locked && LOCK.test(words[i]) ? <span key={i} className="locked">{words[i]}</span> : h ? <mark key={i}>{words.slice(h.from, h.to + 1).join(" ")}</mark> : words[i], " ");
     if (h) i = h.to;
   }
   return <>{out}</>;
@@ -51,7 +52,7 @@ export function Explain() {
   const take = useRef<ReturnType<typeof record> | null>(null);
   const timer = useRef(0);
   const visit = useRef(0); // goes up when a try is dropped, so that late answers are too
-  const topic = find(about), tag = LANGUAGES[language].tag;
+  const topic = find(about, listener), sample = example(language, listener), tag = LANGUAGES[language].tag;
   const trouble = (e: unknown) => { const m = (e as Error).message; setProblem(PROBLEMS[m] ? m : "other"); };
 
   function shut() {
@@ -137,9 +138,9 @@ export function Explain() {
       <h1>{t("Will they understand you?")}</h1>
       <p className="lead">{t("Say it in {language}. See which words your listener may miss, then say it again.")}</p>
       <div className="ask" role="group" aria-labelledby="who"><h2 id="who">{t("Who are you talking to?")}</h2>
-        <div className="options">{LISTENERS.map((l) => <button key={l} aria-pressed={l === listener} onClick={() => setListener(l)}>{t(WHO[l])}</button>)}</div></div>
+        <div className="options">{LISTENERS.map((l) => <button key={l} aria-pressed={l === listener} onClick={() => { setListener(l); if (about && !find(about, l)) setAbout(topicsFor(l)[0].id); }}>{t(WHO[l])}</button>)}</div></div>
       <div className="ask" role="group" aria-labelledby="what"><h2 id="what">{t("What will you explain?")}</h2>
-        <div className="options">{TOPICS.map((x) => <button key={x.id} aria-pressed={x.id === about} onClick={() => setAbout(x.id)}>{t(x.title)}</button>)}
+        <div className="options">{topicsFor(listener).map((x) => <button key={x.id} aria-pressed={x.id === about} onClick={() => setAbout(x.id)}>{t(x.title)}</button>)}
           <button aria-pressed={!topic} onClick={() => setAbout("")}>{t("Something else")}</button></div></div>
       <div className="act">{alert}
         <div className="doors"><button className="main" onClick={talk}>{t("Start talking")}</button>
@@ -147,6 +148,7 @@ export function Explain() {
         {agreed && <p className="small">{t("The recording and its text go to Sarvam AI. This app keeps neither.")} <button className="plain" onClick={() => agree(false)}>{t("Undo my agreement")}</button></p>}</div>
     </section></main>;
 
+  const gone = heard && tries.length > 1 ? lost(tries[0].text, heard.words.join(" ")) : [];
   const hard = heard ? once(heard.hard) : [], most = Math.max(1, ...tries.map((x) => x.hard));
   const now = tries.at(-1)?.text, first = (written && source) || tries[0]?.text;
   return <main className={`scene on-explain at-${phase}`}>
@@ -159,7 +161,7 @@ export function Explain() {
 
     {phase === "write" && <>{task}
       <label className="field">{t("Your message")}<textarea lang={tag} rows={5} maxLength={LONGEST} value={draft} onChange={(e) => { setDraft(e.target.value); if (!e.target.value.trim()) setSource(""); }} /></label>
-      {EXAMPLE[language] && !draft.trim() && <button className="text" onClick={() => { setAbout("bp"); setDraft(EXAMPLE[language]!); setSource(""); }}>{t("Fill in an example")}</button>}
+      {sample && !draft.trim() && <button className="text" onClick={() => { setAbout(topicsFor(listener)[0].id); setDraft(sample); setSource(""); }}>{t("Fill in an example")}</button>}
       <Fill text={draft} agreed={agreed} onAgree={() => agree(true)} onText={(text, from) => { setDraft(text); if (from) setSource(from); }} />
       <p className="small">{t("The text goes to Sarvam AI. This app does not keep it. Leave out names and anything private.")}</p>
       {alert}<button className="main" disabled={!draft.trim()} onClick={checkText}>{t("Check it")}</button></>}
@@ -175,17 +177,19 @@ export function Explain() {
       {!heard.words.length ? <p className="lead">{t("No words were heard.")}</p> : <>
         <h2 aria-live="polite">{hard.length ? t("Words they may miss: {n}", { n: num(hard.length) }) : t("We found no hard words.")}</h2>
         {tries.length > 1 && <ol className="tries">{tries.map((x, i) => <li key={i}><span>{t("Try {n}", { n: num(i + 1) })}</span><i style={{ "--part": x.hard / most } as CSSProperties} /><b>{num(x.hard)}</b></li>)}</ol>}
-        <p className="told" lang={tag}><Told {...heard} /></p>
+        <p className="told" lang={tag}><Told {...heard} locked={listener === "customer"} /></p>
+        {gone.length > 0 && <p className="problem">{t("Numbers from your first try that are missing now: {numbers}", { numbers: gone.join(", ") })}</p>}
+        {heard.explained.length > 0 && <p>{t("You explained: {words}", { words: heard.explained.join(", ") })}</p>}
         {topic && heard.points && <section><h2>{t("Did you say it all?")}</h2>
           <ul className="points">{topic.points.map((p, i) => <li key={p}>{heard.points![i]
             ? <svg className="yes" viewBox="0 0 24 24" role="img" aria-label={t("Said")}><path d="M4 13l5 5L20 6" /></svg>
             : <svg className="no" viewBox="0 0 24 24" role="img" aria-label={t("Not heard")}><path d="M6 6l12 12M18 6L6 18" /></svg>}<span>{t(p)}</span></li>)}</ul></section>}
-        {hard.length > 0 && <section><h2>{t("Say this instead")}</h2>
+        {hard.length > 0 && <section><h2>{t(listener === "customer" ? "Keep the word, and add what it means" : "Say this instead")}</h2>
           <ul className="swaps">{hard.map((h) => <li key={h.from}><span lang={tag}>{h.said}</span>
             {h.easy ? <button onClick={() => say(h.easy!.text, language).catch(trouble)} aria-label={t("Hear {word}", { word: h.easy.roman })}><span lang={tag}>{h.easy.text}</span><small>{t(BY[h.by])}</small></button>
               : <em>{t("No safe suggestion. Explain it in your own words.")}</em>}</li>)}</ul></section>}
         {now && first && first !== now && <Same key={now} before={first} now={now} />}
-        <p className="small">{t("Suggestions can be wrong. For a real health message, have a health worker check it first. Medicine names and amounts are never changed.")}</p></>}
+        <p className="small">{t(listener === "customer" ? "Explanations can be wrong, and policies differ. The policy document decides. Amounts, dates and conditions are never changed." : "Suggestions can be wrong. For a real health message, have a health worker check it first. Medicine names and amounts are never changed.")}</p></>}
       {alert}
       <div className="next">{written ? <button className="main" onClick={() => setPhase("write")}>{t("Change it and check again")}</button> : <button className="main" onClick={talk}>{t("Say it again")}</button>}
         <button className="text" onClick={leave}>{t("Explain something else")}</button></div></>}
