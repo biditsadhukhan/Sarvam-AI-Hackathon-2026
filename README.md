@@ -1,6 +1,6 @@
 # বর্ণখাতা (Borno Khata)
 
-A Bengali letter a day for children of 3 to 5, and a word game at `/game`, in Bengali and Hindi: see a picture, say its native word.
+A Bengali letter a day for children of 3 to 5, and a word game at `/game`, in Bengali, Hindi, Marathi, Telugu and Tamil: see a picture, say its native word.
 
 ```
 npm install

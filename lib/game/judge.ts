@@ -1,4 +1,4 @@
-import { ENDINGS } from "@/lib/bengali";
+import { endingsFor } from "./endings";
 
 export type Form = { text: string; roman: string };
 export type Item = { id: string; difficulty: "easy" | "medium" | "hard"; native: Form[]; borrowed: string[]; reviewer: string | null };
@@ -11,20 +11,19 @@ export const LINE_LIMIT_MS = 20_000;
 const POINTS = { easy: 100, medium: 150, hard: 200 };
 
 /**
- * Letters that sound the same are written as one, so a spelling variant is not marked wrong. Hindi: dots under letters
- * (फ़ोन, फोन) and the ways to write a nasal (संगणक, सङ्गणक) make no difference.
+ * Letters that sound the same are written as one, so a spelling variant is not marked wrong. Hindi and Marathi: dots under letters
+ * (फ़ोन, फोन) and the ways to write a nasal (संगणक, सङ्गणक) make no difference. Telugu nasals work the same way.
  */
 const SAME: Record<string, string> = { "ঈ": "ই", "ী": "ি", "ঊ": "উ", "ূ": "ু", "ণ": "ন", "শ": "স", "ষ": "স", "ৎ": "ত" };
 export const fold = (s: string) => s.normalize("NFC").toLowerCase()
   .replace(/[ড\u09a2]\u09bc/g, "র").replace(/য(?!\u09bc)/g, "জ").replace(/[\u0981\u200c\u200d]/g, "")
   .replace(/\u093c/g, "").replace(/\u0901|[ङञणनम]\u094d(?=[क-ह])/g, "\u0902")
+  .replace(/[ఙఞణనమ]\u0c4d(?=[క-న])/g, "\u0c02")
   .replace(/./gu, (c) => SAME[c] ?? c);
 export const tokens = (s: string) => fold(s).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
-const endings = new Set(["", ...ENDINGS.map(fold)]);
 
-/** The heard text is this form, whole or with a common Bengali ending (কেদারাটা, কলমের). Latin text takes no ending. */
-export const is = (heard: string, form: string) =>
-  heard === form || (/[\u0980-\u09ff]/.test(form) && heard.startsWith(form) && endings.has(heard.slice(form.length)));
+/** The heard text is this form, whole or with a common ending (কেদারাটা, खुर्चीवर). Latin text takes no ending. */
+export const is = endingsFor(fold);
 
 /** Finds listed forms in a transcript. Native forms go first, so the ফোন inside "মুঠো ফোন" is not caught as borrowed. */
 export function judge(item: Item, transcript: string) {
