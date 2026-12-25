@@ -3,7 +3,7 @@
 :root { color-scheme: dark; --white: #fff; --grey: #a6a6a6; --rule: #444; --blue: #58c4dd; --blue-deep: #1c758a; --teal: #5cd0b3; --yellow: #ffee58; --gold: #f0ac5f; --red: #fc6255; --purple: #b189c6; --green: #83c167; --hue: var(--blue); }
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
-body { background: #000; color: var(--white); font: 400 1.125rem/1.6 var(--modern), var(--primer), var(--primer-hi), serif; font-synthesis: none; }
+body { background: #000; color: var(--white); font: 400 1.125rem/1.6 var(--modern), var(--primer), var(--primer-hi), var(--primer-te), var(--primer-ta), serif; font-synthesis: none; }
 button, input, textarea { font: inherit; color: inherit; } a { color: inherit; } b, strong { font-weight: 400; }
 button { border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } button:disabled { cursor: default; }
 html :focus-visible, .pick:focus-within { outline: 2px solid var(--yellow); outline-offset: 4px; }
@@ -35,6 +35,22 @@ a.back { display: grid; place-items: center start; } .back svg { stroke-width: 1
 .field input, .field textarea { min-height: 3.25rem; background: none; border: 0; border-bottom: 2px solid var(--hue); border-radius: 0; padding: .4rem .1rem; font-weight: 400; }
 .problem { background: none; border-left: 3px solid var(--red); border-radius: 0; padding: .4rem 1rem; }
 
+/* Shared by the letter app, Listen and repeat, and the word game */
+.scene .tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; } .scene .tabs button { min-height: 2.9rem; padding: 0 .1rem; color: var(--grey); border-bottom: 2px solid transparent; transition: color .2s; }
+.scene .tabs [aria-pressed="true"] { color: var(--white); border-color: var(--hue); } .scene .tabs button:disabled { opacity: .5; }
+.voice { display: block; width: 100%; height: 5rem; background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat; }
+.hint { text-align: center; } .dot { display: inline-block; width: .7rem; height: .7rem; margin-right: .6rem; border-radius: 50%; background: var(--red); }
+@media (hover: hover) { .scene .tabs button:hover { color: var(--white); } }
+.count { margin-left: auto; font-size: 1.25rem; }
+.pick-language { display: grid; gap: .1rem; }
+.along { display: grid; gap: .9rem; align-content: start; } .along .status { min-height: 3.2rem; display: grid; align-content: center; text-align: center; } .along .status.right { color: var(--yellow); font-size: 1.5rem; }
+.along .pair { display: grid; grid-template-columns: 1fr 1.6fr; gap: .75rem; } .along .mic { display: flex; align-items: center; justify-content: center; gap: .7rem; } .along .mic svg { width: 1.7rem; flex: none; }
+.along .mic[aria-pressed="true"] { border-color: var(--red); background: color-mix(in srgb, var(--red) 28%, #000); } .consent { display: grid; gap: .8rem; padding: 1rem; border: 2px solid var(--rule); border-radius: 4px; }
+
+/* Listen and repeat */
+.kinds { display: grid; gap: .75rem; } .card-roman { font-style: italic; font-size: 1.4rem; } .card-line { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.6rem); line-height: 1.5; text-wrap: balance; color: var(--yellow); }
+.on-learn .card { min-height: 19rem; } .on-learn .card .pic { width: min(60%, 26dvh); } .on-learn .card-word { color: var(--yellow); }
+
 /* Speech test, for the team */
 .bench { max-width: 52rem; } .bench ul { list-style: none; padding: 0; } .bench li { display: grid; gap: .4rem; padding: 1rem 0; border-top: 1px solid var(--rule); } .bench strong { font-size: 1.7rem; font-weight: 400; color: var(--yellow); }
 .bench .doubt strong { color: var(--red); } .bench audio { width: 100%; }
@@ -48,6 +64,7 @@ a.back { display: grid; place-items: center start; } .back svg { stroke-width: 1
   mask: radial-gradient(closest-side, #000 30%, transparent); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); }
 .start { display: grid; justify-items: center; gap: .75rem; padding: 1.25rem; border: 2px solid var(--blue); border-radius: 4px; text-align: center; transition: background .2s; }
 .start .pic { width: 9rem; } .start-letter { font-size: 6.5rem; line-height: 1.4; color: var(--yellow); } .start b { display: block; font-size: 1.6rem; line-height: 1.4; } .start small { font-size: 1.05rem; color: var(--grey); }
+.start.link { text-decoration: none; } .start-word { font-size: 4rem; line-height: 1.6; color: var(--yellow); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
 .tile { display: flex; flex-direction: column; align-items: center; padding: .4rem .5rem .9rem; border: 2px solid var(--hue); border-radius: 4px; transition: background .2s; } .tile span { font-size: 2.8rem; line-height: 1.5; color: var(--hue); } .tile .pic { width: 74%; } .tile small { font-size: 1rem; color: var(--grey); }
 @media (hover: hover) { .start:hover, .tile:hover, .choices button:not(:disabled, .right):hover { background: color-mix(in srgb, var(--hue) 16%, #000); } }
@@ -65,8 +82,7 @@ a.back { display: grid; place-items: center start; } .back svg { stroke-width: 1
 .card { flex: 1; min-height: 20rem; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem 1rem 3.2rem; border: 2px solid var(--hue); border-radius: 4px; }
 .card:active { background: color-mix(in srgb, var(--hue) 12%, #000); } .card .pic { width: min(72%, 38dvh); } .card .ear-icon { position: absolute; bottom: 1rem; color: var(--grey); }
 .big { font-size: clamp(11rem, 56vw, 17rem); line-height: 1.3; color: var(--yellow); } .card-word { font-size: 3.6rem; line-height: 1.5; } .card-word b { color: var(--yellow); }
-.parent p { text-align: center; margin-bottom: .6rem; } .parent div { display: grid; grid-template-columns: 1fr 1.6fr; gap: .75rem; }
-.parent button { min-height: 4rem; border: 2px solid var(--hue); border-radius: 4px; font-size: 1.25rem; } .parent .yes { background: color-mix(in srgb, var(--hue) 28%, #000); }
+.center { text-align: center; }
 
 .hear { align-self: center; width: 7rem; height: 7rem; border: 3px solid var(--blue); border-radius: 50%; background: color-mix(in srgb, var(--blue) 22%, #000); display: grid; place-items: center; } .hear .ear-icon { width: 3.4rem; height: 3.4rem; }
 .choices { flex: 1; display: grid; gap: 1rem; align-content: center; grid-template-columns: 1fr 1fr; }
@@ -80,6 +96,8 @@ a.back { display: grid; place-items: center start; } .back svg { stroke-width: 1
 .rhyme { width: 100%; margin-top: .8rem; font-size: 1.45rem; line-height: 1.7; white-space: pre-line; text-wrap: balance; } .rhyme .ear-icon { display: block; margin: .5rem auto 0; color: var(--grey); }
 
 @media (min-width: 60rem) {
+  .voice { height: 7rem; } .on-pick { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; align-content: center; } .on-pick > header { grid-column: 1 / -1; }
+  .on-learn { display: grid; grid-template: auto 1fr / 1.7fr 1fr; gap: 1.5rem 4rem; } .on-learn > header { grid-column: 1 / -1; } .on-learn .card { min-height: 70dvh; } .on-learn .card .pic { width: 40dvh; } .on-learn .along { align-content: center; }
   .scene { padding-inline: 3rem; padding-top: 2rem; gap: 2rem; } h1 { font-size: 3rem; } h1.quiet { font-size: 2rem; } .lead { font-size: 1.4rem; }
   .at-home, .at-tell, .at-learn { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem 5rem; align-content: start; } .home-head h1 { font-size: 4rem; } .start .pic { width: 13rem; }
   .at-tell { align-content: center; align-items: center; } .at-tell > header { grid-column: 1 / -1; } .talk { width: 17rem; height: 17rem; font-size: 1.25rem; }

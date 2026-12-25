@@ -1,10 +1,6 @@
 /* The word game's own parts. The look they share with the letter app is in ../globals.css. */
-.game { --serif: var(--modern), var(--primer), var(--primer-hi), var(--primer-te), var(--primer-ta), serif; font-family: var(--serif); }
 .scene.on-swap { --hue: var(--gold); } .scene.on-talk { --hue: var(--teal); } .scene.on-upload { --hue: var(--purple); }
-.scene .tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; } .scene .tabs button { min-height: 2.9rem; padding: 0 .1rem; color: var(--grey); border-bottom: 2px solid transparent; transition: color .2s; }
-.scene .tabs [aria-pressed="true"] { color: var(--white); border-color: var(--hue); } .scene .tabs button:disabled { opacity: .5; }
 @media (hover: hover) {
-  .scene .tabs button:hover { color: var(--white); }
   .scene .modes button:hover, .scene .lines button:hover { background: color-mix(in srgb, var(--hue) 16%, #000); }
 }
 
@@ -30,15 +26,12 @@
 .board .you, .board .you > span:first-child { color: var(--yellow); } .board .you i { border-color: var(--yellow); background: color-mix(in srgb, var(--yellow) 40%, #000); }
 
 /* A round */
-.count { margin-left: auto; font-size: 1.25rem; }
 .stage, .panel { display: grid; gap: 1.1rem; align-content: start; }
 .scene .shown { text-align: center; } .scene .shown .pic { width: min(80vw, 38dvh); margin: 0 auto .5rem; } .shown small { color: var(--grey); font-size: 1rem; }
-.voice { display: block; width: 100%; height: 5rem; background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat; }
 .time { position: relative; height: 3.2rem; margin: .9rem .75rem 0; border-top: 2px solid var(--white); }
 .time span { position: absolute; top: -8px; width: 3rem; margin-left: -1.5rem; padding-top: 1.1rem; text-align: center; font-size: 1rem; line-height: 1.3; color: var(--grey); background: linear-gradient(var(--white), var(--white)) top / 2px 14px no-repeat; }
 .time i, .time u { position: absolute; left: 0; width: 100%; } .time i { top: -3px; height: 4px; background: var(--yellow); transform-origin: left; animation: grow var(--limit) linear both !important; }
 .time u { top: -1.15rem; height: 0; animation: travel var(--limit) linear both !important; } .time u::before { content: ""; position: absolute; left: -.5rem; border: .5rem solid transparent; border-top: .75rem solid var(--yellow); border-bottom: 0; }
-.hint { text-align: center; } .dot { display: inline-block; width: .7rem; height: .7rem; margin-right: .6rem; border-radius: 50%; background: var(--red); }
 .answer { position: relative; display: grid; gap: .35rem; justify-items: center; text-align: center; padding: 1.25rem 1rem; border: 2px solid var(--rule); border-radius: 4px; } .answer.right { border-color: var(--yellow); } .answer b { font-weight: 400; }
 .answer-word { display: inline-flex; align-items: center; gap: .8rem; padding: 0 .5rem; font-size: 3rem; line-height: 1.5; color: var(--yellow); } .answer-word .ear-icon { width: 1.7rem; height: 1.7rem; stroke-width: 1.6; color: var(--grey); }
 .score { font-size: 5rem; line-height: 1.1; text-align: center; color: var(--yellow); }
@@ -57,7 +50,7 @@
 @media (min-width: 60rem) {
   .on-home { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; align-content: start; } .scene .hero .pic { width: 15rem; } .hero .brace { width: 18rem; } .hero p { font-size: 2.6rem; }
   .on-round .stage, .on-end .stage { flex: 1; grid-template-columns: 1.15fr 1fr; gap: 5rem; align-content: center; align-items: center; } .on-end .stage { flex: none; }
-  .scene .shown .pic { width: min(100%, 60dvh); } .scene .shown .stroke { stroke-width: 2; } .voice { height: 7rem; } .answer-word { font-size: 4rem; } .on-end .board { max-width: 46rem; width: 100%; margin: 0 auto; }
+  .scene .shown .pic { width: min(100%, 60dvh); } .scene .shown .stroke { stroke-width: 2; } .answer-word { font-size: 4rem; } .on-end .board { max-width: 46rem; width: 100%; margin: 0 auto; }
   .on-swap, .on-talk, .on-upload { padding-top: 3rem; }
 }
 

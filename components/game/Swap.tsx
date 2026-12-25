@@ -48,6 +48,11 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
   }, []);
 
   function open(l: Line | null) { shut(); setLine(l); setPhase("ready"); setResult(null); setProblem(""); window.scrollTo(0, 0); }
+  /** The next line down the list not read today, or null after the last one. */
+  function following(l: Line) {
+    const all = lines ?? [], i = all.indexOf(l), done = played();
+    return [...all.slice(i + 1), ...all.slice(0, i)].find((x) => !done.includes(`${language}:${x.id}`)) ?? null;
+  }
   async function start(l: Line) {
     shut(); setProblem(""); setResult(null);
     const mine = visit.current;
@@ -74,6 +79,9 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
       remember(`${language}:${l.id}`);
       if (mine !== visit.current) return;
       setResult(out); setPhase("result");
+      if (out.score < 100) return;
+      await new Promise((r) => setTimeout(r, 4000)); // every word was swapped: time to read the result, then on to the next line
+      if (mine === visit.current) open(following(l));
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
   }
 
@@ -85,7 +93,7 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
     const done = played();
     return <>
       <header>{back(onExit, t("ফিরে যান", "Back"))}<h1>{t("শব্দ বদলাই", "Swap it")}</h1></header>
-      <p className="lead">{t("একটা লাইন বেছে নিন। জোরে পড়ুন, আর দাগানো শব্দগুলোর বদলে বাংলা শব্দ বলুন।", `Pick a line. Read it aloud, and say a ${LANGUAGES[language].en} word in place of each marked one.`)}</p>
+      <p className="lead">{t(`একটা লাইন বেছে নিন। জোরে পড়ুন, আর দাগানো শব্দগুলোর বদলে ${LANGUAGES[language].bn} শব্দ বলুন।`, `Pick a line. Read it aloud, and say a ${LANGUAGES[language].en} word in place of each marked one.`)}</p>
       {alert}
       {problem && !lines && <button className="wide" onClick={loadLines}>{t("আবার চেষ্টা করুন", "Try again")}</button>}
       {lines?.length === 0 && <p className="problem">{t("লাইনগুলো এখনও যাচাই হচ্ছে।", "The lines are still being checked.")}</p>}
@@ -93,7 +101,7 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
     </>;
   }
   return <>
-    <header>{back(() => open(null), t("অন্য লাইন", "Other lines"))}<h1 className="quiet">{t("দাগানো শব্দ বাংলায় বলুন", "Swap the marked words")}</h1></header>
+    <header>{back(() => open(null), t("অন্য লাইন", "Other lines"))}<h1 className="quiet">{t(`দাগানো শব্দ ${LANGUAGES[language].inBn} বলুন`, "Swap the marked words")}</h1></header>
     <p className="line">{text(line)}</p>
     {phase === "ready" && <>{alert}<button className="go" onClick={() => start(line)}>{t("পড়া শুরু করি", "Start reading")}</button></>}
     {phase === "listening" && <>
@@ -107,13 +115,13 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
         <p>{result.score === 100 ? t("দারুণ! সব বদলেছেন!", "Brilliant! You swapped them all!") : result.score > 0 ? t("বেশ! বাকিটাও শিখে নিন", "Nice! Here is the rest") : t("এই শব্দগুলো শিখে নিন", "Here are some to learn")}</p>
         <ul className="swaps">{result.words.map((w, i) => <li key={i}>
           <span>{show(w)}</span>
-          <button onClick={() => say(w.native[0].text, language).catch(trouble)} aria-label={t(`${w.native[0].text}, শুনুন`, `Hear ${w.native[0].roman}`)}>{show(w.native[0])}</button>
+          <button onClick={() => { visit.current++; say(w.native[0].text, language).catch(trouble); }} aria-label={t(`${w.native[0].text}, শুনুন`, `Hear ${w.native[0].roman}`)}>{show(w.native[0])}</button>
           <b className={w.swapped ? "yes" : ""}>{w.swapped ? t("বদলেছেন", "Swapped") : t("বাকি", "Not yet")}</b></li>)}</ul>
         <p className="small">{t("শুনেছি", "Heard")}: {result.transcript || t("কিছু না", "nothing")}</p>
         <p><b>{result.ranked ? `+${num(result.score)}` : t("অনুশীলন", "Practice")}</b>{result.ranked && result.rank ? ` · ${t("এই সপ্তাহে স্থান", "Rank this week")}: ${num(result.rank)}` : ""}</p>
       </div>
       {alert}
-      <button className="go" onClick={() => open(null)}>{t("অন্য লাইন পড়ি", "Read another line")}</button>
+      <button className="go" onClick={() => open(following(line))}>{following(line) ? t("পরের লাইন", "Next line") : t("সব লাইন দেখি", "See all lines")}</button>
       {result.score < 100 && <button className="text" onClick={() => start(line)}>{t("আবার পড়ি (অনুশীলন)", "Read it again for practice")}</button>}
     </>}
   </>;
