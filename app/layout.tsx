@@ -3,6 +3,8 @@ import { Noto_Serif_Gujarati, Noto_Serif_Malayalam, Noto_Serif_Oriya, Tiro_Bangl
 import localFont from "next/font/local";
 import { FirstRun } from "@/components/FirstRun";
 import { APP_ABOUT, APP_NAME } from "@/lib/brand";
+import { liveItems } from "@/lib/game/bank";
+import { LANGUAGE_LIST } from "@/lib/game/languages";
 import "./globals.css";
 
 /* Computer Modern, the LaTeX face manim sets its text in. These files are KaTeX's (MIT). Indian scripts fall through to the faces below. */
@@ -28,7 +30,9 @@ const odia = Noto_Serif_Oriya({ weight: "400", subsets: ["oriya"], variable: "--
 export const metadata: Metadata = { title: { default: APP_NAME, template: `%s · ${APP_NAME}` }, description: APP_ABOUT };
 export const viewport: Viewport = { themeColor: "#000000", width: "device-width", initialScale: 1 };
 
+const READY = LANGUAGE_LIST.filter((l) => liveItems(l).length > 0);
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en" className={[modern, bengali, devanagari, telugu, tamil, kannada, gurmukhi, gujarati, malayalam, odia].map((f) => f.variable).join(" ")}>
-    <body><FirstRun>{children}</FirstRun></body></html>;
+    <body><FirstRun ready={READY}>{children}</FirstRun></body></html>;
 }

@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { Mirror } from "@/components/mirror/Mirror";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Language mirror", description: "Talk for half a minute, see which languages your words came from, and hear the native words for them." };
-export default function Page() { return <Mirror />; }
+/** The mirror used to be here, and links to it have been shared. */
+export default function Page() { redirect("/"); }

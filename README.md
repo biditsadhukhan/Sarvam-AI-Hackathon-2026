@@ -2,14 +2,14 @@
 
 We think we speak one language, and mix in many. Talk for half a minute, and Akshara shows which languages your words came from and says the older word behind each borrowed one. It also teaches letters, words and sentences. Akshara (अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ) means "letter" in nearly every one of them.
 
-- **Language mirror** at `/game`, the main part: talk, and see which languages your words came from.
-- **Letters** at `/`: a letter a day for children of 3 to 5, from what they did that day.
+- **Language mirror** at `/`, the main part and the first thing anyone sees: talk, and see which languages your words came from.
+- **Letters** at `/letters`: a letter a day for children of 3 to 5, from what they did that day.
 - **Listen and repeat** at `/learn`: hear a word or a sentence and say it back.
 - **Word games** at `/game/play`: see a picture, say its native word.
 
 All four work in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
 
-The first visit asks which language to learn, then which language the app should use: English, or any of the ten. English is picked unless the visitor changes it. Both are kept in the browser (`components/useSettings.ts`) and can be changed from the button at the top of each page. The app's name is in `lib/brand.ts`.
+Nobody is asked anything before the first page. The app starts in English, and the language to learn starts as an Indian language among the browser's own, or Hindi. The landing page changes it in one tap; the button at the top of each part opens both choices. Both are kept in the browser (`components/useSettings.ts`). The app's name is in `lib/brand.ts`.
 
 ```
 npm install
@@ -29,11 +29,19 @@ npm test        # answer matching, points, the word bank and every language
 
 Both apps are drawn like scenes from the manim animation library. Shared colours, type and buttons are in `app/globals.css`, and the game's own parts are in `app/game/game.css`. A picture is a list of outlines in `components/Picture.tsx` or `components/game/GamePicture.tsx`; `components/Strokes.tsx` draws them in order. Latin text and numbers use KaTeX's Computer Modern files in `app/fonts` (MIT), and Indian scripts use the Tiro faces, or Noto Serif for Gujarati, Malayalam and Odia.
 
+## Flow
+
+- **Landing page** (`components/mirror/Landing.tsx`): a question, an example sentence that answers it, and one button. `example.ts` draws the sentence: its borrowed words light up and turn native where they stand. The native words need endings to fit; those are in `lib/mirror/speech.ts` and no native speaker has checked them.
+- **Talking**: the first time, one screen shows a question to talk about and asks for agreement. After that the button starts at once. The browser's back button returns to the landing page.
+- **The bar at the top** (`components/Top.tsx`) is the same on Mirror, Practise, Games and Letters. Practise and Games are left out of it while a language has no reviewed words.
+- **One yellow button** (`.main`) on a screen: the thing to do next.
+- `/game` sends old links to the landing page.
+
 ## Languages
 
 - **Texts of the screens** are in `messages/`, one file for each language, with the English as the key. `npm run translate -- hi` has Sarvam fill in what a file lacks and leaves the rest alone, so corrections stay. All but the Bengali were translated by machine and need a native speaker's eye.
 - **To learn**: `lib/game/languages.ts` lists the languages. Each also has its letters, first words and pictures in `data/letters.json`, its game words and sentences in `data/`, its name in the others in `data/language-names.json`, its prompts in `lib/game/prompts.ts`, its noun endings in `lib/game/endings.ts`, and its examples for the mirror in `lib/mirror/speech.ts`.
-- **Letters** follow one set of rules for every script (`lib/letters.ts`), because Unicode lays them out alike. The home page says so while nobody has checked a language's letters: put a name in `reviewer` once someone has. Only Bengali has ready rhymes; elsewhere a page can do without one.
+- **Letters** follow one set of rules for every script (`lib/letters.ts`), because Unicode lays them out alike. The Letters page says so while nobody has checked a language's letters: put a name in `reviewer` once someone has. Only Bengali has ready rhymes; elsewhere a page can do without one.
 - Storage keys still begin with `borno-khata`, the app's first name, so that saved letter books are not lost.
 
 ## Listen and repeat
@@ -63,5 +71,5 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Generated-speech check**: `npm run speech-test -- bn results.json` has Bulbul say every word and line of a language and reports what the game got wrong, in about 4 minutes. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 - **Points**: 100, 150 or 200 by difficulty, plus up to 20 for speed. Swap it gives 100 × words swapped ÷ words marked. Only the first try at a word or line each day (India time) counts, and a player's total adds up their best score on each word.
 - **Moving on**: in Name it, a pause of 1.5 seconds after speaking ends the answer, and a right answer moves to the next picture. In Swap it, a line with every word swapped moves to the next line.
-- **Free talk and upload** report how much of the speech is native: 100 × (1 − borrowed words ÷ all words), above 10 words. They earn no points and nothing is stored. The browser cuts an upload of up to 3 minutes into pieces of at most 25 seconds, because Sarvam's quick endpoint takes 30.
+- **Free talk and upload** are no longer in the game, since the mirror does both; `POST /game/attempts` still answers them. They report how much of the speech is native: 100 × (1 − borrowed words ÷ all words), above 10 words. They earn no points and nothing is stored. The browser cuts an upload of up to 3 minutes into pieces of at most 25 seconds, because Sarvam's quick endpoint takes 30.
 - **Endpoints**: `GET /game/items`, `POST /game/attempts`, `GET /game/leaderboard`. Recordings are passed to Sarvam and never stored.

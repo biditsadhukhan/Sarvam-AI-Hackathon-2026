@@ -13,13 +13,13 @@ export type Scene = { length: number; draw: (pen: CanvasRenderingContext2D, t: n
 type Spot = { x: number; y: number; size: number };
 type Actor = { word: Word; text: string; start: Spot; home: Spot | null; color: string };
 
-const clamp = (x: number) => Math.min(1, Math.max(0, x));
+export const clamp = (x: number) => Math.min(1, Math.max(0, x));
 /** Manim's `smooth`: slow, fast, slow. */
-const smooth = (x: number) => { const t = clamp(x); return t * t * t * (t * (6 * t - 15) + 10); };
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+export const smooth = (x: number) => { const t = clamp(x); return t * t * t * (t * (6 * t - 15) + 10); };
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
-const blend = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return x.map((v, i) => Math.round(mix(v, y[i], t))) as [number, number, number]; };
-const css = (c: [number, number, number]) => `rgb(${c.join()})`;
+export const blend = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return x.map((v, i) => Math.round(mix(v, y[i], t))) as [number, number, number]; };
+export const css = (c: [number, number, number]) => `rgb(${c.join()})`;
 const COLORS = { native: M.blue, loan: M.gold, unsure: M.grey, skip: M.grey };
 
 /** Lays words out in centred lines inside a box, at the largest size that fits. */
@@ -44,13 +44,15 @@ function flow(pen: CanvasRenderingContext2D, font: (px: number) => string, texts
   }
 }
 
-/** The page's own fonts, loaded for every script the scene needs. */
-export async function fonts(words: Word[], labels: Labels) {
-  const family = getComputedStyle(document.body).fontFamily;
-  const text = words.map((w) => w.text + (w.swap ? w.swap.text + w.swap.roman : "")).join(" ") + Object.values(labels).join(" ") + Object.values(labels.from).join(" ") + labels.say(1234567890);
-  await Promise.all([document.fonts.load(`40px ${family}`, text), document.fonts.load(`italic 40px ${family}`, text)]).catch(() => {});
-  return family;
+/** The page's own fonts, loaded for every script in the text. */
+export async function family(text: string) {
+  const faces = getComputedStyle(document.body).fontFamily;
+  // One face at a time: a stand-in that this device does not have fails, and asking for all at once would then give up on the rest.
+  await Promise.allSettled(faces.split(",").flatMap((f) => [document.fonts.load(`40px ${f}`, text), document.fonts.load(`italic 40px ${f}`, text)]));
+  return faces;
 }
+export const fonts = (words: Word[], labels: Labels) =>
+  family(words.map((w) => w.text + (w.swap ? w.swap.text + w.swap.roman : "")).join(" ") + Object.values(labels).join(" ") + Object.values(labels.from).join(" ") + labels.say(1234567890));
 
 /** The whole animation as a function of time, so the screen and the saved clip show the same thing. */
 export function build(all: Word[], labels: Labels, family: string): Scene {

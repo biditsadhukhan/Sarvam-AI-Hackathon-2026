@@ -20,8 +20,8 @@ export function older(form: Form, language: Language): Form | undefined {
 }
 /** A few of a language's old loans, or of its own words, to show a model where the line is. */
 export const some = (language: Language, from: Origin) => all(language).filter((l) => l.from === from).slice(0, 4).map((l) => l.text).join(", ");
-/** The one on the home page: a word few would guess was borrowed, such as জানালা. The best known comes first in the list. */
-export function shown(language: Language) {
-  const known = all(language).filter((l): l is Loan & { native: Form } => !!l.native);
-  return known.find((l) => l.from === "pt" || l.from === "in") ?? known[0];
+/** For the landing page: words few would guess were borrowed, such as জানালা, with their older words. Portuguese and Indian ones come first. */
+export function surprises(language: Language, max = 5) {
+  const known = all(language).filter((l): l is Loan & { native: Form } => !!l.native), few = (l: Loan) => (l.from === "fa" || l.from === "en" ? 1 : 0);
+  return known.sort((a, b) => few(a) - few(b)).filter((l, i, list) => list.findIndex((x) => x.native.text === l.native.text) === i).slice(0, max);
 }

@@ -19,8 +19,6 @@ export const Hero = ({ from, to }: { from: string; to: string }) => <div classNa
 const ICONS = {
   name: <Strokes of={[["M8 6h32v24H8z", M.blue, .2], ["M18 24l7-9 9 9z", M.blue, .5], ["M8 35q0 4 4 4h8q4 0 4 4 0-4 4-4h8q4 0 4-4", M.white]]} />,
   swap: <Strokes of={[["M8 18q16-18 32 0M40 8v10H30", M.gold], ["M40 30q-16 18-32 0M8 40V30h10", M.white]]} />,
-  talk: <Strokes of={[["M4 24h40", M.grey], ["M4 24q5-20 10 0t10 0 10 0 10 0", M.teal]]} />,
-  upload: <Strokes of={[["M24 32V8M15 17l9-9 9 9", M.purple], ["M6 40h36M6 36v8M18 37v6M30 37v6M42 36v8", M.white]]} />,
 };
 export const ModeIcon = ({ mode }: { mode: keyof typeof ICONS }) => <svg className="icon" viewBox="0 0 48 48" aria-hidden="true">{ICONS[mode]}</svg>;
 

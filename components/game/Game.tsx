@@ -6,13 +6,12 @@ import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openEar, openMic, record, send, untilSaid, type Ear } from "@/lib/game/mic";
 import { cleanName, isId } from "@/lib/game/player";
 import type { Text } from "@/lib/messages";
-import { Languages } from "../FirstRun";
+import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 import { GamePicture } from "./GamePicture";
 import { Hero, ModeIcon, NumberLine, ScoreGraph, VoiceGraph } from "./Scene";
 import { played, PROBLEMS, remember, type Player } from "./shared";
 import { Swap } from "./Swap";
-import { Talk } from "./Talk";
 
 type RoundItem = { id: string; difficulty: string; draft: boolean };
 type Result = { transcript: string; right: boolean; borrowed: string[]; native: Form[]; score: number; ranked: boolean; rank: number | null; known: number | null; of: number };
@@ -29,7 +28,7 @@ const HARD: Record<string, Text> = { easy: "Easy", medium: "Medium", hard: "Hard
 
 export function Game() {
   const [loaded, setLoaded] = useState(false);
-  const [screen, setScreen] = useState<"home" | "round" | "end" | "swap" | "talk" | "upload">("home");
+  const [screen, setScreen] = useState<"home" | "round" | "end" | "swap">("home");
   const { language, t, num } = useSettings();
   const [roman, setRoman] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
@@ -178,14 +177,14 @@ export function Game() {
   return (
     <main className={`scene on-${screen}`}>
       {screen === "home" && <>
+        <Top at="games" />
         <div className="intro">
-        <header><a className="back" href="/game" aria-label={t("Back")}>{back}</a><h1>{t("Word game")}</h1><Languages /></header>
+        <h1>{t("Word game")}</h1>
         <p className="lead">{t("You know “chair”. Do you know the other word too?")}</p>
         <div className="tabs" role="group" aria-label={t("Text")}>{[false, true].map((r) => <button key={String(r)} aria-pressed={roman === r} onClick={() => { setRoman(r); try { localStorage.setItem(SCRIPT, r ? "roman" : "native"); } catch {} }}>{r ? `Roman (${lang.sample.roman})` : `${lang.script} (${lang.sample.text})`}</button>)}</div>
         </div>
         <Hero key={language} from="chair" to={roman ? lang.sample.roman : lang.sample.text} />
         <div className="play">
-        <a className="wide link" href="/learn">{t("Learn the words first")}</a>
         {loaded && !player && <form className="join" onSubmit={(e) => { e.preventDefault(); if (consent && cleanName(name).length > 1) join(); }}>
           <label className="field">{t("Nickname")}<input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} autoComplete="off" /></label>
           <p className="small">{t("Everyone sees this on the leaderboard. Don't use a real name.")}</p>
@@ -198,8 +197,6 @@ export function Game() {
           : items ? <div className="modes">
             <button className="mode-name" disabled={starting} onClick={start}><ModeIcon mode="name" /><b>{t("Name it")}</b><small>{t("See a picture, say its {language} name")}</small></button>
             <button className="mode-swap" onClick={() => setScreen("swap")}><ModeIcon mode="swap" /><b>{t("Swap it")}</b><small>{t("Read a line, swap the marked words")}</small></button>
-            <button className="mode-talk" onClick={() => setScreen("talk")}><ModeIcon mode="talk" /><b>{t("Free talk")}</b><small>{t("Talk for half a minute, see how much is {language}")}</small></button>
-            <button className="mode-upload" onClick={() => setScreen("upload")}><ModeIcon mode="upload" /><b>{t("Upload")}</b><small>{t("The same report on a recording you have")}</small></button>
           </div>
           : problem && <button className="wide" onClick={() => loadItems(language)}>{t("Try again")}</button>)}
         {items?.some((i) => i.draft) && <p className="small">{t("Test version: some words have not been reviewed yet.")} <a href={`/game/speech-test?language=${language}`}>Speech test</a></p>}
@@ -237,8 +234,6 @@ export function Game() {
       </>}
 
       {screen === "swap" && player && <Swap language={language} t={t} num={num} roman={roman} player={player} onExit={() => setScreen("home")} />}
-
-      {(screen === "talk" || screen === "upload") && <Talk key={screen} language={language} upload={screen === "upload"} t={t} num={num} roman={roman} onExit={() => setScreen("home")} />}
 
       {screen === "end" && <>
         <header><h1>{t("Round over!")}</h1></header>
