@@ -20,6 +20,6 @@ export async function POST(req: Request) {
   if (!isLanguage(language) || !isListener(listener)) return fail("bad_request", 400);
   const audio = text === null ? recording(form.get("audio")) : null;
   if (text === null && !audio) return fail("bad_audio", 400);
-  try { return Response.json(await explain(audio ? await hear(audio, language) : String(text).slice(0, 900), language, listener, topic(form.get("topic")))); }
+  try { return Response.json(await explain(audio ? await hear(audio, language) : String(text).slice(0, 900), language, listener, topic(form.get("topic"), listener))); }
   catch (e) { return /busy|429/.test((e as Error).message) ? fail("busy", 429) : fail("sarvam", 502); }
 }
