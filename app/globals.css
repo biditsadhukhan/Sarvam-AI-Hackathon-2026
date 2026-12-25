@@ -77,6 +77,19 @@ h2 { font-size: 1.15rem; font-weight: 700; margin-top: .4rem; }
 .ear { max-width: 44rem; margin: 0 auto; min-height: 100dvh; padding: 1.5rem 1.25rem; background: var(--white); } .ear ul { list-style: none; padding: 0; }
 .ear li { padding: .9rem 0; border-top: 2px solid var(--ink); display: grid; gap: .4rem; } .ear strong { font: 400 1.7rem/1.5 var(--primer), serif; } .ear .doubt strong { color: var(--red); } .ear audio { width: 100%; }
 
+/* Word game */
+a { color: inherit; } .link { display: grid; place-items: center; text-decoration: none; } a.back { display: grid; place-items: center start; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .tabs button { min-height: 3rem; border: 3px solid var(--ink); border-radius: 1rem; font-weight: 600; } .tabs [aria-pressed="true"] { background: var(--ink); color: var(--white); } .tabs button:disabled { opacity: .5; }
+.join { display: grid; gap: .9rem; } .tick { display: grid; grid-template-columns: 1.6rem 1fr; gap: .7rem; font-size: 1rem; line-height: 1.5; } .tick input { width: 1.6rem; height: 1.6rem; accent-color: var(--ink); }
+.count { margin-left: auto; font-weight: 700; }
+.shown { background: var(--white); border-radius: 2rem; padding: 1rem; text-align: center; animation: turn .35s ease-out; } .shown .pic { width: min(80%, 34dvh); margin: 0 auto .4rem; background: var(--paper); border-radius: 1.4rem; padding: 6%; }
+.time { height: 1rem; border-radius: 1rem; background: var(--white); overflow: hidden; } .time i { display: block; height: 100%; background: var(--red); transform-origin: left; animation: drain 10s linear forwards !important; }
+.hint { text-align: center; font-weight: 600; } .dot { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: 50%; background: var(--red); }
+.answer { background: var(--white); border-radius: 1.5rem; padding: 1rem; text-align: center; } .answer.right { box-shadow: 0 0 0 4px var(--ink); }
+.answer-word { display: inline-flex; align-items: center; gap: .6rem; font: 400 2.6rem/1.5 var(--primer), serif; color: var(--red); } .score { font-size: 5rem; line-height: 1.1; font-weight: 700; text-align: center; }
+.board { display: grid; gap: .7rem; } .board ol { list-style: none; padding: 0; } .board li { display: grid; grid-template-columns: 2.5rem 1fr auto; padding: .6rem .8rem; border-bottom: 2px solid var(--ink); } .board .you { background: var(--white); border-radius: .8rem; } .board b { overflow-wrap: anywhere; }
+@keyframes drain { to { transform: scaleX(0); } }
+
 @keyframes turn { from { opacity: 0; transform: translateY(1rem) rotate(-1deg); } }
 @keyframes hop { 40% { transform: translateY(-1rem) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

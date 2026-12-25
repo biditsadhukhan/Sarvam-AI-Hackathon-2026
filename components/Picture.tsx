@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 /* Original pictures, drawn like a two-ink printed primer: ink blue, hibiscus red, turmeric, leaf and paper white. */
-const I = "#1f2a5c", R = "#d6304c", Y = "#f2b01e", G = "#2c8a57", W = "#fffdf7";
-const line = (w = 6, c = I) => ({ fill: "none", stroke: c, strokeWidth: w, strokeLinecap: "round", strokeLinejoin: "round" }) as const;
+export const I = "#1f2a5c", R = "#d6304c", Y = "#f2b01e", G = "#2c8a57", W = "#fffdf7";
+export const line = (w = 6, c = I) => ({ fill: "none", stroke: c, strokeWidth: w, strokeLinecap: "round", strokeLinejoin: "round" }) as const;
 const clock = (<><circle cx="100" cy="104" r="66" fill={I} /><circle cx="100" cy="104" r="52" fill={W} /><path d="M100 104V68M100 104l24 14" {...line(8, R)} /><path d="M100 58v6M100 144v6M54 104h6M140 104h6" {...line(6)} /><circle cx="100" cy="104" r="6" fill={I} /><path d="M62 164l-10 18M138 164l10 18" {...line(10)} /><path d="M46 62c-6-22 14-36 32-28M154 62c6-22-14-36-32-28" {...line(12, R)} /></>);
 
 const ART: Record<string, ReactNode> = {
@@ -33,6 +33,7 @@ const ART: Record<string, ReactNode> = {
 };
 const PICTURES = new Map(Object.entries(ART).map(([k, v]) => [k.normalize("NFC"), v]));
 
+export const art = (word: string) => PICTURES.get(word.normalize("NFC"));
 export const hasPicture = (word: string) => PICTURES.has(word);
 
 export function Picture({ word, drawing }: { word: string; drawing?: string }) {
