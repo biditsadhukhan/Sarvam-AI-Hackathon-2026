@@ -1,0 +1,352 @@
+{
+ "অ": {
+  "file": "/clips/985.mp3",
+  "heard": "অ",
+  "match": true
+ },
+ "আ": {
+  "file": "/clips/986.mp3",
+  "heard": "আ",
+  "match": true
+ },
+ "ই": {
+  "file": "/clips/987.mp3",
+  "heard": "ই",
+  "match": true
+ },
+ "ঈ": {
+  "file": "/clips/988.mp3",
+  "heard": "ই",
+  "match": true
+ },
+ "উ": {
+  "file": "/clips/989.mp3",
+  "heard": "উ",
+  "match": true
+ },
+ "ঊ": {
+  "file": "/clips/98a.mp3",
+  "heard": "ও",
+  "match": false
+ },
+ "ঋ": {
+  "file": "/clips/98b.mp3",
+  "heard": "রি",
+  "match": true
+ },
+ "এ": {
+  "file": "/clips/98f.mp3",
+  "heard": "এ",
+  "match": true
+ },
+ "ঐ": {
+  "file": "/clips/990.mp3",
+  "heard": "ওই",
+  "match": true
+ },
+ "ও": {
+  "file": "/clips/993.mp3",
+  "heard": "ও",
+  "match": true
+ },
+ "ঔ": {
+  "file": "/clips/994.mp3",
+  "heard": "ও",
+  "match": false
+ },
+ "ক": {
+  "file": "/clips/995.mp3",
+  "heard": "ক",
+  "match": true
+ },
+ "খ": {
+  "file": "/clips/996.mp3",
+  "heard": "খ",
+  "match": true
+ },
+ "গ": {
+  "file": "/clips/997.mp3",
+  "heard": "গ",
+  "match": true
+ },
+ "ঘ": {
+  "file": "/clips/998.mp3",
+  "heard": "ঘ",
+  "match": true
+ },
+ "চ": {
+  "file": "/clips/99a.mp3",
+  "heard": "চ",
+  "match": true
+ },
+ "ছ": {
+  "file": "/clips/99b.mp3",
+  "heard": "ছ",
+  "match": true
+ },
+ "জ": {
+  "file": "/clips/99c.mp3",
+  "heard": "জ",
+  "match": true
+ },
+ "ঝ": {
+  "file": "/clips/99d.mp3",
+  "heard": "ছ",
+  "match": false
+ },
+ "ট": {
+  "file": "/clips/99f.mp3",
+  "heard": "ট",
+  "match": true
+ },
+ "ঠ": {
+  "file": "/clips/9a0.mp3",
+  "heard": "ঠ",
+  "match": true
+ },
+ "ড": {
+  "file": "/clips/9a1.mp3",
+  "heard": "ড",
+  "match": true
+ },
+ "ঢ": {
+  "file": "/clips/9a2.mp3",
+  "heard": "ঢ",
+  "match": true
+ },
+ "ত": {
+  "file": "/clips/9a4.mp3",
+  "heard": "ত",
+  "match": true
+ },
+ "থ": {
+  "file": "/clips/9a5.mp3",
+  "heard": "থা",
+  "match": false
+ },
+ "দ": {
+  "file": "/clips/9a6.mp3",
+  "heard": "দ",
+  "match": true
+ },
+ "ধ": {
+  "file": "/clips/9a7.mp3",
+  "heard": "ধ",
+  "match": true
+ },
+ "ন": {
+  "file": "/clips/9a8.mp3",
+  "heard": "ন",
+  "match": true
+ },
+ "প": {
+  "file": "/clips/9aa.mp3",
+  "heard": "ফো",
+  "match": false
+ },
+ "ফ": {
+  "file": "/clips/9ab.mp3",
+  "heard": "ফ",
+  "match": true
+ },
+ "ব": {
+  "file": "/clips/9ac.mp3",
+  "heard": "ব",
+  "match": true
+ },
+ "ভ": {
+  "file": "/clips/9ad.mp3",
+  "heard": "ভ",
+  "match": true
+ },
+ "ম": {
+  "file": "/clips/9ae.mp3",
+  "heard": "ম",
+  "match": true
+ },
+ "য": {
+  "file": "/clips/9af.mp3",
+  "heard": "জ",
+  "match": true
+ },
+ "র": {
+  "file": "/clips/9b0.mp3",
+  "heard": "র",
+  "match": true
+ },
+ "ল": {
+  "file": "/clips/9b2.mp3",
+  "heard": "ল",
+  "match": true
+ },
+ "শ": {
+  "file": "/clips/9b6.mp3",
+  "heard": "শ",
+  "match": true
+ },
+ "ষ": {
+  "file": "/clips/9b7.mp3",
+  "heard": "শ",
+  "match": true
+ },
+ "স": {
+  "file": "/clips/9b8.mp3",
+  "heard": "শ",
+  "match": true
+ },
+ "হ": {
+  "file": "/clips/9b9.mp3",
+  "heard": "হ",
+  "match": true
+ },
+ "আ-তে আম": {
+  "file": "/clips/986-2d-9a4-9c7-20-986-9ae.mp3",
+  "heard": "আ তে আম",
+  "match": true
+ },
+ "আ-তে আলু": {
+  "file": "/clips/986-2d-9a4-9c7-20-986-9b2-9c1.mp3",
+  "heard": "আতে আলু",
+  "match": true
+ },
+ "আম খাব, আলু খাব, হেসে হেসে বাড়ি যাব।": {
+  "file": "/clips/r986.mp3",
+  "heard": "আম খাব আলু খাব হেসে হেসে বাড়ি যাব",
+  "match": true
+ },
+ "ক-এ কলা": {
+  "file": "/clips/995-2d-98f-20-995-9b2-9be.mp3",
+  "heard": "ক এ কলা",
+  "match": true
+ },
+ "ক-এ কলম": {
+  "file": "/clips/995-2d-98f-20-995-9b2-9ae.mp3",
+  "heard": "ক এ কলম",
+  "match": true
+ },
+ "কলা খেয়ে কলম ধরি, ক লিখে আজ খেলা করি।": {
+  "file": "/clips/r995.mp3",
+  "heard": "কলা খেয়ে কলম ধরি ক লিখে আজ খেলা করি",
+  "match": true
+ },
+ "ম-এ মশা": {
+  "file": "/clips/9ae-2d-98f-20-9ae-9b6-9be.mp3",
+  "heard": "ম এ মশা",
+  "match": true
+ },
+ "ম-এ মগ": {
+  "file": "/clips/9ae-2d-98f-20-9ae-997.mp3",
+  "heard": "ম এ মগ",
+  "match": true
+ },
+ "মশা এল মগের কাছে, ভোঁ ভোঁ করে উড়ে নাচে।": {
+  "file": "/clips/r9ae.mp3",
+  "heard": "মশা এলো মগের কাছে ভোঁ ভোঁ করে উড়ে নাচে",
+  "match": false
+ },
+ "ব-এ বল": {
+  "file": "/clips/9ac-2d-98f-20-9ac-9b2.mp3",
+  "heard": "ব এ বল",
+  "match": true
+ },
+ "ব-এ বক": {
+  "file": "/clips/9ac-2d-98f-20-9ac-995.mp3",
+  "heard": "বো এ বক",
+  "match": false
+ },
+ "বল গড়াল পুকুর পাড়ে, বক তাকাল বারে বারে।": {
+  "file": "/clips/r9ac.mp3",
+  "heard": "বল গড়াল পুকুর পাড়ে বক তাকালো বারে বারে",
+  "match": false
+ },
+ "গ-এ গল্প": {
+  "file": "/clips/997-2d-98f-20-997-9b2-9cd-9aa.mp3",
+  "heard": "গ এ গল্প",
+  "match": true
+ },
+ "গ-এ গরম": {
+  "file": "/clips/997-2d-98f-20-997-9b0-9ae.mp3",
+  "heard": "গ এ গরম",
+  "match": true
+ },
+ "গরম গরম ভাতের পাতে, গল্প শুনি সবার সাথে।": {
+  "file": "/clips/r997.mp3",
+  "heard": "গরম গরম ভাতের পাতে গল্প শুনি সবার সাথে",
+  "match": true
+ },
+ "ল-এ লতা": {
+  "file": "/clips/9b2-2d-98f-20-9b2-9a4-9be.mp3",
+  "heard": "ল এ লতা",
+  "match": true
+ },
+ "ল-এ লজেন্স": {
+  "file": "/clips/9b2-2d-98f-20-9b2-99c-9c7-9a8-9cd-9b8.mp3",
+  "heard": "ল এ লজেন্স",
+  "match": true
+ },
+ "লতা দোলে ডালে ডালে, লজেন্স দেখে হাসি গালে।": {
+  "file": "/clips/r9b2.mp3",
+  "heard": "লতা দোলে ডালে ডালে লজেন্স দেখে হাসি গালে",
+  "match": true
+ },
+ "ব-এ বই": {
+  "file": "/clips/9ac-2d-98f-20-9ac-987.mp3",
+  "heard": "ব এ বই",
+  "match": true
+ },
+ "ঘ-এ ঘর": {
+  "file": "/clips/998-2d-98f-20-998-9b0.mp3",
+  "heard": "ঘ এ ঘর",
+  "match": true
+ },
+ "ঘ-এ ঘড়ি": {
+  "file": "/clips/998-2d-98f-20-998-9a1-9bc-9bf.mp3",
+  "heard": "ঘ এ ঘড়ি",
+  "match": true
+ },
+ "চ-এ চশমা": {
+  "file": "/clips/99a-2d-98f-20-99a-9b6-9ae-9be.mp3",
+  "heard": "চ এ চশমা",
+  "match": true
+ },
+ "দ-এ দই": {
+  "file": "/clips/9a6-2d-98f-20-9a6-987.mp3",
+  "heard": "দ এ দই",
+  "match": true
+ },
+ "জ-এ জল": {
+  "file": "/clips/99c-2d-98f-20-99c-9b2.mp3",
+  "heard": "জ এ জল",
+  "match": true
+ },
+ "ম-এ মই": {
+  "file": "/clips/9ae-2d-98f-20-9ae-987.mp3",
+  "heard": "ম এ মই",
+  "match": true
+ },
+ "আ-তে আকাশ": {
+  "file": "/clips/986-2d-9a4-9c7-20-986-995-9be-9b6.mp3",
+  "heard": "আ তে আকাশ",
+  "match": true
+ },
+ "ই-তে ইলিশ": {
+  "file": "/clips/987-2d-9a4-9c7-20-987-9b2-9bf-9b6.mp3",
+  "heard": "ইতে ইলিশ",
+  "match": true
+ },
+ "ছ-এ ছবি": {
+  "file": "/clips/99b-2d-98f-20-99b-9ac-9bf.mp3",
+  "heard": "ছ এ ছবি",
+  "match": true
+ },
+ "ন-এ নদী": {
+  "file": "/clips/9a8-2d-98f-20-9a8-9a6-9c0.mp3",
+  "heard": "ন এ নদী",
+  "match": true
+ },
+ "ফ-এ ফল": {
+  "file": "/clips/9ab-2d-98f-20-9ab-9b2.mp3",
+  "heard": "ফ এ ফল",
+  "match": true
+ }
+}

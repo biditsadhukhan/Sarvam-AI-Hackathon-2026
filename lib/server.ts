@@ -1,0 +1,70 @@
+import "server-only";
+
+const API = "https://api.sarvam.ai";
+const MINUTE = 60_000;
+/** Per visitor in ten minutes, and for everyone on this server instance in a day. */
+const LIMITS = { listen: [12, 300], page: [20, 400], speak: [40, 800] } as const;
+const hits = new Map<string, { n: number; until: number }>();
+
+export const fail = (error: string, status: number) => Response.json({ error }, { status });
+
+function over(key: string, max: number, ms: number) {
+  const now = Date.now();
+  if (hits.size > 5000) for (const [k, v] of hits) if (v.until < now) hits.delete(k);
+  const h = hits.get(key);
+  if (!h || h.until < now) { hits.set(key, { n: 1, until: now + ms }); return false; }
+  return ++h.n > max;
+}
+
+/** Refuses calls from other sites and scripts, and slows down heavy use. Returns a Response to send, or null. */
+export function guard(req: Request, route: keyof typeof LIMITS) {
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("host");
+  let same = false;
+  try { same = !!origin && new URL(origin).host === host; } catch {}
+  if (!same || (req.headers.get("sec-fetch-site") ?? "same-origin") !== "same-origin") return fail("forbidden", 403);
+  if (!process.env.SARVAM_API_KEY) return fail("no_key", 503);
+  const ip = req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("x-real-ip") ?? "local";
+  const [each, all] = LIMITS[route];
+  if (over(`${route}:${ip}`, each, 10 * MINUTE) || over(`${route}:all`, all, 1440 * MINUTE)) return fail("busy", 429);
+  return null;
+}
+
+/** Reads a request body but gives up as soon as it is larger than allowed. */
+export async function readBody(req: Request, max: number) {
+  const reader = req.body?.getReader();
+  if (!reader) return null;
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > max) { await reader.cancel(); return null; }
+    parts.push(value);
+  }
+  return Buffer.concat(parts);
+}
+
+export async function readJson(req: Request): Promise<Record<string, unknown> | null> {
+  try {
+    const v = JSON.parse((await readBody(req, 4000))?.toString("utf8") ?? "");
+    return v && typeof v === "object" ? v : null;
+  } catch { return null; }
+}
+
+export async function sarvam(path: string, body: FormData | object) {
+  const form = body instanceof FormData;
+  const res = await fetch(API + path, {
+    method: "POST",
+    headers: { "api-subscription-key": process.env.SARVAM_API_KEY!, ...(form ? {} : { "Content-Type": "application/json" }) },
+    body: form ? body : JSON.stringify(body),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) {
+    // The body can repeat what the parent said, so only the status is logged.
+    console.error("sarvam", path, res.status);
+    throw new Error(`sarvam ${res.status}`);
+  }
+  return res.json();
+}
