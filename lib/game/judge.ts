@@ -3,7 +3,11 @@ import { ENDINGS } from "@/lib/bengali";
 export type Form = { text: string; roman: string };
 export type Item = { id: string; difficulty: "easy" | "medium" | "hard"; native: Form[]; borrowed: string[]; reviewer: string | null };
 
+/** A line to read aloud. Words with an item are the borrowed ones to swap. */
+export type Line = { id: string; reviewer: string | null; words: { text: string; roman: string; item?: string }[] };
+
 export const LIMIT_MS = 10_000;
+export const LINE_LIMIT_MS = 20_000;
 const POINTS = { easy: 100, medium: 150, hard: 200 };
 
 /** Letters that sound the same in Bengali are written as one, so a spelling variant is not marked wrong. */
@@ -41,4 +45,13 @@ export function points(item: Item, right: boolean, tookMs: number) {
   if (!right) return 0;
   const took = Number.isFinite(tookMs) ? Math.min(Math.max(tookMs, 0), LIMIT_MS) : LIMIT_MS;
   return POINTS[item.difficulty] + Math.round(20 * (1 - took / LIMIT_MS));
+}
+
+/** Swap it: which of the line's borrowed words were said in their native form, and 100 × swapped ÷ highlighted. */
+export function judgeLine(line: Line, items: Item[], transcript: string) {
+  const words = line.words.filter((w) => w.item).map((w) => {
+    const item = items.find((i) => i.id === w.item)!;
+    return { text: w.text, roman: w.roman, swapped: judge(item, transcript).right, native: item.native };
+  });
+  return { words, score: Math.round((100 * words.filter((w) => w.swapped).length) / words.length) };
 }

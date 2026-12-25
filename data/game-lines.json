@@ -1,0 +1,16 @@
+{
+  "bn": [
+    {"id": "line-1", "reviewer": null, "words": [{"item": "phone", "text": "মোবাইলটা", "roman": "mobile-ta"}, {"item": "table", "text": "টেবিলে", "roman": "table-e"}, {"text": "রেখে", "roman": "rekhe"}, {"text": "দাও।", "roman": "dao."}]},
+    {"id": "line-2", "reviewer": null, "words": [{"item": "chair", "text": "চেয়ারে", "roman": "chair-e"}, {"text": "বসে", "roman": "boshe"}, {"item": "newspaper", "text": "পেপার", "roman": "paper"}, {"text": "পড়ছি।", "roman": "porchhi."}]},
+    {"id": "line-3", "reviewer": null, "words": [{"item": "bag", "text": "ব্যাগে", "roman": "bag-e"}, {"item": "pen", "text": "পেন", "roman": "pen"}, {"text": "আছে?", "roman": "achhe?"}]},
+    {"id": "line-4", "reviewer": null, "words": [{"item": "school", "text": "স্কুলে", "roman": "school-e"}, {"item": "bicycle", "text": "সাইকেল", "roman": "cycle"}, {"text": "চালিয়ে", "roman": "chaliye"}, {"text": "যাই।", "roman": "jai."}]},
+    {"id": "line-5", "reviewer": null, "words": [{"item": "light", "text": "লাইটটা", "roman": "light-ta"}, {"text": "নিভিয়ে", "roman": "nibhiye"}, {"item": "fan", "text": "ফ্যানটা", "roman": "fan-ta"}, {"text": "চালাও।", "roman": "chalao."}]},
+    {"id": "line-6", "reviewer": null, "words": [{"item": "television", "text": "টিভি", "roman": "TV"}, {"text": "দেখতে", "roman": "dekhte"}, {"text": "দেখতে", "roman": "dekhte"}, {"item": "phone", "text": "মোবাইল", "roman": "mobile"}, {"text": "দেখো", "roman": "dekho"}, {"text": "না।", "roman": "na."}]},
+    {"id": "line-7", "reviewer": null, "words": [{"item": "doctor", "text": "ডাক্তার", "roman": "doctor"}, {"item": "computer", "text": "কম্পিউটারে", "roman": "computer-e"}, {"text": "নাম", "roman": "naam"}, {"text": "লিখলেন।", "roman": "likhlen."}]},
+    {"id": "line-8", "reviewer": null, "words": [{"item": "plate", "text": "প্লেটে", "roman": "plate-e"}, {"item": "spoon", "text": "স্পুন", "roman": "spoon"}, {"text": "দাও।", "roman": "dao."}]},
+    {"id": "line-9", "reviewer": null, "words": [{"item": "table", "text": "টেবিলের", "roman": "table-er"}, {"text": "পাশে", "roman": "pashe"}, {"item": "chair", "text": "চেয়ার", "roman": "chair"}, {"text": "রাখো।", "roman": "rakho."}]},
+    {"id": "line-10", "reviewer": null, "words": [{"item": "calendar", "text": "ক্যালেন্ডারে", "roman": "calendar-e"}, {"item": "doctor", "text": "ডাক্তারের", "roman": "doctor-er"}, {"text": "নম্বর", "roman": "nombor"}, {"text": "লেখা", "roman": "lekha"}, {"text": "আছে।", "roman": "achhe."}]},
+    {"id": "line-11", "reviewer": null, "words": [{"item": "bag", "text": "ব্যাগে", "roman": "bag-e"}, {"item": "pen", "text": "পেন", "roman": "pen"}, {"text": "আর", "roman": "ar"}, {"item": "phone", "text": "মোবাইল", "roman": "mobile"}, {"text": "নিয়েছি।", "roman": "niyechhi."}]},
+    {"id": "line-12", "reviewer": null, "words": [{"item": "aeroplane", "text": "প্লেনে", "roman": "plane-e"}, {"text": "বসে", "roman": "boshe"}, {"item": "television", "text": "টিভি", "roman": "TV"}, {"text": "দেখলাম।", "roman": "dekhlam."}]}
+  ]
+}

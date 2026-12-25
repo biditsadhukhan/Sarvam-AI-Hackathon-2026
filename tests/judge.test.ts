@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import bank from "@/data/game-words.json";
-import { judge, points, type Item } from "@/lib/game/judge";
+import lines from "@/data/game-lines.json";
+import { judge, judgeLine, points, type Item, type Line } from "@/lib/game/judge";
 
 const items = bank.bn as Item[];
 const get = (id: string) => items.find((i) => i.id === id)!;
@@ -36,4 +37,17 @@ test("the word bank is sound: every native form scores and every borrowed form d
     for (const f of i.native) { assert.ok(right(i.id, f.text), f.text); assert.ok(right(i.id, f.roman), f.roman); }
     for (const b of i.borrowed) assert.deepEqual([judge(i, b).right, judge(i, b).borrowed.length > 0], [false, true], `${i.id}: ${b}`);
   }
+});
+
+test("swapping a line scores by the share of marked words said in Bengali", () => {
+  for (const line of lines.bn as Line[]) {
+    const marked = line.words.filter((w) => w.item);
+    assert.ok(marked.length > 0 && marked.every((w) => items.some((i) => i.id === w.item)), line.id);
+    const read = (swap: number) => line.words.map((w) => (w.item && marked.indexOf(w) < swap ? get(w.item).native[0].text : w.text)).join(" ");
+    for (let n = 0; n <= marked.length; n++) assert.equal(judgeLine(line, items, read(n)).score, Math.round((100 * n) / marked.length), `${line.id}: ${read(n)}`);
+    for (const w of marked) assert.ok(judge(get(w.item!), w.text).borrowed.length, w.text); // the marked word really is this item's borrowed one
+  }
+  const first = lines.bn[0] as Line;
+  assert.equal(judgeLine(first, items, "মুঠোফোনটা মেজে রেখে দাও").score, 100);
+  assert.equal(judgeLine(first, items, "").score, 0);
 });
