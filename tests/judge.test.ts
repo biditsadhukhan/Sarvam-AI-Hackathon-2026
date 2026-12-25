@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import bank from "@/data/game-words.json";
 import lines from "@/data/game-lines.json";
-import { judge, judgeLine, points, type Item, type Line } from "@/lib/game/judge";
+import { judge, judgeHeard, judgeLine, points, unsettled, type Item, type Line } from "@/lib/game/judge";
 
 const items = bank.bn as Item[];
 const get = (id: string) => items.find((i) => i.id === id)!;
@@ -49,15 +49,15 @@ for (const language of ["bn", "hi", "mr", "te", "ta"] as const) {
       const marked = line.words.filter((w) => w.item);
       assert.ok(marked.length > 0 && marked.every((w) => items.some((i) => i.id === w.item)), line.id);
       const read = (swap: number) => line.words.map((w) => (w.item && marked.indexOf(w) < swap ? get(w.item).native[0].text : w.text)).join(" ");
-      for (let n = 0; n <= marked.length; n++) assert.equal(judgeLine(line, items, read(n)).score, Math.round((100 * n) / marked.length), `${line.id}: ${read(n)}`);
+      for (let n = 0; n <= marked.length; n++) assert.equal(judgeLine(line, items, { plain: read(n) }).score, Math.round((100 * n) / marked.length), `${line.id}: ${read(n)}`);
       for (const w of marked) assert.ok(judge(get(w.item!), w.text).borrowed.length, w.text); // the marked word really is this item's borrowed one
     }
-    assert.equal(judgeLine(lines[language][0] as Line, items, "").score, 0);
+    assert.equal(judgeLine(lines[language][0] as Line, items, { plain: "" }).score, 0);
   });
 }
 
 test("a swapped line may take Bengali endings", () => {
-  assert.equal(judgeLine(lines.bn[0] as Line, items, "মুঠোফোনটা মেজে রেখে দাও").score, 100);
+  assert.equal(judgeLine(lines.bn[0] as Line, items, { plain: "মুঠোফোনটা মেজে রেখে দাও" }).score, 100);
 });
 test("Hindi spelling variants count", () => {
   const hi = (id: string, said: string) => judge((bank.hi as Item[]).find((i) => i.id === id)!, said);
@@ -74,4 +74,19 @@ test("Marathi, Telugu and Tamil words count with their endings, and look-alikes 
   assert.ok(!hear("ta", "bag", "பையன்").right); // a boy, not a bag
   assert.ok(!hear("mr", "light", "दिवाळी").right);
   assert.deepEqual(hear("ta", "phone", "போன வாரம் போனால்").borrowed, []); // "last week", "if you go"
+});
+
+test("spellings Saaras really used for the right word count", () => {
+  for (const [language, id, said] of [["bn", "plate", "রিকাবি।"], ["bn", "phone", "মুঠো phone."], ["hi", "doctor", "वैद्या।"], ["mr", "bicycle", "द्विचक्र्री."],
+    ["te", "pen", "కలమ్."], ["te", "pen", "సంచి కలముందా?"], ["te", "bicycle", "ద్విచక్రవాహనమ్."], ["te", "plate", "పల్లెం."], ["te", "doctor", "వైద్యుడి పేరు"], ["ta", "computer", "கணிணி."],
+    ["mr", "key", "किल्या."], ["mr", "bicycle", "द्विचकरी."], ["ta", "window", "ஜனல்."], ["ta", "fan", "விசிரி."]] as const)
+    assert.ok(judge((bank[language] as Item[]).find((i) => i.id === id)!, said).right, said);
+});
+test("hints decide only what the transcript without them leaves open", () => {
+  const spoon = (bank.bn as Item[]).find((i) => i.id === "spoon")!, chair = (bank.bn as Item[]).find((i) => i.id === "chair")!;
+  assert.deepEqual([unsettled([spoon], "spoon."), unsettled([spoon], "চামচ।"), unsettled([spoon, chair], "চামচ।")], [false, false, true]);
+  assert.equal(judgeHeard(spoon, { plain: "spoon.", hinted: "চামচ।" }).right, false);
+  assert.equal(judgeHeard(chair, { plain: "কে দ্বারা?", hinted: "কেদারা।" }).right, true);
+  assert.equal(judgeHeard(chair, { plain: "কে দ্বারা?" }).right, false);
+  assert.equal(judgeLine((lines.bn as Line[])[7], bank.bn as Item[], { plain: "প্লেটে চামচ দাও।", hinted: "থালায় চামচ দাও।" }).score, 50);
 });
