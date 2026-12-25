@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, type CSSProperties } from "react";
-import { GamePicture, M, Strokes } from "./GamePicture";
+import { M, Strokes } from "../Strokes";
+import { GamePicture } from "./GamePicture";
 
 type Num = (n: number) => string;
 /** A curly brace, w wide and 24 tall. */

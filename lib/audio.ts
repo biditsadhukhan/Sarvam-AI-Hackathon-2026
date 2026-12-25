@@ -36,9 +36,20 @@ export async function say(text: string, language: Lang = "bn") {
   player ??= new Audio();
   player.pause();
   const t = spoken(text);
-  player.src = (language === "bn" && fixed[t]?.file) || ready.get(language + t) || (await source(t, language));
-  if (mine !== turn) return;
+  const from = (language === "bn" && fixed[t]?.file) || ready.get(language + t) || (await source(t, language));
+  if (mine !== turn) return; // something else is playing by now: leave the player alone
+  player.src = from;
   const p = player;
   await p.play();
-  await new Promise<void>((done) => { p.onended = p.onpause = p.onerror = () => done(); });
+  // Each call listens for itself, and checks: a pause event can still arrive from the text before this one.
+  await new Promise<void>((done) => {
+    const events = ["ended", "pause", "error"];
+    const check = () => {
+      if (mine === turn && !p.paused && !p.ended && !p.error) return;
+      for (const e of events) p.removeEventListener(e, check);
+      done();
+    };
+    for (const e of events) p.addEventListener(e, check);
+    check();
+  });
 }

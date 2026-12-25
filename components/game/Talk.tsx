@@ -72,13 +72,13 @@ export function Talk({ language, upload, t, num, roman, onExit }: { language: La
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
   }
 
-  const name = LANGUAGES[language].en;
+  const { en: name, bn } = LANGUAGES[language];
   const percent = result && purity(result);
   return <>
     <header><button className="back" onClick={onExit} aria-label={t("ফিরে যান", "Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <h1>{upload ? t("রেকর্ডিং দিই", "Upload") : t("মন খুলে বলি", "Free talk")}</h1></header>
     {phase !== "result" && (upload
-      ? <p className="lead">{t("তিন মিনিট পর্যন্ত একটা বাংলা রেকর্ডিং দিন। কতটা বাংলা, আর কোন শব্দগুলো ধার করা, দেখাব।", `Choose a ${name} recording of up to 3 minutes. See how much of it is ${name} and which words are borrowed.`)}</p>
+      ? <p className="lead">{t(`তিন মিনিট পর্যন্ত একটা ${bn} রেকর্ডিং দিন। কতটা ${bn}, আর কোন শব্দগুলো ধার করা, দেখাব।`, `Choose a ${name} recording of up to 3 minutes. See how much of it is ${name} and which words are borrowed.`)}</p>
       : <p className="line">{PROMPTS[prompt][roman ? "en" : language]}</p>)}
     {phase === "ready" && <>
       <div role="alert">{problem && <p className="problem">{t(...(PROBLEMS[problem] ?? PROBLEMS.other))}</p>}</div>
@@ -100,8 +100,8 @@ export function Talk({ language, upload, t, num, roman, onExit }: { language: La
       <div className="answer" aria-live="polite">
         {result.words === 0 ? <p>{t("কোনো কথা শোনা যায়নি।", "No words were heard.")}</p>
           : percent === null ? <p>{t("শতাংশ দেখাতে দশটার বেশি শব্দ লাগে। আরেকটু বলুন!", "It takes more than 10 words to show a percentage. Say a little more!")}</p>
-          : <><p className="score">{num(percent)}%</p><p>{t(`বাংলা, মোট ${num(result.words)}টা শব্দের মধ্যে`, `${name}, out of ${result.words} words`)}</p></>}
-        {result.known.length > 0 && <><p><b>{t("এগুলোর বাংলা নামও আছে", `These have a ${name} word too`)}</b></p>
+          : <><p className="score">{num(percent)}%</p><p>{t(`${bn}, মোট ${num(result.words)}টা শব্দের মধ্যে`, `${name}, out of ${result.words} words`)}</p></>}
+        {result.known.length > 0 && <><p><b>{t(`এগুলোর ${bn} নামও আছে`, `These have a ${name} word too`)}</b></p>
           <ul className="swaps">{result.known.map((k) => <li key={k.id}>
             <span>{k.said}</span>
             <button onClick={() => say(k.native[0].text, language).catch(trouble)} aria-label={t(`${k.native[0].text}, শুনুন`, `Hear ${k.native[0].roman}`)}>{roman ? k.native[0].roman : k.native[0].text}</button>
