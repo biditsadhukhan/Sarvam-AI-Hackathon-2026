@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { hush, say } from "@/lib/audio";
-import { LANGUAGES, type Language } from "@/lib/game/languages";
+import type { Language } from "@/lib/game/languages";
 import { PROMPTS } from "@/lib/game/prompts";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { join, purity, TALK_LIMIT_MS, type Report } from "@/lib/game/report";
 import { NumberLine, VoiceGraph } from "./Scene";
-import { PROBLEMS, type T } from "./shared";
+import type { T } from "@/lib/messages";
+import { PROBLEMS } from "./shared";
 
 /** Speak on a prompt, or upload a recording, and see which borrowed words came up. Never ranked, and nothing is stored. */
 export function Talk({ language, upload, t, num, roman, onExit }: { language: Language; upload: boolean; t: T; num: (n: number) => string; roman: boolean; onExit: () => void }) {
@@ -72,45 +73,44 @@ export function Talk({ language, upload, t, num, roman, onExit }: { language: La
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
   }
 
-  const { en: name, bn } = LANGUAGES[language];
   const percent = result && purity(result);
   return <>
-    <header><button className="back" onClick={onExit} aria-label={t("ফিরে যান", "Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-      <h1>{upload ? t("রেকর্ডিং দিই", "Upload") : t("মন খুলে বলি", "Free talk")}</h1></header>
+    <header><button className="back" onClick={onExit} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <h1>{upload ? t("Upload") : t("Free talk")}</h1></header>
     {phase !== "result" && (upload
-      ? <p className="lead">{t(`তিন মিনিট পর্যন্ত একটা ${bn} রেকর্ডিং দিন। কতটা ${bn}, আর কোন শব্দগুলো ধার করা, দেখাব।`, `Choose a ${name} recording of up to 3 minutes. See how much of it is ${name} and which words are borrowed.`)}</p>
+      ? <p className="lead">{t("Choose a {language} recording of up to 3 minutes. See how much of it is {language} and which words are borrowed.")}</p>
       : <p className="line">{PROMPTS[prompt][roman ? "en" : language]}</p>)}
     {phase === "ready" && <>
-      <div role="alert">{problem && <p className="problem">{t(...(PROBLEMS[problem] ?? PROBLEMS.other))}</p>}</div>
+      <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem] ?? PROBLEMS.other)}</p>}</div>
       {upload ? <>
-        <label className="go pick">{t("রেকর্ডিং বেছে নিন", "Choose a recording")}
+        <label className="go pick">{t("Choose a recording")}
           <input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) check(() => pieces(f)); }} /></label>
-        <p className="small">{t("যাঁর গলা, তাঁর অনুমতি থাকলে তবেই দিন। রেকর্ডিংটা লেখায় বদলাতে Sarvam AI-এর কাছে যায়। এই অ্যাপ সেটা রাখে না।", "Only upload a voice you have permission to share. The recording goes to Sarvam AI to be turned into text. This app does not keep it.")}</p>
+        <p className="small">{t("Only upload a voice you have permission to share. The recording goes to Sarvam AI to be turned into text. This app does not keep it.")}</p>
       </> : <>
-        <button className="go" onClick={start}>{t("বলা শুরু করি", "Start talking")}</button>
-        <button className="text" onClick={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t("অন্য প্রশ্ন", "Another question")}</button>
+        <button className="go" onClick={start}>{t("Start talking")}</button>
+        <button className="text" onClick={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t("Another question")}</button>
       </>}</>}
     {phase === "listening" && <>
       <VoiceGraph stream={mic.current} />
       <NumberLine ms={TALK_LIMIT_MS} num={num} />
-      <p className="hint" aria-live="polite"><span className="dot" />{t("শুনছি… আধ মিনিট পর্যন্ত বলুন", "Listening… talk for up to half a minute")}</p>
-      <button className="go" onClick={finish}>{t("বলা শেষ", "Done")}</button></>}
-    {phase === "checking" && <p className="hint" aria-live="polite">{t("মিলিয়ে দেখছি…", "Checking…")}</p>}
+      <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… talk for up to half a minute")}</p>
+      <button className="go" onClick={finish}>{t("Done")}</button></>}
+    {phase === "checking" && <p className="hint" aria-live="polite">{t("Checking…")}</p>}
     {phase === "result" && result && <>
       <div className="answer" aria-live="polite">
-        {result.words === 0 ? <p>{t("কোনো কথা শোনা যায়নি।", "No words were heard.")}</p>
-          : percent === null ? <p>{t("শতাংশ দেখাতে দশটার বেশি শব্দ লাগে। আরেকটু বলুন!", "It takes more than 10 words to show a percentage. Say a little more!")}</p>
-          : <><p className="score">{num(percent)}%</p><p>{t(`${bn}, মোট ${num(result.words)}টা শব্দের মধ্যে`, `${name}, out of ${result.words} words`)}</p></>}
-        {result.known.length > 0 && <><p><b>{t(`এগুলোর ${bn} নামও আছে`, `These have a ${name} word too`)}</b></p>
+        {result.words === 0 ? <p>{t("No words were heard.")}</p>
+          : percent === null ? <p>{t("It takes more than 10 words to show a percentage. Say a little more!")}</p>
+          : <><p className="score">{num(percent)}%</p><p>{t("{language}, out of {all} words", { all: num(result.words) })}</p></>}
+        {result.known.length > 0 && <><p><b>{t("These have a {language} word too")}</b></p>
           <ul className="swaps">{result.known.map((k) => <li key={k.id}>
             <span>{k.said}</span>
-            <button onClick={() => say(k.native[0].text, language).catch(trouble)} aria-label={t(`${k.native[0].text}, শুনুন`, `Hear ${k.native[0].roman}`)}>{roman ? k.native[0].roman : k.native[0].text}</button>
+            <button onClick={() => say(k.native[0].text, language).catch(trouble)} aria-label={t("Hear {word}", { word: k.native[0].roman })}>{roman ? k.native[0].roman : k.native[0].text}</button>
             <b>{k.times > 1 ? `×${num(k.times)}` : ""}</b></li>)}</ul></>}
-        {result.other.length > 0 && <p className="small">{t("আরও ইংরেজি শব্দ", "Other English words")}: {result.other.map((o) => o.said).join(", ")}</p>}
-        {result.transcript && <p className="small">{t("শুনেছি", "Heard")}: {result.transcript}</p>}
+        {result.other.length > 0 && <p className="small">{t("Other English words")}: {result.other.map((o) => o.said).join(", ")}</p>}
+        {result.transcript && <p className="small">{t("Heard")}: {result.transcript}</p>}
       </div>
-      <p className="small">{t("ধার করা শব্দ ভুল নয়, এটা শুধু মজার হিসেব। এর জন্য পয়েন্ট নেই।", "Borrowed words are not wrong. This is just for fun and earns no points.")}</p>
-      <button className="go" onClick={again}>{upload ? t("আরেকটা দিই", "Try another one") : t("আবার বলি", "Talk again")}</button>
+      <p className="small">{t("Borrowed words are not wrong. This is just for fun and earns no points.")}</p>
+      <button className="go" onClick={again}>{upload ? t("Try another one") : t("Talk again")}</button>
     </>}
   </>;
 }

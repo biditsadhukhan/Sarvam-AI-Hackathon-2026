@@ -68,5 +68,45 @@
     {"id": "line-10", "reviewer": null, "words": [{"item": "calendar", "text": "காலண்டரில்", "roman": "calendar-il"}, {"item": "doctor", "text": "டாக்டர்", "roman": "doctor"}, {"text": "பெயர்", "roman": "peyar"}, {"text": "இருக்கிறது.", "roman": "irukkirathu."}]},
     {"id": "line-11", "reviewer": null, "words": [{"item": "bag", "text": "பேகில்", "roman": "bag-il"}, {"item": "newspaper", "text": "பேப்பர்,", "roman": "paper,"}, {"item": "phone", "text": "மொபைல்", "roman": "mobile"}, {"text": "வை.", "roman": "vai."}]},
     {"id": "line-12", "reviewer": null, "words": [{"item": "aeroplane", "text": "பிளேனில்", "roman": "plane-il"}, {"text": "உட்கார்ந்து", "roman": "utkaarnthu"}, {"item": "television", "text": "டிவி", "roman": "TV"}, {"text": "பார்.", "roman": "paar."}]}
+  ],
+  "gu": [
+    {"id": "line-1", "reviewer": null, "words": [{"text": "મારો", "roman": "maro"}, {"text": "ફોન", "roman": "phone", "item": "phone"}, {"text": "ટેબલ", "roman": "table", "item": "table"}, {"text": "પર", "roman": "par"}, {"text": "મૂકો", "roman": "muko"}]},
+    {"id": "line-2", "reviewer": null, "words": [{"text": "તે", "roman": "te"}, {"text": "સાયકલ", "roman": "cycle", "item": "bicycle"}, {"text": "પર", "roman": "par"}, {"text": "સ્કૂલ", "roman": "school", "item": "school"}, {"text": "જાય", "roman": "jaay"}, {"text": "છે", "roman": "chhe"}]},
+    {"id": "line-3", "reviewer": null, "words": [{"text": "ફેન", "roman": "fan", "item": "fan"}, {"text": "અને", "roman": "ane"}, {"text": "લાઇટ", "roman": "light", "item": "light"}, {"text": "બંધ", "roman": "bandh"}, {"text": "કરો", "roman": "karo"}]},
+    {"id": "line-4", "reviewer": null, "words": [{"text": "ડૉક્ટર", "roman": "doctor", "item": "doctor"}, {"text": "પેપર", "roman": "paper", "item": "newspaper"}, {"text": "વાંચે", "roman": "vaanche"}, {"text": "છે", "roman": "chhe"}]},
+    {"id": "line-5", "reviewer": null, "words": [{"text": "બેગ", "roman": "bag", "item": "bag"}, {"text": "માં", "roman": "maa"}, {"text": "પેન", "roman": "pen", "item": "pen"}, {"text": "છે", "roman": "chhe"}]},
+    {"id": "line-6", "reviewer": null, "words": [{"text": "પ્લેટ", "roman": "plate", "item": "plate"}, {"text": "અને", "roman": "ane"}, {"text": "સ્પૂન", "roman": "spoon", "item": "spoon"}, {"text": "લાવો", "roman": "laavo"}]}
+  ],
+  "kn": [
+    {"id": "line-1", "reviewer": null, "words": [{"text": "ನನ್ನ", "roman": "nanna"}, {"text": "ಫೋನ್", "roman": "phone", "item": "phone"}, {"text": "ಎಲ್ಲಿದೆ", "roman": "ellide"}]},
+    {"id": "line-2", "reviewer": null, "words": [{"text": "ಅವನು", "roman": "avanu"}, {"text": "ಸೈಕಲ್", "roman": "cycle", "item": "bicycle"}, {"text": "ಮೇಲೆ", "roman": "mele"}, {"text": "ಸ್ಕೂಲ್", "roman": "school", "item": "school"}, {"text": "ಕಡೆ", "roman": "kade"}, {"text": "ಹೋದ", "roman": "hoda"}]},
+    {"id": "line-3", "reviewer": null, "words": [{"text": "ಫ್ಯಾನ್", "roman": "fan", "item": "fan"}, {"text": "ಮತ್ತು", "roman": "mattu"}, {"text": "ಲೈಟ್", "roman": "light", "item": "light"}, {"text": "ಆರಿಸಿ", "roman": "aarisi"}]},
+    {"id": "line-4", "reviewer": null, "words": [{"text": "ಡಾಕ್ಟರ್", "roman": "doctor", "item": "doctor"}, {"text": "ಪೇಪರ್", "roman": "paper", "item": "newspaper"}, {"text": "ಓದುತ್ತಿದ್ದಾರೆ", "roman": "oduttiddaare"}]},
+    {"id": "line-5", "reviewer": null, "words": [{"text": "ಬ್ಯಾಗ್", "roman": "bag", "item": "bag"}, {"text": "ಒಳಗೆ", "roman": "olage"}, {"text": "ಪೆನ್", "roman": "pen", "item": "pen"}, {"text": "ಇದೆ", "roman": "ide"}]},
+    {"id": "line-6", "reviewer": null, "words": [{"text": "ಪ್ಲೇಟ್", "roman": "plate", "item": "plate"}, {"text": "ಮತ್ತು", "roman": "mattu"}, {"text": "ಸ್ಪೂನ್", "roman": "spoon", "item": "spoon"}, {"text": "ತನ್ನಿ", "roman": "tanni"}]}
+  ],
+  "ml": [
+    {"id": "line-1", "reviewer": null, "words": [{"text": "എന്റെ", "roman": "ente"}, {"text": "ഫോൺ", "roman": "phone", "item": "phone"}, {"text": "എവിടെ", "roman": "evide"}]},
+    {"id": "line-2", "reviewer": null, "words": [{"text": "ഫാൻ", "roman": "fan", "item": "fan"}, {"text": "ഇടൂ", "roman": "idoo"}, {"text": "ലൈറ്റ്", "roman": "light", "item": "light"}, {"text": "അണയ്ക്കൂ", "roman": "anaykkoo"}]},
+    {"id": "line-3", "reviewer": null, "words": [{"text": "ഡോക്ടർ", "roman": "doctor", "item": "doctor"}, {"text": "പേപ്പർ", "roman": "paper", "item": "newspaper"}, {"text": "വായിക്കുന്നു", "roman": "vaayikkunnu"}]},
+    {"id": "line-4", "reviewer": null, "words": [{"text": "ഈ", "roman": "ee"}, {"text": "ബാഗ്", "roman": "bag", "item": "bag"}, {"text": "നല്ലതാണ്", "roman": "nallathaanu"}]},
+    {"id": "line-5", "reviewer": null, "words": [{"text": "പ്ലേറ്റ്", "roman": "plate", "item": "plate"}, {"text": "കഴുകി", "roman": "kazhuki"}, {"text": "ടേബിൾ", "roman": "table", "item": "table"}, {"text": "തുടയ്ക്കൂ", "roman": "thudaykkoo"}]},
+    {"id": "line-6", "reviewer": null, "words": [{"text": "ഇന്ന്", "roman": "innu"}, {"text": "സ്കൂൾ", "roman": "school", "item": "school"}, {"text": "ഇല്ല", "roman": "illa"}]}
+  ],
+  "od": [
+    {"id": "line-1", "reviewer": null, "words": [{"text": "ମୋର", "roman": "mora"}, {"text": "ଫୋନ୍", "roman": "phone", "item": "phone"}, {"text": "କେଉଁଠି", "roman": "keunthi"}]},
+    {"id": "line-2", "reviewer": null, "words": [{"text": "ସେ", "roman": "se"}, {"text": "ସାଇକେଲ", "roman": "cycle", "item": "bicycle"}, {"text": "ରେ", "roman": "re"}, {"text": "ସ୍କୁଲ", "roman": "school", "item": "school"}, {"text": "ଯାଏ", "roman": "jaae"}]},
+    {"id": "line-3", "reviewer": null, "words": [{"text": "ଫ୍ୟାନ୍", "roman": "fan", "item": "fan"}, {"text": "ଆଉ", "roman": "aau"}, {"text": "ଲାଇଟ୍", "roman": "light", "item": "light"}, {"text": "ବନ୍ଦ", "roman": "banda"}, {"text": "କର", "roman": "kara"}]},
+    {"id": "line-4", "reviewer": null, "words": [{"text": "ଡାକ୍ତର", "roman": "doctor", "item": "doctor"}, {"text": "ପେପର", "roman": "paper", "item": "newspaper"}, {"text": "ପଢ଼ୁଛନ୍ତି", "roman": "padhuchhanti"}]},
+    {"id": "line-5", "reviewer": null, "words": [{"text": "ବ୍ୟାଗ୍", "roman": "bag", "item": "bag"}, {"text": "ରେ", "roman": "re"}, {"text": "ପେନ୍", "roman": "pen", "item": "pen"}, {"text": "ଅଛି", "roman": "achhi"}]},
+    {"id": "line-6", "reviewer": null, "words": [{"text": "ପ୍ଲେଟ୍", "roman": "plate", "item": "plate"}, {"text": "ଆଉ", "roman": "aau"}, {"text": "ସ୍ପୁନ୍", "roman": "spoon", "item": "spoon"}, {"text": "ଆଣ", "roman": "aana"}]}
+  ],
+  "pa": [
+    {"id": "line-1", "reviewer": null, "words": [{"text": "ਮੇਰਾ", "roman": "mera"}, {"text": "ਫ਼ੋਨ", "roman": "phone", "item": "phone"}, {"text": "ਟੇਬਲ", "roman": "table", "item": "table"}, {"text": "ਉੱਤੇ", "roman": "utte"}, {"text": "ਹੈ", "roman": "hai"}]},
+    {"id": "line-2", "reviewer": null, "words": [{"text": "ਉਹ", "roman": "uh"}, {"text": "ਸਾਈਕਲ", "roman": "cycle", "item": "bicycle"}, {"text": "ਤੇ", "roman": "te"}, {"text": "ਸਕੂਲ", "roman": "school", "item": "school"}, {"text": "ਜਾਂਦਾ", "roman": "jaanda"}, {"text": "ਹੈ", "roman": "hai"}]},
+    {"id": "line-3", "reviewer": null, "words": [{"text": "ਫ਼ੈਨ", "roman": "fan", "item": "fan"}, {"text": "ਅਤੇ", "roman": "ate"}, {"text": "ਲਾਈਟ", "roman": "light", "item": "light"}, {"text": "ਬੰਦ", "roman": "band"}, {"text": "ਕਰੋ", "roman": "karo"}]},
+    {"id": "line-4", "reviewer": null, "words": [{"text": "ਡਾਕਟਰ", "roman": "doctor", "item": "doctor"}, {"text": "ਪੇਪਰ", "roman": "paper", "item": "newspaper"}, {"text": "ਪੜ੍ਹਦਾ", "roman": "parhda"}, {"text": "ਹੈ", "roman": "hai"}]},
+    {"id": "line-5", "reviewer": null, "words": [{"text": "ਬੈਗ", "roman": "bag", "item": "bag"}, {"text": "ਵਿੱਚ", "roman": "vich"}, {"text": "ਪੈੱਨ", "roman": "pen", "item": "pen"}, {"text": "ਹੈ", "roman": "hai"}]},
+    {"id": "line-6", "reviewer": null, "words": [{"text": "ਪਲੇਟ", "roman": "plate", "item": "plate"}, {"text": "ਅਤੇ", "roman": "ate"}, {"text": "ਸਪੂਨ", "roman": "spoon", "item": "spoon"}, {"text": "ਲਿਆਓ", "roman": "liaao"}]}
   ]
 }

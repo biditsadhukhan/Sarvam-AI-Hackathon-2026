@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import bank from "@/data/game-words.json";
 import lines from "@/data/game-lines.json";
+import { LANGUAGE_LIST } from "@/lib/game/languages";
 import { judge, judgeHeard, judgeLine, points, unsettled, type Item, type Line } from "@/lib/game/judge";
 
 const items = bank.bn as Item[];
@@ -30,7 +31,7 @@ test("points follow the difficulty, with at most 20 for speed", () => {
   assert.equal(points(get("pen"), true, -5000), 120);
   assert.equal(points(get("pen"), false, 0), 0);
 });
-for (const language of ["bn", "hi", "mr", "te", "ta"] as const) {
+for (const language of LANGUAGE_LIST) {
   const items = bank[language] as Item[];
   const get = (id: string) => items.find((i) => i.id === id)!;
   const right = (id: string, said: string) => judge(get(id), said).right;

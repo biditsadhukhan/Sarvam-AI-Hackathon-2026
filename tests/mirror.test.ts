@@ -11,18 +11,18 @@ const votes = (s: string) => new Map([...s].map((l, i) => [i, l as Label]));
 const kinds = (w: Word[]) => w.map((x) => x.kind[0]).join("");
 
 test("an ending written apart joins the English word before it", () => {
-  assert.deepEqual(split("আজ office এ bus টা, late। এ কে?"), ["আজ", "office-এ", "bus-টা,", "late।", "এ", "কে?"]);
+  assert.deepEqual(split("আজ office এ bus টা, late। এ কে?", "bn"), ["আজ", "office-এ", "bus-টা,", "late।", "এ", "কে?"]);
   assert.equal(stem("office-এ,"), "office");
   assert.equal(stem("T-shirt-টা"), "T-shirt");
   assert.equal(stem("টেবিলে।"), "টেবিলে");
 });
 test("both models have to agree, and disagreement is unsure", () => {
-  const said = split("আমি টেবিলে ক্লাস সুমন 10-টায় bus Netflix boss");
+  const said = split("আমি টেবিলে ক্লাস সুমন 10-টায় bus Netflix boss", "bn");
   assert.equal(kinds(settle(said, [], votes("BEEBBEEX"), votes("BEBNBNNX"))), "neusseuu");
   assert.equal(kinds(settle(said, [], votes("BEEBBEEX"), new Map())), "uuuusEEu".toLowerCase());
 });
 test("the word bank overrules the models", () => {
-  const out = settle(split("মুঠো phone আর chair-এ চেয়ারে ফোনটা"), items, votes("BEBBBB"), votes("BEBBBB"));
+  const out = settle(split("মুঠো phone আর chair-এ চেয়ারে ফোনটা", "bn"), items, votes("BEBBBB"), votes("BEBBBB"));
   assert.equal(kinds(out), "nnneee");
   assert.equal(out[3].swap?.text, "কেদারা");
 });
@@ -46,5 +46,5 @@ test("repeats are one entry, and a long recording shows its richest part", () =>
   assert.equal(part.filter((x) => x.swap).length, 2);
 });
 test("Prism alone cannot make a Bengali-script word a name", () => {
-  assert.equal(kinds(settle(split("দিদি সুমন"), [], votes("NB"), votes("BN"))), "ns");
+  assert.equal(kinds(settle(split("দিদি সুমন", "bn"), [], votes("NB"), votes("BN"))), "ns");
 });

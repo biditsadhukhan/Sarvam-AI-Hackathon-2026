@@ -1,6 +1,10 @@
+import type { Language } from "./game/languages";
+
 export type Word = { text: string; drawing?: string };
-export type Page = { id: string; day: string; letter: string; words: [Word, Word]; rhyme: string };
-type Saved = { pages: Page[]; warmedUp?: string };
+export type Page = { id: string; day: string; letter: string; words: [Word, Word]; rhyme: string; /** Bengali when missing: the first pages had no other. */ language?: Language };
+export const languageOf = (p: Page): Language => p.language ?? "bn";
+/** `warmedUp` is the last day that began with the letter before, by language. The first version kept one day, for Bengali. */
+type Saved = { pages: Page[]; warmedUp: Partial<Record<Language, string>> };
 
 const KEY = "borno-khata";
 export const today = () => new Date().toLocaleDateString("en-CA"); // local yyyy-mm-dd
@@ -8,9 +12,9 @@ export const today = () => new Date().toLocaleDateString("en-CA"); // local yyyy
 export function load(): Saved {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? "");
-    if (Array.isArray(s?.pages)) return s;
+    if (Array.isArray(s?.pages)) return { pages: s.pages, warmedUp: typeof s.warmedUp === "string" ? { bn: s.warmedUp } : s.warmedUp ?? {} };
   } catch {}
-  return { pages: [] };
+  return { pages: [], warmedUp: {} };
 }
 /** False when the browser has no room or blocks storage. */
 export function save(s: Saved) {

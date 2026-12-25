@@ -27,11 +27,11 @@ async function source(text: string, language: Lang) {
 
 const spoken = (text: string) => text.replace(/\s+/g, " ").trim();
 
-export const prepare = (texts: string[]) => Promise.all(texts.map((t) => source(spoken(t), "bn")));
+export const prepare = (texts: string[], language: Lang) => Promise.all(texts.map((t) => source(spoken(t), language)));
 export function hush() { turn++; player?.pause(); }
 
 /** Plays one text and resolves when it ends. One shared player, so phones that need a first tap stay unlocked. */
-export async function say(text: string, language: Lang = "bn") {
+export async function say(text: string, language: Lang) {
   const mine = ++turn;
   player ??= new Audio();
   player.pause();

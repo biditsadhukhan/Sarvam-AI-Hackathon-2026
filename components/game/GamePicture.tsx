@@ -3,7 +3,7 @@ import { box, M, oval, Strokes, type Stroke } from "../Strokes";
 const { white: W, grey: S, blue: B, teal: T, green: G, yellow: Y, gold: O, red: R, purple: P } = M;
 
 /* Named by concept rather than by word, so a picture never gives the answer away. */
-const ART: Record<string, Stroke[]> = {
+export const GAME_ART: Record<string, Stroke[]> = {
   phone: [["M70 14h60q12 0 12 12v148q0 12-12 12H70q-12 0-12-12V26q0-12 12-12z", W, .06], [box(68, 36, 64, 114), B, .12], ["M90 25h20", S], [oval(100, 168, 7), W],
     [box(76, 46, 20, 20), R, .5], [box(104, 46, 20, 20), Y, .5], [box(76, 76, 20, 20), G, .5], [box(104, 76, 20, 20), P, .5], [box(76, 106, 20, 20), T, .5], [box(104, 106, 20, 20), O, .5]],
   chair: [["M62 16h76v84H62z", B, .15], ["M81 16v84M100 16v84M119 16v84", B], ["M62 100h76l20 26H42z", Y, .35], ["M42 126h116v10H42z", Y, .2], ["M48 136v52M152 136v52", W], ["M68 136v32M132 136v32", S], ["M48 164h104", S]],
@@ -27,4 +27,4 @@ const ART: Record<string, Stroke[]> = {
   calendar: [[box(26, 34, 148, 146), W, .06], [box(26, 34, 148, 36), R, .4], ["M62 20v28M138 20v28", W], ["M26 98h148M26 125h148M26 152h148M63 70v110M100 70v110M137 70v110", S], [oval(118, 111, 11), Y, .4]],
 };
 
-export const GamePicture = ({ id, label }: { id: string; label: string }) => <svg className="pic" viewBox="0 0 200 200" role="img" aria-label={label}><Strokes of={ART[id] ?? []} /></svg>;
+export const GamePicture = ({ id, label }: { id: string; label: string }) => <svg className="pic" viewBox="0 0 200 200" role="img" aria-label={label}><Strokes of={GAME_ART[id] ?? []} /></svg>;

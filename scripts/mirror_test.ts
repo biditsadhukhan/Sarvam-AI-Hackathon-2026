@@ -2,13 +2,15 @@
  * Checks the language mirror on sentences whose English words are known: Bulbul says each one, Saaras writes it down, the mirror sorts it.
  *
  *   npm run mirror-test     (needs SARVAM_API_KEY; about 70 short calls, 1 minute)
+ *   npm run mirror-test -- all     one sentence, the example on the mirror's first screen, in each of the other languages
  */
 import bank from "@/data/game-words.json";
 import { hear } from "@/lib/game/hear";
 import type { Item } from "@/lib/game/judge";
-import { LANGUAGES } from "@/lib/game/languages";
+import { LANGUAGE_LIST, LANGUAGES, type Language } from "@/lib/game/languages";
 import { mirror } from "@/lib/mirror/ask";
 import { count, english } from "@/lib/mirror/read";
+import { example } from "@/lib/mirror/speech";
 import { sarvam } from "@/lib/server";
 
 if (!process.env.SARVAM_API_KEY) throw new Error("Set SARVAM_API_KEY first.");
@@ -26,16 +28,17 @@ const SAID: [string, number][] = [
   ["আমি বেসিক্যালি একটা সফটওয়্যার কোম্পানিতে চাকরি করি, বস খুব ভালো, কিন্তু ডেডলাইনের প্রেশার অনেক বেশি।", 6],
 ];
 
-async function one([text, want]: [string, number]) {
-  const { audios } = await sarvam("/text-to-speech", { text, language_code: LANGUAGES.bn.code, model: "bulbul:v4-flash", speaker: LANGUAGES.bn.voice, output_audio_codec: "wav" });
-  const heard = await hear(new File([Buffer.from(audios[0], "base64")], "say.wav", { type: "audio/wav" }), "bn");
-  const began = Date.now(), words = await mirror(heard, "bn", bank.bn as Item[]), n = count(words);
+async function one([text, want, language = "bn"]: [string, number, Language?]) {
+  const { audios } = await sarvam("/text-to-speech", { text, language_code: LANGUAGES[language].code, model: "bulbul:v4-flash", speaker: LANGUAGES[language].voice, output_audio_codec: "wav" });
+  const heard = await hear(new File([Buffer.from(audios[0], "base64")], "say.wav", { type: "audio/wav" }), language);
+  const began = Date.now(), words = await mirror(heard, language, bank[language] as Item[]), n = count(words);
   const ok = n.english <= want && n.english + n.unsure >= want;
   console.log(`${ok ? "ok " : "BAD"} ${n.english} English, ${n.unsure} unsure, should be ${want}; ${n.percent}%, ${((Date.now() - began) / 1000).toFixed(1)}s: ${heard}\n      ${english(words).map((w) => `${w.said} → ${w.swap ? `${w.swap.text} (${w.swap.roman})${w.swap.bank ? "*" : ""}` : "-"}`).join(", ")}${n.unsure ? ` | unsure: ${words.filter((w) => w.kind === "unsure").map((w) => w.text).join(" ")}` : ""}`);
   return ok;
 }
 async function main() {
-  const left = [...SAID], done: boolean[] = [];
+  const left: [string, number, Language?][] = process.argv[2] === "all"
+    ? LANGUAGE_LIST.filter((l) => l !== "bn").map((l) => [example(l).map((w) => w.text.replace("-", "")).join(" "), 3, l]) : [...SAID], done: boolean[] = [];
   await Promise.all([1, 2, 3].map(async () => { for (let s; (s = left.shift());) done.push(await one(s)); }));
   console.log(`\n${done.filter(Boolean).length} of ${done.length} sentences sorted right. * is from the word bank.`);
 }

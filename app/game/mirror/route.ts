@@ -3,7 +3,7 @@ import { isLanguage, liveItems } from "@/lib/game/bank";
 import { hear, recording } from "@/lib/game/hear";
 import { mirror } from "@/lib/mirror/ask";
 import { sample, seal } from "@/lib/mirror/voice";
-import { MAX_MIRROR, MIRROR_LANGUAGES } from "@/lib/mirror/read";
+import { MAX_MIRROR } from "@/lib/mirror/read";
 
 export const maxDuration = 60; // one call to hear and up to four to read
 
@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   try { form = await new Response(new Uint8Array(raw!), { headers: { "Content-Type": req.headers.get("content-type") ?? "" } }).formData(); }
   catch { return fail("bad_request", 400); }
   const language = form.get("language"), audio = recording(form.get("audio"));
-  if (!isLanguage(language) || !MIRROR_LANGUAGES.includes(language)) return fail("bad_request", 400);
+  if (!isLanguage(language)) return fail("bad_request", 400);
   if (!audio) return fail("bad_audio", 400);
   try {
     const words = await mirror(await hear(audio, language), language, liveItems(language));

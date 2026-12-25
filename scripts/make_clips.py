@@ -11,7 +11,7 @@ from sarvamai import SarvamAI
 
 ROOT = Path(__file__).resolve().parent.parent
 client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
-words = json.loads((ROOT / "data/words.json").read_text())
+words = json.loads((ROOT / "data/letters.json").read_text())["bn"]
 manifest_path = ROOT / "data/clips.json"
 nfc = lambda s: unicodedata.normalize("NFC", s)
 VOWELS = "অআইঈউঊঋএঐওঔ"

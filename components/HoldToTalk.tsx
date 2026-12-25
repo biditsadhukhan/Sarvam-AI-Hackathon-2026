@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { hush } from "@/lib/audio";
+import type { Language } from "@/lib/game/languages";
 
 const MAX_MS = 25_000;
 
 /** The microphone is open only while the button is held. Letting go, leaving the page or 25 seconds closes it. */
-export function HoldToTalk({ label, holding, busy, onText, onProblem }: {
-  label: string; holding: string; busy: string;
+export function HoldToTalk({ language, label, holding, busy, onText, onProblem }: {
+  language: Language; label: string; holding: string; busy: string;
   onText: (t: string) => void; onProblem: (code: string) => void;
 }) {
   const [state, setState] = useState<"idle" | "on" | "busy">("idle");
@@ -52,7 +53,7 @@ export function HoldToTalk({ label, holding, busy, onText, onProblem }: {
       setState("busy");
       try {
         const kind = (rec.mimeType || "audio/webm").split(";")[0];
-        const res = await fetch("/api/listen", { method: "POST", headers: { "Content-Type": kind }, body: new Blob(parts, { type: kind }) });
+        const res = await fetch(`/api/listen?language=${language}`, { method: "POST", headers: { "Content-Type": kind }, body: new Blob(parts, { type: kind }) });
         const out = await res.json();
         if (!res.ok) onProblem(out.error); else if (out.text) onText(out.text); else onProblem("heard_nothing");
       } catch { onProblem("offline"); }

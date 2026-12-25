@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Tiro_Bangla, Tiro_Devanagari_Hindi, Tiro_Tamil, Tiro_Telugu } from "next/font/google";
+import { Noto_Serif_Gujarati, Noto_Serif_Malayalam, Noto_Serif_Oriya, Tiro_Bangla, Tiro_Devanagari_Hindi, Tiro_Gurmukhi, Tiro_Kannada, Tiro_Tamil, Tiro_Telugu } from "next/font/google";
 import localFont from "next/font/local";
+import { FirstRun } from "@/components/FirstRun";
+import { APP_ABOUT, APP_NAME } from "@/lib/brand";
 import "./globals.css";
 
-/* Computer Modern, the LaTeX face manim sets its text in. These files are KaTeX's (MIT). Indian scripts fall through to the Tiro faces. */
+/* Computer Modern, the LaTeX face manim sets its text in. These files are KaTeX's (MIT). Indian scripts fall through to the faces below. */
 const modern = localFont({
   src: [
     { path: "./fonts/KaTeX_Main-Regular.woff2", weight: "400", style: "normal" },
@@ -12,18 +14,21 @@ const modern = localFont({
   ],
   variable: "--modern", adjustFontFallback: false,
 });
-const primer = Tiro_Bangla({ weight: "400", subsets: ["bengali", "latin"], variable: "--primer" });
-// For the other languages to learn. A browser fetches these only when a page shows their script.
-const primerHi = Tiro_Devanagari_Hindi({ weight: "400", subsets: ["devanagari"], variable: "--primer-hi", preload: false });
+// A browser fetches each of these only when a page shows its script. Tiro has no Gujarati, Malayalam or Odia.
+const bengali = Tiro_Bangla({ weight: "400", subsets: ["bengali", "latin"], variable: "--primer", preload: false });
+const devanagari = Tiro_Devanagari_Hindi({ weight: "400", subsets: ["devanagari"], variable: "--primer-hi", preload: false });
 const telugu = Tiro_Telugu({ weight: "400", subsets: ["telugu"], variable: "--primer-te", preload: false });
 const tamil = Tiro_Tamil({ weight: "400", subsets: ["tamil"], variable: "--primer-ta", preload: false });
+const kannada = Tiro_Kannada({ weight: "400", subsets: ["kannada"], variable: "--primer-kn", preload: false });
+const gurmukhi = Tiro_Gurmukhi({ weight: "400", subsets: ["gurmukhi"], variable: "--primer-pa", preload: false });
+const gujarati = Noto_Serif_Gujarati({ weight: "400", subsets: ["gujarati"], variable: "--primer-gu", preload: false });
+const malayalam = Noto_Serif_Malayalam({ weight: "400", subsets: ["malayalam"], variable: "--primer-ml", preload: false });
+const odia = Noto_Serif_Oriya({ weight: "400", subsets: ["oriya"], variable: "--primer-od", preload: false });
 
-export const metadata: Metadata = {
-  title: "Borno Khata",
-  description: "Learn Bengali, Hindi, Marathi, Telugu or Tamil by listening and speaking.",
-};
+export const metadata: Metadata = { title: { default: APP_NAME, template: `%s · ${APP_NAME}` }, description: APP_ABOUT };
 export const viewport: Viewport = { themeColor: "#000000", width: "device-width", initialScale: 1 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={[modern, primer, primerHi, telugu, tamil].map((f) => f.variable).join(" ")}><body>{children}</body></html>;
+  return <html lang="en" className={[modern, bengali, devanagari, telugu, tamil, kannada, gurmukhi, gujarati, malayalam, odia].map((f) => f.variable).join(" ")}>
+    <body><FirstRun>{children}</FirstRun></body></html>;
 }

@@ -5,7 +5,7 @@ import { speakAs, unseal } from "@/lib/mirror/voice";
 
 export const maxDuration = 60;
 
-/** Says the speaker's own sentence in their own voice, with Bengali words put in. The voice is copied for this one call, and no voice is saved. */
+/** Says the speaker's own sentence in their own voice, with native words put in. The voice is copied for this one call, and no voice is saved. */
 export async function POST(req: Request) {
   const no = guard(req, "voice");
   if (no) return no;
