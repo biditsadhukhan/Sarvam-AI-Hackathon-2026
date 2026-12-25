@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Game } from "@/components/game/Game";
+import { Mirror } from "@/components/mirror/Mirror";
 
-export const metadata: Metadata = { title: "Word game", description: "See a picture, say its own word." };
-export default function Page() { return <Game />; }
+export const metadata: Metadata = { title: "Language mirror", description: "Talk for half a minute and see which of your words came from English." };
+export default function Page() { return <Mirror />; }

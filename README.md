@@ -1,6 +1,6 @@
 # বর্ণখাতা (Borno Khata)
 
-A Bengali letter a day for children of 3 to 5; Listen and repeat at `/learn`; and a word game at `/game`: see a picture, say its native word. The last two teach Bengali, Hindi, Marathi, Telugu and Tamil.
+A Bengali letter a day for children of 3 to 5; Listen and repeat at `/learn`; the language mirror at `/game`: talk, and see which of your words came from English; and word games at `/game/play`: see a picture, say its native word. The mirror is in Bengali; Listen and repeat and the games teach Bengali, Hindi, Marathi, Telugu and Tamil.
 
 The screens are in English, with a switch to Bengali. The language of the screens and the language to learn are separate choices, kept in the browser (`components/useSettings.ts`).
 
@@ -28,6 +28,16 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Sentences** are in `data/learn-lines.json`, reviewed like the game's words.
 - **What counts as right** is in `lib/game/repeat.ts`. It is kinder than the game: sounds that learners and Saaras mix up count as the same, and a sentence may miss a small word.
 - **The microphone** opens only after the learner agrees once, listens only after each playback, and turns off after silence, three misses or leaving the page. `POST /api/say` passes the recording to Sarvam and never stores it.
+
+## Language mirror
+
+- **What it does**: talk for half a minute, or upload up to 3 minutes. The words split into Bengali and English, and up to five English ones turn into Bengali words. The result can be saved or shared as a silent video.
+- **Sorting** is in `lib/mirror`. Saaras writes down the speech, with English words in Latin script. `sarvam-105b` and `gemma4` then each label every word. Where they disagree the word is shown as unsure, is not counted, and the speaker can settle it. The game's word bank overrules both.
+- **What counts as English**: words that came through English, in either script. Older loans such as জানালা (Portuguese) and কলম (Arabic) count as Bengali. Names and numbers are left out. A percentage needs more than 10 words.
+- **Bengali words** for the English ones come from the word bank, or are proposed by one model and checked by the other. They are not reviewed by a person, so the screen says so and each can be left out.
+- **Check**: `npm run mirror-test` has Bulbul say 10 sentences and reports how they were sorted. It needs `SARVAM_API_KEY`.
+- **Animation**: `components/mirror/scene.ts` draws the scene as a function of time, for the screen and the video alike. `morph.ts` blends the outlines of two words, in any script. `clip.ts` makes the video in the browser with Mediabunny (MPL-2.0).
+- **Privacy**: `POST /game/mirror` passes the recording and its text to Sarvam and stores neither. The video is made on the device.
 
 ## Word game
 

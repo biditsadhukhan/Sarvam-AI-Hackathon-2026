@@ -6,9 +6,11 @@
     "build": "next build",
     "start": "next start",
     "test": "tsx --test tests/*.test.ts",
-    "speech-test": "tsx --conditions=react-server scripts/speech_test.ts"
+    "speech-test": "tsx --conditions=react-server scripts/speech_test.ts",
+    "mirror-test": "tsx --conditions=react-server scripts/mirror_test.ts"
   },
   "dependencies": {
+    "mediabunny": "^1.66.8",
     "next": "^16.5.3",
     "pg": "^8.23.1",
     "react": "^19.3.1",

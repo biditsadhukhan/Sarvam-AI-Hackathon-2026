@@ -178,7 +178,7 @@ export function Game() {
     <main className={`scene on-${screen}`}>
       {screen === "home" && <>
         <div className="intro">
-        <header><a className="back" href="/" aria-label={t("ফিরে যান", "Back")}>{back}</a><h1>{t("শব্দের খেলা", "Word game")}</h1><AppLanguage english={english} onSwitch={switchApp} /></header>
+        <header><a className="back" href="/game" aria-label={t("ফিরে যান", "Back")}>{back}</a><h1>{t("শব্দের খেলা", "Word game")}</h1><AppLanguage english={english} onSwitch={switchApp} /></header>
         <p className="lead">{t("চেয়ার তো জানেন, অন্য নামটাও জানেন কি?", "You know “chair”. Do you know the other word too?")}</p>
         {ready && <LearnLanguage t={t} language={language} onPick={learnLanguage} />}
         <div className="tabs" role="group" aria-label={t("লেখা", "Text")}>{[false, true].map((r) => <button key={String(r)} aria-pressed={roman === r} onClick={() => { setRoman(r); try { localStorage.setItem(SCRIPT, r ? "roman" : "native"); } catch {} }}>{r ? `Roman (${lang.sample.roman})` : `${lang.script} (${lang.sample.text})`}</button>)}</div>
