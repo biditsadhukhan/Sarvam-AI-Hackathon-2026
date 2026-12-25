@@ -2,7 +2,7 @@
 
 **You said it. But did they understand it?** Akshara helps health workers, insurance agents and anyone who has to explain something learn to say it in words their listener knows. Say it, see the words a village patient or a first-time customer may miss, say it again, and watch the count drop.
 
-**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 2 min 30 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill
+**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 2 min 31 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill
 
 [![A message about high blood pressure with 7 hard words marked; the second try has none](docs/demo.gif)](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)
 
