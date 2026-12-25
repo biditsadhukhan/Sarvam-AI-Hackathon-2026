@@ -1,15 +1,15 @@
 # Akshara
 
-**You said it. But did they understand it?** Akshara helps health workers, and the people who write health messages, learn to explain things in words their listener knows. Say it, see the words a village patient may miss, say it again, and watch the count drop.
+**You said it. But did they understand it?** Akshara helps health workers, insurance agents and anyone who has to explain something learn to say it in words their listener knows. Say it, see the words a village patient or a first-time customer may miss, say it again, and watch the count drop.
 
-**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 1 min 45 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill
+**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 2 min 30 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill
 
 [![A message about high blood pressure with 7 hard words marked; the second try has none](docs/demo.gif)](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)
 
 ## Try it in one minute, without a microphone
 
-1. Open [/explain](https://sarvam-ai-hackathon-2026.vercel.app/explain), tap **Check a written message**, **Fill in an example** (Hindi or Bengali), then **Check it**. The hard words are marked, with everyday ones beside them.
-2. Change the message and check it again. The count drops, and the page still tells you if you left something out.
+1. Open [/explain](https://sarvam-ai-hackathon-2026.vercel.app/explain), tap **Check a written message**, **Fill in an example** (Hindi or Bengali), then **Check it**. The hard words are marked, with everyday ones beside them. Pick **A first-time insurance customer** first to see the insurance version.
+2. Change the message and check it again. The count drops, and **Compare them** shows both versions in English and what may have gone missing.
 3. On the [first page](https://sarvam-ai-hackathon-2026.vercel.app), tap **Try an example**. A generated recording goes through the same steps as your own voice would, and each borrowed word turns into an older one.
 
 With a microphone, tap **Start talking** on either page.
@@ -18,9 +18,11 @@ With a microphone, tap **Start talking** on either page.
 
 **Health workers and health message writers.** A native word can be harder than the English one: a formal message says उच्च रक्तचाप where a patient may say "high BP". In a trial of a WhatsApp helper for Indian health workers, pilot users found its Hindi ["too pure"](https://arxiv.org/html/2409.10913v3). So the question is not "is this word Hindi?" but "will this person know it?"
 
-**Everyone else, for fun.** The language mirror asks how much of your Hindi is Hindi. Talk for half a minute, see which words came from English, Persian or Portuguese, and share the animation.
+**Insurance agents.** In a Capgemini study, [40% of Indian consumers](https://www.businesstoday.in/personal-finance/story/insurance-jargon-complex-products-drive-consumer-confusion-and-purchase-drop-offs-in-india-report-554483-2026-09-10) found insurance content too technical or full of jargon. Terms such as premium and waiting period stand in the policy, so Akshara keeps them and offers a plain way to say what each one means. Amounts and dates are locked.
 
-Next: the same check for insurance agents explaining a policy to a first-time customer.
+**People who write messages.** Type the message, say it, or photograph a leaflet. Make it simpler, then check that nothing was lost.
+
+**Everyone else, for fun.** The language mirror asks how much of your Hindi is Hindi. Talk for half a minute, see which words came from English, Persian or Portuguese, and share the animation.
 
 ## Sarvam inside
 
@@ -29,14 +31,21 @@ Next: the same check for insurance agents explaining a policy to a first-time cu
 | Speech to text, Saaras v4 | Hears every recording. Its code-mixed mode keeps English words in Latin letters, which is the first clue to a borrowed word | `lib/game/hear.ts` |
 | Text to speech, Bulbul v4 flash | Says every easier or older word in ten languages | `app/api/speak` |
 | Instant voice cloning | Says your own sentence back in your voice with the older words put in. Adults only, asked each time, never stored | `lib/mirror/voice.ts` |
-| Prism | Labels where each word came from, as a second opinion | `lib/mirror/ask.ts` |
-| Gemma 4, on Sarvam's API | Finds hard words, proposes easier ones, and checks them in a separate call | `lib/explain/ask.ts`, `lib/mirror/ask.ts` |
+| Document AI | Reads a photo of a printed leaflet into the message box | `lib/message/ask.ts` |
+| Dictate | Writes down a spoken message without the ums and slips | `lib/message/ask.ts` |
+| Language ID | Tells English from Hindi typed in English letters, and notices a message in another language than the one chosen | `lib/message/ask.ts` |
+| Transliterate | Turns "roz ek goli" into रोज़ एक गोली | `lib/message/ask.ts` |
+| Mayura | Translates an English message into everyday words | `lib/message/ask.ts` |
+| Sarvam Translate | Shows the first and the latest message in English, to compare them | `lib/message/ask.ts` |
+| Prism | Labels where each word came from, and checks that a simpler message still says the same | `lib/mirror/ask.ts`, `lib/message/ask.ts` |
+| Gemma 4, on Sarvam's API | Finds hard words, proposes easier ones, checks them in a separate call, and votes with Prism | `lib/explain/ask.ts`, `lib/mirror/ask.ts`, `lib/message/ask.ts` |
 | Sarvam 105B | Picks a child's letter of the day, and translated most of the screens | `app/api/page`, `scripts/translate.ts` |
 
 ## How we know it works, and where it does not
 
-- `npm run explain-test`: in 16 typed sentences, 22 of 22 expected hard words were marked, and 6 words were marked that should not have been. One run, 25 December 2026.
-- We wrote those sentences ourselves. **No health worker or native speaker has checked the word lists yet**, and the screen says so beside each suggestion.
+- `npm run explain-test`: in 20 typed sentences, 29 of 29 expected hard words were marked, and 5 words were marked that should not have been. One run, 25 December 2026.
+- `npm run message-test`: of 35 rewrites that changed or dropped something, 1 slipped through; of 35 good ones, 2 were doubted.
+- We wrote those sentences ourselves. **No health worker, insurance expert or native speaker has checked the word lists yet**, and the screen says so beside each suggestion.
 - The app never rewrites a message, and never touches numbers or the words beside them, so it cannot change a dose. A person decides.
 - Tested with generated voices in Chromium, not yet with real speakers, on a real phone or in Safari.
 - Recordings and texts go to Sarvam. This app stores neither.
