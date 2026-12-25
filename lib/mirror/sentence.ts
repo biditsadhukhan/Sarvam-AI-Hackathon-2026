@@ -1,14 +1,14 @@
 import type { Language } from "@/lib/game/languages";
 import { bare, excerpt, stem, type Word } from "./read";
 
-/** The sentence with the most different words to swap; of two such, the one with less English left in it. Null when there is nothing to swap. */
+/** The sentence with the most different words to swap; of two such, the one with fewer borrowed words left in it. Null when there is nothing to swap. */
 export function richest(words: Word[], max = 30): Word[] | null {
   const all: Word[][] = [[]];
   for (const w of words) { all.at(-1)!.push(w); if (/[।.?!]$/.test(w.text)) all.push([]); }
   let best: Word[] | null = null, most = 0;
   for (const s of all.map((x) => excerpt(x, max))) {
     const swaps = new Set(s.flatMap((w) => (w.swap ? [w.swap.text] : []))).size;
-    const score = swaps && swaps - s.filter((w) => w.kind === "english" && !w.swap).length / 100;
+    const score = swaps && swaps - s.filter((w) => w.kind === "loan" && !w.swap).length / 100;
     if (score > most) { most = score; best = s; }
   }
   return best;

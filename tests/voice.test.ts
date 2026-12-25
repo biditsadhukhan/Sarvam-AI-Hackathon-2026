@@ -5,7 +5,7 @@ import { holds, richest, swapped } from "@/lib/mirror/sentence";
 import { sample, seal, unseal } from "@/lib/mirror/voice";
 
 process.env.SARVAM_API_KEY ??= "test";
-const w = (text: string, to?: string): Word => (to ? { text, kind: "english", swap: { text: to, roman: "x", bank: false } } : { text, kind: "native" });
+const w = (text: string, to?: string): Word => (to ? { text, kind: "loan", swap: { text: to, roman: "x", bank: false } } : { text, kind: "native" });
 const wav = (seconds: number, loudFrom = 0) => {
   const n = seconds * 16_000, b = Buffer.alloc(44 + n * 2);
   b.write("RIFF", 0, "latin1"); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(16_000, 24); b.writeUInt16LE(16, 34);

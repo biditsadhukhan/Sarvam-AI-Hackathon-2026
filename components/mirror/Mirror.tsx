@@ -5,7 +5,8 @@ import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { PROMPTS } from "@/lib/game/prompts";
 import { TALK_LIMIT_MS } from "@/lib/game/report";
-import { count, english, stem, type Word } from "@/lib/mirror/read";
+import type { Origin } from "@/lib/mirror/loans";
+import { count, loans, stem, type Word } from "@/lib/mirror/read";
 import { NumberLine, VoiceGraph } from "../game/Scene";
 import { PROBLEMS as SHARED } from "../game/shared";
 import type { Text } from "@/lib/messages";
@@ -18,6 +19,8 @@ import { build, fonts, H, W, type Labels, type Scene } from "./scene";
 
 const AGREED = "borno-khata-mirror-agreed";
 const PROBLEMS: Record<string, Text> = { ...SHARED, no_clip: "This browser could not make the clip. Try Chrome or Safari." };
+
+const ORIGIN: Record<Origin, Text> = { en: "English", fa: "Persian or Arabic", pt: "Portuguese", in: "Another Indian language", xx: "Another language" };
 
 /** Plays a scene, and stops on its last picture. */
 function Film({ scene, label, again }: { scene: Scene; label: string; again: string }) {
@@ -43,7 +46,7 @@ function Film({ scene, label, again }: { scene: Scene; label: string; again: str
   return <div className="film"><canvas ref={ref} role="img" aria-label={label} />{done && <button className="text" onClick={() => setRun((n) => n + 1)}>{again}</button>}</div>;
 }
 
-/** Talk or upload, watch your words split into native and English ones, and see the English ones turn native. */
+/** Talk or upload, watch your words split into native and borrowed ones, and see the borrowed ones turn native. */
 export function Mirror() {
   const { screens, language, t, num } = useSettings();
   const idle = useMemo(() => example(language), [language]);
@@ -61,10 +64,11 @@ export function Mirror() {
   const timer = useRef(0);
   const visit = useRef(0); // goes up when a recording is dropped, so that late answers are too
   const making = useRef(0); // the same for a clip
+  const playing = useRef(0); // and for the words being read out
   const trouble = (e: unknown) => { const m = (e as Error).message; setProblem(PROBLEMS[m] ? m : "other"); };
 
   function shut() {
-    visit.current++;
+    visit.current++; playing.current++;
     clearTimeout(timer.current);
     take.current?.stop(); take.current = null;
     close(mic.current); mic.current = null;
@@ -86,11 +90,11 @@ export function Mirror() {
     const all = count(shown);
     const labels: Labels = {
       title: phase === "result" ? t("My {language}") : t("For example"), app: t("Language mirror"),
-      native: t("{language}"), english: t("From English"), percent: t("{language}"),
-      many: t("{native} {language}, {english} English", { native: num(all.native), english: num(all.english) }), say: num, roman: false,
+      native: t("{language}"), loans: t("Borrowed"), from: Object.fromEntries(Object.entries(ORIGIN).map(([k, v]) => [k, t(v)])) as Record<Origin, string>, percent: t("{language}"),
+      many: t("{native} {language}, {borrowed} borrowed", { native: num(all.native), borrowed: num(all.loans) }), say: num, roman: false,
     };
     setScene(null);
-    if (all.native + all.english > 0) fonts(shown, labels).then((family) => { if (!late) setScene(build(shown, labels, family)); });
+    if (all.native + all.loans > 0) fonts(shown, labels).then((family) => { if (!late) setScene(build(shown, labels, family)); });
     return () => { late = true; };
   }, [screens, language, phase === "result", words]);
 
@@ -136,11 +140,16 @@ export function Mirror() {
   const agree = (yes: boolean) => { setAgreed(yes); try { localStorage.setItem(AGREED, yes ? "1" : "0"); } catch {} };
 
   const alike = (w: Word, said: string) => stem(w.text).toLowerCase() === said.toLowerCase();
-  const move = (said: string, kind: Word["kind"]) => setWords(words.map((w) => (alike(w, said) ? { text: w.text, kind } : w)));
+  const move = (said: string, kind: Word["kind"]) => setWords(words.map((w) => (alike(w, said) ? { text: w.text, kind, ...(kind === "loan" ? { from: "en" as const } : {}) } : w)));
   const drop = (said: string) => setWords(words.map((w) => (alike(w, said) ? { ...w, swap: undefined } : w)));
   const unsure = [...new Set(words.filter((w) => w.kind === "unsure").map((w) => stem(w.text)))];
-  const borrowed = english(words), swapped = borrowed.filter((w) => w.swap), kept = borrowed.filter((w) => !w.swap);
+  const borrowed = loans(words), swapped = borrowed.filter((w) => w.swap), kept = borrowed.filter((w) => !w.swap);
 
+  /** One after another, until something else is played or the page is left. */
+  async function hearAll() {
+    const mine = ++playing.current;
+    try { for (const w of swapped) { if (mine !== playing.current) return; await say(w.swap!.text, language); } } catch (e) { trouble(e); }
+  }
   async function make() {
     if (!scene) return;
     const mine = ++making.current;
@@ -154,10 +163,10 @@ export function Mirror() {
   const share = () => { navigator.share({ files: [film!.file], title: t("My {language}") }).catch(() => {}); }; // closing the share sheet is not a problem
 
   const alert = <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem] ?? PROBLEMS.other)}</p>}</div>;
-  const heard = sum.native + sum.english + sum.unsure > 0;
+  const heard = sum.native + sum.loans + sum.unsure > 0;
   const movie = scene && <Film scene={scene} again={t("Play again")} label={phase === "result"
-    ? t("{native} {language} and {english} English words", { native: num(sum.native), english: num(sum.english) })
-    : t("Example: the English words of a sentence turn into {language}")} />;
+    ? t("{native} {language}, {borrowed} borrowed", { native: num(sum.native), borrowed: num(sum.loans) })
+    : t("Example: the borrowed words of a sentence turn into {language}")} />;
 
   return <main className={`scene on-mirror at-${phase}`}>
     <header>{phase === "ready" ? <a className="back" href="/" aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></a>
@@ -166,7 +175,7 @@ export function Mirror() {
 
     {phase === "ready" && <div className="mirror-pair">
       <div className="mirror-side">
-        <p className="lead">{t("Talk in {language} for half a minute. See which of your words came from English, and what they turn into.")}</p>
+        <p className="lead">{t("Talk the way you always do for half a minute. See which of your words came from other languages, and hear the {language} words for them.")}</p>
         <div className="ask"><p className="small">{t("Not sure what to say?")}</p><p>{PROMPTS[prompt][language]}</p>{screens !== language && <p className="small">{PROMPTS[prompt].en}</p>}
           <button className="text" onClick={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t("Another question")}</button></div>
         <label className="tick"><input type="checkbox" checked={agreed} onChange={(e) => agree(e.target.checked)} />
@@ -196,14 +205,16 @@ export function Mirror() {
         {sum.percent === null && <p className="small">{t("It takes more than 10 words to show a percentage.")}</p>}
         {unsure.length > 0 && <section className="sort"><h2>{t("Which are these?")}</h2>
           <p className="small">{t("We were not sure, so they are not counted yet.")}</p>
-          <ul>{unsure.map((u) => <li key={u}><span>{u}</span><button onClick={() => move(u, "native")}>{t("{language}")}</button><button onClick={() => move(u, "english")}>{t("English")}</button><button onClick={() => move(u, "skip")}>{t("Skip")}</button></li>)}</ul></section>}
-        {swapped.length > 0 && <section><h2>{t("From English to {language}")}</h2>
-          <ul className="swaps">{swapped.map((w) => <li key={w.said}><span>{w.said}</span>
-            <button onClick={() => say(w.swap!.text, language).catch(trouble)} aria-label={t("Hear {word}", { word: w.swap!.roman })}>{w.swap!.text} <small>{w.swap!.roman}</small></button>
+          <ul>{unsure.map((u) => <li key={u}><span>{u}</span><button onClick={() => move(u, "native")}>{t("{language}")}</button><button onClick={() => move(u, "loan")}>{t("English")}</button><button onClick={() => move(u, "skip")}>{t("Skip")}</button></li>)}</ul></section>}
+        {swapped.length > 0 && <section><h2>{t("The {language} words for them")}</h2>
+          <ul className="swaps">{swapped.map((w) => <li key={w.said}><span>{w.said}<small>{t(ORIGIN[w.from])}</small></span>
+            <button onClick={() => { playing.current++; say(w.swap!.text, language).catch(trouble); }} aria-label={t("Hear {word}", { word: w.swap!.roman })}>{w.swap!.text} <small>{w.swap!.roman}</small></button>
             <button className="drop" onClick={() => drop(w.said)} aria-label={t("Leave out {word}", { word: w.swap!.roman })}>×</button></li>)}</ul>
-          <p className="small">{t("The {language} words are suggested by AI and can be wrong. Tap × to leave one out.")}</p></section>}
+          <button className="wide" onClick={hearAll}>{t("Hear them all")}</button>
+          <p className="small">{t("The {language} words, and where each word came from, are suggested by AI and can be wrong. Tap × to leave one out.")} {t("Words from Sanskrit count as {language}.")}</p></section>}
         {voice && swapped.length > 0 && <OwnVoice key={swapped.map((w) => w.said).join()} {...voice} words={swapped} t={t} />}
-        {kept.length > 0 && <p className="small">{t("Also from English")}: {kept.map((w) => w.said).join(", ")}</p>}
+        {kept.length > 0 && <section><h2>{t("Also borrowed")}</h2><p className="kept">{kept.map((w) => <span key={w.said}>{w.said} <small>{t(ORIGIN[w.from])}</small></span>)}</p>
+          <p className="small">{t("We found no {language} word for these. Borrowed words are part of {language} too.")}</p></section>}
         {alert}
         {film ? <><div className="along"><div className="pair">
             <a className="wide link" href={film.url} download={film.file.name}>{t("Save")}</a>
