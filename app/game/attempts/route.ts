@@ -1,8 +1,8 @@
 import { fail, guard, readBody } from "@/lib/server";
 import { isLanguage, liveItems, liveLines } from "@/lib/game/bank";
 import { board, hasDb, known, record } from "@/lib/game/db";
-import { hear, MAX_FORM, recording } from "@/lib/game/hear";
-import { judge, judgeLine, points } from "@/lib/game/judge";
+import { hear, hearAnswer, MAX_FORM, recording } from "@/lib/game/hear";
+import { judgeHeard, judgeLine, points, type Heard } from "@/lib/game/judge";
 import { report } from "@/lib/game/report";
 import { cleanName, isId } from "@/lib/game/player";
 
@@ -33,15 +33,16 @@ export async function POST(req: Request) {
   const audio = recording(form.get("audio"));
   if (!audio) return fail("bad_audio", 400);
 
-  let transcript: string;
-  try { transcript = await hear(audio, language, item ? [item] : items.filter((i) => line!.words.some((w) => w.item === i.id))); }
+  const asked = item ? [item] : items.filter((i) => line!.words.some((w) => w.item === i.id));
+  let heard: Heard;
+  try { heard = await hearAnswer(audio, language, asked, items); }
   catch (e) { return unheard(e); }
 
   let answer;
   if (item) {
-    const { right, borrowed } = judge(item, transcript);
+    const { right, borrowed } = judgeHeard(item, heard);
     answer = { right, borrowed, native: item.native, score: points(item, right, Number(form.get("tookMs") ?? NaN)) };
-  } else answer = judgeLine(line!, items, transcript);
+  } else answer = judgeLine(line!, items, heard);
 
   const standing = { ranked: false, rank: null as number | null, known: null as number | null, of: items.length };
   if (hasDb()) try {
@@ -50,5 +51,5 @@ export async function POST(req: Request) {
     standing.rank = rows.find((r) => r.you)?.rank ?? null;
     standing.known = ids.filter((id) => items.some((i) => i.id === id)).length;
   } catch (e) { console.error("game db", (e as Error).message); } // the player still sees the answer, as practice
-  return Response.json({ transcript, ...answer, ...standing });
+  return Response.json({ transcript: heard.hinted ?? heard.plain, ...answer, ...standing });
 }
