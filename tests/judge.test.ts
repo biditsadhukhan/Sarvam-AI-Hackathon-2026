@@ -30,7 +30,7 @@ test("points follow the difficulty, with at most 20 for speed", () => {
   assert.equal(points(get("pen"), true, -5000), 120);
   assert.equal(points(get("pen"), false, 0), 0);
 });
-for (const language of ["bn", "hi"] as const) {
+for (const language of ["bn", "hi", "mr", "te", "ta"] as const) {
   const items = bank[language] as Item[];
   const get = (id: string) => items.find((i) => i.id === id)!;
   const right = (id: string, said: string) => judge(get(id), said).right;
@@ -65,4 +65,13 @@ test("Hindi spelling variants count", () => {
     assert.ok(hi(id, said).right, said);
   assert.deepEqual(hi("phone", "फोन"), { right: false, borrowed: ["फ़ोन"] });
   assert.ok(!hi("key", "गाड़ी की").borrowed.length);
+});
+test("Marathi, Telugu and Tamil words count with their endings, and look-alikes do not", () => {
+  const hear = (language: "mr" | "te" | "ta", id: string, said: string) => judge((bank[language] as Item[]).find((i) => i.id === id)!, said);
+  for (const [l, id, said] of [["mr", "chair", "खुर्चीवर"], ["mr", "school", "शाळेत"], ["mr", "table", "मेजावर"], ["te", "chair", "కుర్చీలో"], ["te", "aeroplane", "విమానాన్ని"], ["te", "computer", "గణనయన్త్రం"],
+    ["te", "bicycle", "ద్విచక్రవాహనం"], ["ta", "chair", "நாற்காலியில்"], ["ta", "aeroplane", "விமானத்தில்"], ["ta", "plate", "தட்டில்"], ["ta", "bag", "பையை"], ["ta", "newspaper", "நாளிதழைப்"]] as const)
+    assert.ok(hear(l, id, said).right, said);
+  assert.ok(!hear("ta", "bag", "பையன்").right); // a boy, not a bag
+  assert.ok(!hear("mr", "light", "दिवाळी").right);
+  assert.deepEqual(hear("ta", "phone", "போன வாரம் போனால்").borrowed, []); // "last week", "if you go"
 });

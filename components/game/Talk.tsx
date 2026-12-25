@@ -3,19 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { hush, say } from "@/lib/audio";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
+import { PROMPTS } from "@/lib/game/prompts";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { join, purity, TALK_LIMIT_MS, type Report } from "@/lib/game/report";
 import { PROBLEMS, type T } from "./shared";
-
-const PROMPTS: { en: string; bn: string; hi: string }[] = [
-  { bn: "আজ সকাল থেকে কী কী করলেন?", hi: "आज सुबह से क्या-क्या किया?", en: "What have you done since this morning?" },
-  { bn: "আপনার ঘরে কী কী আছে?", hi: "आपके कमरे में क्या-क्या है?", en: "What is in your room?" },
-  { bn: "ছোটবেলার স্কুলের একটা গল্প বলুন।", hi: "अपने बचपन के स्कूल का कोई किस्सा सुनाइए।", en: "Tell a story from your school days." },
-  { bn: "ছুটির দিনে কী করতে ভালো লাগে?", hi: "छुट्टी के दिन क्या करना अच्छा लगता है?", en: "What do you like to do on a day off?" },
-  { bn: "আপনার প্রিয় খাবারটা কীভাবে রান্না হয়?", hi: "आपका पसंदीदा खाना कैसे बनता है?", en: "How is your favourite dish cooked?" },
-  { bn: "শেষ কোথায় বেড়াতে গিয়েছিলেন? কেমন লাগল?", hi: "पिछली बार कहाँ घूमने गए थे? कैसा लगा?", en: "Where did you last travel? How was it?" },
-];
 
 /** Speak on a prompt, or upload a recording, and see which borrowed words came up. Never ranked, and nothing is stored. */
 export function Talk({ language, upload, t, num, roman, onExit }: { language: Language; upload: boolean; t: T; num: (n: number) => string; roman: boolean; onExit: () => void }) {
