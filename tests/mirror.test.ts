@@ -45,3 +45,6 @@ test("repeats are one entry, and a long recording shows its richest part", () =>
   assert.equal(part.length, 10);
   assert.equal(part.filter((x) => x.swap).length, 2);
 });
+test("Prism alone cannot make a Bengali-script word a name", () => {
+  assert.equal(kinds(settle(split("দিদি সুমন"), [], votes("NB"), votes("BN"))), "ns");
+});

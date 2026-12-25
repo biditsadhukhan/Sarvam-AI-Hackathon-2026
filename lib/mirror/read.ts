@@ -8,6 +8,8 @@ export const MIRROR_LANGUAGES: Language[] = ["bn"];
 export type Kind = "native" | "english" | "unsure" | "skip";
 export type Swap = { text: string; roman: string; /** The word comes from the reviewed word bank, not from a language model. */ bank: boolean };
 export type Word = { text: string; kind: Kind; swap?: Swap };
+/** Half a minute of the sound `pieces` makes, and room for the rest of the form. */
+export const MAX_MIRROR = 1_000_000;
 export type Label = "B" | "E" | "N" | "X";
 
 const LATIN = /\p{Script=Latin}/u;
@@ -38,12 +40,13 @@ export function split(transcript: string) {
 }
 
 /**
- * Settles each word from the word bank, the script Saaras chose, and two language models that each labelled every word on their own.
+ * Settles each word from the word bank, the script Saaras chose, and two models that each labelled every word on their own.
  * They must agree; where they do not, the word is unsure. Saaras writes English in Latin script, so that counts as a vote for English.
+ * Prism takes family words like দিদি for names, so in Bengali script only Gemma's word counts for a name.
  */
-export function settle(words: string[], items: Item[], a: Map<number, Label>, b: Map<number, Label>): Word[] {
+export function settle(words: string[], items: Item[], prism: Map<number, Label>, gemma: Map<number, Label>): Word[] {
   const out: Word[] = words.map((text, i) => {
-    const x = a.get(i), y = b.get(i), word = bare(text);
+    const word = bare(text), y = gemma.get(i), first = prism.get(i), x = first === "N" && y === "B" && !LATIN.test(word) ? "B" : first;
     if (/^[₹$]?\p{N}/u.test(word)) return { text, kind: "skip" };
     const votes = [x, y], has = (l: Label) => votes.filter((v) => v === l).length;
     if (has("N") === 2 || (has("N") && !has("E"))) return { text, kind: "skip" };
