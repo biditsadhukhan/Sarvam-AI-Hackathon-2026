@@ -4,6 +4,7 @@ import { fits, findChoices, nfc, phrase, STARTERS } from "@/lib/bengali";
 import { hush, prepare, say } from "@/lib/audio";
 import { load, save, today, type Page, type Word } from "@/lib/store";
 import { LANGUAGES } from "@/lib/game/languages";
+import { M, Strokes } from "./Strokes";
 import { DrawPad } from "./DrawPad";
 import { HoldToTalk } from "./HoldToTalk";
 import { AppLanguage, LearnLanguage } from "./Pickers";
@@ -151,6 +152,9 @@ export function App({ game }: { game: boolean }) {
           <h1>{t("বর্ণখাতা", "Borno Khata")}</h1>
           <AppLanguage english={english} onSwitch={switchApp} />
         </header>
+        <a className="to-mirror" href="/game">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><Strokes of={[["M24 5v38", M.white], ["M18 13L5 24l13 11z", M.blue, .4], ["M30 13l13 11-13 11z", M.gold, .4]]} /></svg>
+          <span><b>{t("ভাষার আয়না", "Language mirror")}</b><small>{t("কথা বলুন, দেখুন কতটা বাংলা", "Talk, and see how much of it is Bengali")}</small></span></a>
         <p className="lead">{language === "bn" ? t("আজ যা যা হল, তার থেকেই একটা অক্ষর।", "One Bengali letter a day, from what your child did today.")
           : t(`শুনে আর বলে ${LANGUAGES[language].bn} শিখুন।`, `Learn ${LANGUAGES[language].en} by listening and speaking.`)}</p>
         {ready && <LearnLanguage t={t} language={language} onPick={learnLanguage} />}
@@ -171,7 +175,7 @@ export function App({ game }: { game: boolean }) {
         <button className="wide" onClick={() => { setOpen(null); go("book"); }}>{t("অক্ষরের খাতা", "Letter book")}{pages.length > 0 && ` · ${num(pages.length)}`}</button>
         {game && <a className="wide link" href="/learn">{t("শুনি আর বলি", "Listen and repeat")}</a>}
         </> : <p className="small">{t("অক্ষরের পাঠ আপাতত শুধু বাংলায়।", "Letter lessons are only in Bengali for now.")}</p>}
-        {game && <a className="wide link" href="/game">{t("শব্দের খেলা", "Word game")}</a>}
+        {game && <a className="wide link" href="/game/play">{t("শব্দের খেলা", "Word game")}</a>}
         </div>
       </>}
 
