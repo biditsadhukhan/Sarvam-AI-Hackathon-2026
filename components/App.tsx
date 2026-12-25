@@ -1,17 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { shown } from "@/lib/mirror/loans";
 import { ABC, findChoices, fits, nfc, phrase } from "@/lib/letters";
 import { hush, prepare, say } from "@/lib/audio";
-import { APP_NAME } from "@/lib/brand";
 import { languageOf, load, save, today, type Page, type Word } from "@/lib/store";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
 import type { Text } from "@/lib/messages";
 import { DrawPad } from "./DrawPad";
 import { HoldToTalk } from "./HoldToTalk";
-import { Languages } from "./FirstRun";
 import { hasPicture, Picture } from "./Picture";
 import { SayAlong } from "./SayAlong";
+import { Top } from "./Top";
 import { useSettings } from "./useSettings";
 
 type Draft = { words: [string, string]; fromNote?: boolean[]; rhymes: string[]; rhyme: string };
@@ -42,7 +40,7 @@ async function post(path: string, body: object) {
 
 const paper = (letter: string) => `paper-${(letter.codePointAt(0) ?? 0) % 6}`;
 
-export function App({ game }: { /** The languages whose words are ready to play. */ game: Language[] }) {
+export function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const { language, t, num, date } = useSettings();
   const abc = ABC[language], tag = LANGUAGES[language].tag;
@@ -137,7 +135,6 @@ export function App({ game }: { /** The languages whose words are ready to play.
   const back = (to: Screen = "home") => <button className="back" onClick={() => go(to)} aria-label={t("Back")}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>;
   const listenIcon = <svg className="ear-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="currentColor" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>;
 
-  const turn = shown(language);
   const letter = lesson?.page.letter ?? "";
   const color = screen === "learn" || screen === "find" || screen === "done" ? paper(letter)
     : screen === "book" && open ? paper(open.letter) : screen === "check" && draft?.words[0] ? paper(draft.words[0]) : "paper-home";
@@ -153,31 +150,20 @@ export function App({ game }: { /** The languages whose words are ready to play.
   return (
     <main ref={top} className={`scene at-${screen} ${color}`} aria-busy={busy}>
       {screen === "home" && <>
+        <Top at="letters" />
         <div className="half">
-        <header className="home-head">
-          <h1>{APP_NAME}</h1>
-          <Languages />
-        </header>
-        <p className="lead">{t("We all speak many languages at once. See whose words are in your {language}.")}</p>
-        <a className="start link grid" href="/game">
-          <span className="start-turn" lang={tag} aria-hidden="true"><i>{turn.text}</i><span className="start-word">{turn.native.text}</span></span>
-          <span><b>{t("Language mirror")}</b><small>{t("Talk for half a minute, and find the older words behind the borrowed ones")}</small></span></a>
-        <nav className="ways">
-          {loaded && <button className="wide link day" onClick={startToday}>
-          {needsWarmUp
-            ? <><b>{t("Start today")} · <span lang={tag}>{latest!.letter}</span></b><small>{t("First, last time's letter")}</small></>
-            : <><b>{t("Tell today's story")}</b><small>{t("One {language} letter a day, from what your child did today.")}</small></>}
-          </button>}
-          {game.includes(language) && <a className="wide link" href="/learn"><b>{t("Listen and repeat")}</b><small>{t("Hear words and sentences, and say them back")}</small></a>}
-          {game.includes(language) && <a className="wide link" href="/game/play"><b>{t("Word game")}</b><small>{t("See a picture, say its {language} name")}</small></a>}
-        </nav>
+        <h1>{t("Letters")}</h1>
+        <p className="lead">{t("One {language} letter a day, from what your child did today.")}</p>
+        {loaded && <button className="main" onClick={startToday}>
+          {needsWarmUp ? <>{t("Start today")} · <span lang={tag}>{latest!.letter}</span></> : t("Tell today's story")}</button>}
+        {loaded && needsWarmUp && <p className="small">{t("First, last time's letter")}</p>}
+        <button className="text" onClick={() => { setOpen(null); go("book"); }}>{t("Letter book")}{pages.length > 0 && ` · ${num(pages.length)}`}</button>
         </div>
         <div className="half">
         <h2>{t("Ready letters")}</h2>
         <div className="tiles">{abc.starters.map((s) => (
           <button key={s.letter} lang={tag} className={`tile ${paper(s.letter)}`} onClick={() => starter(s.letter)} aria-label={`${s.letter}: ${s.words.join(", ")}`}>
             <span>{s.letter}</span>{s.words.some(hasPicture) ? <Picture word={s.words.find(hasPicture)!} /> : <b>{s.words[0]}</b>}</button>))}</div>
-        <button className="wide" onClick={() => { setOpen(null); go("book"); }}>{t("Letter book")}{pages.length > 0 && ` · ${num(pages.length)}`}</button>
         {!abc.reviewed && <p className="small">{t("No {language} speaker has checked these letters and words yet.")}</p>}
         </div>
       </>}

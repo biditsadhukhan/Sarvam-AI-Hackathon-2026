@@ -7,9 +7,9 @@ import { LANGUAGE_LIST, LANGUAGES, nameIn } from "@/lib/game/languages";
 import { repeated } from "@/lib/game/repeat";
 import { ABC, findChoices, fits, phrase, wordsInNote } from "@/lib/letters";
 import { fill } from "@/lib/messages";
-import { loan } from "@/lib/mirror/loans";
+import { loan, surprises } from "@/lib/mirror/loans";
 import { split } from "@/lib/mirror/read";
-import { example } from "@/lib/mirror/speech";
+import { example, native } from "@/lib/mirror/speech";
 
 const parts = (s: string) => (s.match(/\{[^}]*\}/g) ?? []).sort().join();
 const messages = (l: string): Record<string, string> => JSON.parse(readFileSync(`messages/${l}.json`, "utf8"));
@@ -52,3 +52,12 @@ test("endings join an English word only in the languages that have them", () => 
   assert.deepEqual(split("ఈ office లో", "te"), ["ఈ", "office-లో"]);
 });
 test("parts are filled in, and an unknown one stays to be seen", () => assert.equal(fill("{a} of {b}", { a: "1" }), "1 of {b}"));
+test("every example's words that turn are native, and the first page has words to guess", () => {
+  for (const l of LANGUAGE_LIST) {
+    const own = new RegExp(`[${LANGUAGES[l].letters}]`), turned = example(l).map((w) => native(w, l)).filter((x) => x !== undefined);
+    assert.ok(turned.length >= 3 && turned.every((x) => own.test(x)), l);
+    const guess = surprises(l);
+    assert.ok(guess.length >= 3 && new Set(guess.map((g) => g.native.text)).size === guess.length, l);
+  }
+  assert.ok(example("ta").some((w) => native(w, "ta") === "அலுவலகத்தில்".normalize("NFC")));
+});

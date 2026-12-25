@@ -39,3 +39,15 @@ export const example = (language: Language): Word[] => SPEECH[language].example.
   const [say, from = "en"] = (roman ?? "").split("@");
   return text ? { text: text + after, kind: "loan", from: from as Origin, swap: { text: to, roman: say, bank: false } } : { text: w, kind: "native" };
 });
+
+/** The native words of an example with the endings they need in its sentence. Null: the native word does not fit the sentence without changing the rest. */
+const FITTED: Partial<Record<Language, Record<string, string | null>>> = {
+  bn: { "কার্যালয়": "কার্যালয়ে" }, mr: { "कार्यालय": "कार्यालयात", "मार्ग": "मार्गावर" }, te: { "కార్యాలయం": "కార్యాలయంలో", "రాకపోకలు": null },
+  ta: { "அலுவலகம்": "அலுவலகத்தில்" }, gu: { "કાર્યાલય": "કાર્યાલયમાં", "માર્ગ": "માર્ગમાં" }, kn: { "ಕಾರ್ಯಾಲಯ": "ಕಾರ್ಯಾಲಯದಲ್ಲಿ" },
+  ml: { "കാര്യാലയം": "കാര്യാലയത്തിൽ" }, od: { "କାର୍ଯ୍ୟାଳୟ": "କାର୍ଯ୍ୟାଳୟରେ", "ପଥ": "ପଥରେ" }, pa: { "ਕਾਰਿਆਲਾ": "ਕਾਰਿਆਲੇ" },
+};
+export function native(w: Word, language: Language) {
+  if (!w.swap) return undefined;
+  const fitted = Object.entries(FITTED[language] ?? {}).find(([k]) => k.normalize("NFC") === w.swap!.text)?.[1];
+  return fitted === null ? undefined : (fitted ?? w.swap.text).normalize("NFC") + (w.text.match(/[.,।]+$/)?.[0] ?? "");
+}

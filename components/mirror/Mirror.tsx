@@ -10,11 +10,12 @@ import { count, loans, stem, type Word } from "@/lib/mirror/read";
 import { NumberLine, VoiceGraph } from "../game/Scene";
 import { PROBLEMS as SHARED } from "../game/shared";
 import type { Text } from "@/lib/messages";
-import { example } from "@/lib/mirror/speech";
-import { Languages } from "../FirstRun";
+import { LANGUAGES } from "@/lib/game/languages";
+import { useReady } from "../FirstRun";
 import { useSettings } from "../useSettings";
 import { canClip, clip } from "./clip";
 import { OwnVoice } from "./OwnVoice";
+import { Landing } from "./Landing";
 import { build, fonts, H, W, type Labels, type Scene } from "./scene";
 
 const AGREED = "borno-khata-mirror-agreed";
@@ -46,11 +47,14 @@ function Film({ scene, label, again }: { scene: Scene; label: string; again: str
   return <div className="film"><canvas ref={ref} role="img" aria-label={label} />{done && <button className="text" onClick={() => setRun((n) => n + 1)}>{again}</button>}</div>;
 }
 
+type Phase = "ready" | "agree" | "listening" | "checking" | "result";
+
 /** Talk or upload, watch your words split into native and borrowed ones, and see the borrowed ones turn native. */
 export function Mirror() {
   const { screens, language, t, num } = useSettings();
-  const idle = useMemo(() => example(language), [language]);
-  const [phase, setPhase] = useState<"ready" | "listening" | "checking" | "result">("ready");
+  const practise = useReady().includes(language);
+  const [phase, setPhase] = useState<Phase>("ready");
+  const [upload, setUpload] = useState(false); // whether the agreement is for a file
   const [words, setWords] = useState<Word[]>([]);
   const [scene, setScene] = useState<Scene | null>(null);
   const [prompt, setPrompt] = useState(0);
@@ -82,19 +86,31 @@ export function Mirror() {
     return () => { document.removeEventListener("visibilitychange", hidden); making.current++; shut(); };
   }, []);
 
-  const shown = phase === "result" ? words : idle;
+  // The phone's own back button goes back to the landing page, not out of the app.
+  const away = phase !== "ready", stepped = useRef(false);
+  useEffect(() => {
+    if (away && !stepped.current) { stepped.current = true; history.pushState(null, ""); }
+    else if (!away && stepped.current) { stepped.current = false; history.back(); }
+  }, [away]);
+  useEffect(() => {
+    const back = () => { if (stepped.current) { stepped.current = false; leave(); } };
+    addEventListener("popstate", back);
+    return () => removeEventListener("popstate", back);
+  }, []);
+
   const sum = useMemo(() => count(words), [words]);
   useEffect(() => { // a new scene for new words, a correction, or another screen language
     let late = false;
     making.current++; setPart(null); setFilm((f) => { if (f) URL.revokeObjectURL(f.url); return null; });
-    const all = count(shown);
+    setScene(null);
+    if (phase !== "result") return;
+    const all = count(words);
     const labels: Labels = {
-      title: phase === "result" ? t("My {language}") : t("For example"), app: t("Language mirror"),
+      title: t("My {language}"), app: t("Language mirror"),
       native: t("{language}"), loans: t("Borrowed"), from: Object.fromEntries(Object.entries(ORIGIN).map(([k, v]) => [k, t(v)])) as Record<Origin, string>, percent: t("{language}"),
       many: t("{native} {language}, {borrowed} borrowed", { native: num(all.native), borrowed: num(all.loans) }), say: num, roman: false,
     };
-    setScene(null);
-    if (all.native + all.loans > 0) fonts(shown, labels).then((family) => { if (!late) setScene(build(shown, labels, family)); });
+    if (all.native + all.loans > 0) fonts(words, labels).then((family) => { if (!late) setScene(build(words, labels, family)); });
     return () => { late = true; };
   }, [screens, language, phase === "result", words]);
 
@@ -136,7 +152,8 @@ export function Mirror() {
       setWords(out); setVoice(own); setPhase("result"); window.scrollTo(0, 0);
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
   }
-  const again = () => { shut(); setVoice(null); setProblem(""); setPhase("ready"); };
+  const leave = () => { shut(); setVoice(null); setProblem(""); setPhase("ready"); };
+  const talk = () => { setPrompt((n) => (n + 1) % PROMPTS.length); if (agreed) start(); else { setUpload(false); setProblem(""); setPhase("agree"); } };
   const agree = (yes: boolean) => { setAgreed(yes); try { localStorage.setItem(AGREED, yes ? "1" : "0"); } catch {} };
 
   const alike = (w: Word, said: string) => stem(w.text).toLowerCase() === said.toLowerCase();
@@ -164,67 +181,66 @@ export function Mirror() {
 
   const alert = <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem] ?? PROBLEMS.other)}</p>}</div>;
   const heard = sum.native + sum.loans + sum.unsure > 0;
-  const movie = scene && <Film scene={scene} again={t("Play again")} label={phase === "result"
-    ? t("{native} {language}, {borrowed} borrowed", { native: num(sum.native), borrowed: num(sum.loans) })
-    : t("Example: the borrowed words of a sentence turn into {language}")} />;
+  const movie = scene && <Film scene={scene} again={t("Play again")} label={t("{native} {language}, {borrowed} borrowed", { native: num(sum.native), borrowed: num(sum.loans) })} />;
+
+  const from = Object.fromEntries(Object.entries(ORIGIN).map(([k, v]) => [k, t(v)])) as Record<Origin, string>;
+  const question = <div className="question"><p className="said" lang={LANGUAGES[language].tag}>{PROMPTS[prompt][language]}</p>{screens !== language && <p className="small">{PROMPTS[prompt].en}</p>}
+    <button className="text" onClick={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t("Another question")}</button></div>;
+
+  if (phase === "ready") return <Landing from={from} alert={alert} agreed={agreed} onTalk={talk} onForget={() => agree(false)}
+    onUpload={() => { setUpload(true); setProblem(""); setPhase("agree"); }} onTrouble={trouble} />;
 
   return <main className={`scene on-mirror at-${phase}`}>
-    <header>{phase === "ready" ? <a className="back" href="/" aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></a>
-      : <button className="back" onClick={again} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>}
-      <h1>{t("Language mirror")}</h1>{phase === "ready" && <Languages />}</header>
+    <header><button className="back" onClick={leave} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <h1 className="quiet">{phase === "result" ? t("My {language}") : t("Language mirror")}</h1></header>
 
-    {phase === "ready" && <div className="mirror-pair">
-      <div className="mirror-side">
-        <p className="lead">{t("Talk the way you always do for half a minute. See which of your words came from other languages, and hear the {language} words for them.")}</p>
-        <div className="ask"><p className="small">{t("Not sure what to say?")}</p><p>{PROMPTS[prompt][language]}</p>{screens !== language && <p className="small">{PROMPTS[prompt].en}</p>}
-          <button className="text" onClick={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t("Another question")}</button></div>
-        <label className="tick"><input type="checkbox" checked={agreed} onChange={(e) => agree(e.target.checked)} />
-          <span>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</span></label>
-        {alert}
-        <button className="go" disabled={!agreed} onClick={start}>{t("Start talking")}</button>
-        <label className={`wide pick ${agreed ? "" : "off"}`}>{t("Upload a voice note")}
-          <input type="file" disabled={!agreed} accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) check(() => pieces(f)); }} /></label>
-        <p className="small">{t("Up to 3 minutes. Only upload a voice you have permission to share.")}</p>
-        <a className="text more" href="/game/play">{t("Word games")}</a>
-      </div>
-      {movie}
-    </div>}
+    {phase === "agree" && <>
+      {upload ? <p className="said">{t("Upload a voice note")}</p> : question}
+      <p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
+      {alert}
+      {upload ? <><p className="small">{t("Up to 3 minutes. Only upload a voice you have permission to share.")}</p>
+        <label className="main pick">{t("I agree, choose a file")}
+          <input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) check(() => pieces(f)); }} /></label></>
+        : <button className="main" onClick={() => { agree(true); start(); }}>{t("I agree, start talking")}</button>}</>}
 
     {phase === "listening" && <>
-      <p className="line">{PROMPTS[prompt][language]}</p>
+      {question}
       <VoiceGraph stream={mic.current} />
       <NumberLine ms={TALK_LIMIT_MS} num={num} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… talk the way you always do")}</p>
-      <button className="go" onClick={finish}>{t("Done")}</button></>}
+      <button className="main" onClick={finish}>{t("Done")}</button></>}
     {phase === "checking" && <p className="hint" aria-live="polite">{t("Sorting your words…")}</p>}
 
-    {phase === "result" && !heard && <><p className="lead">{t("No words were heard.")}</p><button className="go" onClick={again}>{t("Talk again")}</button></>}
+    {phase === "result" && !heard && <><p className="lead">{t("No words were heard.")}</p><button className="main" onClick={talk}>{t("Talk again")}</button></>}
     {phase === "result" && heard && <div className="mirror-pair">
-      {movie}
+      <div className="mirror-film">
+        {movie}
+          {alert}
+          {film ? <><div className="along"><div className="pair">
+              <a className="wide link" href={film.url} download={film.file.name}>{t("Save")}</a>
+              {navigator.canShare?.({ files: [film.file] }) && <button className="main" onClick={share}>{t("Share")}</button>}</div></div></>
+            : part !== null ? <p className="hint" aria-live="polite">{t("Making the clip…")} {num(Math.round(part * 100))}%</p>
+            : canClip() ? <button className="main" disabled={!scene} onClick={make}>{t("Make a clip to share")}</button>
+            : <p className="small">{t(PROBLEMS.no_clip)}</p>}
+          <p className="small">{t("The clip shows the words you said. It has no sound.")}</p>
+      </div>
       <div className="mirror-side">
         {sum.percent === null && <p className="small">{t("It takes more than 10 words to show a percentage.")}</p>}
         {unsure.length > 0 && <section className="sort"><h2>{t("Which are these?")}</h2>
           <p className="small">{t("We were not sure, so they are not counted yet.")}</p>
           <ul>{unsure.map((u) => <li key={u}><span>{u}</span><button onClick={() => move(u, "native")}>{t("{language}")}</button><button onClick={() => move(u, "loan")}>{t("English")}</button><button onClick={() => move(u, "skip")}>{t("Skip")}</button></li>)}</ul></section>}
         {swapped.length > 0 && <section><h2>{t("The {language} words for them")}</h2>
-          <ul className="swaps">{swapped.map((w) => <li key={w.said}><span>{w.said}<small>{t(ORIGIN[w.from])}</small></span>
+          <ul className="swaps">{swapped.map((w) => <li key={w.said}><span>{w.said}<small>{from[w.from]}</small></span>
             <button onClick={() => { playing.current++; say(w.swap!.text, language).catch(trouble); }} aria-label={t("Hear {word}", { word: w.swap!.roman })}>{w.swap!.text} <small>{w.swap!.roman}</small></button>
             <button className="drop" onClick={() => drop(w.said)} aria-label={t("Leave out {word}", { word: w.swap!.roman })}>×</button></li>)}</ul>
           <button className="wide" onClick={hearAll}>{t("Hear them all")}</button>
           <p className="small">{t("The {language} words, and where each word came from, are suggested by AI and can be wrong. Tap × to leave one out.")} {t("Words from Sanskrit count as {language}.")}</p></section>}
         {voice && swapped.length > 0 && <OwnVoice key={swapped.map((w) => w.said).join()} {...voice} words={swapped} t={t} />}
-        {kept.length > 0 && <section><h2>{t("Also borrowed")}</h2><p className="kept">{kept.map((w) => <span key={w.said}>{w.said} <small>{t(ORIGIN[w.from])}</small></span>)}</p>
+        {kept.length > 0 && <section><h2>{t("Also borrowed")}</h2><p className="kept">{kept.map((w) => <span key={w.said}>{w.said} <small>{from[w.from]}</small></span>)}</p>
           <p className="small">{t("We found no {language} word for these. Borrowed words are part of {language} too.")}</p></section>}
-        {alert}
-        {film ? <><div className="along"><div className="pair">
-            <a className="wide link" href={film.url} download={film.file.name}>{t("Save")}</a>
-            {navigator.canShare?.({ files: [film.file] }) && <button className="go" onClick={share}>{t("Share")}</button>}</div></div></>
-          : part !== null ? <p className="hint" aria-live="polite">{t("Making the clip…")} {num(Math.round(part * 100))}%</p>
-          : canClip() ? <button className="go" disabled={!scene} onClick={make}>{t("Make a clip to share")}</button>
-          : <p className="small">{t(PROBLEMS.no_clip)}</p>}
-        <p className="small">{t("The clip shows the words you said. It has no sound.")}</p>
         <details><summary>{t("What we heard")}</summary><p>{words.map((w) => w.text).join(" ")}</p></details>
-        <button className="text" onClick={again}>{t("Talk again")}</button>
+        <div className="next"><button className="wide" onClick={talk}>{t("Talk again")}</button>
+          {practise && <a className="wide link" href="/learn">{t("Listen and repeat")}</a>}</div>
       </div></div>}
   </main>;
 }

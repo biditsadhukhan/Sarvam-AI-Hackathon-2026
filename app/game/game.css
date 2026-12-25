@@ -1,5 +1,5 @@
 /* The word game's own parts. The look they share with the letter app is in ../globals.css. */
-.scene.on-swap { --hue: var(--gold); } .scene.on-talk { --hue: var(--teal); } .scene.on-upload { --hue: var(--purple); }
+.scene.on-swap { --hue: var(--gold); }
 @media (hover: hover) {
   .scene .modes button:hover, .scene .lines button:hover { background: color-mix(in srgb, var(--hue) 16%, #000); }
 }
@@ -15,7 +15,7 @@
 .modes { display: grid; gap: .75rem; }
 .modes button { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: center; padding: .9rem 1rem; text-align: left; border: 2px solid var(--hue); border-radius: 4px; transition: background .2s; }
 .modes .icon { grid-row: span 2; width: 3rem; overflow: visible; } .modes b { font-size: 1.35rem; font-weight: 400; line-height: 1.4; } .modes small { font-size: 1rem; line-height: 1.45; color: var(--grey); }
-.mode-swap { --hue: var(--gold); } .mode-talk { --hue: var(--teal); } .mode-upload { --hue: var(--purple); }
+.mode-swap { --hue: var(--gold); }
 .join { display: grid; gap: 1rem; }
 .tick { display: grid; grid-template-columns: 1.5rem 1fr; gap: .8rem; font-size: 1rem; line-height: 1.55; } .tick input { width: 1.5rem; height: 1.5rem; accent-color: var(--blue); }
 
@@ -44,14 +44,14 @@
 .pick { position: relative; display: grid; place-items: center; cursor: pointer; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .swaps { list-style: none; padding: 0; margin: .4rem 0; width: 100%; } .swaps li { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: .75rem; align-items: center; padding: .35rem 0; border-top: 1px solid var(--rule); text-align: left; }
 .swaps button { min-height: 3rem; text-align: left; font-size: 1.5rem; color: var(--yellow); } .swaps b { font-size: 1rem; color: var(--grey); } .swaps .yes { color: var(--teal); }
-.scene.on-swap .lead, .scene.on-talk .lead, .scene.on-upload .lead { max-width: 46rem; }
-.on-swap > *, .on-talk > *, .on-upload > * { width: 100%; max-width: 46rem; margin-inline: auto; }
+.scene.on-swap .lead { max-width: 46rem; }
+.on-swap > * { width: 100%; max-width: 46rem; margin-inline: auto; }
 
 @media (min-width: 60rem) {
-  .on-home { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; align-content: start; } .scene .hero .pic { width: 15rem; } .hero .brace { width: 18rem; } .hero p { font-size: 2.6rem; }
+  .on-home > .top { grid-column: 1 / -1; } .on-home { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; align-content: start; } .scene .hero .pic { width: 15rem; } .hero .brace { width: 18rem; } .hero p { font-size: 2.6rem; }
   .on-round .stage, .on-end .stage { flex: 1; grid-template-columns: 1.15fr 1fr; gap: 5rem; align-content: center; align-items: center; } .on-end .stage { flex: none; }
   .scene .shown .pic { width: min(100%, 60dvh); } .scene .shown .stroke { stroke-width: 2; } .answer-word { font-size: 4rem; } .on-end .board { max-width: 46rem; width: 100%; margin: 0 auto; }
-  .on-swap, .on-talk, .on-upload { padding-top: 3rem; }
+  .on-swap { padding-top: 3rem; }
 }
 
 @keyframes grow { from { transform: scaleX(0); } }
@@ -60,13 +60,13 @@
 /* Language mirror */
 .mirror-pair, .mirror-side, .mirror-side section { display: grid; gap: 1.1rem; align-content: start; min-width: 0; } .mirror-side section { gap: .5rem; }
 .film { display: grid; gap: .5rem; justify-items: center; align-content: start; } .film canvas { display: block; width: min(100%, 28rem, calc(82dvh * 9 / 16)); aspect-ratio: 9 / 16; border: 1px solid var(--rule); border-radius: 4px; }
-.ask { display: grid; gap: .2rem; justify-items: start; padding-left: 1rem; border-left: 2px solid var(--hue); font-size: 1.25rem; } .ask .text { padding: 0; align-self: start; } .more { display: grid; place-items: center; }
-.pick.off { border-color: var(--rule); color: var(--grey); cursor: default; }
+.question { display: grid; justify-items: start; gap: .3rem; } .question .text { padding: 0; align-self: start; } .said { font-size: clamp(1.7rem, 1.1rem + 2.6vw, 2.8rem); line-height: 1.5; text-wrap: balance; }
+.mirror-film { display: grid; gap: .9rem; align-content: start; justify-items: center; text-align: center; } .mirror-film > * { width: min(100%, 28rem); } .next { display: grid; gap: .75rem; }
 .on-mirror .swaps li > span small { display: block; margin: 0; font-style: normal; font-size: .95rem; } .kept { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; color: var(--gold); } .kept small { color: var(--grey); }
 .on-mirror .swaps small { color: var(--grey); font-style: italic; margin-left: .4rem; } .on-mirror .swaps li > span { color: var(--gold); overflow-wrap: anywhere; } .swaps .drop { width: 3rem; text-align: center; color: var(--grey); }
 .sort ul { list-style: none; padding: 0; } .sort li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; padding: .35rem 0; border-top: 1px solid var(--rule); } .sort li span { flex: 1 1 6rem; font-size: 1.35rem; } .sort li button { min-height: 3rem; padding: 0 .4rem; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .on-mirror summary { min-height: 3rem; align-content: center; cursor: pointer; color: var(--grey); }
-.on-mirror.at-listening > *, .on-mirror.at-checking > * { width: 100%; max-width: 46rem; margin-inline: auto; }
-@media (min-width: 60rem) { .mirror-pair { grid-template-columns: 1fr 1fr; gap: 5rem; } .mirror-pair .film { position: sticky; top: 2rem; } .at-result .mirror-side { padding-top: 1rem; } }
+.on-mirror.at-agree > *, .on-mirror.at-listening > *, .on-mirror.at-checking > * { width: 100%; max-width: 46rem; margin-inline: auto; }
+@media (min-width: 60rem) { .mirror-pair { grid-template-columns: 1fr 1fr; gap: 5rem; } .mirror-film { position: sticky; top: 2rem; } .film canvas { width: min(100%, calc(66dvh * 9 / 16)); } .at-result .mirror-side { padding-top: 1rem; } }
 .own { padding: 1rem; border: 2px solid var(--rule); border-radius: 4px; } .mirror-side .own { gap: .8rem; } .own audio { width: 100%; } .own-said { color: var(--grey); } .own-text { font-size: 1.5rem; line-height: 1.6; } .own-text .new { color: var(--yellow); }
 .own .wide:disabled { border-color: var(--rule); color: var(--grey); cursor: default; }

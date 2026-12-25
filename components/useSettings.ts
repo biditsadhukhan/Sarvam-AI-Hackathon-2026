@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useSyncExternalStore } from "react";
-import { isLanguage, isScreens, LANGUAGES, nameIn, type Language, type Screens } from "@/lib/game/languages";
+import { isLanguage, isScreens, LANGUAGE_LIST, LANGUAGES, nameIn, type Language, type Screens } from "@/lib/game/languages";
 import { fill, loadMessages, type Messages, type T } from "@/lib/messages";
 
 // The keys keep the app's first name, so that nobody loses what their browser has saved.
@@ -8,8 +8,8 @@ const SCREENS = "borno-khata-screens", OLD_ENGLISH = "borno-khata-en", LANGUAGE 
 const read = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
 const write = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch {} };
 
-/** `choosing` shows the language questions: on the first visit, and when someone asks for them. */
-type Settings = { screens: Screens; language: Language; messages: Messages; choosing: boolean; first: boolean };
+/** `choosing` shows the page with both languages. */
+type Settings = { screens: Screens; language: Language; messages: Messages; choosing: boolean };
 let now: Settings | null = null;
 const listeners = new Set<() => void>();
 const set = (next: Settings) => { now = next; document.documentElement.lang = next.screens === "en" ? "en" : LANGUAGES[next.screens].tag; listeners.forEach((f) => f()); };
@@ -20,17 +20,18 @@ export async function begin() {
   if (now) return;
   const saved = read(SCREENS), language = read(LANGUAGE);
   const screens = isScreens(saved) ? saved : read(OLD_ENGLISH) === "0" ? "bn" : "en";
-  const known = isLanguage(language);
+  // Nobody is asked first. An Indian language among the browser's own is a good guess, and it is one tap to change.
+  const guess = LANGUAGE_LIST.find((l) => (navigator.languages ?? []).some((x) => x.split("-")[0] === LANGUAGES[l].tag)) ?? "hi";
   let messages: Messages | null = null;
   try { messages = await loadMessages(screens); } catch {} // no connection: English still works
-  if (!now) set({ screens: messages ? screens : "en", language: known ? language : "hi", messages: messages ?? {}, choosing: !known, first: !known });
+  if (!now) set({ screens: messages ? screens : "en", language: isLanguage(language) ? language : guess, messages: messages ?? {}, choosing: false });
 }
 export const choose = () => { if (now) set({ ...now, choosing: true }); };
 export const keep = () => { if (now) set({ ...now, choosing: false }); };
 export async function pick(language: Language, screens: Screens) {
   const messages = await loadMessages(screens);
   write(LANGUAGE, language); write(SCREENS, screens);
-  set({ screens, language, messages, choosing: false, first: false });
+  set({ screens, language, messages, choosing: false });
 }
 
 /** Null until the browser's settings are read. FirstRun waits for them, so everything inside it has them. */
