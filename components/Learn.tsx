@@ -37,7 +37,7 @@ export function Learn({ lessons, drafts }: { lessons: Lessons; drafts: boolean }
       {words.length + lines.length === 0 && <p className="problem">{t("শব্দগুলো এখনও যাচাই হচ্ছে।", "The words are still being checked.")}</p>}
       {words.length > 0 && <button className="go" onClick={() => open("word")}>{t("শব্দ", "Words")} · {num(words.length)}</button>}
       {lines.length > 0 && <button className="go" onClick={() => open("line")}>{t("বাক্য", "Sentences")} · {num(lines.length)}</button>}
-      <a className="wide link" href="/game">{t("শব্দের খেলা", "Word game")}</a>
+      <a className="wide link" href="/game/play">{t("শব্দের খেলা", "Word game")}</a>
       {drafts && <p className="small">{t("পরীক্ষামূলক: কিছু শব্দ আর বাক্য এখনও যাচাই হয়নি।", "Test version: some words and sentences have not been reviewed yet.")}</p>}
     </div>}
   </main>;
