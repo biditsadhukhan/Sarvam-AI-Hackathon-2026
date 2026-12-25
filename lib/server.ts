@@ -3,7 +3,7 @@ import "server-only";
 const API = "https://api.sarvam.ai";
 const MINUTE = 60_000;
 /** Per visitor in ten minutes, and for everyone on this server instance in a day. */
-const LIMITS = { listen: [12, 300], page: [20, 400], speak: [80, 1200], attempt: [60, 2000], mirror: [40, 1000], voice: [12, 200], say: [90, 2000], board: [120, 20000] } as const;
+const LIMITS = { listen: [12, 300], page: [20, 400], speak: [80, 1200], attempt: [60, 2000], mirror: [40, 1000], explain: [40, 1000], voice: [12, 200], say: [90, 2000], board: [120, 20000] } as const;
 const hits = new Map<string, { n: number; until: number }>();
 
 export const fail = (error: string, status: number) => Response.json({ error }, { status });
