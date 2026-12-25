@@ -31,6 +31,9 @@ export function Landing({ from, alert, agreed, onTalk, onUpload, onForget, onTro
         {agreed && <p className="small">{t("The recording and its text go to Sarvam AI. This app keeps neither.")} <button className="plain" onClick={onForget}>{t("Undo my agreement")}</button></p>}
       </div>
     </section>
+    <section className="other"><h2>{t("Will they understand you?")}</h2>
+      <p>{t("For health workers and anyone who writes health messages. See which words your listener may miss, then say it again.")}</p>
+      <a className="wide link" href="/explain">{t("Explain something")}</a></section>
     <section className="guess">
       <h2>{t("You may not know these are borrowed")}</h2>
       <ul>{surprises(language).map((l) => <li key={l.text}>
