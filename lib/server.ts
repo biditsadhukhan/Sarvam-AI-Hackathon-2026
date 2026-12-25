@@ -2,10 +2,10 @@ import "server-only";
 
 const API = "https://api.sarvam.ai";
 const MINUTE = 60_000;
-/** The waits before a call that Sarvam refused as one too many is sent again. */
+/** The waits before asking again, unless a caller has more patience. */
 const BUSY_MS = [1_000, 3_000];
 /** Per visitor in ten minutes, and for everyone on this server instance in a day. */
-const LIMITS = { listen: [12, 300], page: [20, 400], speak: [80, 1200], attempt: [60, 2000], mirror: [40, 1000], explain: [40, 1000], voice: [12, 200], say: [90, 2000], board: [120, 20000] } as const;
+const LIMITS = { listen: [12, 300], page: [20, 400], speak: [80, 1200], attempt: [60, 2000], mirror: [40, 1000], explain: [40, 1000], read: [30, 600], same: [20, 400], voice: [12, 200], say: [90, 2000], board: [120, 20000] } as const;
 const hits = new Map<string, { n: number; until: number }>();
 
 export const fail = (error: string, status: number) => Response.json({ error }, { status });
@@ -56,18 +56,19 @@ export async function readJson(req: Request): Promise<Record<string, unknown> | 
   } catch { return null; }
 }
 
-export async function sarvam(path: string, body: FormData | object, waitMs = 20_000) {
+/** Without a body it is a GET. `busyMs`: how long to wait, each time, before asking again when Sarvam says it had too many calls this minute. */
+export async function sarvam(path: string, body: FormData | object | null, waitMs = 20_000, busyMs = BUSY_MS) {
   const form = body instanceof FormData;
   const send = () => fetch(API + path, {
-    method: "POST",
-    headers: { "api-subscription-key": process.env.SARVAM_API_KEY!, ...(form ? {} : { "Content-Type": "application/json" }) },
-    body: form ? body : JSON.stringify(body),
+    method: body ? "POST" : "GET",
+    headers: { "api-subscription-key": process.env.SARVAM_API_KEY!, ...(form || !body ? {} : { "Content-Type": "application/json" }) },
+    body: form ? body : body && JSON.stringify(body),
     signal: AbortSignal.timeout(waitMs),
   });
   let res = await send();
-  for (const pause of BUSY_MS) { // too many calls this minute: a short wait often is enough
+  for (const pause of busyMs) {
     if (res.status !== 429) break;
-    await new Promise((r) => setTimeout(r, pause));
+    await new Promise((r) => setTimeout(r, pause * (.75 + Math.random() * .5)));
     res = await send();
   }
   if (!res.ok) {

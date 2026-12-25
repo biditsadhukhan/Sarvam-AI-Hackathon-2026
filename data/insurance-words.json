@@ -1,0 +1,40 @@
+{
+ "hi": [
+  {"hard":["premium","premiums","प्रीमियम"],"easy":{"text":"बीमा चालू रखने के लिए भरा जाने वाला पैसा","roman":"bima chaalu rakhne ke liye bhara jaane wala paisa"},"reviewer":null},
+  {"hard":["sum assured","sum insured","बीमा राशि","बीमित राशि"],"easy":{"text":"बीमे में तय रकम, जिसके हिसाब से कंपनी पैसा देती है","roman":"bime mein tay rakam, jiske hisaab se company paisa deti hai"},"reviewer":null},
+  {"hard":["exclusion","exclusions","अपवर्जन"],"easy":{"text":"जिन बातों पर बीमा पैसा नहीं देगा","roman":"jin baaton par bima paisa nahin dega"},"reviewer":null},
+  {"hard":["waiting period","प्रतीक्षा अवधि"],"easy":{"text":"शुरू का वह समय, जब कुछ बीमारियों का पैसा नहीं मिलता","roman":"shuru ka woh samay, jab kuch bimariyon ka paisa nahin milta"},"reviewer":null},
+  {"hard":["nominee","नॉमिनी","नामांकित व्यक्ति"],"easy":{"text":"जिसका नाम आप लिखवाते हैं, ताकि आपके न रहने पर पैसा उसे मिले","roman":"jiska naam aap likhwate hain, taaki aapke na rehne par paisa use mile"},"reviewer":null},
+  {"hard":["claim","claims","क्लेम"],"easy":{"text":"कंपनी से बीमे का पैसा माँगना","roman":"company se bime ka paisa maangna"},"reviewer":null},
+  {"hard":["maturity","परिपक्वता"],"easy":{"text":"बीमे का तय समय पूरा होना","roman":"bime ka tay samay poora hona"},"reviewer":null},
+  {"hard":["grace period","अनुग्रह अवधि"],"easy":{"text":"तारीख निकलने के बाद पैसा भरने के लिए मिला थोड़ा और समय","roman":"tareekh nikalne ke baad paisa bharne ke liye mila thoda aur samay"},"reviewer":null},
+  {"hard":["lapse","lapsed","लैप्स"],"easy":{"text":"पैसा न भरने से बीमा बंद हो जाना","roman":"paisa na bharne se bima band ho jaana"},"reviewer":null},
+  {"hard":["surrender value","समर्पण मूल्य"],"easy":{"text":"समय से पहले बीमा बंद करने पर मिलने वाला पैसा","roman":"samay se pehle bima band karne par milne wala paisa"},"reviewer":null},
+  {"hard":["pre-existing disease","pre-existing diseases","pre existing disease","pre existing diseases"],"easy":{"text":"बीमा लेने से पहले से चली आ रही बीमारी","roman":"bima lene se pehle se chali aa rahi bimari"},"reviewer":null},
+  {"hard":["co-payment","co payment","copayment","co-pay","copay","सह भुगतान"],"easy":{"text":"इलाज के खर्च का वह हिस्सा, जो आपको खुद देना होता है","roman":"ilaaj ke kharch ka woh hissa, jo aapko khud dena hota hai"},"reviewer":null},
+  {"hard":["deductible"],"easy":{"text":"खर्च का वह पहला हिस्सा, जो आप देते हैं और उसके बाद कंपनी देती है","roman":"kharch ka woh pehla hissa, jo aap dete hain aur uske baad company deti hai"},"reviewer":null},
+  {"hard":["cashless","कैशलेस"],"easy":{"text":"अस्पताल का मंज़ूर खर्च कंपनी सीधे अस्पताल को देती है","roman":"aspatal ka manzoor kharch company seedhe aspatal ko deti hai"},"reviewer":null},
+  {"hard":["reimbursement","प्रतिपूर्ति"],"easy":{"text":"पहले खर्च आप देते हैं, बाद में मंज़ूर पैसा वापस मिलता है","roman":"pehle kharch aap dete hain, baad mein manzoor paisa wapas milta hai"},"reviewer":null},
+  {"hard":["rider","राइडर"],"easy":{"text":"थोड़ा और पैसा देकर बीमे में जोड़ा गया फ़ायदा","roman":"thoda aur paisa dekar bime mein joda gaya fayda"},"reviewer":null},
+  {"hard":["free look period","free-look period"],"easy":{"text":"बीमा पसंद न आए, तो उसे लौटाने के लिए मिला समय","roman":"bima pasand na aaye, to use lautane ke liye mila samay"},"reviewer":null}
+ ],
+ "bn": [
+  {"hard":["premium","premiums","প্রিমিয়াম"],"easy":{"text":"বিমা চালু রাখতে যে টাকা দিতে হয়","roman":"bima chalu rakhte je taka dite hoy"},"reviewer":null},
+  {"hard":["sum assured","sum insured","বিমাকৃত অঙ্ক","বিমা রাশি"],"easy":{"text":"বিমায় ঠিক করা টাকার অঙ্ক, যার হিসেবে কোম্পানি টাকা দেয়","roman":"bimay thik kora takar onko, jar hisebe company taka dey"},"reviewer":null},
+  {"hard":["exclusion","exclusions"],"easy":{"text":"যেসব ব্যাপারে বিমা টাকা দেবে না","roman":"jeshob byapare bima taka debe na"},"reviewer":null},
+  {"hard":["waiting period","অপেক্ষার মেয়াদ"],"easy":{"text":"শুরুর সেই সময়, যখন কিছু অসুখের টাকা পাওয়া যায় না","roman":"shurur shei shomoy, jokhon kichhu oshukher taka paoa jay na"},"reviewer":null},
+  {"hard":["nominee","নমিনি","মনোনীত ব্যক্তি"],"easy":{"text":"যাঁর নাম আপনি লিখিয়ে দেন, যাতে আপনি না থাকলে টাকা তিনি পান","roman":"jnar naam apni likhiye den, jate apni na thakle taka tini pan"},"reviewer":null},
+  {"hard":["claim","claims","ক্লেম"],"easy":{"text":"কোম্পানির কাছে বিমার টাকা চাওয়া","roman":"company-r kachhe bimar taka chaoa"},"reviewer":null},
+  {"hard":["maturity","ম্যাচিওরিটি"],"easy":{"text":"বিমার ঠিক করা সময় শেষ হওয়া","roman":"bimar thik kora shomoy shesh hooa"},"reviewer":null},
+  {"hard":["grace period"],"easy":{"text":"তারিখ পেরিয়ে গেলে টাকা দেওয়ার জন্য পাওয়া আর একটু সময়","roman":"tarikh periye gele taka deoar jonno paoa ar ektu shomoy"},"reviewer":null},
+  {"hard":["lapse","lapsed","ল্যাপ্স"],"easy":{"text":"টাকা না দেওয়ায় বিমা বন্ধ হয়ে যাওয়া","roman":"taka na deoay bima bondho hoye jaoa"},"reviewer":null},
+  {"hard":["surrender value","সমর্পণ মূল্য"],"easy":{"text":"সময়ের আগে বিমা বন্ধ করলে যে টাকা পাওয়া যায়","roman":"shomoyer age bima bondho korle je taka paoa jay"},"reviewer":null},
+  {"hard":["pre-existing disease","pre-existing diseases","pre existing disease","pre existing diseases"],"easy":{"text":"বিমা নেওয়ার আগে থেকেই থাকা অসুখ","roman":"bima neoar age thekei thaka oshukh"},"reviewer":null},
+  {"hard":["co-payment","co payment","copayment","co-pay","copay"],"easy":{"text":"চিকিৎসার খরচের যে অংশ আপনাকে নিজে দিতে হয়","roman":"chikitshar khorocher je ongsho apnake nije dite hoy"},"reviewer":null},
+  {"hard":["deductible"],"easy":{"text":"খরচের প্রথম যে অংশ আপনি দেন, তার পরে কোম্পানি দেয়","roman":"khorocher prothom je ongsho apni den, tar pore company dey"},"reviewer":null},
+  {"hard":["cashless","ক্যাশলেস"],"easy":{"text":"হাসপাতালের মঞ্জুর হওয়া খরচ কোম্পানি সোজা হাসপাতালকে দেয়","roman":"hashpataler monjur hooa khoroch company shoja hashpatalke dey"},"reviewer":null},
+  {"hard":["reimbursement"],"easy":{"text":"আগে খরচ আপনি দেন, পরে মঞ্জুর হওয়া টাকা ফেরত পান","roman":"age khoroch apni den, pore monjur hooa taka pherot pan"},"reviewer":null},
+  {"hard":["rider","রাইডার"],"easy":{"text":"একটু বেশি টাকা দিয়ে বিমার সঙ্গে জোড়া সুবিধা","roman":"ektu beshi taka diye bimar shonge jora shubidha"},"reviewer":null},
+  {"hard":["free look period","free-look period"],"easy":{"text":"বিমা পছন্দ না হলে ফেরত দেওয়ার জন্য পাওয়া সময়","roman":"bima pochhondo na hole pherot deoar jonno paoa shomoy"},"reviewer":null}
+ ]
+}
