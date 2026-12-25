@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { hush, say } from "@/lib/audio";
 import { LINE_LIMIT_MS, type Form } from "@/lib/game/judge";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
+import { NumberLine, VoiceGraph } from "./Scene";
 import { played, PROBLEMS, remember, type Player, type T } from "./shared";
 
 type Text = { text: string; roman: string };
@@ -96,7 +97,8 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
     <p className="line">{text(line)}</p>
     {phase === "ready" && <>{alert}<button className="go" onClick={() => start(line)}>{t("পড়া শুরু করি", "Start reading")}</button></>}
     {phase === "listening" && <>
-      <div className="time" aria-hidden="true"><i style={{ "--limit": `${LINE_LIMIT_MS}ms` } as CSSProperties} /></div>
+      <VoiceGraph stream={mic.current} />
+      <NumberLine ms={LINE_LIMIT_MS} num={num} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("শুনছি…", "Listening…")}</p>
       <button className="go" onClick={() => finish(line)}>{t("পড়েছি", "Done")}</button></>}
     {phase === "checking" && <p className="hint" aria-live="polite">{t("মিলিয়ে দেখছি…", "Checking…")}</p>}

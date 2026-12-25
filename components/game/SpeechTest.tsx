@@ -47,7 +47,7 @@ export function SpeechTest({ language, items }: { language: Language; items: Ite
   const agrees = (x: Try, how: "hinted" | "plain") => x[how].right === (x.said === "native");
   const tally = (how: "hinted" | "plain") => `${tries.filter((x) => agrees(x, how)).length} of ${tries.length}`;
   return (
-    <main className="ear">
+    <main className="scene bench">
       <h1>Speech test: {LANGUAGES[language].en}</h1>
       <p>Say the native word, then the borrowed one, for each item. The target is that the game is right at least 9 times in 10. Recordings go to Sarvam and are not kept.</p>
       <p><b>With word hints: {tally("hinted")} right. Without: {tally("plain")} right.</b></p>

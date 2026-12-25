@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { hush, say } from "@/lib/audio";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { join, purity, TALK_LIMIT_MS, type Report } from "@/lib/game/report";
+import { NumberLine, VoiceGraph } from "./Scene";
 import { PROBLEMS, type T } from "./shared";
 
 const PROMPTS: { en: string; bn: string; hi: string }[] = [
@@ -99,7 +99,8 @@ export function Talk({ language, upload, t, num, roman, onExit }: { language: La
         <button className="text" onClick={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t("অন্য প্রশ্ন", "Another question")}</button>
       </>}</>}
     {phase === "listening" && <>
-      <div className="time" aria-hidden="true"><i style={{ "--limit": `${TALK_LIMIT_MS}ms` } as CSSProperties} /></div>
+      <VoiceGraph stream={mic.current} />
+      <NumberLine ms={TALK_LIMIT_MS} num={num} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("শুনছি… আধ মিনিট পর্যন্ত বলুন", "Listening… talk for up to half a minute")}</p>
       <button className="go" onClick={finish}>{t("বলা শেষ", "Done")}</button></>}
     {phase === "checking" && <p className="hint" aria-live="polite">{t("মিলিয়ে দেখছি…", "Checking…")}</p>}

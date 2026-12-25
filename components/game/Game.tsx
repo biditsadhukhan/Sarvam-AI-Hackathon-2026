@@ -6,6 +6,7 @@ import { isLanguage, LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { cleanName, isId } from "@/lib/game/player";
 import { GamePicture } from "./GamePicture";
+import { Hero, ModeIcon, NumberLine, ScoreGraph, VoiceGraph } from "./Scene";
 import { played, PROBLEMS, remember, type Player } from "./shared";
 import { Swap } from "./Swap";
 import { Talk } from "./Talk";
@@ -34,7 +35,8 @@ export function Game() {
   const [at, setAt] = useState(0);
   const [phase, setPhase] = useState<Phase>("ready");
   const [result, setResult] = useState<Result | null>(null);
-  const [total, setTotal] = useState(0);
+  const [marks, setMarks] = useState<number[]>([]); // points for each word of the round, in order
+  const total = marks.reduce((a, b) => a + b, 0);
   const [period, setPeriod] = useState<"week" | "all">("week");
   const [scores, setScores] = useState<Board | null>(null);
   const [problem, setProblem] = useState("");
@@ -110,7 +112,7 @@ export function Game() {
       const done = played();
       const fresh = items.filter((i) => !done.includes(key(i.id)));
       const next = [...fresh, ...items.filter((i) => done.includes(key(i.id)))].slice(0, ROUND);
-      setQueue(next); setAt(0); setTotal(0); setScreen("round");
+      setQueue(next); setAt(0); setMarks(next.map(() => 0)); setScreen("round");
       listen(next[0]);
     } catch (e) { trouble(e); }
     setStarting(false);
@@ -136,7 +138,7 @@ export function Game() {
       remember(key(item.id));
       if (mine !== visit.current) return;
       setResult(out); setPhase("result");
-      if (out.ranked) setTotal((x) => x + out.score);
+      if (out.ranked) setMarks((all) => all.map((m, i) => (i === at ? out.score : m)));
       say(out.native[0].text, language).catch(() => {}); // a phone may refuse to play without a tap; the button is there
     } catch (e) {
       if (mine !== visit.current) return;
@@ -158,18 +160,22 @@ export function Game() {
     <div className="tabs">{(["week", "all"] as const).map((p) => <button key={p} aria-pressed={period === p} onClick={() => setPeriod(p)}>{p === "week" ? t("এই সপ্তাহ", "This week") : t("সব সময়", "All time")}</button>)}</div>
     {!scores ? <p className="small">{t(...PROBLEMS.no_db)}</p> : <>
       {scores.rows.length === 0 ? <p>{t("এখনও কেউ খেলেননি। প্রথম নামটা আপনার হোক!", "Nobody has scored yet. Be the first!")}</p>
-        : <ol>{scores.rows.map((r) => <li key={r.rank} className={r.you ? "you" : ""}><span>{num(r.rank)}</span><b>{r.nickname}{r.you && ` (${t("আপনি", "you")})`}</b><span>{num(r.score)}</span></li>)}</ol>}
+        : <ol>{scores.rows.map((r) => <li key={r.rank} className={r.you ? "you" : ""} style={{ "--part": r.score / Math.max(...scores.rows.map((x) => x.score)) } as CSSProperties}><span>{num(r.rank)}</span><b>{r.nickname}{r.you && ` (${t("আপনি", "you")})`}</b><i aria-hidden="true" /><span>{num(r.score)}</span></li>)}</ol>}
       {player && scores.of > 0 && <p>{t("আপনার বাংলা", `Your ${lang.en}`)}: <b>{t(...LEVELS[Math.floor((scores.known / scores.of) * 4)])}</b> · {t(`${num(scores.of)}টার মধ্যে ${num(scores.known)}টা শব্দ`, `${scores.known} of ${scores.of} words`)}</p>}
     </>}
   </section>;
 
   return (
-    <main className={`app ${screen === "round" ? "paper-2" : screen === "swap" ? "paper-4" : screen === "talk" || screen === "upload" ? "paper-3" : "paper-0"}`}>
+    <main className={`scene on-${screen}`}>
       {screen === "home" && <>
+        <div className="intro">
         <header><a className="back" href="/" aria-label={t("ফিরে যান", "Back")}>{back}</a><h1>{t("শব্দের খেলা", "Word game")}</h1></header>
         <p className="lead">{t("চেয়ার তো জানেন, অন্য নামটাও জানেন কি?", "You know “chair”. Do you know the other word too?")}</p>
         <div className="tabs" role="group" aria-label={t("ভাষা", "Language")}>{(Object.keys(LANGUAGES) as Language[]).map((l) => <button key={l} lang={l} aria-pressed={language === l} onClick={() => choose(l)}>{LANGUAGES[l].name}</button>)}</div>
         <div className="tabs" role="group" aria-label={t("লেখা", "Text")}>{[false, true].map((r) => <button key={String(r)} aria-pressed={roman === r} onClick={() => { setRoman(r); try { localStorage.setItem(SCRIPT, r ? "roman" : "native"); } catch {} }}>{r ? `Roman (${lang.sample.roman})` : `${lang.script} (${lang.sample.text})`}</button>)}</div>
+        </div>
+        <Hero key={language} from="chair" to={roman ? lang.sample.roman : lang.sample.text} />
+        <div className="play">
         {loaded && !player && <form className="join" onSubmit={(e) => { e.preventDefault(); if (consent && cleanName(name).length > 1) join(); }}>
           <label className="field">{t("ডাকনাম", "Nickname")}<input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} autoComplete="off" /></label>
           <p className="small">{t("তালিকায় সবাই এই নামটা দেখবে। আসল নাম দেবেন না।", "Everyone sees this on the leaderboard. Don't use a real name.")}</p>
@@ -180,22 +186,26 @@ export function Game() {
         {alert}
         {player && (items?.length === 0 ? <p className="problem">{t("শব্দগুলো এখনও যাচাই হচ্ছে। শিগগিরই খেলা শুরু হবে।", "The words are still being checked. The game opens soon.")}</p>
           : items ? <div className="modes">
-            <button className="go" disabled={starting} onClick={start}><b>{t("নাম বলি", "Name it")}</b><small>{t("ছবি দেখে বাংলা নামটা বলুন", `See a picture, say its ${lang.en} name`)}</small></button>
-            <button className="go" onClick={() => setScreen("swap")}><b>{t("শব্দ বদলাই", "Swap it")}</b><small>{t("লাইন পড়ুন, দাগানো শব্দ বাংলায় বলুন", "Read a line, swap the marked words")}</small></button>
-            <button className="wide" onClick={() => setScreen("talk")}><b>{t("মন খুলে বলি", "Free talk")}</b><small>{t("আধ মিনিট বলুন, দেখুন কতটা বাংলা", `Talk for half a minute, see how much is ${lang.en}`)}</small></button>
-            <button className="wide" onClick={() => setScreen("upload")}><b>{t("রেকর্ডিং দিই", "Upload")}</b><small>{t("আগের রেকর্ডিং থেকে একই হিসেব", "The same report on a recording you have")}</small></button>
+            <button className="mode-name" disabled={starting} onClick={start}><ModeIcon mode="name" /><b>{t("নাম বলি", "Name it")}</b><small>{t("ছবি দেখে বাংলা নামটা বলুন", `See a picture, say its ${lang.en} name`)}</small></button>
+            <button className="mode-swap" onClick={() => setScreen("swap")}><ModeIcon mode="swap" /><b>{t("শব্দ বদলাই", "Swap it")}</b><small>{t("লাইন পড়ুন, দাগানো শব্দ বাংলায় বলুন", "Read a line, swap the marked words")}</small></button>
+            <button className="mode-talk" onClick={() => setScreen("talk")}><ModeIcon mode="talk" /><b>{t("মন খুলে বলি", "Free talk")}</b><small>{t("আধ মিনিট বলুন, দেখুন কতটা বাংলা", `Talk for half a minute, see how much is ${lang.en}`)}</small></button>
+            <button className="mode-upload" onClick={() => setScreen("upload")}><ModeIcon mode="upload" /><b>{t("রেকর্ডিং দিই", "Upload")}</b><small>{t("আগের রেকর্ডিং থেকে একই হিসেব", "The same report on a recording you have")}</small></button>
           </div>
           : problem && <button className="wide" onClick={() => loadItems(language)}>{t("আবার চেষ্টা করুন", "Try again")}</button>)}
         {items?.some((i) => i.draft) && <p className="small">{t("পরীক্ষামূলক: কিছু শব্দ এখনও যাচাই হয়নি।", "Test version: some words have not been reviewed yet.")} <a href={`/game/speech-test?language=${language}`}>Speech test</a></p>}
+        </div>
         {table}
       </>}
 
       {screen === "round" && item && <>
         <header><button className="back" onClick={() => { shut(); setScreen("home"); }} aria-label={t("খেলা ছাড়ুন", "Leave the round")}>{back}</button>
           <h1 className="quiet">{t("এটা কী?", "What is this?")}</h1><span className="count">{num(at + 1)}/{num(queue.length)} · {num(total)}</span></header>
+        <div className="stage">
         <div className="shown" key={`${at}-${item.id}`}><GamePicture id={item.id} label={item.id} /><small>{t(...HARD[item.difficulty])}</small></div>
+        <div className="panel">
         {phase === "listening" && <>
-          <div className="time" aria-hidden="true"><i style={{ "--limit": `${LIMIT_MS}ms` } as CSSProperties} /></div>
+          <VoiceGraph stream={mic.current} />
+          <NumberLine ms={LIMIT_MS} num={num} />
           <p className="hint" aria-live="polite"><span className="dot" />{t("শুনছি… বাংলা নামটা বলুন", `Listening… say its ${lang.en} name`)}</p>
           <button className="go" onClick={() => finish(item)}>{t("বলেছি", "Done")}</button></>}
         {phase === "checking" && <p className="hint" aria-live="polite">{t("মিলিয়ে দেখছি…", "Checking…")}</p>}
@@ -203,7 +213,7 @@ export function Game() {
         {phase === "result" && result && <>
           <div className={`answer ${result.right ? "right" : ""}`} aria-live="polite">
             <p>{result.right ? t("দারুণ!", "Brilliant!") : result.borrowed.length ? t("ওটাও চলে! এই নামটাও জানেন?", "That works too! Do you know this one?") : t("এই নামটা শিখে নিন", "Here is one to learn")}</p>
-            <button className="answer-word" onClick={() => say(result.native[0].text, language).catch(trouble)}>{word(result.native[0])}
+            <button className="answer-word write" onClick={() => say(result.native[0].text, language).catch(trouble)}>{word(result.native[0])}
               <svg className="ear-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="currentColor" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg></button>
             {result.native.length > 1 && <p className="small">{t("এগুলোও ঠিক", "Also right")}: {result.native.slice(1).map(word).join(", ")}</p>}
             <p className="small">{t("শুনেছি", "Heard")}: {result.transcript || t("কিছু না", "nothing")}</p>
@@ -213,6 +223,7 @@ export function Game() {
           <button className="go" onClick={next}>{at + 1 < queue.length ? t("পরের ছবি", "Next picture") : t("শেষ করি", "Finish")}</button>
           {!result.right && <button className="text" onClick={() => listen(item)}>{t("আবার বলে দেখি (অনুশীলন)", "Say it again for practice")}</button>}
         </>}
+        </div></div>
       </>}
 
       {screen === "swap" && player && <Swap language={language} t={t} num={num} roman={roman} player={player} onExit={() => setScreen("home")} />}
@@ -221,11 +232,15 @@ export function Game() {
 
       {screen === "end" && <>
         <header><h1>{t("খেলা শেষ!", "Round over!")}</h1></header>
+        <div className="stage">
+        <ScoreGraph marks={marks} num={num} label={t("প্রতিটা শব্দের পর মোট পয়েন্ট", "Total points after each word")} />
+        <div className="panel">
         <p className="score">{num(total)}</p>
         <p className="small">{t("প্রতিটা শব্দে দিনে একবারই পয়েন্ট, প্রথম চেষ্টায়। কাল আবার চেষ্টা করলে সেরাটা থাকবে।", "Each word earns points once a day, on the first try. Come back tomorrow and your best score counts.")}</p>
         {alert}
         <button className="go" disabled={starting} onClick={start}>{t("আবার খেলি", "Play again")}</button>
         <button className="text" onClick={() => setScreen("home")}>{t("শুরুতে ফিরি", "Back to start")}</button>
+        </div></div>
         {table}
       </>}
     </main>
