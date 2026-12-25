@@ -1,3 +1,4 @@
 import { App } from "@/components/App";
 import { liveItems } from "@/lib/game/bank";
-export default function Home() { return <App game={liveItems("bn").length > 0} />; }
+import { LANGUAGES, type Language } from "@/lib/game/languages";
+export default function Home() { return <App game={(Object.keys(LANGUAGES) as Language[]).some((l) => liveItems(l).length > 0)} />; }

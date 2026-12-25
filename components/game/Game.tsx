@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { hush, say } from "@/lib/audio";
 import { LIMIT_MS, type Form } from "@/lib/game/judge";
+import { isLanguage, LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { cleanName, isId } from "@/lib/game/player";
 import { GamePicture } from "./GamePicture";
@@ -16,13 +17,14 @@ type Board = { rows: Row[]; known: number; of: number };
 type Phase = "ready" | "listening" | "checking" | "result" | "failed";
 
 const ROUND = 5;
-const PLAYER = "borno-khata-player", SCRIPT = "borno-khata-script";
+const PLAYER = "borno-khata-player", SCRIPT = "borno-khata-script", LANGUAGE = "borno-khata-language";
 const LEVELS: [string, string][] = [["শুরু", "Starter"], ["শিক্ষার্থী", "Learner"], ["চেনা", "Regular"], ["পাকা", "Expert"], ["ওস্তাদ", "Master"]];
 const HARD: Record<string, [string, string]> = { easy: ["সহজ", "Easy"], medium: ["মাঝারি", "Medium"], hard: ["কঠিন", "Hard"] };
 
 export function Game() {
   const [loaded, setLoaded] = useState(false);
   const [screen, setScreen] = useState<"home" | "round" | "end" | "swap" | "talk" | "upload">("home");
+  const [language, setLanguage] = useState<Language>("bn");
   const [roman, setRoman] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
   const [name, setName] = useState("");
@@ -41,9 +43,13 @@ export function Game() {
   const take = useRef<ReturnType<typeof record> | null>(null);
   const timer = useRef(0);
   const began = useRef(0);
+  const loads = useRef(0);
   const visit = useRef(0); // goes up when a round is left, so that late answers are dropped
-  const t = (bn: string, en: string) => (roman ? en : bn);
-  const num = (n: number) => n.toLocaleString(roman ? "en" : "bn");
+  const lang = LANGUAGES[language];
+  const inBengali = language === "bn" && !roman;
+  const t = (bn: string, en: string) => (inBengali ? bn : en);
+  const num = (n: number) => n.toLocaleString(inBengali ? "bn" : "en");
+  const key = (id: string) => `${language}:${id}`;
   const trouble = (e: unknown) => { const m = (e as Error).message; setProblem(PROBLEMS[m] ? m : "other"); };
 
   function shut() {
@@ -53,20 +59,28 @@ export function Game() {
     close(mic.current); mic.current = null;
     hush();
   }
-  async function loadItems() {
-    setProblem("");
+  async function loadItems(l: Language) {
+    setProblem(""); setItems(null);
+    const mine = ++loads.current;
     try {
-      const res = await fetch("/game/items?language=bn&mode=name");
+      const res = await fetch(`/game/items?language=${l}&mode=name`);
       if (!res.ok) throw new Error("other");
-      setItems((await res.json()).items);
-    } catch (e) { trouble(e instanceof TypeError ? new Error("offline") : e); }
+      const out = await res.json();
+      if (mine === loads.current) setItems(out.items);
+    } catch (e) { if (mine === loads.current) trouble(e instanceof TypeError ? new Error("offline") : e); }
+  }
+  function choose(l: Language) {
+    setLanguage(l); setScores(null); loadItems(l);
+    try { localStorage.setItem(LANGUAGE, l); } catch {}
   }
 
   useEffect(() => {
     setRoman(localStorage.getItem(SCRIPT) === "roman");
     try { const p = JSON.parse(localStorage.getItem(PLAYER) ?? ""); if (isId(p?.id) && cleanName(p.nickname)) setPlayer({ id: p.id, nickname: cleanName(p.nickname) }); } catch {}
-    setLoaded(true);
-    loadItems();
+    const saved = localStorage.getItem(LANGUAGE);
+    const l = isLanguage(saved) ? saved : "bn";
+    setLanguage(l); setLoaded(true);
+    loadItems(l);
     // Leaving the tab closes the microphone and ends the round; scores already made are kept.
     const hidden = () => { if (document.hidden && mic.current) { shut(); setScreen("home"); } };
     document.addEventListener("visibilitychange", hidden);
@@ -76,11 +90,11 @@ export function Game() {
   useEffect(() => {
     if ((screen !== "home" && screen !== "end") || !loaded) return;
     let late = false;
-    fetch(`/game/leaderboard?language=bn&period=${period}`, player ? { headers: { "x-user-id": player.id } } : {})
+    fetch(`/game/leaderboard?language=${language}&period=${period}`, player ? { headers: { "x-user-id": player.id } } : {})
       .then(async (r) => { const out = await r.json(); if (!late) setScores(r.ok ? out : null); })
       .catch(() => { if (!late) setScores(null); });
     return () => { late = true; };
-  }, [screen, period, player, loaded]);
+  }, [screen, period, player, loaded, language]);
 
   function join() {
     const p = { id: crypto.randomUUID(), nickname: cleanName(name) };
@@ -94,8 +108,8 @@ export function Game() {
       shut();
       mic.current = await openMic();
       const done = played();
-      const fresh = items.filter((i) => !done.includes(i.id));
-      const next = [...fresh, ...items.filter((i) => done.includes(i.id))].slice(0, ROUND);
+      const fresh = items.filter((i) => !done.includes(key(i.id)));
+      const next = [...fresh, ...items.filter((i) => done.includes(key(i.id)))].slice(0, ROUND);
       setQueue(next); setAt(0); setTotal(0); setScreen("round");
       listen(next[0]);
     } catch (e) { trouble(e); }
@@ -118,12 +132,12 @@ export function Game() {
     const mine = visit.current;
     setPhase("checking");
     try {
-      const out: Result = await send("/game/attempts", { language: "bn", mode: "name", userId: player.id, nickname: player.nickname, itemId: item.id, tookMs: String(tookMs) }, await current.stop());
-      remember(item.id);
+      const out: Result = await send("/game/attempts", { language, mode: "name", userId: player.id, nickname: player.nickname, itemId: item.id, tookMs: String(tookMs) }, await current.stop());
+      remember(key(item.id));
       if (mine !== visit.current) return;
       setResult(out); setPhase("result");
       if (out.ranked) setTotal((x) => x + out.score);
-      say(out.native[0].text).catch(() => {}); // a phone may refuse to play without a tap; the button is there
+      say(out.native[0].text, language).catch(() => {}); // a phone may refuse to play without a tap; the button is there
     } catch (e) {
       if (mine !== visit.current) return;
       trouble(e); setPhase("failed");
@@ -145,7 +159,7 @@ export function Game() {
     {!scores ? <p className="small">{t(...PROBLEMS.no_db)}</p> : <>
       {scores.rows.length === 0 ? <p>{t("এখনও কেউ খেলেননি। প্রথম নামটা আপনার হোক!", "Nobody has scored yet. Be the first!")}</p>
         : <ol>{scores.rows.map((r) => <li key={r.rank} className={r.you ? "you" : ""}><span>{num(r.rank)}</span><b>{r.nickname}{r.you && ` (${t("আপনি", "you")})`}</b><span>{num(r.score)}</span></li>)}</ol>}
-      {player && scores.of > 0 && <p>{t("আপনার বাংলা", "Your Bengali")}: <b>{t(...LEVELS[Math.floor((scores.known / scores.of) * 4)])}</b> · {t(`${num(scores.of)}টার মধ্যে ${num(scores.known)}টা শব্দ`, `${scores.known} of ${scores.of} words`)}</p>}
+      {player && scores.of > 0 && <p>{t("আপনার বাংলা", `Your ${lang.en}`)}: <b>{t(...LEVELS[Math.floor((scores.known / scores.of) * 4)])}</b> · {t(`${num(scores.of)}টার মধ্যে ${num(scores.known)}টা শব্দ`, `${scores.known} of ${scores.of} words`)}</p>}
     </>}
   </section>;
 
@@ -154,7 +168,8 @@ export function Game() {
       {screen === "home" && <>
         <header><a className="back" href="/" aria-label={t("ফিরে যান", "Back")}>{back}</a><h1>{t("শব্দের খেলা", "Word game")}</h1></header>
         <p className="lead">{t("চেয়ার তো জানেন, অন্য নামটাও জানেন কি?", "You know “chair”. Do you know the other word too?")}</p>
-        <div className="tabs" role="group" aria-label={t("লেখা", "Text")}>{[false, true].map((r) => <button key={String(r)} aria-pressed={roman === r} onClick={() => { setRoman(r); try { localStorage.setItem(SCRIPT, r ? "roman" : "native"); } catch {} }}>{r ? "Roman (kedara)" : "বাংলা (কেদারা)"}</button>)}</div>
+        <div className="tabs" role="group" aria-label={t("ভাষা", "Language")}>{(Object.keys(LANGUAGES) as Language[]).map((l) => <button key={l} lang={l} aria-pressed={language === l} onClick={() => choose(l)}>{LANGUAGES[l].name}</button>)}</div>
+        <div className="tabs" role="group" aria-label={t("লেখা", "Text")}>{[false, true].map((r) => <button key={String(r)} aria-pressed={roman === r} onClick={() => { setRoman(r); try { localStorage.setItem(SCRIPT, r ? "roman" : "native"); } catch {} }}>{r ? `Roman (${lang.sample.roman})` : `${lang.script} (${lang.sample.text})`}</button>)}</div>
         {loaded && !player && <form className="join" onSubmit={(e) => { e.preventDefault(); if (consent && cleanName(name).length > 1) join(); }}>
           <label className="field">{t("ডাকনাম", "Nickname")}<input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} autoComplete="off" /></label>
           <p className="small">{t("তালিকায় সবাই এই নামটা দেখবে। আসল নাম দেবেন না।", "Everyone sees this on the leaderboard. Don't use a real name.")}</p>
@@ -165,13 +180,13 @@ export function Game() {
         {alert}
         {player && (items?.length === 0 ? <p className="problem">{t("শব্দগুলো এখনও যাচাই হচ্ছে। শিগগিরই খেলা শুরু হবে।", "The words are still being checked. The game opens soon.")}</p>
           : items ? <div className="modes">
-            <button className="go" disabled={starting} onClick={start}><b>{t("নাম বলি", "Name it")}</b><small>{t("ছবি দেখে বাংলা নামটা বলুন", "See a picture, say its Bengali name")}</small></button>
+            <button className="go" disabled={starting} onClick={start}><b>{t("নাম বলি", "Name it")}</b><small>{t("ছবি দেখে বাংলা নামটা বলুন", `See a picture, say its ${lang.en} name`)}</small></button>
             <button className="go" onClick={() => setScreen("swap")}><b>{t("শব্দ বদলাই", "Swap it")}</b><small>{t("লাইন পড়ুন, দাগানো শব্দ বাংলায় বলুন", "Read a line, swap the marked words")}</small></button>
-            <button className="wide" onClick={() => setScreen("talk")}><b>{t("মন খুলে বলি", "Free talk")}</b><small>{t("আধ মিনিট বলুন, দেখুন কতটা বাংলা", "Talk for half a minute, see how much is Bengali")}</small></button>
+            <button className="wide" onClick={() => setScreen("talk")}><b>{t("মন খুলে বলি", "Free talk")}</b><small>{t("আধ মিনিট বলুন, দেখুন কতটা বাংলা", `Talk for half a minute, see how much is ${lang.en}`)}</small></button>
             <button className="wide" onClick={() => setScreen("upload")}><b>{t("রেকর্ডিং দিই", "Upload")}</b><small>{t("আগের রেকর্ডিং থেকে একই হিসেব", "The same report on a recording you have")}</small></button>
           </div>
-          : problem && <button className="wide" onClick={loadItems}>{t("আবার চেষ্টা করুন", "Try again")}</button>)}
-        {items?.some((i) => i.draft) && <p className="small">{t("পরীক্ষামূলক: কিছু শব্দ এখনও যাচাই হয়নি।", "Test version: some words have not been reviewed yet.")} <a href="/game/speech-test">Speech test</a></p>}
+          : problem && <button className="wide" onClick={() => loadItems(language)}>{t("আবার চেষ্টা করুন", "Try again")}</button>)}
+        {items?.some((i) => i.draft) && <p className="small">{t("পরীক্ষামূলক: কিছু শব্দ এখনও যাচাই হয়নি।", "Test version: some words have not been reviewed yet.")} <a href={`/game/speech-test?language=${language}`}>Speech test</a></p>}
         {table}
       </>}
 
@@ -181,14 +196,14 @@ export function Game() {
         <div className="shown" key={`${at}-${item.id}`}><GamePicture id={item.id} label={item.id} /><small>{t(...HARD[item.difficulty])}</small></div>
         {phase === "listening" && <>
           <div className="time" aria-hidden="true"><i style={{ "--limit": `${LIMIT_MS}ms` } as CSSProperties} /></div>
-          <p className="hint" aria-live="polite"><span className="dot" />{t("শুনছি… বাংলা নামটা বলুন", "Listening… say its Bengali name")}</p>
+          <p className="hint" aria-live="polite"><span className="dot" />{t("শুনছি… বাংলা নামটা বলুন", `Listening… say its ${lang.en} name`)}</p>
           <button className="go" onClick={() => finish(item)}>{t("বলেছি", "Done")}</button></>}
         {phase === "checking" && <p className="hint" aria-live="polite">{t("মিলিয়ে দেখছি…", "Checking…")}</p>}
         {phase === "failed" && <>{alert}<button className="go" onClick={() => listen(item)}>{t("আবার বলি", "Try again")}</button><button className="text" onClick={next}>{t("পরেরটা", "Skip")}</button></>}
         {phase === "result" && result && <>
           <div className={`answer ${result.right ? "right" : ""}`} aria-live="polite">
             <p>{result.right ? t("দারুণ!", "Brilliant!") : result.borrowed.length ? t("ওটাও চলে! এই নামটাও জানেন?", "That works too! Do you know this one?") : t("এই নামটা শিখে নিন", "Here is one to learn")}</p>
-            <button className="answer-word" onClick={() => say(result.native[0].text).catch(trouble)}>{word(result.native[0])}
+            <button className="answer-word" onClick={() => say(result.native[0].text, language).catch(trouble)}>{word(result.native[0])}
               <svg className="ear-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="currentColor" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg></button>
             {result.native.length > 1 && <p className="small">{t("এগুলোও ঠিক", "Also right")}: {result.native.slice(1).map(word).join(", ")}</p>}
             <p className="small">{t("শুনেছি", "Heard")}: {result.transcript || t("কিছু না", "nothing")}</p>
@@ -200,9 +215,9 @@ export function Game() {
         </>}
       </>}
 
-      {screen === "swap" && player && <Swap t={t} num={num} roman={roman} player={player} onExit={() => setScreen("home")} />}
+      {screen === "swap" && player && <Swap language={language} t={t} num={num} roman={roman} player={player} onExit={() => setScreen("home")} />}
 
-      {(screen === "talk" || screen === "upload") && <Talk key={screen} upload={screen === "upload"} t={t} num={num} roman={roman} onExit={() => setScreen("home")} />}
+      {(screen === "talk" || screen === "upload") && <Talk key={screen} language={language} upload={screen === "upload"} t={t} num={num} roman={roman} onExit={() => setScreen("home")} />}
 
       {screen === "end" && <>
         <header><h1>{t("খেলা শেষ!", "Round over!")}</h1></header>

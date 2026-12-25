@@ -2,22 +2,23 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { hush, say } from "@/lib/audio";
+import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { join, purity, TALK_LIMIT_MS, type Report } from "@/lib/game/report";
 import { PROBLEMS, type T } from "./shared";
 
-const PROMPTS: [string, string][] = [
-  ["আজ সকাল থেকে কী কী করলেন?", "What have you done since this morning?"],
-  ["আপনার ঘরে কী কী আছে?", "What is in your room?"],
-  ["ছোটবেলার স্কুলের একটা গল্প বলুন।", "Tell a story from your school days."],
-  ["ছুটির দিনে কী করতে ভালো লাগে?", "What do you like to do on a day off?"],
-  ["আপনার প্রিয় খাবারটা কীভাবে রান্না হয়?", "How is your favourite dish cooked?"],
-  ["শেষ কোথায় বেড়াতে গিয়েছিলেন? কেমন লাগল?", "Where did you last travel? How was it?"],
+const PROMPTS: { en: string; bn: string; hi: string }[] = [
+  { bn: "আজ সকাল থেকে কী কী করলেন?", hi: "आज सुबह से क्या-क्या किया?", en: "What have you done since this morning?" },
+  { bn: "আপনার ঘরে কী কী আছে?", hi: "आपके कमरे में क्या-क्या है?", en: "What is in your room?" },
+  { bn: "ছোটবেলার স্কুলের একটা গল্প বলুন।", hi: "अपने बचपन के स्कूल का कोई किस्सा सुनाइए।", en: "Tell a story from your school days." },
+  { bn: "ছুটির দিনে কী করতে ভালো লাগে?", hi: "छुट्टी के दिन क्या करना अच्छा लगता है?", en: "What do you like to do on a day off?" },
+  { bn: "আপনার প্রিয় খাবারটা কীভাবে রান্না হয়?", hi: "आपका पसंदीदा खाना कैसे बनता है?", en: "How is your favourite dish cooked?" },
+  { bn: "শেষ কোথায় বেড়াতে গিয়েছিলেন? কেমন লাগল?", hi: "पिछली बार कहाँ घूमने गए थे? कैसा लगा?", en: "Where did you last travel? How was it?" },
 ];
 
 /** Speak on a prompt, or upload a recording, and see which borrowed words came up. Never ranked, and nothing is stored. */
-export function Talk({ upload, t, num, roman, onExit }: { upload: boolean; t: T; num: (n: number) => string; roman: boolean; onExit: () => void }) {
+export function Talk({ language, upload, t, num, roman, onExit }: { language: Language; upload: boolean; t: T; num: (n: number) => string; roman: boolean; onExit: () => void }) {
   const [prompt, setPrompt] = useState(() => Math.floor(Math.random() * PROMPTS.length));
   const [phase, setPhase] = useState<"ready" | "listening" | "checking" | "result">("ready");
   const [result, setResult] = useState<Report | null>(null);
@@ -72,20 +73,21 @@ export function Talk({ upload, t, num, roman, onExit }: { upload: boolean; t: T;
       const all = await sound();
       const parts: Report[] = [];
       for (let i = 0; i < all.length; i += 3) { // three at a time
-        parts.push(...await Promise.all(all.slice(i, i + 3).map((a) => send("/game/attempts", { language: "bn", mode: upload ? "upload" : "talk" }, a))));
+        parts.push(...await Promise.all(all.slice(i, i + 3).map((a) => send("/game/attempts", { language, mode: upload ? "upload" : "talk" }, a))));
         if (mine !== visit.current) return;
       }
       setResult(join(parts)); setPhase("result");
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
   }
 
+  const name = LANGUAGES[language].en;
   const percent = result && purity(result);
   return <>
     <header><button className="back" onClick={onExit} aria-label={t("ফিরে যান", "Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <h1>{upload ? t("রেকর্ডিং দিই", "Upload") : t("মন খুলে বলি", "Free talk")}</h1></header>
     {phase !== "result" && (upload
-      ? <p className="lead">{t("তিন মিনিট পর্যন্ত একটা বাংলা রেকর্ডিং দিন। কতটা বাংলা, আর কোন শব্দগুলো ধার করা, দেখাব।", "Choose a Bengali recording of up to 3 minutes. See how much of it is Bengali and which words are borrowed.")}</p>
-      : <p className="line">{t(...PROMPTS[prompt])}</p>)}
+      ? <p className="lead">{t("তিন মিনিট পর্যন্ত একটা বাংলা রেকর্ডিং দিন। কতটা বাংলা, আর কোন শব্দগুলো ধার করা, দেখাব।", `Choose a ${name} recording of up to 3 minutes. See how much of it is ${name} and which words are borrowed.`)}</p>
+      : <p className="line">{PROMPTS[prompt][roman ? "en" : language]}</p>)}
     {phase === "ready" && <>
       <div role="alert">{problem && <p className="problem">{t(...(PROBLEMS[problem] ?? PROBLEMS.other))}</p>}</div>
       {upload ? <>
@@ -105,11 +107,11 @@ export function Talk({ upload, t, num, roman, onExit }: { upload: boolean; t: T;
       <div className="answer" aria-live="polite">
         {result.words === 0 ? <p>{t("কোনো কথা শোনা যায়নি।", "No words were heard.")}</p>
           : percent === null ? <p>{t("শতাংশ দেখাতে দশটার বেশি শব্দ লাগে। আরেকটু বলুন!", "It takes more than 10 words to show a percentage. Say a little more!")}</p>
-          : <><p className="score">{num(percent)}%</p><p>{t(`বাংলা, মোট ${num(result.words)}টা শব্দের মধ্যে`, `Bengali, out of ${result.words} words`)}</p></>}
-        {result.known.length > 0 && <><p><b>{t("এগুলোর বাংলা নামও আছে", "These have a Bengali word too")}</b></p>
+          : <><p className="score">{num(percent)}%</p><p>{t(`বাংলা, মোট ${num(result.words)}টা শব্দের মধ্যে`, `${name}, out of ${result.words} words`)}</p></>}
+        {result.known.length > 0 && <><p><b>{t("এগুলোর বাংলা নামও আছে", `These have a ${name} word too`)}</b></p>
           <ul className="swaps">{result.known.map((k) => <li key={k.id}>
             <span>{k.said}</span>
-            <button onClick={() => say(k.native[0].text).catch(trouble)} aria-label={t(`${k.native[0].text}, শুনুন`, `Hear ${k.native[0].roman}`)}>{roman ? k.native[0].roman : k.native[0].text}</button>
+            <button onClick={() => say(k.native[0].text, language).catch(trouble)} aria-label={t(`${k.native[0].text}, শুনুন`, `Hear ${k.native[0].roman}`)}>{roman ? k.native[0].roman : k.native[0].text}</button>
             <b>{k.times > 1 ? `×${num(k.times)}` : ""}</b></li>)}</ul></>}
         {result.other.length > 0 && <p className="small">{t("আরও ইংরেজি শব্দ", "Other English words")}: {result.other.map((o) => o.said).join(", ")}</p>}
         {result.transcript && <p className="small">{t("শুনেছি", "Heard")}: {result.transcript}</p>}

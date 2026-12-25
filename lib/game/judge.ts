@@ -10,10 +10,14 @@ export const LIMIT_MS = 10_000;
 export const LINE_LIMIT_MS = 20_000;
 const POINTS = { easy: 100, medium: 150, hard: 200 };
 
-/** Letters that sound the same in Bengali are written as one, so a spelling variant is not marked wrong. */
+/**
+ * Letters that sound the same are written as one, so a spelling variant is not marked wrong. Hindi: dots under letters
+ * (फ़ोन, फोन) and the ways to write a nasal (संगणक, सङ्गणक) make no difference.
+ */
 const SAME: Record<string, string> = { "ঈ": "ই", "ী": "ি", "ঊ": "উ", "ূ": "ু", "ণ": "ন", "শ": "স", "ষ": "স", "ৎ": "ত" };
 export const fold = (s: string) => s.normalize("NFC").toLowerCase()
   .replace(/[ড\u09a2]\u09bc/g, "র").replace(/য(?!\u09bc)/g, "জ").replace(/[\u0981\u200c\u200d]/g, "")
+  .replace(/\u093c/g, "").replace(/\u0901|[ङञणनम]\u094d(?=[क-ह])/g, "\u0902")
   .replace(/./gu, (c) => SAME[c] ?? c);
 export const tokens = (s: string) => fold(s).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
 const endings = new Set(["", ...ENDINGS.map(fold)]);

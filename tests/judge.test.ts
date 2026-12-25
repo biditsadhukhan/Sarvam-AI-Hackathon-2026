@@ -30,24 +30,39 @@ test("points follow the difficulty, with at most 20 for speed", () => {
   assert.equal(points(get("pen"), true, -5000), 120);
   assert.equal(points(get("pen"), false, 0), 0);
 });
-test("the word bank is sound: every native form scores and every borrowed form does not", () => {
-  assert.equal(new Set(items.map((i) => i.id)).size, items.length);
-  for (const i of items) {
-    assert.ok(i.native.length && i.borrowed.length && i.native.length + i.borrowed.length <= 50, i.id);
-    for (const f of i.native) { assert.ok(right(i.id, f.text), f.text); assert.ok(right(i.id, f.roman), f.roman); }
-    for (const b of i.borrowed) assert.deepEqual([judge(i, b).right, judge(i, b).borrowed.length > 0], [false, true], `${i.id}: ${b}`);
-  }
-});
+for (const language of ["bn", "hi"] as const) {
+  const items = bank[language] as Item[];
+  const get = (id: string) => items.find((i) => i.id === id)!;
+  const right = (id: string, said: string) => judge(get(id), said).right;
 
-test("swapping a line scores by the share of marked words said in Bengali", () => {
-  for (const line of lines.bn as Line[]) {
-    const marked = line.words.filter((w) => w.item);
-    assert.ok(marked.length > 0 && marked.every((w) => items.some((i) => i.id === w.item)), line.id);
-    const read = (swap: number) => line.words.map((w) => (w.item && marked.indexOf(w) < swap ? get(w.item).native[0].text : w.text)).join(" ");
-    for (let n = 0; n <= marked.length; n++) assert.equal(judgeLine(line, items, read(n)).score, Math.round((100 * n) / marked.length), `${line.id}: ${read(n)}`);
-    for (const w of marked) assert.ok(judge(get(w.item!), w.text).borrowed.length, w.text); // the marked word really is this item's borrowed one
-  }
-  const first = lines.bn[0] as Line;
-  assert.equal(judgeLine(first, items, "মুঠোফোনটা মেজে রেখে দাও").score, 100);
-  assert.equal(judgeLine(first, items, "").score, 0);
+  test(`${language}: the word bank is sound, every native form scores and every borrowed form does not`, () => {
+    assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+    for (const i of items) {
+      assert.ok(i.native.length && i.borrowed.length && i.native.length + i.borrowed.length <= 50, i.id);
+      for (const f of i.native) { assert.ok(right(i.id, f.text), f.text); assert.ok(right(i.id, f.roman), f.roman); }
+      for (const b of i.borrowed) assert.deepEqual([judge(i, b).right, judge(i, b).borrowed.length > 0], [false, true], `${i.id}: ${b}`);
+    }
+  });
+
+  test(`${language}: swapping a line scores by the share of marked words swapped`, () => {
+    for (const line of lines[language] as Line[]) {
+      const marked = line.words.filter((w) => w.item);
+      assert.ok(marked.length > 0 && marked.every((w) => items.some((i) => i.id === w.item)), line.id);
+      const read = (swap: number) => line.words.map((w) => (w.item && marked.indexOf(w) < swap ? get(w.item).native[0].text : w.text)).join(" ");
+      for (let n = 0; n <= marked.length; n++) assert.equal(judgeLine(line, items, read(n)).score, Math.round((100 * n) / marked.length), `${line.id}: ${read(n)}`);
+      for (const w of marked) assert.ok(judge(get(w.item!), w.text).borrowed.length, w.text); // the marked word really is this item's borrowed one
+    }
+    assert.equal(judgeLine(lines[language][0] as Line, items, "").score, 0);
+  });
+}
+
+test("a swapped line may take Bengali endings", () => {
+  assert.equal(judgeLine(lines.bn[0] as Line, items, "মুঠোফোনটা মেজে রেখে দাও").score, 100);
+});
+test("Hindi spelling variants count", () => {
+  const hi = (id: string, said: string) => judge((bank.hi as Item[]).find((i) => i.id === id)!, said);
+  for (const [id, said] of [["pen", "यह कलम है"], ["table", "मेज"], ["computer", "सङ्गणक"], ["fan", "पङ्खा"], ["newspaper", "अखबार"], ["newspaper", "समाचारपत्र"], ["aeroplane", "हवाईजहाज"], ["chair", "कुर्सियां"]] as const)
+    assert.ok(hi(id, said).right, said);
+  assert.deepEqual(hi("phone", "फोन"), { right: false, borrowed: ["फ़ोन"] });
+  assert.ok(!hi("key", "गाड़ी की").borrowed.length);
 });
