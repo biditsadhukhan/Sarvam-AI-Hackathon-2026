@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Serif_Gujarati, Noto_Serif_Malayalam, Noto_Serif_Oriya, Tiro_Bangla, Tiro_Devanagari_Hindi, Tiro_Gurmukhi, Tiro_Kannada, Tiro_Tamil, Tiro_Telugu } from "next/font/google";
 import localFont from "next/font/local";
 import { FirstRun } from "@/components/FirstRun";
+import { Foot } from "@/components/Powered";
 import { APP_ABOUT, APP_NAME } from "@/lib/brand";
 import { liveItems } from "@/lib/game/bank";
 import { LANGUAGE_LIST } from "@/lib/game/languages";
@@ -34,5 +35,5 @@ const READY = LANGUAGE_LIST.filter((l) => liveItems(l).length > 0);
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en" className={[modern, bengali, devanagari, telugu, tamil, kannada, gurmukhi, gujarati, malayalam, odia].map((f) => f.variable).join(" ")}>
-    <body><FirstRun ready={READY}>{children}</FirstRun></body></html>;
+    <body><FirstRun ready={READY}>{children}<Foot /></FirstRun></body></html>;
 }

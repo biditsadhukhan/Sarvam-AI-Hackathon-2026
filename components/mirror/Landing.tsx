@@ -3,6 +3,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { say } from "@/lib/audio";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 import { surprises, type Origin } from "@/lib/mirror/loans";
+import { Powered } from "../Powered";
 import { Top } from "../Top";
 import { pick, useSettings } from "../useSettings";
 import { Verse } from "./Verse";
@@ -29,12 +30,16 @@ export function Landing({ from, alert, agreed, onTalk, onUpload, onSample, onFor
           <button className="text" onClick={onUpload}>{t("Upload a voice note")}</button>
           <button className="text" onClick={onSample}>{t("Try an example")}</button></div>
         <p className="small">{t("Talk for half a minute. See which words you borrowed, and from where.")}</p>
+        <Powered />
         {agreed && <p className="small">{t("The recording and its text go to Sarvam AI. This app keeps neither.")} <button className="plain" onClick={onForget}>{t("Undo my agreement")}</button></p>}
       </div>
     </section>
-    <section className="other"><h2>{t("Will they understand you?")}</h2>
-      <p>{t("For health workers and anyone who writes health messages. See which words your listener may miss, then say it again.")}</p>
-      <a className="wide link" href="/explain">{t("Explain something")}</a></section>
+    <nav className="cards" aria-label={t("What else you can do")}>
+      <a className="is-challenge" href="/challenge"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v12a10 10 0 0 1-20 0zM14 10H6c0 8 3 11 8 11M34 10h8c0 8-3 11-8 11M24 28v8M15 42h18M18 42c0-4 2-6 6-6s6 2 6 6" /></svg><b>{t("The grandmother challenge")}</b><span>{t("Half a minute, only {language}. Can you do it?")}</span></a>
+      <a className="is-health" href="/health"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h20l8 8v30H10zM30 5v8h8M24 19v12M18 25h12M17 37h14" /></svg><b>{t("Explain a prescription")}</b><span>{t("For health workers. A voice explains the medicines and checks that the patient understood.")}</span></a>
+      <a className="is-explain" href="/explain"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h28v20H17l-8 7v-7H5zM37 17h6v18h-4v6l-7-6H21M12 15h14M12 21h9" /></svg><b>{t("Will they understand you?")}</b><span>{t("See which words your listener may miss, then say it again.")}</span></a>
+      <a className="is-letters" href="/letters"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-11-5-19-5v30c8 0 14 1 19 5 5-4 11-5 19-5V7c-8 0-14 1-19 5zM24 12v30M11 16c3 0 5 .5 8 2M11 24c3 0 5 .5 8 2" /></svg><b>{t("Letters")}</b><span>{t("One {language} letter a day, from what your child did today.")}</span></a>
+    </nav>
     <section className="guess">
       <h2>{t("You may not know these are borrowed")}</h2>
       <ul>{surprises(language).map((l) => <li key={l.text}>

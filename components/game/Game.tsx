@@ -1,13 +1,15 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { hush, say } from "@/lib/audio";
 import { LIMIT_MS, type Form } from "@/lib/game/judge";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openEar, openMic, record, send, untilSaid, type Ear } from "@/lib/game/mic";
 import { cleanName, isId } from "@/lib/game/player";
 import type { Text } from "@/lib/messages";
+import { useAccount } from "../account/useAccount";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
+import { Board } from "./Board";
 import { GamePicture } from "./GamePicture";
 import { Hero, ModeIcon, NumberLine, ScoreGraph, VoiceGraph } from "./Scene";
 import { played, PROBLEMS, remember, type Player } from "./shared";
@@ -15,18 +17,16 @@ import { Swap } from "./Swap";
 
 type RoundItem = { id: string; difficulty: string; draft: boolean };
 type Result = { transcript: string; right: boolean; borrowed: string[]; native: Form[]; score: number; ranked: boolean; rank: number | null; known: number | null; of: number };
-type Row = { rank: number; nickname: string; score: number; you: boolean };
-type Board = { rows: Row[]; known: number; of: number };
 type Phase = "ready" | "listening" | "checking" | "result" | "failed";
 
 const ROUND = 5;
 const THINK_MS = 1_500; // a pause this long after speaking ends the answer
 const READ_MS = 1_500; // time to read a right answer before the next picture
 const PLAYER = "borno-khata-player", SCRIPT = "borno-khata-script";
-const LEVELS: Text[] = ["Starter", "Learner", "Regular", "Expert", "Master"];
 const HARD: Record<string, Text> = { easy: "Easy", medium: "Medium", hard: "Hard" };
 
 export function Game() {
+  const me = useAccount();
   const [loaded, setLoaded] = useState(false);
   const [screen, setScreen] = useState<"home" | "round" | "end" | "swap">("home");
   const { language, t, num } = useSettings();
@@ -41,8 +41,6 @@ export function Game() {
   const [result, setResult] = useState<Result | null>(null);
   const [marks, setMarks] = useState<number[]>([]); // points for each word of the round, in order
   const total = marks.reduce((a, b) => a + b, 0);
-  const [period, setPeriod] = useState<"week" | "all">("week");
-  const [scores, setScores] = useState<Board | null>(null);
   const [problem, setProblem] = useState("");
   const [starting, setStarting] = useState(false);
   const mic = useRef<MediaStream | null>(null);
@@ -85,16 +83,10 @@ export function Game() {
     return () => { document.removeEventListener("visibilitychange", hidden); shut(); };
   }, []);
 
-  useEffect(() => { setScores(null); loadItems(language); }, [language]);
+  useEffect(() => { loadItems(language); }, [language]);
 
-  useEffect(() => {
-    if ((screen !== "home" && screen !== "end") || !loaded) return;
-    let late = false;
-    fetch(`/game/leaderboard?language=${language}&period=${period}`, player ? { headers: { "x-user-id": player.id } } : {})
-      .then(async (r) => { const out = await r.json(); if (!late) setScores(r.ok ? out : null); })
-      .catch(() => { if (!late) setScores(null); });
-    return () => { late = true; };
-  }, [screen, period, player, loaded, language]);
+  // Someone who is logged in plays under that name. The server takes it from their login, not from here.
+  useEffect(() => { if (me?.player?.nickname) setPlayer({ id: me.player.id, nickname: me.player.nickname }); }, [me]);
 
   function join() {
     const p = { id: crypto.randomUUID(), nickname: cleanName(name) };
@@ -164,15 +156,7 @@ export function Game() {
   const word = (f: Form) => (roman ? f.roman : f.text);
   const item = queue[at];
 
-  const table = <section className="board">
-    <h2>{t("Leaderboard")}</h2>
-    <div className="tabs">{(["week", "all"] as const).map((p) => <button key={p} aria-pressed={period === p} onClick={() => setPeriod(p)}>{p === "week" ? t("This week") : t("All time")}</button>)}</div>
-    {!scores ? <p className="small">{t(PROBLEMS.no_db)}</p> : <>
-      {scores.rows.length === 0 ? <p>{t("Nobody has scored yet. Be the first!")}</p>
-        : <ol>{scores.rows.map((r) => <li key={r.rank} className={r.you ? "you" : ""} style={{ "--part": r.score / Math.max(...scores.rows.map((x) => x.score)) } as CSSProperties}><span>{num(r.rank)}</span><b>{r.nickname}{r.you && ` (${t("you")})`}</b><i aria-hidden="true" /><span>{num(r.score)}</span></li>)}</ol>}
-      {player && scores.of > 0 && <p>{t("Your {language}")}: <b>{t(LEVELS[Math.floor((scores.known / scores.of) * 4)])}</b> · {t("{known} of {all} words", { known: num(scores.known), all: num(scores.of) })}</p>}
-    </>}
-  </section>;
+  const table = <Board id={player && !me?.player ? player.id : undefined} fresh={`${screen} ${player?.id}`} words={!!player} />;
 
   return (
     <main className={`scene on-${screen}`}>
