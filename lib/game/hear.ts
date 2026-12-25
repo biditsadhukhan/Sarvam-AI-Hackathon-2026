@@ -38,5 +38,5 @@ export async function hear(audio: File, language: Language, hints: Item[] = []) 
   const terms = hints.flatMap((i) => [...i.native.map((f) => f.text), ...i.borrowed]);
   if (terms.length && terms.length <= 50) form.set("keyterms", JSON.stringify(terms)); // Sarvam takes 50 at most
   const { transcript } = await sarvam("/speech-to-text", form);
-  return String(transcript ?? "").trim().slice(0, 400);
+  return String(transcript ?? "").trim().slice(0, 1500);
 }

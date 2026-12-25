@@ -7,6 +7,7 @@ import { cleanName, isId } from "@/lib/game/player";
 import { GamePicture } from "./GamePicture";
 import { played, PROBLEMS, remember, type Player } from "./shared";
 import { Swap } from "./Swap";
+import { Talk } from "./Talk";
 
 type RoundItem = { id: string; difficulty: string; draft: boolean };
 type Result = { transcript: string; right: boolean; borrowed: string[]; native: Form[]; score: number; ranked: boolean; rank: number | null; known: number | null; of: number };
@@ -21,7 +22,7 @@ const HARD: Record<string, [string, string]> = { easy: ["সহজ", "Easy"], me
 
 export function Game() {
   const [loaded, setLoaded] = useState(false);
-  const [screen, setScreen] = useState<"home" | "round" | "end" | "swap">("home");
+  const [screen, setScreen] = useState<"home" | "round" | "end" | "swap" | "talk" | "upload">("home");
   const [roman, setRoman] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
   const [name, setName] = useState("");
@@ -73,7 +74,7 @@ export function Game() {
   }, []);
 
   useEffect(() => {
-    if (screen === "round" || screen === "swap" || !loaded) return;
+    if ((screen !== "home" && screen !== "end") || !loaded) return;
     let late = false;
     fetch(`/game/leaderboard?language=bn&period=${period}`, player ? { headers: { "x-user-id": player.id } } : {})
       .then(async (r) => { const out = await r.json(); if (!late) setScores(r.ok ? out : null); })
@@ -149,7 +150,7 @@ export function Game() {
   </section>;
 
   return (
-    <main className={`app ${screen === "round" ? "paper-2" : screen === "swap" ? "paper-4" : "paper-0"}`}>
+    <main className={`app ${screen === "round" ? "paper-2" : screen === "swap" ? "paper-4" : screen === "talk" || screen === "upload" ? "paper-3" : "paper-0"}`}>
       {screen === "home" && <>
         <header><a className="back" href="/" aria-label={t("ফিরে যান", "Back")}>{back}</a><h1>{t("শব্দের খেলা", "Word game")}</h1></header>
         <p className="lead">{t("চেয়ার তো জানেন, অন্য নামটাও জানেন কি?", "You know “chair”. Do you know the other word too?")}</p>
@@ -166,6 +167,8 @@ export function Game() {
           : items ? <div className="modes">
             <button className="go" disabled={starting} onClick={start}><b>{t("নাম বলি", "Name it")}</b><small>{t("ছবি দেখে বাংলা নামটা বলুন", "See a picture, say its Bengali name")}</small></button>
             <button className="go" onClick={() => setScreen("swap")}><b>{t("শব্দ বদলাই", "Swap it")}</b><small>{t("লাইন পড়ুন, দাগানো শব্দ বাংলায় বলুন", "Read a line, swap the marked words")}</small></button>
+            <button className="wide" onClick={() => setScreen("talk")}><b>{t("মন খুলে বলি", "Free talk")}</b><small>{t("আধ মিনিট বলুন, দেখুন কতটা বাংলা", "Talk for half a minute, see how much is Bengali")}</small></button>
+            <button className="wide" onClick={() => setScreen("upload")}><b>{t("রেকর্ডিং দিই", "Upload")}</b><small>{t("আগের রেকর্ডিং থেকে একই হিসেব", "The same report on a recording you have")}</small></button>
           </div>
           : problem && <button className="wide" onClick={loadItems}>{t("আবার চেষ্টা করুন", "Try again")}</button>)}
         {items?.some((i) => i.draft) && <p className="small">{t("পরীক্ষামূলক: কিছু শব্দ এখনও যাচাই হয়নি।", "Test version: some words have not been reviewed yet.")} <a href="/game/speech-test">Speech test</a></p>}
@@ -198,6 +201,8 @@ export function Game() {
       </>}
 
       {screen === "swap" && player && <Swap t={t} num={num} roman={roman} player={player} onExit={() => setScreen("home")} />}
+
+      {(screen === "talk" || screen === "upload") && <Talk key={screen} upload={screen === "upload"} t={t} num={num} roman={roman} onExit={() => setScreen("home")} />}
 
       {screen === "end" && <>
         <header><h1>{t("খেলা শেষ!", "Round over!")}</h1></header>

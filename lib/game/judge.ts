@@ -15,11 +15,11 @@ const SAME: Record<string, string> = { "ঈ": "ই", "ী": "ি", "ঊ": "উ",
 export const fold = (s: string) => s.normalize("NFC").toLowerCase()
   .replace(/[ড\u09a2]\u09bc/g, "র").replace(/য(?!\u09bc)/g, "জ").replace(/[\u0981\u200c\u200d]/g, "")
   .replace(/./gu, (c) => SAME[c] ?? c);
-const tokens = (s: string) => fold(s).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+export const tokens = (s: string) => fold(s).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
 const endings = new Set(["", ...ENDINGS.map(fold)]);
 
 /** The heard text is this form, whole or with a common Bengali ending (কেদারাটা, কলমের). Latin text takes no ending. */
-const is = (heard: string, form: string) =>
+export const is = (heard: string, form: string) =>
   heard === form || (/[\u0980-\u09ff]/.test(form) && heard.startsWith(form) && endings.has(heard.slice(form.length)));
 
 /** Finds listed forms in a transcript. Native forms go first, so the ফোন inside "মুঠো ফোন" is not caught as borrowed. */
