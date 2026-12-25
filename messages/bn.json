@@ -210,5 +210,7 @@
  "{language} sentences": "{language} বাক্য",
  "{language} words": "{language} শব্দ",
  "{native} {language}, {borrowed} borrowed": "{native}টা {language}, {borrowed}টা ধার করা",
- "{word}: {meaning}. Hear it again": "{word}: {meaning}। আবার শুনি"
+ "{word}: {meaning}. Hear it again": "{word}: {meaning}। আবার শুনি",
+ "Try an example": "একটা উদাহরণ দেখুন",
+ "This is an example, said by a computer voice. Talk to see your own words.": "এটা একটা উদাহরণ, কম্পিউটারের গলায় বলা। নিজের শব্দ দেখতে কথা বলুন।"
 }

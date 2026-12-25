@@ -8,6 +8,7 @@
     "test": "tsx --conditions=react-server --test tests/*.test.ts",
     "translate": "tsx --conditions=react-server scripts/translate.ts",
     "speech-test": "tsx --conditions=react-server scripts/speech_test.ts",
+    "samples": "tsx --conditions=react-server scripts/samples.ts",
     "mirror-test": "tsx --conditions=react-server scripts/mirror_test.ts"
   },
   "dependencies": {

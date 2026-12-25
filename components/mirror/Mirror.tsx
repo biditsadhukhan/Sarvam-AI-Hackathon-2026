@@ -63,6 +63,8 @@ export function Mirror() {
   const [part, setPart] = useState<number | null>(null); // how much of the clip is made
   const [film, setFilm] = useState<{ file: File; url: string } | null>(null);
   const [voice, setVoice] = useState<{ audio: Blob; pass: string } | null>(null); // what is needed to speak in the speaker's own voice
+  const [sample, setSample] = useState(false); // the words are the example's, not the visitor's
+  const speaker = useRef<HTMLAudioElement | null>(null); // says the example
   const mic = useRef<MediaStream | null>(null);
   const take = useRef<ReturnType<typeof record> | null>(null);
   const timer = useRef(0);
@@ -76,6 +78,7 @@ export function Mirror() {
     clearTimeout(timer.current);
     take.current?.stop(); take.current = null;
     close(mic.current); mic.current = null;
+    speaker.current?.pause(); speaker.current = null;
     hush();
   }
   useEffect(() => {
@@ -115,7 +118,7 @@ export function Mirror() {
   }, [screens, language, phase === "result", words]);
 
   async function start() {
-    shut(); setProblem("");
+    shut(); setProblem(""); setSample(false);
     const mine = visit.current;
     try {
       const stream = await openMic();
@@ -151,6 +154,18 @@ export function Mirror() {
       }
       setWords(out); setVoice(own); setPhase("result"); window.scrollTo(0, 0);
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
+  }
+  /** For a visitor who cannot talk now: a generated recording of the example goes the same way as a real one. */
+  function trySample() {
+    shut(); setSample(true);
+    const file = `/samples/${language}.mp3`;
+    speaker.current = new Audio(file);
+    speaker.current.play().catch(() => {}); // the result does not need it
+    check(async () => {
+      const res = await fetch(file).catch(() => { throw new Error("offline"); });
+      if (!res.ok) throw new Error("other");
+      return pieces(await res.blob());
+    });
   }
   const leave = () => { shut(); setVoice(null); setProblem(""); setPhase("ready"); };
   const talk = () => { setPrompt((n) => (n + 1) % PROMPTS.length); if (agreed) start(); else { setUpload(false); setProblem(""); setPhase("agree"); } };
@@ -188,7 +203,7 @@ export function Mirror() {
     <button className="text" onClick={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t("Another question")}</button></div>;
 
   if (phase === "ready") return <Landing from={from} alert={alert} agreed={agreed} onTalk={talk} onForget={() => agree(false)}
-    onUpload={() => { setUpload(true); setProblem(""); setPhase("agree"); }} onTrouble={trouble} />;
+    onSample={trySample} onUpload={() => { setUpload(true); setProblem(""); setPhase("agree"); }} onTrouble={trouble} />;
 
   return <main className={`scene on-mirror at-${phase}`}>
     <header><button className="back" onClick={leave} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
@@ -200,7 +215,7 @@ export function Mirror() {
       {alert}
       {upload ? <><p className="small">{t("Up to 3 minutes. Only upload a voice you have permission to share.")}</p>
         <label className="main pick">{t("I agree, choose a file")}
-          <input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) check(() => pieces(f)); }} /></label></>
+          <input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) { setSample(false); check(() => pieces(f)); } }} /></label></>
         : <button className="main" onClick={() => { agree(true); start(); }}>{t("I agree, start talking")}</button>}</>}
 
     {phase === "listening" && <>
@@ -225,6 +240,7 @@ export function Mirror() {
           <p className="small">{t("The clip shows the words you said. It has no sound.")}</p>
       </div>
       <div className="mirror-side">
+        {sample && <p className="small">{t("This is an example, said by a computer voice. Talk to see your own words.")}</p>}
         {sum.percent === null && <p className="small">{t("It takes more than 10 words to show a percentage.")}</p>}
         {unsure.length > 0 && <section className="sort"><h2>{t("Which are these?")}</h2>
           <p className="small">{t("We were not sure, so they are not counted yet.")}</p>

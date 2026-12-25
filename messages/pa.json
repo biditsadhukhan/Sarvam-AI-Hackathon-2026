@@ -210,5 +210,7 @@
  "{language} sentences": "{language} ਵਾਕ",
  "{language} words": "{language} ਸ਼ਬਦ",
  "{native} {language}, {borrowed} borrowed": "{native} {language}, {borrowed} ਉਧਾਰੇ",
- "{word}: {meaning}. Hear it again": "{word}: {meaning}। ਇਸਨੂੰ ਦੁਬਾਰਾ ਸੁਣੋ।"
+ "{word}: {meaning}. Hear it again": "{word}: {meaning}। ਇਸਨੂੰ ਦੁਬਾਰਾ ਸੁਣੋ।",
+ "Try an example": "ਇੱਕ ਉਦਾਹਰਨ ਦੇਖੋ",
+ "This is an example, said by a computer voice. Talk to see your own words.": "ਇਹ ਇੱਕ ਉਦਾਹਰਨ ਹੈ, ਕੰਪਿਊਟਰ ਦੀ ਆਵਾਜ਼ ਵਿੱਚ। ਆਪਣੇ ਸ਼ਬਦ ਦੇਖਣ ਲਈ ਬੋਲੋ।"
 }

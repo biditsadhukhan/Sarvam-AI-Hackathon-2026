@@ -210,5 +210,7 @@
  "{language} sentences": "{language} वाक्य",
  "{language} words": "{language} शब्द",
  "{native} {language}, {borrowed} borrowed": "{native} {language}, {borrowed} उधार के",
- "{word}: {meaning}. Hear it again": "{word}: {meaning}। इसे फिर से सुनें"
+ "{word}: {meaning}. Hear it again": "{word}: {meaning}। इसे फिर से सुनें",
+ "Try an example": "एक उदाहरण देखें",
+ "This is an example, said by a computer voice. Talk to see your own words.": "यह एक उदाहरण है, जिसे कंप्यूटर की आवाज़ में बोला गया है। अपने शब्द देखने के लिए बोलें।"
 }

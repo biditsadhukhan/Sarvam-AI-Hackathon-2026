@@ -210,5 +210,7 @@
  "{language} sentences": "{language} വാക്യങ്ങൾ",
  "{language} words": "{language} വാക്കുകൾ",
  "{native} {language}, {borrowed} borrowed": "{native} {language}, {borrowed} കടമെടുത്തത്",
- "{word}: {meaning}. Hear it again": "{word}: {meaning}। വീണ്ടും കേൾക്കാം"
+ "{word}: {meaning}. Hear it again": "{word}: {meaning}। വീണ്ടും കേൾക്കാം",
+ "Try an example": "ഒരു ഉദാഹരണം നോക്കൂ",
+ "This is an example, said by a computer voice. Talk to see your own words.": "ഇതൊരു ഉദാഹരണമാണ്, കമ്പ്യൂട്ടർ ശബ്ദത്തിൽ പറയുന്നത്. നിങ്ങളുടെ സ്വന്തം വാക്കുകൾ കാണാൻ സംസാരിക്കുക."
 }

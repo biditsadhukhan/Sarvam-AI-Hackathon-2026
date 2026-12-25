@@ -210,5 +210,7 @@
  "{language} sentences": "{language} వాక్యాలు",
  "{language} words": "{language} పదాలు",
  "{native} {language}, {borrowed} borrowed": "{native} {language}, {borrowed} అరువు పదాలు",
- "{word}: {meaning}. Hear it again": "{word}: {meaning}। మళ్లీ వినండి"
+ "{word}: {meaning}. Hear it again": "{word}: {meaning}। మళ్లీ వినండి",
+ "Try an example": "ఒక ఉదాహరణ చూడండి",
+ "This is an example, said by a computer voice. Talk to see your own words.": "ఇది కంప్యూటర్ వాయిస్‌లో చెప్పిన ఉదాహరణ. మీ సొంత పదాలను చూడటానికి మాట్లాడండి."
 }

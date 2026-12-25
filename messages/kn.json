@@ -210,5 +210,7 @@
  "{language} sentences": "{language} ವಾಕ್ಯಗಳು",
  "{language} words": "{language} ಪದಗಳು",
  "{native} {language}, {borrowed} borrowed": "{native} {language}, {borrowed} ಎರವಲು ಪದಗಳು",
- "{word}: {meaning}. Hear it again": "{word}: {meaning}। ಮತ್ತೆ ಕೇಳಿ"
+ "{word}: {meaning}. Hear it again": "{word}: {meaning}। ಮತ್ತೆ ಕೇಳಿ",
+ "Try an example": "ಒಂದು ಉದಾಹರಣೆಯನ್ನು ನೋಡಿ",
+ "This is an example, said by a computer voice. Talk to see your own words.": "ಇದು ಕಂಪ್ಯೂಟರ್ ಧ್ವನಿಯಲ್ಲಿರುವ ಒಂದು ಉದಾಹರಣೆ, ನಿಮ್ಮ ಸ್ವಂತ ಪದಗಳನ್ನು ನೋಡಲು ಮಾತನಾಡಿ."
 }
