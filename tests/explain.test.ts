@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { entries, listed, merge, once, proposed, split } from "@/lib/explain/find";
+import { entries, listed, lost, merge, once, proposed, split } from "@/lib/explain/find";
 import { LANGUAGES } from "@/lib/game/languages";
 
 const HI = LANGUAGES.hi.letters;
@@ -32,9 +32,18 @@ test("our list wins over the model, and repeats are one entry", () => {
   assert.deepEqual(merge(own, proposed("1 | गोली | goli\n2 | खाएँ | khaen", words, HI)).map((h) => [h.said, h.by]), [["औषधि", "list"], ["लें", "ai"], ["औषधि", "list"]]);
   assert.equal(once(own).length, 1);
 });
+test("policy terms are found on the insurance list only", () => {
+  const words = split("Pre-existing diseases का waiting period, और premium", "hi");
+  assert.deepEqual(listed(words, "hi", "insurance").map((h) => h.said), ["Pre-existing diseases", "waiting period", "premium"]);
+  assert.deepEqual(listed(words, "hi"), []);
+});
+test("a number that goes missing is noticed, in any script", () => {
+  assert.deepEqual(lost("5 लाख, 1,500 रुपये, २ साल, 5 लाख", "1500 रुपये, 2 साल"), ["5"]);
+  assert.deepEqual(lost("৫ mg", "5 mg"), []);
+});
 test("no easier word on the list is itself on the list as hard", () => {
-  for (const l of ["hi", "bn"] as const) for (const e of entries(l)) {
+  for (const list of ["health", "insurance"] as const) for (const l of ["hi", "bn"] as const) for (const e of entries(l, list)) {
     assert.ok(new RegExp(`[${LANGUAGES[l].letters}]`).test(e.easy.text) && /[a-z]/i.test(e.easy.roman), e.easy.text);
-    assert.deepEqual(listed(split(e.easy.text, l), l), [], e.easy.text);
+    assert.deepEqual(listed(split(e.easy.text, l), l, list), [], e.easy.text);
   }
 });

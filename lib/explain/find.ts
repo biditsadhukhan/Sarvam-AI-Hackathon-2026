@@ -1,9 +1,13 @@
-import LIST from "@/data/health-words.json";
+import HEALTH from "@/data/health-words.json";
+import INSURANCE from "@/data/insurance-words.json";
 import type { Language } from "@/lib/game/languages";
 import { bare, split } from "@/lib/mirror/read";
 
-/** Who is being spoken to. A patient or a grandmother may miss English and formal words alike; radio news keeps formal words and avoids English ones. */
-export const LISTENERS = ["patient", "grandmother", "news"] as const;
+/**
+ * Who is being spoken to. A patient or a grandmother may miss English and formal words alike; radio news keeps formal words and avoids English ones.
+ * A customer hears words that stand in the policy and have to stay, so those are explained and not replaced.
+ */
+export const LISTENERS = ["patient", "grandmother", "customer", "news"] as const;
 export type Listener = (typeof LISTENERS)[number];
 export const isListener = (x: unknown): x is Listener => LISTENERS.includes(x as Listener);
 
@@ -14,11 +18,12 @@ export type By = "person" | "list" | "ai";
 export type Hard = { from: number; to: number; said: string; easy?: Easy; by: By };
 
 type Entry = { hard: string[]; easy: Easy; reviewer: string | null };
-const WORDS = LIST as Partial<Record<Language, Entry[]>>;
-export const entries = (language: Language) => WORDS[language] ?? [];
+const LISTS = { health: HEALTH, insurance: INSURANCE } as Record<string, Partial<Record<Language, Entry[]>>>;
+export type List = "health" | "insurance";
+export const entries = (language: Language, list: List = "health") => LISTS[list][language] ?? [];
 
 /** English words that nearly everyone in India uses. Models like to flag them. */
-const EVERYDAY = new Set("bp blood pressure sugar ors doctor nurse hospital tablet injection tb hiv x-ray test report phone mobile bus school asha anm phc camp card number pressure operation medicine".split(" "));
+const EVERYDAY = new Set("bp blood pressure sugar ors doctor nurse hospital tablet injection tb hiv x-ray test report phone mobile bus school asha anm phc camp card number pressure operation medicine policy insurance company bank form".split(" "));
 
 /** Spelling that differs from one writer to the next: the dot under a letter, joiners and case. */
 const plain = (s: string) => bare(s).normalize("NFC").replace(/[\u093c\u09bc\u200c\u200d]/g, "").toLowerCase();
@@ -32,8 +37,8 @@ const fits = (said: string, form: string, language: Language) => {
 };
 
 /** The hard words our own list knows, longest first, so that "high blood pressure" is one entry. */
-export function listed(words: string[], language: Language): Hard[] {
-  const forms = entries(language).flatMap((e) => e.hard.map((h) => ({ parts: h.split(" "), e }))).sort((a, b) => b.parts.length - a.parts.length);
+export function listed(words: string[], language: Language, list: List = "health"): Hard[] {
+  const forms = entries(language, list).flatMap((e) => e.hard.map((h) => ({ parts: h.split(" "), e }))).sort((a, b) => b.parts.length - a.parts.length);
   const out: Hard[] = [];
   for (let i = 0; i < words.length; i++) {
     const hit = forms.find(({ parts }) => parts.every((p, k) => i + k < words.length && (k === parts.length - 1 ? fits(words[i + k], p, language) : root(words[i + k]) === plain(p))));
@@ -75,4 +80,8 @@ export function merge(first: Hard[], more: Hard[]) {
 
 /** Each hard word once, however often it was said. */
 export const once = (hard: Hard[]) => hard.filter((h, i) => hard.findIndex((x) => plain(x.said) === plain(h.said)) === i);
+
+const numbers = (text: string) => [...text.matchAll(/\p{Nd}+(?:[.,/]\p{Nd}+)*/gu)].map((m) => m[0].replace(/,/g, "").replace(/\p{Nd}/gu, (d) => { let c = d.codePointAt(0)!, n = 0; while (/\p{Nd}/u.test(String.fromCodePoint(--c)) && n < 9) n++; return String(n); }));
+/** Amounts, doses and dates of the first try that a later one no longer says. Leaving them out makes a message shorter, not clearer. */
+export const lost = (first: string, now: string) => { const has = new Set(numbers(now)); return [...new Set(numbers(first))].filter((n) => !has.has(n)); };
 export { split };

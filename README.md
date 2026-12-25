@@ -66,13 +66,15 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 
 ## Explain: will they understand you?
 
-- **What it does**: pick who you are talking to (a patient in a village, a grandmother, or radio news listeners) and a health topic, then say it or paste a written message. The words that listener may miss are marked, each with easier words to hear when there are safe ones. Then say it again and watch the count drop.
+- **What it does**: pick who you are talking to (a patient in a village, a grandmother, a first-time insurance customer, or radio news listeners) and a topic, then say it or paste a written message. The words that listener may miss are marked, each with easier words to hear when there are safe ones. Then say it again and watch the count drop.
 - **Hard is not the same as borrowed**: औषधि is hard for a patient and BP is not. For news it is the other way round: formal words stay, and English ones are marked.
+- **Insurance terms are explained, not replaced**: premium or waiting period stands in the policy, so it has to be said. A term stops counting as hard once the speaker also says what it means. The explanations are in `data/insurance-words.json` (Hindi and Bengali). A model may mark further words for a customer but its wording is never shown, and the amounts and dates are shown as locked.
 - **Did you say it all?** Each topic has points the listener has to take away (`lib/explain/topics.ts`), so dropping half the message does not count as a better try.
-- **Where the easier words come from**: `data/health-words.json` first (Hindi and Bengali), then `gemma4`, which proposes words and checks them in a second call. A word without a clear yes stays marked with nothing offered. The screen says which are unchecked. Claude wrote the list; put a name in `reviewer` once a health worker who speaks the language has checked an entry.
+- **Numbers left out**: an amount, dose or date in digits that was in the first try and is missing from a later one is pointed out.
+- **Where the easier words come from**: `data/health-words.json` first (Hindi and Bengali), then `gemma4`, which proposes words and checks them in a second call. A word without a clear yes stays marked with nothing offered. The screen says which are unchecked. Claude wrote the list; put a name in `reviewer` once someone who knows the field and speaks the language has checked an entry.
 - **Limits kept in code** (`lib/explain/find.ts`): numbers and the words next to them are never touched, so no dose changes, and the app never rewrites a message by itself.
 - **Privacy**: `POST /explain/check` passes the recording or the text to Sarvam and stores neither.
-- **Check**: `npm run explain-test` reads 16 typed sentences and reports hard words missed and words marked for nothing. It needs `SARVAM_API_KEY`.
+- **Check**: `npm run explain-test` reads 20 typed sentences and reports hard words missed and words marked for nothing. It needs `SARVAM_API_KEY`.
 
 ## Word game
 
