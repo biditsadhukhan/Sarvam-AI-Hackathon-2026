@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Ear check", robots: { index: false }
 export default function EarCheck() {
   const all = Object.entries(clips).sort((a, b) => Number(a[1].match) - Number(b[1].match));
   return (
-    <main className="ear">
+    <main className="scene bench">
       <h1>Ear check</h1>
       <p>Listen to each clip. The marked ones were heard differently by Saaras, so start there. To redo one: <code>python3 scripts/make_clips.py ঝ</code></p>
       <ul>{all.map(([text, c]) => (

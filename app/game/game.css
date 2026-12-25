@@ -1,34 +1,10 @@
-/* The word game as a manim scene: black ground, thin bright outlines that draw themselves, Computer Modern, and graphs for real numbers.
-   Blue is structure, yellow is always the word in the player's own language. Each screen has one more colour, --hue. */
-.scene-root {
-  --black: #000; --white: #fff; --grey: #a6a6a6; --rule: #444; --blue: #58c4dd; --blue-deep: #1c758a; --teal: #5cd0b3; --yellow: #ffee58; --gold: #f0ac5f; --red: #fc6255; --purple: #b189c6;
-  --hue: var(--blue); --ink: var(--white); --serif: var(--modern), var(--primer), var(--primer-hi), var(--primer-te), var(--primer-ta), serif;
-  color: var(--white); font: 400 1.125rem/1.6 var(--serif); font-synthesis: none; color-scheme: dark;
-}
-body:has(.scene-root) { background: #000; }
-.scene :focus-visible, .scene .pick:focus-within { outline: 2px solid var(--yellow); outline-offset: 4px; }
-.scene { min-height: 100dvh; overflow-x: clip; max-width: 74rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem;
-  padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); }
+/* The word game's own parts. The look they share with the letter app is in ../globals.css. */
+.game { --serif: var(--modern), var(--primer), var(--primer-hi), var(--primer-te), var(--primer-ta), serif; font-family: var(--serif); }
 .scene.on-swap { --hue: var(--gold); } .scene.on-talk { --hue: var(--teal); } .scene.on-upload { --hue: var(--purple); }
-.scene h1 { font-size: 2.1rem; line-height: 1.35; font-weight: 400; } .scene h1.quiet { font-size: 1.5rem; font-weight: 400; } .scene h2 { font-size: 1.5rem; font-weight: 400; margin: 0; }
-.scene a.back { display: grid; place-items: center start; } .scene .back svg { stroke-width: 1.8; }
-.scene .lead { font-size: 1.25rem; max-width: 34rem; } .scene .small { color: var(--grey); font-size: 1rem; }
-.scene .text { font-weight: 400; color: var(--hue); text-decoration-thickness: 1px; }
-
-/* Create: an outline is drawn, then its tint comes up. The resting state is the finished picture. */
-.scene .stroke { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: create 1s calc(var(--at, 0) * .9s) cubic-bezier(.45, 0, .3, 1) backwards; }
-.scene .late { animation-delay: .7s; animation-duration: 1.6s; }
-.scene .pic { padding: 0; overflow: visible; }
-/* Write: outline first, from the left, then filled. */
-.scene .write { animation: write .9s .35s cubic-bezier(.45, 0, .3, 1) backwards; }
-
-.scene .go, .scene .wide { min-height: 3.5rem; padding: .5rem 1.25rem; border: 2px solid var(--hue); border-radius: 4px; font-size: 1.25rem; font-weight: 400; transition: background .2s, color .2s; }
-.scene .go { background: color-mix(in srgb, var(--hue) 28%, #000); color: var(--white); }
-.scene .go:disabled { opacity: 1; border-color: var(--rule); background: none; color: var(--grey); }
 .scene .tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; } .scene .tabs button { min-height: 2.9rem; padding: 0 .1rem; color: var(--grey); border-bottom: 2px solid transparent; transition: color .2s; }
 .scene .tabs [aria-pressed="true"] { color: var(--white); border-color: var(--hue); } .scene .tabs button:disabled { opacity: .5; }
 @media (hover: hover) {
-  .scene .go:not(:disabled):hover, .scene .wide:hover { background: color-mix(in srgb, var(--hue) 50%, #000); } .scene .tabs button:hover { color: var(--white); }
+  .scene .tabs button:hover { color: var(--white); }
   .scene .modes button:hover, .scene .lines button:hover { background: color-mix(in srgb, var(--hue) 16%, #000); }
 }
 
@@ -44,10 +20,8 @@ body:has(.scene-root) { background: #000; }
 .modes button { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: center; padding: .9rem 1rem; text-align: left; border: 2px solid var(--hue); border-radius: 4px; transition: background .2s; }
 .modes .icon { grid-row: span 2; width: 3rem; overflow: visible; } .modes b { font-size: 1.35rem; font-weight: 400; line-height: 1.4; } .modes small { font-size: 1rem; line-height: 1.45; color: var(--grey); }
 .mode-swap { --hue: var(--gold); } .mode-talk { --hue: var(--teal); } .mode-upload { --hue: var(--purple); }
-.join { display: grid; gap: 1rem; } .scene .field { font-weight: 400; }
-.scene .field input { min-height: 3.25rem; background: none; border: 0; border-bottom: 2px solid var(--blue); border-radius: 0; padding: .4rem .1rem; font-weight: 400; }
+.join { display: grid; gap: 1rem; }
 .tick { display: grid; grid-template-columns: 1.5rem 1fr; gap: .8rem; font-size: 1rem; line-height: 1.55; } .tick input { width: 1.5rem; height: 1.5rem; accent-color: var(--blue); }
-.scene .problem { background: none; border-left: 3px solid var(--red); border-radius: 0; padding: .4rem 1rem; }
 
 /* The leaderboard is a bar chart */
 .board { display: grid; gap: .6rem; align-content: start; } .board ol { list-style: none; padding: 0; }
@@ -80,18 +54,12 @@ body:has(.scene-root) { background: #000; }
 .scene.on-swap .lead, .scene.on-talk .lead, .scene.on-upload .lead { max-width: 46rem; }
 .on-swap > *, .on-talk > *, .on-upload > * { width: 100%; max-width: 46rem; margin-inline: auto; }
 
-/* Speech test, for the team */
-.bench { max-width: 52rem; } .bench ul { list-style: none; padding: 0; } .bench li { display: grid; gap: .4rem; padding: 1rem 0; border-top: 1px solid var(--rule); } .bench strong { font-size: 1.7rem; font-weight: 400; color: var(--yellow); }
-
 @media (min-width: 60rem) {
-  .scene { padding-inline: 3rem; padding-top: 2rem; gap: 2rem; } .scene h1 { font-size: 3rem; } .scene h1.quiet { font-size: 2rem; } .scene .lead { font-size: 1.4rem; }
   .on-home { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; align-content: start; } .scene .hero .pic { width: 15rem; } .hero .brace { width: 18rem; } .hero p { font-size: 2.6rem; }
   .on-round .stage, .on-end .stage { flex: 1; grid-template-columns: 1.15fr 1fr; gap: 5rem; align-content: center; align-items: center; } .on-end .stage { flex: none; }
   .scene .shown .pic { width: min(100%, 60dvh); } .scene .shown .stroke { stroke-width: 2; } .voice { height: 7rem; } .answer-word { font-size: 4rem; } .on-end .board { max-width: 46rem; width: 100%; margin: 0 auto; }
   .on-swap, .on-talk, .on-upload { padding-top: 3rem; }
 }
 
-@keyframes create { from { stroke-dashoffset: 1; fill-opacity: 0; } 70% { stroke-dashoffset: 0; fill-opacity: 0; } }
-@keyframes write { from { clip-path: inset(-20% 100% -20% 0); color: transparent; -webkit-text-stroke: 1px var(--yellow); } 70% { clip-path: inset(-20% 0 -20% 0); color: transparent; -webkit-text-stroke: 1px var(--yellow); } to { clip-path: inset(-20% 0 -20% 0); -webkit-text-stroke: 0 transparent; } }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes travel { from { transform: none; } to { transform: translateX(100%); } }
