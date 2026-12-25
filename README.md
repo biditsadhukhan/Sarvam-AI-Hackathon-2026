@@ -21,5 +21,6 @@ npm test        # answer matching, points and the word bank
 - **Words** are in `data/game-words.json`. A word goes live once a native speaker has checked it and put their name in `reviewer`.
 - **Swap it lines** are in `data/game-lines.json`, reviewed the same way. A line also waits for every word it swaps.
 - **Speech test** is at `/game/speech-test`, wherever draft words are on. Say each native and borrowed word; it shows what Saaras heard, with and without word hints, and how often the game was right.
+- **Generated-speech check**: `npm run speech-test -- results.json` has Bulbul say every word and line and reports what the game got wrong. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 - **Points**: 100, 150 or 200 by difficulty, plus up to 20 for speed. Swap it gives 100 × words swapped ÷ words marked. Only the first try at a word or line each day (India time) counts, and a player's total adds up their best score on each word.
 - **Endpoints**: `GET /game/items`, `POST /game/attempts`, `GET /game/leaderboard`. Recordings are passed to Sarvam and never stored.
