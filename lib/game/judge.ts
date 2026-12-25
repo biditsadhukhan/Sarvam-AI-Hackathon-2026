@@ -19,7 +19,8 @@ const POINTS = { easy: 100, medium: 150, hard: 200 };
  */
 const SAME: Record<string, string> = { "ঈ": "ই", "ী": "ি", "ঊ": "উ", "ূ": "ু", "ণ": "ন", "শ": "স", "ষ": "স", "ৎ": "ত", "ళ": "ల", "ண": "ன" };
 /** Whole words Saaras spells its own way when it plainly heard the right one. */
-const SPELLED: [RegExp, string][] = ([["রিকাবি", "রেকাবি"], ["মুঠো phone", "মুঠোফোন"], ["वैद्या", "वैद्य"]] as const)
+const SPELLED: [RegExp, string][] = ([["রিকাবি", "রেকাবি"], ["মুঠো phone", "মুঠোফোন"], ["वैद्या", "वैद्य"],
+  ["किल्या", "किल्ल्या"], ["द्विचकरी", "द्विचक्री"], ["ஜனல்", "ஜன்னல்"], ["விசிரி", "விசிறி"]] as const)
   .map(([heard, form]) => [new RegExp(`(?<![\\p{L}\\p{M}])${heard}(?![\\p{L}\\p{M}])`, "gu"), form]);
 export const fold = (s: string) => SPELLED.reduce((t, [heard, form]) => t.replace(heard, form), s.normalize("NFC").toLowerCase())
   .replace(/[ড\u09a2]\u09bc/g, "র").replace(/য(?!\u09bc)/g, "জ").replace(/[\u0981\u200c\u200d]/g, "")
