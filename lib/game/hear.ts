@@ -28,14 +28,15 @@ export function recording(value: FormDataEntryValue | null) {
 }
 
 /** English words come back in Latin script. Hints always hold the native and the borrowed forms, so neither gets a head start. */
-export async function hear(audio: File, language: Language, hints?: Item) {
+export async function hear(audio: File, language: Language, hints: Item[] = []) {
   await room();
   const form = new FormData();
   form.set("file", audio);
   form.set("model", "saaras:v4");
   form.set("mode", "codemix");
   form.set("language_code", LANGUAGES[language]);
-  if (hints) form.set("keyterms", JSON.stringify([...hints.native.map((f) => f.text), ...hints.borrowed].slice(0, 50)));
+  const terms = hints.flatMap((i) => [...i.native.map((f) => f.text), ...i.borrowed]);
+  if (terms.length && terms.length <= 50) form.set("keyterms", JSON.stringify(terms)); // Sarvam takes 50 at most
   const { transcript } = await sarvam("/speech-to-text", form);
   return String(transcript ?? "").trim().slice(0, 400);
 }

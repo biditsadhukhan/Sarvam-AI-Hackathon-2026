@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   const audio = recording(form.get("audio"));
   if (!isLanguage(language) || !item || !audio) return fail("bad_request", 400);
   try {
-    const [hinted, plain] = await Promise.all([hear(audio, language, item), hear(audio, language)]);
+    const [hinted, plain] = await Promise.all([hear(audio, language, [item]), hear(audio, language)]);
     return Response.json({ hinted: { text: hinted, right: judge(item, hinted).right }, plain: { text: plain, right: judge(item, plain).right } });
   } catch (e) { return /busy|429/.test((e as Error).message) ? fail("busy", 429) : fail("sarvam", 502); }
 }

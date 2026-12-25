@@ -1,12 +1,13 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { hush, say } from "@/lib/audio";
 import { LIMIT_MS, type Form } from "@/lib/game/judge";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { cleanName, isId } from "@/lib/game/player";
 import { GamePicture } from "./GamePicture";
+import { played, PROBLEMS, remember, type Player } from "./shared";
+import { Swap } from "./Swap";
 
-type Player = { id: string; nickname: string };
 type RoundItem = { id: string; difficulty: string; draft: boolean };
 type Result = { transcript: string; right: boolean; borrowed: string[]; native: Form[]; score: number; ranked: boolean; rank: number | null; known: number | null; of: number };
 type Row = { rank: number; nickname: string; score: number; you: boolean };
@@ -14,28 +15,13 @@ type Board = { rows: Row[]; known: number; of: number };
 type Phase = "ready" | "listening" | "checking" | "result" | "failed";
 
 const ROUND = 5;
-const PLAYER = "borno-khata-player", SCRIPT = "borno-khata-script", PLAYED = "borno-khata-played";
-const PROBLEMS: Record<string, [string, string]> = {
-  no_mic: ["মাইক খোলা গেল না। ব্রাউজারে মাইকের অনুমতি দিয়ে আবার চেষ্টা করুন।", "The microphone did not open. Allow it in your browser and try again."],
-  bad_audio: ["কিছু শোনা যায়নি। আবার বলুন।", "Nothing was recorded. Try again."],
-  busy: ["এখন অনেকে খেলছেন। একটু পরে আবার বলুন।", "Many people are playing right now. Try again in a moment."],
-  offline: ["ইন্টারনেট পাওয়া যাচ্ছে না।", "No connection."],
-  no_db: ["সেরাদের তালিকা এখনও চালু হয়নি।", "The leaderboard is not set up yet."],
-  other: ["এখন হল না। একটু পরে আবার চেষ্টা করুন।", "That did not work. Try again in a moment."],
-};
+const PLAYER = "borno-khata-player", SCRIPT = "borno-khata-script";
 const LEVELS: [string, string][] = [["শুরু", "Starter"], ["শিক্ষার্থী", "Learner"], ["চেনা", "Regular"], ["পাকা", "Expert"], ["ওস্তাদ", "Master"]];
 const HARD: Record<string, [string, string]> = { easy: ["সহজ", "Easy"], medium: ["মাঝারি", "Medium"], hard: ["কঠিন", "Hard"] };
 
-/** The day in India, as the server counts it. */
-const day = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-function played(): string[] {
-  try { const p = JSON.parse(localStorage.getItem(PLAYED) ?? ""); return p.day === day() ? p.ids : []; } catch { return []; }
-}
-const remember = (id: string) => { try { localStorage.setItem(PLAYED, JSON.stringify({ day: day(), ids: [...new Set([...played(), id])] })); } catch {} };
-
 export function Game() {
   const [loaded, setLoaded] = useState(false);
-  const [screen, setScreen] = useState<"home" | "round" | "end">("home");
+  const [screen, setScreen] = useState<"home" | "round" | "end" | "swap">("home");
   const [roman, setRoman] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
   const [name, setName] = useState("");
@@ -87,7 +73,7 @@ export function Game() {
   }, []);
 
   useEffect(() => {
-    if (screen === "round" || !loaded) return;
+    if (screen === "round" || screen === "swap" || !loaded) return;
     let late = false;
     fetch(`/game/leaderboard?language=bn&period=${period}`, player ? { headers: { "x-user-id": player.id } } : {})
       .then(async (r) => { const out = await r.json(); if (!late) setScores(r.ok ? out : null); })
@@ -163,10 +149,10 @@ export function Game() {
   </section>;
 
   return (
-    <main className={`app ${screen === "round" ? "paper-2" : "paper-0"}`}>
+    <main className={`app ${screen === "round" ? "paper-2" : screen === "swap" ? "paper-4" : "paper-0"}`}>
       {screen === "home" && <>
         <header><a className="back" href="/" aria-label={t("ফিরে যান", "Back")}>{back}</a><h1>{t("শব্দের খেলা", "Word game")}</h1></header>
-        <p className="lead">{t("ছবি দেখুন, দশ সেকেন্ডের মধ্যে বাংলা নামটা বলুন। চেয়ার তো জানেন, অন্য নামটাও জানেন কি?", "See a picture and say its Bengali name within 10 seconds. You know “chair”. Do you know the other word too?")}</p>
+        <p className="lead">{t("চেয়ার তো জানেন, অন্য নামটাও জানেন কি?", "You know “chair”. Do you know the other word too?")}</p>
         <div className="tabs" role="group" aria-label={t("লেখা", "Text")}>{[false, true].map((r) => <button key={String(r)} aria-pressed={roman === r} onClick={() => { setRoman(r); try { localStorage.setItem(SCRIPT, r ? "roman" : "native"); } catch {} }}>{r ? "Roman (kedara)" : "বাংলা (কেদারা)"}</button>)}</div>
         {loaded && !player && <form className="join" onSubmit={(e) => { e.preventDefault(); if (consent && cleanName(name).length > 1) join(); }}>
           <label className="field">{t("ডাকনাম", "Nickname")}<input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} autoComplete="off" /></label>
@@ -177,7 +163,10 @@ export function Game() {
         </form>}
         {alert}
         {player && (items?.length === 0 ? <p className="problem">{t("শব্দগুলো এখনও যাচাই হচ্ছে। শিগগিরই খেলা শুরু হবে।", "The words are still being checked. The game opens soon.")}</p>
-          : items ? <button className="go" disabled={starting} onClick={start}>{t(`খেলি, ${player.nickname}!`, `Play, ${player.nickname}!`)}</button>
+          : items ? <div className="modes">
+            <button className="go" disabled={starting} onClick={start}><b>{t("নাম বলি", "Name it")}</b><small>{t("ছবি দেখে বাংলা নামটা বলুন", "See a picture, say its Bengali name")}</small></button>
+            <button className="go" onClick={() => setScreen("swap")}><b>{t("শব্দ বদলাই", "Swap it")}</b><small>{t("লাইন পড়ুন, দাগানো শব্দ বাংলায় বলুন", "Read a line, swap the marked words")}</small></button>
+          </div>
           : problem && <button className="wide" onClick={loadItems}>{t("আবার চেষ্টা করুন", "Try again")}</button>)}
         {items?.some((i) => i.draft) && <p className="small">{t("পরীক্ষামূলক: কিছু শব্দ এখনও যাচাই হয়নি।", "Test version: some words have not been reviewed yet.")} <a href="/game/speech-test">Speech test</a></p>}
         {table}
@@ -188,7 +177,7 @@ export function Game() {
           <h1 className="quiet">{t("এটা কী?", "What is this?")}</h1><span className="count">{num(at + 1)}/{num(queue.length)} · {num(total)}</span></header>
         <div className="shown" key={`${at}-${item.id}`}><GamePicture id={item.id} label={item.id} /><small>{t(...HARD[item.difficulty])}</small></div>
         {phase === "listening" && <>
-          <div className="time" aria-hidden="true"><i style={{ animationDuration: `${LIMIT_MS}ms` }} /></div>
+          <div className="time" aria-hidden="true"><i style={{ "--limit": `${LIMIT_MS}ms` } as CSSProperties} /></div>
           <p className="hint" aria-live="polite"><span className="dot" />{t("শুনছি… বাংলা নামটা বলুন", "Listening… say its Bengali name")}</p>
           <button className="go" onClick={() => finish(item)}>{t("বলেছি", "Done")}</button></>}
         {phase === "checking" && <p className="hint" aria-live="polite">{t("মিলিয়ে দেখছি…", "Checking…")}</p>}
@@ -207,6 +196,8 @@ export function Game() {
           {!result.right && <button className="text" onClick={() => listen(item)}>{t("আবার বলে দেখি (অনুশীলন)", "Say it again for practice")}</button>}
         </>}
       </>}
+
+      {screen === "swap" && player && <Swap t={t} num={num} roman={roman} player={player} onExit={() => setScreen("home")} />}
 
       {screen === "end" && <>
         <header><h1>{t("খেলা শেষ!", "Round over!")}</h1></header>
