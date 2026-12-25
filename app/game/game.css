@@ -82,3 +82,8 @@
 .on-explain .swaps li { grid-template-columns: 1fr 1.4fr; } .on-explain .swaps li > span { color: var(--gold); overflow-wrap: anywhere; } .on-explain .swaps button, .on-explain .swaps em { font-size: 1.3rem; } .on-explain .swaps small { display: block; font-size: 1rem; color: var(--grey); } .on-explain .swaps em { font-style: normal; color: var(--grey); font-size: 1.05rem; }
 .other { display: grid; gap: .9rem; justify-items: start; margin-top: 3rem; } .other .wide { --hue: var(--teal); }
 .on-explain .locked { color: var(--teal); border-bottom: 2px dotted var(--teal); }
+
+/* Filling the message box, and comparing two versions */
+.fill, .fill .step, .same > div { display: grid; gap: .8rem; } .fill .ways { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; } .fill .ways .text { padding: 0; } .fill .step { padding: 1rem; border: 2px solid var(--rule); border-radius: 4px; }
+.same dl { display: grid; gap: 1rem; margin: 0; } .same dt { color: var(--grey); } .same dd { margin: .2rem 0 0; line-height: 1.6; overflow-wrap: anywhere; } .same .wide:disabled { border-color: var(--rule); color: var(--grey); cursor: default; }
+@media (min-width: 40rem) { .same dl { grid-template-columns: 1fr 1fr; gap: 2rem; } }

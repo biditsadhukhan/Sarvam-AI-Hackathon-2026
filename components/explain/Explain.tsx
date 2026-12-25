@@ -9,15 +9,17 @@ import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { TALK_LIMIT_MS } from "@/lib/game/report";
 import type { Text } from "@/lib/messages";
+import { LONGEST } from "@/lib/message/text";
 import { NumberLine, VoiceGraph } from "../game/Scene";
 import { PROBLEMS } from "../game/shared";
+import { Fill } from "../message/Fill";
+import { Same } from "../message/Same";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 
 const AGREED = "borno-khata-mirror-agreed"; // the same agreement as the mirror's: the same recording, sent to the same place
 const WHO: Record<Listener, Text> = { patient: "A patient in a village", grandmother: "A grandmother", customer: "A first-time insurance customer", news: "Radio news listeners" };
 const BY: Record<By, Text> = { person: "Checked by a person", list: "From our own list, not checked yet", ai: "Suggested by AI, not checked" };
-const LONGEST = 900;
 
 type Phase = "ready" | "agree" | "write" | "listening" | "checking" | "result";
 
@@ -41,6 +43,7 @@ export function Explain() {
   const [about, setAbout] = useState<string>("bp"); // a topic, or "" for something else
   const [agreed, setAgreed] = useState(false);
   const [draft, setDraft] = useState("");
+  const [source, setSource] = useState(""); // the English that the draft was translated from
   const [written, setWritten] = useState(false); // whether the last message was typed
   const [heard, setHeard] = useState<Heard | null>(null);
   const [tries, setTries] = useState<{ text: string; hard: number }[]>([]); // each try at this message, first to last
@@ -147,6 +150,7 @@ export function Explain() {
 
   const gone = heard && tries.length > 1 ? lost(tries[0].text, heard.words.join(" ")) : [];
   const hard = heard ? once(heard.hard) : [], most = Math.max(1, ...tries.map((x) => x.hard));
+  const now = tries.at(-1)?.text, first = (written && source) || tries[0]?.text;
   return <main className={`scene on-explain at-${phase}`}>
     <header><button className="back" onClick={leave} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <h1 className="quiet">{t(WHO[listener])}</h1></header>
@@ -156,8 +160,9 @@ export function Explain() {
       {alert}<button className="main" onClick={() => { agree(true); start(); }}>{t("I agree, start talking")}</button></>}
 
     {phase === "write" && <>{task}
-      <label className="field">{t("Your message")}<textarea lang={tag} rows={5} maxLength={LONGEST} value={draft} onChange={(e) => setDraft(e.target.value)} /></label>
-      {sample && !draft.trim() && <button className="text" onClick={() => { setAbout(topicsFor(listener)[0].id); setDraft(sample); }}>{t("Fill in an example")}</button>}
+      <label className="field">{t("Your message")}<textarea lang={tag} rows={5} maxLength={LONGEST} value={draft} onChange={(e) => { setDraft(e.target.value); if (!e.target.value.trim()) setSource(""); }} /></label>
+      {sample && !draft.trim() && <button className="text" onClick={() => { setAbout(topicsFor(listener)[0].id); setDraft(sample); setSource(""); }}>{t("Fill in an example")}</button>}
+      <Fill text={draft} agreed={agreed} onAgree={() => agree(true)} onText={(text, from) => { setDraft(text); if (from) setSource(from); }} />
       <p className="small">{t("The text goes to Sarvam AI. This app does not keep it. Leave out names and anything private.")}</p>
       {alert}<button className="main" disabled={!draft.trim()} onClick={checkText}>{t("Check it")}</button></>}
 
@@ -183,6 +188,7 @@ export function Explain() {
           <ul className="swaps">{hard.map((h) => <li key={h.from}><span lang={tag}>{h.said}</span>
             {h.easy ? <button onClick={() => say(h.easy!.text, language).catch(trouble)} aria-label={t("Hear {word}", { word: h.easy.roman })}><span lang={tag}>{h.easy.text}</span><small>{t(BY[h.by])}</small></button>
               : <em>{t("No safe suggestion. Explain it in your own words.")}</em>}</li>)}</ul></section>}
+        {now && first && first !== now && <Same key={now} before={first} now={now} />}
         <p className="small">{t(listener === "customer" ? "Explanations can be wrong, and policies differ. The policy document decides. Amounts, dates and conditions are never changed." : "Suggestions can be wrong. For a real health message, have a health worker check it first. Medicine names and amounts are never changed.")}</p></>}
       {alert}
       <div className="next">{written ? <button className="main" onClick={() => setPhase("write")}>{t("Change it and check again")}</button> : <button className="main" onClick={talk}>{t("Say it again")}</button>}
