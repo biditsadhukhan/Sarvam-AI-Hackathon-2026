@@ -9,7 +9,8 @@
     "translate": "tsx --conditions=react-server scripts/translate.ts",
     "speech-test": "tsx --conditions=react-server scripts/speech_test.ts",
     "samples": "tsx --conditions=react-server scripts/samples.ts",
-    "mirror-test": "tsx --conditions=react-server scripts/mirror_test.ts"
+    "mirror-test": "tsx --conditions=react-server scripts/mirror_test.ts",
+    "explain-test": "tsx --conditions=react-server scripts/explain_test.ts"
   },
   "dependencies": {
     "mediabunny": "^1.66.8",

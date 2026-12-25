@@ -1,0 +1,78 @@
+import LIST from "@/data/health-words.json";
+import type { Language } from "@/lib/game/languages";
+import { bare, split } from "@/lib/mirror/read";
+
+/** Who is being spoken to. A patient or a grandmother may miss English and formal words alike; radio news keeps formal words and avoids English ones. */
+export const LISTENERS = ["patient", "grandmother", "news"] as const;
+export type Listener = (typeof LISTENERS)[number];
+export const isListener = (x: unknown): x is Listener => LISTENERS.includes(x as Listener);
+
+export type Easy = { text: string; roman: string };
+/** `by` says where the easier words come from: a person checked them, they are on our list but unchecked, or a language model proposed them. */
+export type By = "person" | "list" | "ai";
+/** Words `from` up to and including `to` of what was said. Without `easy`, no safe replacement is known. */
+export type Hard = { from: number; to: number; said: string; easy?: Easy; by: By };
+
+type Entry = { hard: string[]; easy: Easy; reviewer: string | null };
+const WORDS = LIST as Partial<Record<Language, Entry[]>>;
+export const entries = (language: Language) => WORDS[language] ?? [];
+
+/** English words that nearly everyone in India uses. Models like to flag them. */
+const EVERYDAY = new Set("bp blood pressure sugar ors doctor nurse hospital tablet injection tb hiv x-ray test report phone mobile bus school asha anm phc camp card number pressure operation medicine".split(" "));
+
+/** Spelling that differs from one writer to the next: the dot under a letter, joiners and case. */
+const plain = (s: string) => bare(s).normalize("NFC").replace(/[\u093c\u09bc\u200c\u200d]/g, "").toLowerCase();
+/** The word itself, without an ending written after a hyphen: "infection-এর". */
+const root = (s: string) => (/^\p{Script=Latin}/u.test(bare(s)) ? plain(s).replace(/-[^\p{Script=Latin}]*$/u, "") : plain(s));
+
+/** Whether a word said is this one. Hindi writes its endings apart; elsewhere a long word may carry a short ending: রক্তচাপের. */
+const fits = (said: string, form: string, language: Language) => {
+  const a = root(said), b = plain(form);
+  return a === b || (language !== "hi" && b.length >= 4 && !/^\p{Script=Latin}/u.test(b) && a.startsWith(b) && a.length - b.length <= 4);
+};
+
+/** The hard words our own list knows, longest first, so that "high blood pressure" is one entry. */
+export function listed(words: string[], language: Language): Hard[] {
+  const forms = entries(language).flatMap((e) => e.hard.map((h) => ({ parts: h.split(" "), e }))).sort((a, b) => b.parts.length - a.parts.length);
+  const out: Hard[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const hit = forms.find(({ parts }) => parts.every((p, k) => i + k < words.length && (k === parts.length - 1 ? fits(words[i + k], p, language) : root(words[i + k]) === plain(p))));
+    if (!hit) continue;
+    const to = i + hit.parts.length - 1;
+    out.push({ from: i, to, said: said(words, i, to), easy: hit.e.easy, by: hit.e.reviewer ? "person" : "list" });
+    i = to;
+  }
+  return out;
+}
+const said = (words: string[], from: number, to: number) => words.slice(from, to + 1).map(bare).join(" ");
+
+/**
+ * Reads a model's lines, "3-4 | easier words | in English letters", and keeps what is safe to show.
+ * Numbers are never touched, so that no dose changes, and a name or measure next to one is not either.
+ * For news only words in English letters count.
+ */
+export function proposed(text: string, words: string[], letters: string, news = false): Hard[] {
+  const own = new RegExp(`[${letters}]`), out: Hard[] = [], digit = (i: number) => /\p{N}/u.test(words[i] ?? "");
+  for (const m of text.matchAll(/^\W*(\d+)(?:\s*[-–]\s*(\d+))?\s*\|\s*([^|\n]*?)\s*(?:\|\s*([^|\n]*?)\s*\|?\s*)?$/gm)) {
+    const from = Number(m[1]) - 1, to = Number(m[2] ?? m[1]) - 1;
+    if (from < 0 || to >= words.length || to < from || to - from > 3) continue;
+    if (Array.from({ length: to - from + 3 }, (_, k) => from - 1 + k).some(digit)) continue;
+    const span = words.slice(from, to + 1);
+    if (news ? !span.some((w) => /\p{Script=Latin}/u.test(w)) : span.every((w) => EVERYDAY.has(root(w)))) continue;
+    const easy = m[3], roman = m[4] ?? "", heard = said(words, from, to);
+    const good = own.test(easy) && easy.length <= 60 && !/\p{N}/u.test(easy) && plain(easy) !== plain(heard) && /\p{Script=Latin}/u.test(roman);
+    out.push({ from, to, said: heard, ...(good ? { easy: { text: easy.normalize("NFC"), roman } } : {}), by: "ai" });
+  }
+  return out;
+}
+
+/** Our list first, then what the model adds where the list is silent. In the order said. */
+export function merge(first: Hard[], more: Hard[]) {
+  const out = [...first];
+  for (const h of more) if (!out.some((o) => h.from <= o.to && o.from <= h.to)) out.push(h);
+  return out.sort((a, b) => a.from - b.from);
+}
+
+/** Each hard word once, however often it was said. */
+export const once = (hard: Hard[]) => hard.filter((h, i) => hard.findIndex((x) => plain(x.said) === plain(h.said)) === i);
+export { split };
