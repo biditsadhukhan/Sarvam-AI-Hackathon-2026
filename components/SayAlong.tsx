@@ -5,7 +5,8 @@ import type { Language } from "@/lib/game/languages";
 import { close, openEar, openMic, record, send, untilSaid, type Ear } from "@/lib/game/mic";
 import type { Say } from "@/lib/game/repeat";
 import { VoiceGraph } from "./game/Scene";
-import { PROBLEMS, type T } from "./game/shared";
+import { PROBLEMS } from "./game/shared";
+import type { T } from "@/lib/messages";
 
 type Phase = "idle" | "playing" | "listening" | "checking" | "right";
 const AGREED = "borno-khata-mic-ok", TRIES = 3;
@@ -100,26 +101,26 @@ export function SayAlong({ item, language, t, cue, onAgain, onNext }: { item: Sa
   }
   function agree() { try { localStorage.setItem(AGREED, "1"); } catch {} turnOn(); }
 
-  const missed = heard !== null && <>{t("শুনেছি", "Heard")}: {heard || t("কিছু না", "nothing")}. {on ? t("আবার শুনে বলুন।", "Listen and try again.") : t("আবার চেষ্টা করুন, বা পরেরটায় যান।", "Try again, or go to the next one.")}</>;
-  const status = phase === "right" ? t("ঠিক বলেছেন!", "That's it!")
-    : phase === "listening" ? <span><span className="dot" />{t("শুনছি… এবার আপনি বলুন", "Listening… your turn to say it")}</span>
-    : phase === "checking" ? t("মিলিয়ে দেখছি…", "Checking…")
-    : missed || (quiet && !on ? t("কিছু শোনা যায়নি, তাই মাইক বন্ধ করেছি।", "Nothing was heard, so the mic is off.") : on ? t("আগে শুনুন, তারপর বলুন", "Listen first, then say it") : "");
+  const missed = heard !== null && <>{t("Heard")}: {heard || t("nothing")}. {on ? t("Listen and try again.") : t("Try again, or go to the next one.")}</>;
+  const status = phase === "right" ? t("That's it!")
+    : phase === "listening" ? <span><span className="dot" />{t("Listening… your turn to say it")}</span>
+    : phase === "checking" ? t("Checking…")
+    : missed || (quiet && !on ? t("Nothing was heard, so the mic is off.") : on ? t("Listen first, then say it") : "");
   return <div className="along">
     {on && <VoiceGraph stream={mic.current} />}
     <div className={`status ${phase === "right" ? "right" : ""}`} aria-live="polite">{status}</div>
-    <div role="alert">{problem && <p className="problem">{t(...PROBLEMS[problem])}</p>}</div>
+    <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem])}</p>}</div>
     {asking ? <div className="consent">
-      <p>{t("মাইক চালু থাকলে প্রতিটা শোনানোর পর আপনার গলা শোনে, আর ঠিক বললে নিজেই এগিয়ে যায়। গলা Sarvam AI-এর কাছে যায় লেখায় বদলানোর জন্য। এই অ্যাপ রেকর্ডিং রাখে না। ১৮ বছরের কম হলে বাবা-মায়ের মত লাগবে।", "With the mic on, the app listens after it plays each one and moves on when you say it right. Your voice goes to Sarvam AI to be turned into text. This app does not keep the recording. If the speaker is under 18, a parent must agree.")}</p>
-      <button className="go" onClick={agree}>{t("রাজি, মাইক চালু করি", "I agree, turn on the mic")}</button>
-      <button className="text" onClick={() => setAsking(false)}>{t("এখন না", "Not now")}</button>
+      <p>{t("With the mic on, the app listens after it plays each one and moves on when you say it right. Your voice goes to Sarvam AI to be turned into text. This app does not keep the recording. If the speaker is under 18, a parent must agree.")}</p>
+      <button className="go" onClick={agree}>{t("I agree, turn on the mic")}</button>
+      <button className="text" onClick={() => setAsking(false)}>{t("Not now")}</button>
     </div>
       : <button className="wide mic" aria-pressed={on} disabled={opening} onClick={tapMic}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-        {on ? t("মাইক বন্ধ করি", "Turn off the mic") : t("বলে এগিয়ে যাই", "Say it to move on")}</button>}
+        {on ? t("Turn off the mic") : t("Say it to move on")}</button>}
     <div className="pair">
-      <button className="wide" onClick={onAgain}>{t("আবার শুনি", "Hear it again")}</button>
-      <button className="go" onClick={onNext}>{t("পরেরটা", "Next")}</button>
+      <button className="wide" onClick={onAgain}>{t("Hear it again")}</button>
+      <button className="go" onClick={onNext}>{t("Next")}</button>
     </div>
   </div>;
 }

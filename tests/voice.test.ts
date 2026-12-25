@@ -37,7 +37,7 @@ test("the sentence with the most swaps is chosen", () => {
   assert.equal(richest([w("আমি"), w("এলাম।")]), null);
 });
 test("the plain sentence joins endings the Bengali way", () => {
-  assert.equal(swapped([w("office-এ", "কার্যালয়"), w("meeting-এ,", "সভা"), w("friend-এর", "বন্ধু"), w("friend-দের", "বন্ধু"), w("mobile-এর", "মুঠোফোন"), w("ছিল।")]).normalize("NFC"),
+  assert.equal(swapped([w("office-এ", "কার্যালয়"), w("meeting-এ,", "সভা"), w("friend-এর", "বন্ধু"), w("friend-দের", "বন্ধু"), w("mobile-এর", "মুঠোফোন"), w("ছিল।")], "bn").normalize("NFC"),
     "কার্যালয়ে সভায়, বন্ধুর বন্ধুদের মুঠোফোনের ছিল।".normalize("NFC"));
 });
 test("a rewrite must keep what was said", () => {

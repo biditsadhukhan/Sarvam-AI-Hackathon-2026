@@ -1,16 +1,16 @@
+import type { Text } from "@/lib/messages";
+
 const PLAYED = "borno-khata-played";
 export type Player = { id: string; nickname: string };
-/** Picks the Bengali or the English text, by the language of the screens. */
-export type T = (bn: string, en: string) => string;
-export const PROBLEMS: Record<string, [string, string]> = {
-  no_mic: ["মাইক খোলা গেল না। ব্রাউজারে মাইকের অনুমতি দিয়ে আবার চেষ্টা করুন।", "The microphone did not open. Allow it in your browser and try again."],
-  bad_audio: ["কিছু শোনা যায়নি। আবার বলুন।", "Nothing was recorded. Try again."],
-  busy: ["এখন অনেকে খেলছেন। একটু পরে আবার বলুন।", "Many people are playing right now. Try again in a moment."],
-  offline: ["ইন্টারনেট পাওয়া যাচ্ছে না।", "No connection."],
-  bad_file: ["এই ফাইলটা পড়া গেল না। mp3, m4a বা wav দিয়ে দেখুন।", "This file could not be read. Try an mp3, m4a or wav."],
-  too_long: ["রেকর্ডিংটা তিন মিনিটের বেশি। একটু ছোট করে দিন।", "The recording is longer than 3 minutes. Choose a shorter one."],
-  no_db: ["সেরাদের তালিকা এখনও চালু হয়নি।", "The leaderboard is not set up yet."],
-  other: ["এখন হল না। একটু পরে আবার চেষ্টা করুন।", "That did not work. Try again in a moment."],
+export const PROBLEMS: Record<string, Text> = {
+  no_mic: "The microphone did not open. Allow it in your browser and try again.",
+  bad_audio: "Nothing was recorded. Try again.",
+  busy: "Many people are playing right now. Try again in a moment.",
+  offline: "No connection.",
+  bad_file: "This file could not be read. Try an mp3, m4a or wav.",
+  too_long: "The recording is longer than 3 minutes. Choose a shorter one.",
+  no_db: "The leaderboard is not set up yet.",
+  other: "That did not work. Try again in a moment.",
 };
 
 /** The day in India, as the server counts it. */

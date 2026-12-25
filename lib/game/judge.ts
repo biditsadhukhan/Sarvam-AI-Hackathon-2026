@@ -15,9 +15,10 @@ const POINTS = { easy: 100, medium: 150, hard: 200 };
 
 /**
  * Letters that sound the same are written as one, so a spelling variant is not marked wrong. Hindi and Marathi: dots under letters
- * (फ़ोन, फोन) and the ways to write a nasal (संगणक, सङ्गणक) make no difference. Telugu nasals work the same way.
+ * (फ़ोन, फोन) and the ways to write a nasal (संगणक, सङ्गणक) make no difference. Telugu, Gujarati and Kannada nasals work the
+ * same way. Punjabi: its two nasal signs are one, and doubling is left out. Malayalam: a letter without a vowel is one however it is written.
  */
-const SAME: Record<string, string> = { "ঈ": "ই", "ী": "ি", "ঊ": "উ", "ূ": "ু", "ণ": "ন", "শ": "স", "ষ": "স", "ৎ": "ত", "ళ": "ల", "ண": "ன" };
+const SAME: Record<string, string> = { "ঈ": "ই", "ী": "ি", "ঊ": "উ", "ূ": "ু", "ণ": "ন", "শ": "স", "ষ": "স", "ৎ": "ত", "ళ": "ల", "ண": "ன", "\u0a70": "\u0a02", "ൺ": "ണ്", "ൻ": "ന്", "ർ": "ര്", "ൽ": "ല്", "ൾ": "ള്" };
 /** Whole words Saaras spells its own way when it plainly heard the right one. */
 const SPELLED: [RegExp, string][] = ([["রিকাবি", "রেকাবি"], ["মুঠো phone", "মুঠোফোন"], ["वैद्या", "वैद्य"],
   ["किल्या", "किल्ल्या"], ["द्विचकरी", "द्विचक्री"], ["ஜனல்", "ஜன்னல்"], ["விசிரி", "விசிறி"]] as const)
@@ -26,6 +27,7 @@ export const fold = (s: string) => SPELLED.reduce((t, [heard, form]) => t.replac
   .replace(/[ড\u09a2]\u09bc/g, "র").replace(/য(?!\u09bc)/g, "জ").replace(/[\u0981\u200c\u200d]/g, "")
   .replace(/\u093c/g, "").replace(/\u0901|[ङञणनम]\u094d(?=[क-ह])/g, "\u0902")
   .replace(/[ఙఞణనమ]\u0c4d(?=[క-న])|మ\u0c4d(?!\p{L})/gu, "\u0c02").replace(/ుడి/g, "ుడు")
+  .replace(/[\u0abc\u0a3c\u0b3c\u0a71]/g, "").replace(/[ઙઞણનમ]\u0acd(?=[ક-હ])/g, "\u0a82").replace(/[ಙಞಣನಮ]\u0ccd(?=[ಕ-ಹ])/g, "\u0c82")
   .replace(/(\u094dर)\1/g, "$1")
   .replace(/./gu, (c) => SAME[c] ?? c);
 export const tokens = (s: string) => fold(s).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);

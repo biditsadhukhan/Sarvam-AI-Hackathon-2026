@@ -1,8 +1,10 @@
+import data from "@/data/letters.json";
+import { GAME_ART } from "./game/GamePicture";
 import { box, M, oval, Strokes, type Stroke } from "./Strokes";
 
 const { white: W, grey: S, blue: B, teal: T, green: G, yellow: Y, gold: O, red: R, purple: P } = M;
 
-/* Original pictures, as outlines that draw themselves in the order listed. */
+/* Original pictures, as outlines that draw themselves in the order listed. Words of the other languages point to these, or to the game's, in data/letters.json. */
 const ART: Record<string, Stroke[]> = {
   "আম": [["M118 46c42 0 56 42 40 80-16 36-54 56-90 48-32-6-40-36-22-56 16-16 24-26 32-44 8-18 20-28 40-28z", Y, .35], ["M146 74q8 38-28 66", R], ["M118 46q-2-16 6-28", W], ["M126 32c16-18 38-18 52-6-16 16-36 18-52 6z", G, .4]],
   "আলু": [["M52 74c22-28 58-22 84-10 32 14 38 52 18 78-20 24-56 26-84 14-32-14-38-56-18-82z", O, .3], ["M78 88q6-5 12 0M116 82q6-5 12 0M92 124q6-5 12 0M130 116q6-5 12 0M64 114q5-4 10 0", W]],
@@ -30,6 +32,10 @@ const ART: Record<string, Stroke[]> = {
   "ফল": [["M100 104H44a30 30 0 1 1 56-20", R, .35], ["M98 84a29 29 0 1 1 52 20h-50", O, .35], ["M106 50q0-20 8-28", W], ["M114 40c12-14 28-14 38-6-10 14-26 14-38 6z", G, .4], ["M26 104h148c-2 40-30 64-74 64s-72-24-74-64z", B, .25], ["M42 126q15 12 29 0t29 0 29 0 29 0", W], ["M72 180h56", S]],
 };
 const PICTURES = new Map(Object.entries(ART).map(([k, v]) => [k.normalize("NFC"), v]));
+for (const { pictures } of Object.values(data)) for (const [word, of] of Object.entries(pictures)) {
+  const art = PICTURES.get(of.normalize("NFC")) ?? GAME_ART[of];
+  if (art) PICTURES.set(word.normalize("NFC"), art);
+}
 
 export const hasPicture = (word: string) => PICTURES.has(word);
 

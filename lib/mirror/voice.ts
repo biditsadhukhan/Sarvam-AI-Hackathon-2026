@@ -7,7 +7,7 @@ import { stem, type Word } from "./read";
 import { holds, richest, swapped } from "./sentence";
 
 /**
- * A cloned voice may only say what its owner just said, with Bengali words put in. So the server signs the words it heard together with a
+ * A cloned voice may only say what its owner just said, with native words put in. So the server signs the words it heard together with a
  * fingerprint of the recording, and later speaks only signed words, in the voice of that same recording. Nothing has to be stored for this.
  */
 const LASTS_MS = 60 * 60_000;
@@ -49,14 +49,14 @@ export function sample(sound: Uint8Array) {
   return out;
 }
 
-/** The speaker's richest sentence with Bengali words put in, spoken in their own voice. `keep` are the English words they left swapped. */
+/** The speaker's richest sentence with native words put in, spoken in their own voice. `keep` are the English words they left swapped. */
 export async function speakAs(words: Word[], keep: string[], language: Language, sound: Uint8Array) {
   const clip = sample(sound);
   const kept = words.map((w) => (w.swap && !keep.includes(stem(w.text).toLowerCase()) ? { ...w, swap: undefined } : w));
   const said = richest(kept);
   if (!clip || !said) return null;
-  const smooth = await rewrite(said).catch(() => "");
-  const text = holds(said, smooth) ? smooth : swapped(said);
+  const smooth = await rewrite(said, language).catch(() => "");
+  const text = holds(said, smooth) ? smooth : swapped(said, language);
   const form = new FormData();
   form.set("ref_audio", new File([new Uint8Array(clip)], "voice.wav", { type: "audio/wav" }));
   form.set("text", text);

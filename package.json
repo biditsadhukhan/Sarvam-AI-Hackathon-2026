@@ -1,11 +1,12 @@
 {
-  "name": "borno-khata",
+  "name": "akshara",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "test": "tsx --conditions=react-server --test tests/*.test.ts",
+    "translate": "tsx --conditions=react-server scripts/translate.ts",
     "speech-test": "tsx --conditions=react-server scripts/speech_test.ts",
     "mirror-test": "tsx --conditions=react-server scripts/mirror_test.ts"
   },

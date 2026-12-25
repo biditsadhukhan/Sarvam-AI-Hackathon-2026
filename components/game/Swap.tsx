@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { hush, say } from "@/lib/audio";
 import { LINE_LIMIT_MS, type Form } from "@/lib/game/judge";
-import { LANGUAGES, type Language } from "@/lib/game/languages";
+import type { Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { NumberLine, VoiceGraph } from "./Scene";
-import { played, PROBLEMS, remember, type Player, type T } from "./shared";
+import type { T } from "@/lib/messages";
+import { played, PROBLEMS, remember, type Player } from "./shared";
 
 type Text = { text: string; roman: string };
 type Line = { id: string; draft: boolean; words: (Text & { swap: boolean })[] };
@@ -85,44 +86,44 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
   }
 
-  const alert = <div role="alert">{problem && <p className="problem">{t(...(PROBLEMS[problem] ?? PROBLEMS.other))}</p>}</div>;
+  const alert = <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem] ?? PROBLEMS.other)}</p>}</div>;
   const text = (l: Line) => l.words.map((w, i) => <span key={i}>{i > 0 && " "}{w.swap ? <mark>{show(w)}</mark> : show(w)}</span>);
   const back = (to: () => void, label: string) => <button className="back" onClick={to} aria-label={label}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>;
 
   if (!line) {
     const done = played();
     return <>
-      <header>{back(onExit, t("ফিরে যান", "Back"))}<h1>{t("শব্দ বদলাই", "Swap it")}</h1></header>
-      <p className="lead">{t(`একটা লাইন বেছে নিন। জোরে পড়ুন, আর দাগানো শব্দগুলোর বদলে ${LANGUAGES[language].bn} শব্দ বলুন।`, `Pick a line. Read it aloud, and say a ${LANGUAGES[language].en} word in place of each marked one.`)}</p>
+      <header>{back(onExit, t("Back"))}<h1>{t("Swap it")}</h1></header>
+      <p className="lead">{t("Pick a line. Read it aloud, and say a {language} word in place of each marked one.")}</p>
       {alert}
-      {problem && !lines && <button className="wide" onClick={loadLines}>{t("আবার চেষ্টা করুন", "Try again")}</button>}
-      {lines?.length === 0 && <p className="problem">{t("লাইনগুলো এখনও যাচাই হচ্ছে।", "The lines are still being checked.")}</p>}
-      <div className="lines">{lines?.map((l) => <button key={l.id} onClick={() => open(l)}>{text(l)}{done.includes(`${language}:${l.id}`) && <small>{t("আজ পড়েছেন", "Read today")}</small>}</button>)}</div>
+      {problem && !lines && <button className="wide" onClick={loadLines}>{t("Try again")}</button>}
+      {lines?.length === 0 && <p className="problem">{t("The lines are still being checked.")}</p>}
+      <div className="lines">{lines?.map((l) => <button key={l.id} onClick={() => open(l)}>{text(l)}{done.includes(`${language}:${l.id}`) && <small>{t("Read today")}</small>}</button>)}</div>
     </>;
   }
   return <>
-    <header>{back(() => open(null), t("অন্য লাইন", "Other lines"))}<h1 className="quiet">{t(`দাগানো শব্দ ${LANGUAGES[language].inBn} বলুন`, "Swap the marked words")}</h1></header>
+    <header>{back(() => open(null), t("Other lines"))}<h1 className="quiet">{t("Swap the marked words")}</h1></header>
     <p className="line">{text(line)}</p>
-    {phase === "ready" && <>{alert}<button className="go" onClick={() => start(line)}>{t("পড়া শুরু করি", "Start reading")}</button></>}
+    {phase === "ready" && <>{alert}<button className="go" onClick={() => start(line)}>{t("Start reading")}</button></>}
     {phase === "listening" && <>
       <VoiceGraph stream={mic.current} />
       <NumberLine ms={LINE_LIMIT_MS} num={num} />
-      <p className="hint" aria-live="polite"><span className="dot" />{t("শুনছি…", "Listening…")}</p>
-      <button className="go" onClick={() => finish(line)}>{t("পড়েছি", "Done")}</button></>}
-    {phase === "checking" && <p className="hint" aria-live="polite">{t("মিলিয়ে দেখছি…", "Checking…")}</p>}
+      <p className="hint" aria-live="polite"><span className="dot" />{t("Listening…")}</p>
+      <button className="go" onClick={() => finish(line)}>{t("Done")}</button></>}
+    {phase === "checking" && <p className="hint" aria-live="polite">{t("Checking…")}</p>}
     {phase === "result" && result && <>
       <div className={`answer ${result.score === 100 ? "right" : ""}`} aria-live="polite">
-        <p>{result.score === 100 ? t("দারুণ! সব বদলেছেন!", "Brilliant! You swapped them all!") : result.score > 0 ? t("বেশ! বাকিটাও শিখে নিন", "Nice! Here is the rest") : t("এই শব্দগুলো শিখে নিন", "Here are some to learn")}</p>
+        <p>{result.score === 100 ? t("Brilliant! You swapped them all!") : result.score > 0 ? t("Nice! Here is the rest") : t("Here are some to learn")}</p>
         <ul className="swaps">{result.words.map((w, i) => <li key={i}>
           <span>{show(w)}</span>
-          <button onClick={() => { visit.current++; say(w.native[0].text, language).catch(trouble); }} aria-label={t(`${w.native[0].text}, শুনুন`, `Hear ${w.native[0].roman}`)}>{show(w.native[0])}</button>
-          <b className={w.swapped ? "yes" : ""}>{w.swapped ? t("বদলেছেন", "Swapped") : t("বাকি", "Not yet")}</b></li>)}</ul>
-        <p className="small">{t("শুনেছি", "Heard")}: {result.transcript || t("কিছু না", "nothing")}</p>
-        <p><b>{result.ranked ? `+${num(result.score)}` : t("অনুশীলন", "Practice")}</b>{result.ranked && result.rank ? ` · ${t("এই সপ্তাহে স্থান", "Rank this week")}: ${num(result.rank)}` : ""}</p>
+          <button onClick={() => { visit.current++; say(w.native[0].text, language).catch(trouble); }} aria-label={t("Hear {word}", { word: w.native[0].roman })}>{show(w.native[0])}</button>
+          <b className={w.swapped ? "yes" : ""}>{w.swapped ? t("Swapped") : t("Not yet")}</b></li>)}</ul>
+        <p className="small">{t("Heard")}: {result.transcript || t("nothing")}</p>
+        <p><b>{result.ranked ? `+${num(result.score)}` : t("Practice")}</b>{result.ranked && result.rank ? ` · ${t("Rank this week")}: ${num(result.rank)}` : ""}</p>
       </div>
       {alert}
-      <button className="go" onClick={() => open(following(line))}>{following(line) ? t("পরের লাইন", "Next line") : t("সব লাইন দেখি", "See all lines")}</button>
-      {result.score < 100 && <button className="text" onClick={() => start(line)}>{t("আবার পড়ি (অনুশীলন)", "Read it again for practice")}</button>}
+      <button className="go" onClick={() => open(following(line))}>{following(line) ? t("Next line") : t("See all lines")}</button>
+      {result.score < 100 && <button className="text" onClick={() => start(line)}>{t("Read it again for practice")}</button>}
     </>}
   </>;
 }

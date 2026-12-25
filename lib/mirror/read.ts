@@ -1,8 +1,6 @@
 import { is, tokens, type Item } from "@/lib/game/judge";
-import type { Language } from "@/lib/game/languages";
-
-/** Languages the mirror has been tried in. Another one needs its own look at `PROMPTS` in ask.ts and at `ENDS` below. */
-export const MIRROR_LANGUAGES: Language[] = ["bn"];
+import { LANGUAGE_LIST, type Language } from "@/lib/game/languages";
+import { SPEECH } from "./speech";
 
 /** `english` came from English. Older loans, like জানালা from Portuguese, count as native. `skip` is a name or a number, and `unsure` is left to the speaker. */
 export type Kind = "native" | "english" | "unsure" | "skip";
@@ -13,8 +11,8 @@ export const MAX_MIRROR = 1_000_000;
 export type Label = "B" | "E" | "N" | "X";
 
 const LATIN = /\p{Script=Latin}/u;
-/** Saaras writes an ending apart after a word in Latin script: "office এ". It belongs to that word. */
-const ENDS = new Set("এ এর র য় তে কে টা টার টাকে টাতে টি টির টিকে টায় রা দের গুলো গুলোর গুলোকে গুলোতে গুলি খানা".normalize("NFC").split(" "));
+/** Saaras writes an ending apart after a word in Latin script: "office এ". It belongs to that word. Hindi has no such endings, so Marathi's stay out of it. */
+const ENDS = Object.fromEntries(LANGUAGE_LIST.map((l) => [l, new Set(SPEECH[l].ends.normalize("NFC").split(" "))])) as Record<Language, Set<string>>;
 
 export const bare = (s: string) => s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "");
 
@@ -28,12 +26,12 @@ export function same(said: string, roman: string) {
 }
 
 /** The words of a transcript, with their punctuation. */
-export function split(transcript: string) {
+export function split(transcript: string, language: Language) {
   const out: string[] = [];
   for (const raw of transcript.normalize("NFC").split(/\s+/)) {
     if (!bare(raw)) continue;
     const last = out.at(-1);
-    if (last && LATIN.test(last) && /[\p{L}\p{M}]$/u.test(last) && ENDS.has(bare(raw))) out[out.length - 1] = `${last}-${raw}`;
+    if (last && LATIN.test(last) && /[\p{L}\p{M}]$/u.test(last) && ENDS[language].has(bare(raw))) out[out.length - 1] = `${last}-${raw}`;
     else out.push(raw);
   }
   return out;

@@ -1,13 +1,14 @@
 import { fail, guard, readJson, sarvam } from "@/lib/server";
-import { nfc } from "@/lib/bengali";
+import { nfc } from "@/lib/letters";
 import { isLanguage, LANGUAGES } from "@/lib/game/languages";
 
-/** Speech for one short phrase or rhyme, in Bengali unless it says otherwise, that has no ready clip. */
+/** Speech for one short phrase or rhyme that has no ready clip. */
 export async function POST(req: Request) {
   const no = guard(req, "speak");
   if (no) return no;
   const body = await readJson(req);
-  const { code, voice, letters } = LANGUAGES[isLanguage(body?.language) ? body.language : "bn"];
+  if (!isLanguage(body?.language)) return fail("bad_request", 400);
+  const { code, voice, letters } = LANGUAGES[body.language];
   const text = nfc(String(body?.text ?? "")).replace(/\s+/g, " ").trim();
   if (!text || text.length > 140 || !new RegExp(`^[${letters} ,।!?\\-–—']+$`).test(text)) return fail("bad_text", 400);
   try {

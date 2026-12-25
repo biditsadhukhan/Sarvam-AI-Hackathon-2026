@@ -1,13 +1,20 @@
-# বর্ণখাতা (Borno Khata)
+# Akshara
 
-A Bengali letter a day for children of 3 to 5; Listen and repeat at `/learn`; the language mirror at `/game`: talk, and see which of your words came from English; and word games at `/game/play`: see a picture, say its native word. The mirror is in Bengali; Listen and repeat and the games teach Bengali, Hindi, Marathi, Telugu and Tamil.
+Learn a language of India by listening and speaking. Akshara (अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ) means "letter" in nearly every one of them.
 
-The screens are in English, with a switch to Bengali. The language of the screens and the language to learn are separate choices, kept in the browser (`components/useSettings.ts`).
+- **Letters** at `/`: a letter a day for children of 3 to 5, from what they did that day.
+- **Listen and repeat** at `/learn`: hear a word or a sentence and say it back.
+- **Language mirror** at `/game`: talk, and see which of your words came from English.
+- **Word games** at `/game/play`: see a picture, say its native word.
+
+All four work in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
+
+The first visit asks which language to learn, then which language the app should use: English, or any of the ten. English is picked unless the visitor changes it. Both are kept in the browser (`components/useSettings.ts`) and can be changed from the button at the top of each page. The app's name is in `lib/brand.ts`.
 
 ```
 npm install
 npm run dev     # needs SARVAM_API_KEY in .env
-npm test        # answer matching, points and the word bank
+npm test        # answer matching, points, the word bank and every language
 ```
 
 ## Settings
@@ -20,7 +27,14 @@ npm test        # answer matching, points and the word bank
 
 ## Look
 
-Both apps are drawn like scenes from the manim animation library. Shared colours, type and buttons are in `app/globals.css`, and the game's own parts are in `app/game/game.css`. A picture is a list of outlines in `components/Picture.tsx` or `components/game/GamePicture.tsx`; `components/Strokes.tsx` draws them in order. Latin text and numbers use KaTeX's Computer Modern files in `app/fonts` (MIT), and Indian scripts use the Tiro faces.
+Both apps are drawn like scenes from the manim animation library. Shared colours, type and buttons are in `app/globals.css`, and the game's own parts are in `app/game/game.css`. A picture is a list of outlines in `components/Picture.tsx` or `components/game/GamePicture.tsx`; `components/Strokes.tsx` draws them in order. Latin text and numbers use KaTeX's Computer Modern files in `app/fonts` (MIT), and Indian scripts use the Tiro faces, or Noto Serif for Gujarati, Malayalam and Odia.
+
+## Languages
+
+- **Texts of the screens** are in `messages/`, one file for each language, with the English as the key. `npm run translate -- hi` has Sarvam fill in what a file lacks and leaves the rest alone, so corrections stay. All but the Bengali were translated by machine and need a native speaker's eye.
+- **To learn**: `lib/game/languages.ts` lists the languages. Each also has its letters, first words and pictures in `data/letters.json`, its game words and sentences in `data/`, its name in the others in `data/language-names.json`, its prompts in `lib/game/prompts.ts`, its noun endings in `lib/game/endings.ts`, and its examples for the mirror in `lib/mirror/speech.ts`.
+- **Letters** follow one set of rules for every script (`lib/letters.ts`), because Unicode lays them out alike. The home page says so while nobody has checked a language's letters: put a name in `reviewer` once someone has. Only Bengali has ready rhymes; elsewhere a page can do without one.
+- Storage keys still begin with `borno-khata`, the app's first name, so that saved letter books are not lost.
 
 ## Listen and repeat
 
@@ -31,12 +45,12 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 
 ## Language mirror
 
-- **What it does**: talk for half a minute, or upload up to 3 minutes. The words split into Bengali and English, and up to five English ones turn into Bengali words. The result can be saved or shared as a silent video.
+- **What it does**: talk for half a minute, or upload up to 3 minutes. The words split into native and English ones, and up to five English ones turn native. The result can be saved or shared as a silent video.
 - **Sorting** is in `lib/mirror`. Saaras writes down the speech, with English words in Latin script. Sarvam Prism (`sarvam-prism`) and `gemma4` then each label every word. Where they disagree the word is shown as unsure, is not counted, and the speaker can settle it. The game's word bank overrules both.
-- **What counts as English**: words that came through English, in either script. Older loans such as জানালা (Portuguese) and কলম (Arabic) count as Bengali. Names and numbers are left out. A percentage needs more than 10 words.
-- **Bengali words** for the English ones come from the word bank, or are proposed by `gemma4` and checked by `sarvam-105b`. They are not reviewed by a person, so the screen says so and each can be left out.
-- **Own voice**: after a recording made in the app (not an upload), an adult can agree to hear their richest sentence in their own voice, with the Bengali words put in. Sarvam's instant voice cloning gets 12 seconds of that recording with the one request, so no voice is saved. The server signs the words it heard with a fingerprint of the recording (`lib/mirror/voice.ts`), so the voice can say nothing else. They agree again each time.
-- **Check**: `npm run mirror-test` has Bulbul say 10 sentences and reports how they were sorted. It needs `SARVAM_API_KEY`.
+- **What counts as English**: words that came through English, in either script. Older loans such as জানালা (Portuguese) and कलम (Arabic) count as native. Names and numbers are left out. A percentage needs more than 10 words.
+- **Native words** for the English ones come from the word bank, or are proposed by `gemma4` and checked by `sarvam-105b`. They are not reviewed by a person, so the screen says so and each can be left out.
+- **Own voice**: after a recording made in the app (not an upload), an adult can agree to hear their richest sentence in their own voice, with the native words put in. Sarvam's instant voice cloning gets 12 seconds of that recording with the one request, so no voice is saved. The server signs the words it heard with a fingerprint of the recording (`lib/mirror/voice.ts`), so the voice can say nothing else. They agree again each time.
+- **Check**: `npm run mirror-test` has Bulbul say 10 Bengali sentences and reports how they were sorted; `npm run mirror-test -- all` tries one sentence in each of the other languages. It needs `SARVAM_API_KEY`.
 - **Animation**: `components/mirror/scene.ts` draws the scene as a function of time, for the screen and the video alike. `morph.ts` blends the outlines of two words, in any script. `clip.ts` makes the video in the browser with Mediabunny (MPL-2.0).
 - **Privacy**: `POST /game/mirror` and `POST /game/mirror/voice` pass the recording and its text to Sarvam and store neither. The video is made on the device.
 
@@ -48,5 +62,5 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Generated-speech check**: `npm run speech-test -- bn results.json` has Bulbul say every word and line of a language and reports what the game got wrong, in about 4 minutes. Behind a proxy, set `NODE_USE_ENV_PROXY=1`.
 - **Points**: 100, 150 or 200 by difficulty, plus up to 20 for speed. Swap it gives 100 × words swapped ÷ words marked. Only the first try at a word or line each day (India time) counts, and a player's total adds up their best score on each word.
 - **Moving on**: in Name it, a pause of 1.5 seconds after speaking ends the answer, and a right answer moves to the next picture. In Swap it, a line with every word swapped moves to the next line.
-- **Free talk and upload** report how much of the speech is Bengali: 100 × (1 − borrowed words ÷ all words), above 10 words. They earn no points and nothing is stored. The browser cuts an upload of up to 3 minutes into pieces of at most 25 seconds, because Sarvam's quick endpoint takes 30.
+- **Free talk and upload** report how much of the speech is native: 100 × (1 − borrowed words ÷ all words), above 10 words. They earn no points and nothing is stored. The browser cuts an upload of up to 3 minutes into pieces of at most 25 seconds, because Sarvam's quick endpoint takes 30.
 - **Endpoints**: `GET /game/items`, `POST /game/attempts`, `GET /game/leaderboard`. Recordings are passed to Sarvam and never stored.

@@ -11,13 +11,13 @@ test("likeness counts edits against the longer text", () => {
 test("a repeated word counts whole, with an ending, inside a phrase or slightly off, and another word does not", () => {
   for (const said of ["কলম", "কলমটা।", "ক-এ কলম", "এটা কলম"]) assert.ok(repeated("word", ["কলম"], said), said);
   assert.ok(repeated("word", ["উড়োজাহাজ"], "উড়জাহাজ"));
-  for (const [form, said] of [["चलभाष", "चलबाश।"], ["கணினி", "கனினி"], ["కలం", "కలమ్."], ["কেদারা", "কে দ্বারা?"], ["ताट", "टाट."]]) assert.ok(repeated("word", [form], said), said);
+  for (const [form, said] of [["चलभाष", "चलबाश।"], ["கணினி", "கனினி"], ["కలం", "కలమ్."], ["কেদারা", "কে দ্বারা?"], ["ਘੜੀ", "ਕੜੀ।"], ["ताट", "टाट."]]) assert.ok(repeated("word", [form], said), said);
   for (const [form, other] of [["थैला", "थाली"], ["நாற்காலி", "நாட்காட்டி"], ["চাবি", "চামচ"]]) assert.ok(!repeated("word", [form], other), other);
   for (const said of ["", "কলা", "pen"]) assert.ok(!repeated("word", ["কলম"], said), said);
   assert.ok(!repeated("word", ["মুঠোফোন"], "ফোন"));
 });
 test("a repeated letter allows the letters its name is confused with, not others", () => {
-  for (const [letter, said] of [["ক", "ক"], ["থ", "থা"], ["প", "ফো"], ["ঊ", "ও"], ["চ", "6।"], ["ন", "9।"], ["ঐ", "ওই।"]]) assert.ok(repeated("letter", [letter], said), letter);
+  for (const [letter, said] of [["ক", "ক"], ["থ", "থা"], ["প", "ফো"], ["ঊ", "ও"], ["চ", "6।"], ["ন", "9।"], ["ঐ", "ওই।"], ["ਘ", "ਕ।"], ["ಕ", "ಖ."]]) assert.ok(repeated("letter", [letter], said), letter);
   for (const [letter, said] of [["ক", "ম"], ["ক", "কলকাতা"], ["ক", "6।"], ["ব", ""]]) assert.ok(!repeated("letter", [letter], said), letter);
 });
 test("each sentence passes for itself, without punctuation, and never for another or for its first half", () => {
