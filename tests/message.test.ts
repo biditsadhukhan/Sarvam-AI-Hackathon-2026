@@ -13,6 +13,9 @@ test("a page is read in order, tables line by line, without what Document AI say
   assert.equal(page(blocks, "hi"), "सूचना।\nदस्त होने पर ORS दें।\nरोज़ 1 गोली & पानी।\nटीका: समय।\nटिटनेस: 16 सप्ताह।".normalize("NFC"));
   assert.equal(page([{ text: "Take one tablet" }], "hi"), "Take one tablet.");
   assert.equal(page([], "hi"), "");
+  const wrapped = (text: string) => page([{ text, layout_tag: "paragraph" }], "hi");
+  assert.equal(wrapped("रक्त दिखने पर तत्काल स्वास्थ्य\nकेंद्र जाएँ।"), "रक्त दिखने पर तत्काल स्वास्थ्य केंद्र जाएँ।".normalize("NFC")); // one sentence on two lines
+  assert.equal(wrapped("ORS दें\n- खाना दें\n2. पानी दें"), "ORS दें।\nखाना दें।\n2. पानी दें।".normalize("NFC"));
 });
 test("only a text wholly in Latin letters is offered to be put in the language", () => {
   assert.ok(english("roz 1 goli, BP"));
@@ -20,6 +23,7 @@ test("only a text wholly in Latin letters is offered to be put in the language",
 });
 test("sentences end at a danda, a stop or a new line, but not inside a number", () => {
   assert.deepEqual(sentences("रोज़ 2.5 ml दें। फिर आएँ\nTake it. Then rest."), ["रोज़ 2.5 ml दें।", "फिर आएँ", "Take it.", "Then rest."]);
+  assert.deepEqual(sentences("ओ.आर.एस. का घोल दें। Give O.R.S. now. Rest."), ["ओ.आर.एस. का घोल दें।", "Give O.R.S. now.", "Rest."]);
 });
 test("a long message is cut after a whole sentence, and says so", () => {
   assert.deepEqual(fit("एक। दो।", 20), { text: "एक। दो।", cut: false });
