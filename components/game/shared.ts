@@ -1,5 +1,6 @@
 const PLAYED = "borno-khata-played";
 export type Player = { id: string; nickname: string };
+/** Bengali text for players who read Bengali script; everyone else gets the English. */
 export type T = (bn: string, en: string) => string;
 export const PROBLEMS: Record<string, [string, string]> = {
   no_mic: ["মাইক খোলা গেল না। ব্রাউজারে মাইকের অনুমতি দিয়ে আবার চেষ্টা করুন।", "The microphone did not open. Allow it in your browser and try again."],

@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Item } from "@/lib/game/judge";
+import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 
 type Heard = { text: string; right: boolean };
 type Try = { item: string; said: "native" | "borrowed"; hinted: Heard; plain: Heard };
-const KEY = "borno-khata-speech-test";
-
 /** Day-one check: does Saaras hear each native word, and does the game reject the borrowed one? Only the text is kept, in this browser. */
-export function SpeechTest({ items }: { items: Item[] }) {
+export function SpeechTest({ language, items }: { language: Language; items: Item[] }) {
+  const KEY = `borno-khata-speech-test${language === "bn" ? "" : `-${language}`}`;
   const [tries, setTries] = useState<Try[]>([]);
   const [on, setOn] = useState("");
   const [busy, setBusy] = useState("");
@@ -38,7 +38,7 @@ export function SpeechTest({ items }: { items: Item[] }) {
     close(mic.current);
     setOn(""); setBusy(`${item.id}-${said}`);
     try {
-      const out = await send("/game/speech-test/check", { language: "bn", itemId: item.id }, audio);
+      const out = await send("/game/speech-test/check", { language, itemId: item.id }, audio);
       setTries((old) => { const next = [...old, { item: item.id, said, ...out }]; try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {} return next; });
     } catch (e) { setProblem(`Not checked: ${(e as Error).message}`); }
     setBusy("");
@@ -48,7 +48,7 @@ export function SpeechTest({ items }: { items: Item[] }) {
   const tally = (how: "hinted" | "plain") => `${tries.filter((x) => agrees(x, how)).length} of ${tries.length}`;
   return (
     <main className="ear">
-      <h1>Speech test</h1>
+      <h1>Speech test: {LANGUAGES[language].en}</h1>
       <p>Say the native word, then the borrowed one, for each item. The target is that the game is right at least 9 times in 10. Recordings go to Sarvam and are not kept.</p>
       <p><b>With word hints: {tally("hinted")} right. Without: {tally("plain")} right.</b></p>
       {tries.length > 0 && <p><a download="speech-test.json" href={`data:application/json,${encodeURIComponent(JSON.stringify(tries, null, 1))}`}>Download results</a> · <button className="text" onClick={() => keep([])}>Clear</button></p>}

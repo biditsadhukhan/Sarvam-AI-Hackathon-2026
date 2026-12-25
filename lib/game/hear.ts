@@ -1,7 +1,7 @@
 import "server-only";
 import { sarvam } from "@/lib/server";
-import { LANGUAGES, type Language } from "./bank";
 import type { Item } from "./judge";
+import { LANGUAGES, type Language } from "./languages";
 
 const TYPES: Record<string, string> = { "audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg", "audio/wav": "wav" };
 export const MAX_FORM = 900_000;
@@ -34,7 +34,7 @@ export async function hear(audio: File, language: Language, hints: Item[] = []) 
   form.set("file", audio);
   form.set("model", "saaras:v4");
   form.set("mode", "codemix");
-  form.set("language_code", LANGUAGES[language]);
+  form.set("language_code", LANGUAGES[language].code);
   const terms = hints.flatMap((i) => [...i.native.map((f) => f.text), ...i.borrowed]);
   if (terms.length && terms.length <= 50) form.set("keyterms", JSON.stringify(terms)); // Sarvam takes 50 at most
   const { transcript } = await sarvam("/speech-to-text", form);

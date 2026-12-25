@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { hush, say } from "@/lib/audio";
 import { LINE_LIMIT_MS, type Form } from "@/lib/game/judge";
+import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { played, PROBLEMS, remember, type Player, type T } from "./shared";
 
@@ -9,8 +10,8 @@ type Text = { text: string; roman: string };
 type Line = { id: string; draft: boolean; words: (Text & { swap: boolean })[] };
 type Result = { transcript: string; score: number; words: (Text & { swapped: boolean; native: Form[] })[]; ranked: boolean; rank: number | null };
 
-/** Pick a line, read it aloud and say the marked borrowed words in Bengali. The microphone is open only while reading. */
-export function Swap({ t, num, roman, player, onExit }: { t: T; num: (n: number) => string; roman: boolean; player: Player; onExit: () => void }) {
+/** Pick a line, read it aloud and say the marked borrowed words in the native language. The microphone is open only while reading. */
+export function Swap({ language, t, num, roman, player, onExit }: { language: Language; t: T; num: (n: number) => string; roman: boolean; player: Player; onExit: () => void }) {
   const [lines, setLines] = useState<Line[] | null>(null);
   const [line, setLine] = useState<Line | null>(null);
   const [phase, setPhase] = useState<"ready" | "listening" | "checking" | "result">("ready");
@@ -33,7 +34,7 @@ export function Swap({ t, num, roman, player, onExit }: { t: T; num: (n: number)
   async function loadLines() {
     setProblem("");
     try {
-      const res = await fetch("/game/items?language=bn&mode=swap");
+      const res = await fetch(`/game/items?language=${language}&mode=swap`);
       if (!res.ok) throw new Error("other");
       setLines((await res.json()).items);
     } catch (e) { trouble(e instanceof TypeError ? new Error("offline") : e); }
@@ -68,8 +69,8 @@ export function Swap({ t, num, roman, player, onExit }: { t: T; num: (n: number)
     try {
       const audio = await current.stop();
       close(mic.current); mic.current = null;
-      const out: Result = await send("/game/attempts", { language: "bn", mode: "swap", userId: player.id, nickname: player.nickname, itemId: l.id }, audio);
-      remember(l.id);
+      const out: Result = await send("/game/attempts", { language, mode: "swap", userId: player.id, nickname: player.nickname, itemId: l.id }, audio);
+      remember(`${language}:${l.id}`);
       if (mine !== visit.current) return;
       setResult(out); setPhase("result");
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
@@ -83,11 +84,11 @@ export function Swap({ t, num, roman, player, onExit }: { t: T; num: (n: number)
     const done = played();
     return <>
       <header>{back(onExit, t("ফিরে যান", "Back"))}<h1>{t("শব্দ বদলাই", "Swap it")}</h1></header>
-      <p className="lead">{t("একটা লাইন বেছে নিন। জোরে পড়ুন, আর দাগানো শব্দগুলোর বদলে বাংলা শব্দ বলুন।", "Pick a line. Read it aloud, and say a Bengali word in place of each marked one.")}</p>
+      <p className="lead">{t("একটা লাইন বেছে নিন। জোরে পড়ুন, আর দাগানো শব্দগুলোর বদলে বাংলা শব্দ বলুন।", `Pick a line. Read it aloud, and say a ${LANGUAGES[language].en} word in place of each marked one.`)}</p>
       {alert}
       {problem && !lines && <button className="wide" onClick={loadLines}>{t("আবার চেষ্টা করুন", "Try again")}</button>}
       {lines?.length === 0 && <p className="problem">{t("লাইনগুলো এখনও যাচাই হচ্ছে।", "The lines are still being checked.")}</p>}
-      <div className="lines">{lines?.map((l) => <button key={l.id} onClick={() => open(l)}>{text(l)}{done.includes(l.id) && <small>{t("আজ পড়েছেন", "Read today")}</small>}</button>)}</div>
+      <div className="lines">{lines?.map((l) => <button key={l.id} onClick={() => open(l)}>{text(l)}{done.includes(`${language}:${l.id}`) && <small>{t("আজ পড়েছেন", "Read today")}</small>}</button>)}</div>
     </>;
   }
   return <>
@@ -104,7 +105,7 @@ export function Swap({ t, num, roman, player, onExit }: { t: T; num: (n: number)
         <p>{result.score === 100 ? t("দারুণ! সব বদলেছেন!", "Brilliant! You swapped them all!") : result.score > 0 ? t("বেশ! বাকিটাও শিখে নিন", "Nice! Here is the rest") : t("এই শব্দগুলো শিখে নিন", "Here are some to learn")}</p>
         <ul className="swaps">{result.words.map((w, i) => <li key={i}>
           <span>{show(w)}</span>
-          <button onClick={() => say(w.native[0].text).catch(trouble)} aria-label={t(`${w.native[0].text}, শুনুন`, `Hear ${w.native[0].roman}`)}>{show(w.native[0])}</button>
+          <button onClick={() => say(w.native[0].text, language).catch(trouble)} aria-label={t(`${w.native[0].text}, শুনুন`, `Hear ${w.native[0].roman}`)}>{show(w.native[0])}</button>
           <b className={w.swapped ? "yes" : ""}>{w.swapped ? t("বদলেছেন", "Swapped") : t("বাকি", "Not yet")}</b></li>)}</ul>
         <p className="small">{t("শুনেছি", "Heard")}: {result.transcript || t("কিছু না", "nothing")}</p>
         <p><b>{result.ranked ? `+${num(result.score)}` : t("অনুশীলন", "Practice")}</b>{result.ranked && result.rank ? ` · ${t("এই সপ্তাহে স্থান", "Rank this week")}: ${num(result.rank)}` : ""}</p>

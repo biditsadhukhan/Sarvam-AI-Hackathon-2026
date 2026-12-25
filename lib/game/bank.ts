@@ -2,10 +2,9 @@ import "server-only";
 import words from "@/data/game-words.json";
 import lines from "@/data/game-lines.json";
 import type { Item, Line } from "./judge";
+import { isLanguage, type Language } from "./languages";
 
-export const LANGUAGES = { bn: "bn-IN" } as const; // game code → Sarvam code; the others follow once their words are reviewed
-export type Language = keyof typeof LANGUAGES;
-export const isLanguage = (x: unknown): x is Language => typeof x === "string" && Object.hasOwn(LANGUAGES, x);
+export { isLanguage, type Language };
 
 /** Words nobody has reviewed are playable while developing and on preview links, never on the live site. */
 export const DRAFTS = process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview" || process.env.GAME_DRAFT_WORDS === "1";
