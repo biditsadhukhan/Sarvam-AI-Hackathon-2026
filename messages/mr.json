@@ -305,5 +305,7 @@
  "{language} sentences": "{language} वाक्ये",
  "{language} words": "{language} शब्द",
  "{native} {language}, {borrowed} borrowed": "{native} {language}, {borrowed} उसने",
- "{word}: {meaning}. Hear it again": "{word}: {meaning}। पुन्हा ऐका"
+ "{word}: {meaning}. Hear it again": "{word}: {meaning}। पुन्हा ऐका",
+ "Try an example": "एक उदाहरण पहा",
+ "This is an example, said by a computer voice. Talk to see your own words.": "हे एक उदाहरण आहे, जे कॉम्प्युटरच्या आवाजात सांगितले आहे. तुमचे स्वतःचे शब्द पाहण्यासाठी बोला."
 }

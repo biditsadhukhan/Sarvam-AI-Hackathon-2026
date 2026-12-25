@@ -305,5 +305,7 @@
  "{language} sentences": "{language} வாக்கியங்கள்",
  "{language} words": "{language} வார்த்தைகள்",
  "{native} {language}, {borrowed} borrowed": "{native} {language}, {borrowed} கடன் சொற்கள்",
- "{word}: {meaning}. Hear it again": "{word}: {meaning}। மீண்டும் கேளுங்கள்"
+ "{word}: {meaning}. Hear it again": "{word}: {meaning}। மீண்டும் கேளுங்கள்",
+ "Try an example": "ஒரு உதாரணத்தை முயற்சி செய்து பாருங்கள்",
+ "This is an example, said by a computer voice. Talk to see your own words.": "இது கணினி குரலில் சொல்லப்பட்ட ஒரு உதாரணம். உங்கள் சொந்த வார்த்தைகளைப் பார்க்கப் பேசவும்."
 }

@@ -7,13 +7,8 @@ import { english, fit, page, sentences, type Block } from "./text";
 export type Filled = { text: string; cut: boolean; looks?: Language };
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-/** Comparing asks many small questions at once, so it waits when Sarvam's limit for a minute is reached. */
-async function calm(path: string, body: object) {
-  for (let left = 4; ; left--) {
-    try { return await sarvam(path, body); } catch (e) { if (!left || !(e as Error).message.endsWith("429")) throw e; }
-    await wait(3000 + Math.random() * 3000);
-  }
-}
+/** Comparing asks many small questions at once, so it waits longer when Sarvam's limit for a minute is reached. */
+const calm = (path: string, body: object) => sarvam(path, body, 20_000, [4500, 4500, 4500, 4500]);
 
 /** Language ID tells Hindi from Marathi, which share a script. Too little text says nothing, and a failed call is no reason to stop. */
 async function looks(text: string, language: Language) {

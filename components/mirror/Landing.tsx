@@ -8,7 +8,7 @@ import { pick, useSettings } from "../useSettings";
 import { Verse } from "./Verse";
 
 /** The first thing anyone sees: the question, an example of the answer in their language, and one button. */
-export function Landing({ from, alert, agreed, onTalk, onUpload, onForget, onTrouble }: { from: Record<Origin, string>; alert: ReactNode; agreed: boolean; onTalk: () => void; onUpload: () => void; onForget: () => void; onTrouble: (e: unknown) => void }) {
+export function Landing({ from, alert, agreed, onTalk, onUpload, onSample, onForget, onTrouble }: { from: Record<Origin, string>; alert: ReactNode; agreed: boolean; onTalk: () => void; onUpload: () => void; onSample: () => void; onForget: () => void; onTrouble: (e: unknown) => void }) {
   const { screens, language, t, num } = useSettings();
   const tag = LANGUAGES[language].tag;
   const strip = useRef<HTMLDivElement>(null);
@@ -26,7 +26,8 @@ export function Landing({ from, alert, agreed, onTalk, onUpload, onForget, onTro
           <button key={l} lang={LANGUAGES[l].tag} aria-pressed={l === language} aria-label={`${LANGUAGES[l].name}, ${LANGUAGES[l].en}`} onClick={() => { pick(l, screens).catch(() => {}); }}>{LANGUAGES[l].name}</button>)}</div>
         {alert}
         <div className="doors"><button className="main" onClick={onTalk}>{t("Start talking")}</button>
-          <button className="text" onClick={onUpload}>{t("Upload a voice note")}</button></div>
+          <button className="text" onClick={onUpload}>{t("Upload a voice note")}</button>
+          <button className="text" onClick={onSample}>{t("Try an example")}</button></div>
         <p className="small">{t("Talk for half a minute. See which words you borrowed, and from where.")}</p>
         {agreed && <p className="small">{t("The recording and its text go to Sarvam AI. This app keeps neither.")} <button className="plain" onClick={onForget}>{t("Undo my agreement")}</button></p>}
       </div>
