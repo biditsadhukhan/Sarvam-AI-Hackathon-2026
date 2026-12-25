@@ -1,0 +1,24 @@
+{
+  "bn": [
+    {"id": "phone", "difficulty": "easy", "native": [{"text": "মুঠোফোন", "roman": "muthophone"}, {"text": "চলভাষ", "roman": "cholobhash"}, {"text": "দূরভাষ", "roman": "durobhash"}], "borrowed": ["মোবাইল", "ফোন", "টেলিফোন", "স্মার্টফোন", "mobile", "phone", "telephone", "smartphone"], "reviewer": null},
+    {"id": "chair", "difficulty": "hard", "native": [{"text": "কেদারা", "roman": "kedara"}, {"text": "আরামকেদারা", "roman": "aramkedara"}], "borrowed": ["চেয়ার", "chair"], "reviewer": null},
+    {"id": "computer", "difficulty": "hard", "native": [{"text": "পরিগণক", "roman": "porigonok"}, {"text": "গণকযন্ত্র", "roman": "gonokjontro"}], "borrowed": ["কম্পিউটার", "ল্যাপটপ", "computer", "laptop"], "reviewer": null},
+    {"id": "table", "difficulty": "hard", "native": [{"text": "মেজ", "roman": "mej"}], "borrowed": ["টেবিল", "table"], "reviewer": null},
+    {"id": "pen", "difficulty": "easy", "native": [{"text": "কলম", "roman": "kolom"}], "borrowed": ["পেন", "pen"], "reviewer": null},
+    {"id": "window", "difficulty": "easy", "native": [{"text": "জানালা", "roman": "janala"}, {"text": "জানলা", "roman": "janla"}, {"text": "বাতায়ন", "roman": "batayon"}], "borrowed": ["উইন্ডো", "window"], "reviewer": null},
+    {"id": "clock", "difficulty": "easy", "native": [{"text": "ঘড়ি", "roman": "ghori"}], "borrowed": ["ক্লক", "ওয়াচ", "clock", "watch"], "reviewer": null},
+    {"id": "key", "difficulty": "easy", "native": [{"text": "চাবি", "roman": "chabi"}], "borrowed": ["key"], "reviewer": null},
+    {"id": "spoon", "difficulty": "easy", "native": [{"text": "চামচ", "roman": "chamoch"}, {"text": "চামচে", "roman": "chamche"}], "borrowed": ["স্পুন", "spoon"], "reviewer": null},
+    {"id": "plate", "difficulty": "easy", "native": [{"text": "থালা", "roman": "thala"}, {"text": "থাল", "roman": "thal"}, {"text": "রেকাবি", "roman": "rekabi"}], "borrowed": ["প্লেট", "ডিশ", "plate", "dish"], "reviewer": null},
+    {"id": "bag", "difficulty": "medium", "native": [{"text": "থলে", "roman": "tholey"}, {"text": "থলি", "roman": "tholi"}, {"text": "ঝোলা", "roman": "jhola"}], "borrowed": ["ব্যাগ", "bag"], "reviewer": null},
+    {"id": "bicycle", "difficulty": "hard", "native": [{"text": "দ্বিচক্রযান", "roman": "dwichokrojan"}], "borrowed": ["সাইকেল", "বাইসাইকেল", "cycle", "bicycle", "bike"], "reviewer": null},
+    {"id": "aeroplane", "difficulty": "medium", "native": [{"text": "উড়োজাহাজ", "roman": "urojahaj"}, {"text": "বিমান", "roman": "biman"}], "borrowed": ["প্লেন", "এরোপ্লেন", "অ্যারোপ্লেন", "plane", "aeroplane", "airplane"], "reviewer": null},
+    {"id": "school", "difficulty": "medium", "native": [{"text": "বিদ্যালয়", "roman": "bidyaloy"}, {"text": "পাঠশালা", "roman": "pathshala"}], "borrowed": ["স্কুল", "school"], "reviewer": null},
+    {"id": "television", "difficulty": "medium", "native": [{"text": "দূরদর্শন", "roman": "durdorshon"}], "borrowed": ["টিভি", "টেলিভিশন", "tv", "t v", "television"], "reviewer": null},
+    {"id": "fan", "difficulty": "easy", "native": [{"text": "পাখা", "roman": "pakha"}], "borrowed": ["ফ্যান", "fan"], "reviewer": null},
+    {"id": "light", "difficulty": "medium", "native": [{"text": "বাতি", "roman": "bati"}, {"text": "আলো", "roman": "alo"}], "borrowed": ["লাইট", "বাল্ব", "light", "bulb"], "reviewer": null},
+    {"id": "newspaper", "difficulty": "medium", "native": [{"text": "খবরের কাগজ", "roman": "khoborer kagoj"}, {"text": "সংবাদপত্র", "roman": "songbadpotro"}], "borrowed": ["নিউজপেপার", "পেপার", "newspaper", "paper"], "reviewer": null},
+    {"id": "doctor", "difficulty": "medium", "native": [{"text": "চিকিৎসক", "roman": "chikitshok"}, {"text": "বৈদ্য", "roman": "boidyo"}], "borrowed": ["ডাক্তার", "ডক্টর", "doctor"], "reviewer": null},
+    {"id": "calendar", "difficulty": "hard", "native": [{"text": "দিনপঞ্জি", "roman": "dinponji"}, {"text": "পঞ্জিকা", "roman": "ponjika"}, {"text": "বর্ষপঞ্জি", "roman": "borshoponji"}], "borrowed": ["ক্যালেন্ডার", "calendar"], "reviewer": null}
+  ]
+}

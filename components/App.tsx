@@ -35,7 +35,7 @@ async function post(path: string, body: object) {
 
 const paper = (letter: string) => `paper-${(letter.codePointAt(0) ?? 0) % 6}`;
 
-export function App() {
+export function App({ game }: { game: boolean }) {
   const [screen, setScreen] = useState<Screen>("home");
   const [english, setEnglish] = useState(false);
   const [pages, setPages] = useState<Page[]>([]);
@@ -158,6 +158,7 @@ export function App() {
           <button key={s.letter} className={`tile ${paper(s.letter)}`} onClick={() => starter(s.letter)} aria-label={`${s.letter}: ${s.words.join(", ")}`}>
             <span>{s.letter}</span><Picture word={s.words[0]} /></button>))}</div>
         <button className="wide" onClick={() => { setOpen(null); go("book"); }}>{t("অক্ষরের খাতা", "Letter book")}{pages.length > 0 && ` · ${pages.length.toLocaleString(english ? "en" : "bn")}`}</button>
+        {game && <a className="wide link" href="/game">{t("শব্দের খেলা", "Word game")}</a>}
       </>}
 
       {screen === "tell" && <>

@@ -3,7 +3,7 @@ import "server-only";
 const API = "https://api.sarvam.ai";
 const MINUTE = 60_000;
 /** Per visitor in ten minutes, and for everyone on this server instance in a day. */
-const LIMITS = { listen: [12, 300], page: [20, 400], speak: [40, 800] } as const;
+const LIMITS = { listen: [12, 300], page: [20, 400], speak: [40, 800], attempt: [60, 2000], board: [120, 20000] } as const;
 const hits = new Map<string, { n: number; until: number }>();
 
 export const fail = (error: string, status: number) => Response.json({ error }, { status });
@@ -22,8 +22,9 @@ export function guard(req: Request, route: keyof typeof LIMITS) {
   const host = req.headers.get("host");
   let same = false;
   try { same = !!origin && new URL(origin).host === host; } catch {}
+  if (req.method === "GET") same = true; // browsers send no Origin with these, and they change nothing
   if (!same || (req.headers.get("sec-fetch-site") ?? "same-origin") !== "same-origin") return fail("forbidden", 403);
-  if (!process.env.SARVAM_API_KEY) return fail("no_key", 503);
+  if (route !== "board" && !process.env.SARVAM_API_KEY) return fail("no_key", 503);
   const ip = req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("x-real-ip") ?? "local";
   const [each, all] = LIMITS[route];
   if (over(`${route}:${ip}`, each, 10 * MINUTE) || over(`${route}:all`, all, 1440 * MINUTE)) return fail("busy", 429);
