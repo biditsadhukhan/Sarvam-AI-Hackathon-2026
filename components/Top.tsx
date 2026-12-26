@@ -3,7 +3,6 @@ import { useRef } from "react";
 import { APP_NAME } from "@/lib/brand";
 import { useAccount } from "./account/useAccount";
 import { Languages } from "./FirstRun";
-import { MicIcon, openGuide } from "./guide/Guide";
 import { homeOf, part, person, PERSONS, PersonIcon, personOf, type Place } from "./places";
 import { useAlso } from "./useAlso";
 import { useSettings } from "./useSettings";
@@ -15,7 +14,6 @@ export function Top({ at }: { at?: Place }) {
   return <><header className="top">
     <a className="brand" href="/">{APP_NAME}</a>
     <Languages />
-    <button className="ask-guide" onClick={openGuide} aria-label={t("Help")}><MicIcon /><span>{t("Help")}</span></button>
     {me?.open && <a className="who" href="/login">{who}</a>}
     <button className="burger" aria-haspopup="dialog" onClick={() => menu.current?.showModal()} aria-label={t("Menu")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
     {/* A tap beside the list lands on the dialog itself and closes it. */}

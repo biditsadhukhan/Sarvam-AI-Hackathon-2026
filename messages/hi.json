@@ -473,11 +473,9 @@
  "Take me there": "मुझे वहां ले जाएं",
  "Listening… tap when you are done": "सुन रहा है… हो जाने पर टैप करें",
  "Thinking…": "सोच रहा है…",
- "Ask out loud": "बोलकर पूछें",
  "Your voice goes to Sarvam AI to be turned into text. This app does not keep it.": "आपकी आवाज़ टेक्स्ट में बदलने के लिए Sarvam AI के पास जाती है। यह ऐप इसे सेव नहीं करता।",
  "Read the guide": "गाइड पढ़ें",
  "Guide": "गाइड",
- "Help": "मदद",
  "Open": "खोलें",
  "Hear it": "इसे सुनें",
  "Not sure where to start? Just ask.": "समझ नहीं आ रहा कि कहां से शुरू करें? बस पूछ लें।",
@@ -565,5 +563,10 @@
  "Making it…": "तैयार हो रहा है…",
  "Share the voice note": "वॉयस नोट शेयर करें",
  "Save the voice note": "वॉयस नोट सेव करें",
- "Bulbul's voice, not yours. Listen to all of it before you send it.": "यह बुलबुल की आवाज़ है, आपकी नहीं। भेजने से पहले इसे पूरा सुन लें।"
+ "Bulbul's voice, not yours. Listen to all of it before you send it.": "यह बुलबुल की आवाज़ है, आपकी नहीं। भेजने से पहले इसे पूरा सुन लें।",
+ "Talk to me": "मुझसे बात करें",
+ "Tap to talk": "बोलने के लिए टैप करें",
+ "Tap to cut in": "बीच में बोलने के लिए टैप करें",
+ "End the talk": "बातचीत खत्म करें",
+ "All right. I am here when you need me.": "ठीक है। जब ज़रूरत हो, मैं यहीं हूँ।"
 }

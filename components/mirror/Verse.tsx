@@ -22,8 +22,8 @@ export function Verse({ words, from, share, label, t, onMood }: { words: (Word &
       if (at < scene!.length) frame = requestAnimationFrame(step); else setDone(true);
     };
     const fit = (faces: string) => { // also when the window changes: the lines are broken again, and the play goes on
-      if (box.current!.clientWidth === width) return;
-      width = box.current!.clientWidth; last = 0;
+      if (gone || !box.current || box.current.clientWidth === width) return;
+      width = box.current.clientWidth; last = 0;
       scene = verse(words, { from, share }, faces, width, sharp);
       canvas.width = width * sharp; canvas.height = scene.height * sharp; canvas.style.height = `${scene.height}px`;
       cancelAnimationFrame(frame); frame = requestAnimationFrame(step);

@@ -473,11 +473,9 @@
  "Take me there": "నన్ను అక్కడికి తీసుకెళ్లండి",
  "Listening… tap when you are done": "వింటున్నాను… పూర్తయ్యాక నొక్కండి",
  "Thinking…": "ఆలోచిస్తున్నాను…",
- "Ask out loud": "బిగ్గరగా అడగండి",
  "Your voice goes to Sarvam AI to be turned into text. This app does not keep it.": "మీ వాయిస్ టెక్స్ట్‌గా మార్చడానికి Sarvam AI కి వెళ్తుంది. ఈ యాప్ దాన్ని నిల్వ చేయదు.",
  "Read the guide": "గైడ్ చదవండి",
  "Guide": "గైడ్",
- "Help": "సహాయం",
  "Open": "ఓపెన్ చేయండి",
  "Hear it": "వినండి",
  "Not sure where to start? Just ask.": "ఎక్కడ ప్రారంభించాలో తెలియదా? అడగండి.",
@@ -565,5 +563,10 @@
  "Making it…": "తయారవుతోంది…",
  "Share the voice note": "వాయిస్ నోట్ షేర్ చేయండి",
  "Save the voice note": "వాయిస్ నోట్ సేవ్ చేయండి",
- "Bulbul's voice, not yours. Listen to all of it before you send it.": "ఇది బుల్‌బుల్ వాయిస్, మీది కాదు. పంపే ముందు పూర్తిగా వినండి."
+ "Bulbul's voice, not yours. Listen to all of it before you send it.": "ఇది బుల్‌బుల్ వాయిస్, మీది కాదు. పంపే ముందు పూర్తిగా వినండి.",
+ "Talk to me": "నాతో మాట్లాడండి",
+ "Tap to talk": "మాట్లాడటానికి ట్యాప్ చేయండి",
+ "Tap to cut in": "మధ్యలో మాట్లాడటానికి ట్యాప్ చేయండి",
+ "End the talk": "సంభాషణ ముగించండి",
+ "All right. I am here when you need me.": "సరే. అవసరమైనప్పుడు నేను ఇక్కడే ఉంటాను."
 }

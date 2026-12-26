@@ -473,11 +473,9 @@
  "Take me there": "ਮੈਨੂੰ ਉੱਥੇ ਲੈ ਜਾਓ",
  "Listening… tap when you are done": "ਸੁਣ ਰਹੇ ਹਾਂ… ਖ਼ਤਮ ਹੋਣ 'ਤੇ ਟੈਪ ਕਰੋ",
  "Thinking…": "ਸੋਚ ਰਹੇ ਹਾਂ…",
- "Ask out loud": "ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਪੁੱਛੋ",
  "Your voice goes to Sarvam AI to be turned into text. This app does not keep it.": "ਤੁਹਾਡੀ ਆਵਾਜ਼ ਲਿਖਤ ਵਿੱਚ ਬਦਲਣ ਲਈ Sarvam AI ਕੋਲ ਜਾਂਦੀ ਹੈ। ਇਹ ਐਪ ਇਸਨੂੰ ਸੇਵ ਨਹੀਂ ਕਰਦੀ।",
  "Read the guide": "ਗਾਈਡ ਪੜ੍ਹੋ",
  "Guide": "ਗਾਈਡ",
- "Help": "ਮਦਦ",
  "Open": "ਖੋਲ੍ਹੋ",
  "Hear it": "ਇਸਨੂੰ ਸੁਣੋ",
  "Not sure where to start? Just ask.": "ਪੱਕਾ ਨਹੀਂ ਪਤਾ ਕਿ ਕਿੱਥੋਂ ਸ਼ੁਰੂ ਕਰੀਏ? ਬਸ ਪੁੱਛ ਲਓ।",
@@ -565,5 +563,10 @@
  "Making it…": "ਇਹ ਬਣ ਰਿਹਾ ਹੈ…",
  "Share the voice note": "ਵੌਇਸ ਨੋਟ ਸਾਂਝਾ ਕਰੋ",
  "Save the voice note": "ਵੌਇਸ ਨੋਟ ਸੇਵ ਕਰੋ",
- "Bulbul's voice, not yours. Listen to all of it before you send it.": "ਇਹ ਬੁਲਬੁਲ ਦੀ ਆਵਾਜ਼ ਹੈ, ਤੁਹਾਡੀ ਨਹੀਂ। ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਪੂਰਾ ਸੁਣ ਲਓ।"
+ "Bulbul's voice, not yours. Listen to all of it before you send it.": "ਇਹ ਬੁਲਬੁਲ ਦੀ ਆਵਾਜ਼ ਹੈ, ਤੁਹਾਡੀ ਨਹੀਂ। ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਪੂਰਾ ਸੁਣ ਲਓ।",
+ "Talk to me": "ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰੋ",
+ "Tap to talk": "ਬੋਲਣ ਲਈ ਟੈਪ ਕਰੋ",
+ "Tap to cut in": "ਵਿਚਕਾਰ ਬੋਲਣ ਲਈ ਟੈਪ ਕਰੋ",
+ "End the talk": "ਗੱਲ ਖਤਮ ਕਰੋ",
+ "All right. I am here when you need me.": "ਠੀਕ ਹੈ। ਜਦੋਂ ਲੋੜ ਹੋਵੇ, ਮੈਂ ਇੱਥੇ ਹੀ ਹਾਂ।"
 }
