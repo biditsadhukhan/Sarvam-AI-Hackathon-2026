@@ -19,7 +19,7 @@ export const BY: Record<By, Text> = { person: "Checked by a person", list: "From
 /** Words `from` up to and including `to` of what was said. Without `easy`, no safe replacement is known. */
 export type Hard = { from: number; to: number; said: string; easy?: Easy; by: By };
 
-type Entry = { hard: string[]; easy: Easy; reviewer: string | null };
+export type Entry = { hard: string[]; easy: Easy; reviewer: string | null };
 const LISTS = { health: HEALTH, insurance: INSURANCE } as Record<string, Partial<Record<Language, Entry[]>>>;
 export type List = "health" | "insurance";
 export const entries = (language: Language, list: List = "health") => LISTS[list][language] ?? [];

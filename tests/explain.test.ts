@@ -7,7 +7,7 @@ const HI = LANGUAGES.hi.letters;
 test("the list finds formal and English words, whole phrases first", () => {
   const got = listed(split("उच्च रक्तचाप है, loose motion भी। High blood pressure", "hi"), "hi");
   assert.deepEqual(got.map((h) => [h.said, h.easy?.text]), [["उच्च रक्तचाप", "हाई बीपी"], ["loose motion", "दस्त"], ["High blood pressure", "हाई बीपी"]]);
-  assert.ok(got.every((h) => h.by === "list"));
+  assert.ok(got.every((h) => h.by !== "ai")); // "person" once someone has checked the entry
 });
 test("a Bengali ending does not hide a word, and a short word needs to match whole", () => {
   assert.deepEqual(listed(split("উচ্চ রক্তচাপের রোগী", "bn"), "bn").map((h) => h.said), ["উচ্চ রক্তচাপের"]);
