@@ -1,7 +1,7 @@
 import "server-only";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { sarvam } from "@/lib/server";
-import { listed, merge, once, proposed, split, type Hard, type Listener } from "./find";
+import { listed, merge, once, proposed, split, verdicts, type Hard, type Listener } from "./find";
 import type { Topic } from "./topics";
 
 const WHO: Record<Exclude<Listener, "news">, (name: string) => string> = {
@@ -45,7 +45,6 @@ async function ask(system: string, user: string, patience = 2): Promise<string> 
   if (!out) { await new Promise((r) => setTimeout(r, 4000)); return ask(system, user, patience - 1); }
   return String(out.choices?.[0]?.message?.content ?? "").normalize("NFC");
 }
-const verdicts = (text: string) => new Map([...text.matchAll(/^\W*(\d+)\W+([YN])\b/gm)].map((m) => [Number(m[1]) - 1, m[2] === "Y"]));
 
 async function more(words: string[], language: Language, listener: Listener): Promise<Hard[]> {
   const { en, letters } = LANGUAGES[language], news = listener === "news";
