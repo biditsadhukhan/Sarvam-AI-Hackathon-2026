@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ABC, findChoices, fits, nfc, phrase } from "@/lib/letters";
-import { hush, prepare, say } from "@/lib/audio";
+import { hush, line, prepare, say } from "@/lib/audio";
+import { ready, type Story as Tale } from "@/lib/story/ready";
+import { clean, MOST, type Part } from "@/lib/story/parts";
 import { languageOf, load, save, today, type Page, type Word } from "@/lib/store";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
 import type { Text } from "@/lib/messages";
@@ -9,12 +11,15 @@ import { DrawPad } from "./DrawPad";
 import { HoldToTalk } from "./HoldToTalk";
 import { hasPicture, Picture } from "./Picture";
 import { SayAlong } from "./SayAlong";
+import { Story } from "./story/Story";
 import { Top } from "./Top";
 import { useSettings } from "./useSettings";
 
 type Draft = { words: [string, string]; fromNote?: boolean[]; rhymes: string[]; rhyme: string };
+/** The story of the page being checked: the lines as written, which know how they are said, and the text the parent sees. */
+type Writing = { parts: Part[]; text: string; busy: boolean };
 type Lesson = { page: Page; review: boolean };
-type Screen = "home" | "tell" | "check" | "learn" | "find" | "done" | "book";
+type Screen = "home" | "tell" | "check" | "learn" | "find" | "done" | "book" | "stories" | "story";
 
 const PROBLEMS: Record<string, Text> = {
   no_mic: "The microphone did not open. Type the note below.",
@@ -25,6 +30,8 @@ const PROBLEMS: Record<string, Text> = {
   busy: "Too many requests. Try again in a while, or use a ready letter.",
   offline: "No connection. You can start with a ready letter.",
   bad_text: "Write the rhyme in {language} letters only, in two short lines.",
+  no_story: "No story came this time. Try again, or go on without one.",
+  bad_story: "Write the story in {language} letters only, in at most 7 short lines.",
   full: "This browser could not keep the page: storage is full or blocked.",
   other: "That did not work. Try again in a moment.",
 };
@@ -57,6 +64,8 @@ export function App() {
   const [cue, setCue] = useState(0); // goes up to hear the same step again
   const [round, setRound] = useState<{ choices: string[]; wrong: string[]; right: boolean }>({ choices: [], wrong: [], right: false });
   const [open, setOpen] = useState<Page | null>(null);
+  const [writing, setWriting] = useState<Writing>({ parts: [], text: "", busy: false }), wanted = useRef(0);
+  const [tale, setTale] = useState<{ story: Tale; drawings?: Record<string, string | undefined>; back: Screen } | null>(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const top = useRef<HTMLElement>(null);
@@ -64,6 +73,7 @@ export function App() {
   useEffect(() => {
     const s = load();
     setAll(s.pages); setWarmed(s.warmedUp); setLoaded(true);
+    if (new URLSearchParams(location.search).has("stories")) setScreen("stories");
   }, []);
 
   function go(to: Screen) { hush(); setProblem(""); setScreen(to); top.current?.scrollTo(0, 0); window.scrollTo(0, 0); }
@@ -93,6 +103,7 @@ export function App() {
     setDraft({ words: out.words, fromNote: out.fromNote, rhymes: out.rhymes, rhyme: out.rhymes[0] ?? "" });
     setDrawings({});
     go("check");
+    writeStory(out.words);
   });
   const newRhymes = () => run(async () => {
     const words = draft!.words.map((w) => nfc(w.trim())) as [string, string];
@@ -100,12 +111,32 @@ export function App() {
     if (!rhymes.length) throw new Error("other");
     setDraft({ ...draft!, words, rhymes, rhyme: rhymes[0] });
   });
+  /** Written while the parent looks at the page. The newest wish counts, so a story for words that were changed is dropped. */
+  async function writeStory(words: string[]) {
+    const mine = ++wanted.current;
+    setWriting({ parts: [], text: "", busy: true });
+    try {
+      const { parts } = await post("/story/write", { language, note, words: words.map((w) => nfc(w.trim())) }) as { parts: Part[] };
+      if (mine === wanted.current) setWriting({ parts, text: parts.map((p) => p.text).join("\n"), busy: false });
+    } catch (e) { if (mine === wanted.current) { setWriting({ parts: [], text: "", busy: false }); const m = (e as Error).message; setProblem(PROBLEMS[m] ? m : "no_story"); } }
+  }
+  /** The lines the parent agreed to. A line keeps its feeling when only its words were changed. */
+  function agreed(): Part[] {
+    const lines = writing.text.split("\n").map((l) => l.trim()).filter(Boolean), parts = lines.map((text, i) => clean({ ...writing.parts[i], text }, language));
+    if (lines.length > MOST || parts.includes(null)) throw new Error("bad_story");
+    return parts as Part[];
+  }
+  /** The story of a page: the family's own, or the ready one with the same two words. */
+  const storyOf = (p: Page): Tale | undefined => p.story?.length ? { letter: p.letter, words: p.words.map((w) => w.text), parts: p.story } : ready(language).find((s) => p.words.every((w) => s.words.includes(w.text)));
+  function tellStory(story: Tale, back: Screen, page?: Page) { setTale({ story, back, drawings: page && Object.fromEntries(page.words.map((w) => [w.text, w.drawing])) }); go("story"); }
   const approve = () => run(async () => {
     const words = draft!.words.map((w) => nfc(w.trim()));
-    const rhyme = nfc(draft!.rhyme.trim());
+    const rhyme = nfc(draft!.rhyme.trim()), story = agreed();
+    wanted.current++;
     // Fetch the voices now, so that every tap by the child plays at once.
     await prepare([...words.map((w) => phrase(w, language)), ...(rhyme ? [rhyme] : [])], language);
-    learn({ id: crypto.randomUUID(), day: today(), language, letter: words[0][0], words: words.map((text): Word => ({ text, drawing: drawings[text] })) as [Word, Word], rhyme });
+    learn({ id: crypto.randomUUID(), day: today(), language, letter: words[0][0], words: words.map((text): Word => ({ text, drawing: drawings[text] })) as [Word, Word], rhyme, ...(story.length && { story }) });
+    (async () => { for (const p of story) await line(p, language); })().catch(() => {}); // performed during the lesson, one by one, so it plays at once
   });
 
   function find(count: number) {
@@ -136,7 +167,7 @@ export function App() {
   const listenIcon = <svg className="ear-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="currentColor" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>;
 
   const letter = lesson?.page.letter ?? "";
-  const color = screen === "learn" || screen === "find" || screen === "done" ? paper(letter)
+  const color = screen === "story" && tale ? paper(tale.story.letter) : screen === "learn" || screen === "find" || screen === "done" ? paper(letter)
     : screen === "book" && open ? paper(open.letter) : screen === "check" && draft?.words[0] ? paper(draft.words[0]) : "paper-home";
 
   const pageView = (p: Page) => (
@@ -157,6 +188,7 @@ export function App() {
         {loaded && <button className="main" onClick={startToday}>
           {needsWarmUp ? <>{t("Start today")} · <span lang={tag}>{latest!.letter}</span></> : t("Tell today's story")}</button>}
         {loaded && needsWarmUp && <p className="small">{t("First, last time's letter")}</p>}
+        <button className="wide" onClick={() => go("stories")}>{t("Story time")}</button>
         <button className="text" onClick={() => { setOpen(null); go("book"); }}>{t("Letter book")}{pages.length > 0 && ` · ${num(pages.length)}`}</button>
         </div>
         <div className="half">
@@ -197,6 +229,7 @@ export function App() {
               <input lang={tag} value={w} maxLength={14} aria-invalid={!ok[i] || twins} onChange={(e) => {
                 const next = [...draft.words] as [string, string]; next[i] = e.target.value;
                 setDraft({ ...draft, words: next, fromNote: undefined, rhymes: [] });
+                wanted.current++; setWriting({ parts: [], text: "", busy: false });
               }} /></label>
             {hasPicture(words[i]) ? <Picture word={words[i]} /> : ok[i] && <div><p className="small">{t("No picture for this one. Draw it together, or leave it blank.")}</p>
               <DrawPad key={words[i]} word={words[i]} clear={t("Clear")} onDraw={(d) => setDrawings((x) => ({ ...x, [words[i]]: d }))} /></div>}
@@ -208,6 +241,10 @@ export function App() {
             const i = draft.rhymes.indexOf(draft.rhyme);
             if (i + 1 < draft.rhymes.length) setDraft({ ...draft, rhyme: draft.rhymes[i + 1] }); else newRhymes();
           }}>{t("Show another rhyme")}</button>
+          <label className="field">{t("The story")}
+            <textarea rows={7} maxLength={900} lang={tag} value={writing.text} disabled={writing.busy} placeholder={writing.busy ? t("Writing a story…") : ""} onChange={(e) => setWriting({ ...writing, text: e.target.value })} /></label>
+          <p className="small">{t("Read it before your child hears it. Change it if you like, or clear it to leave it out.")}</p>
+          <button className="text" disabled={busy || writing.busy || ok.includes(false) || twins} onClick={() => { setProblem(""); writeStory(words); }}>{t(writing.busy ? "Writing a story…" : writing.text ? "Write another story" : "Write a story")}</button>
           {say2}
           <button className="go" disabled={busy || ok.includes(false) || twins} onClick={approve}>{busy ? t("Getting it ready…") : t("Looks good, start")}</button>
         </>;
@@ -243,8 +280,26 @@ export function App() {
         <header><h1>{t("Today's page is ready")}</h1></header>
         {pageView(lesson.page)}
         {say2}
+        {storyOf(lesson.page) && <button className="main" onClick={() => tellStory(storyOf(lesson.page)!, "done", lesson.page)}>{t("Hear the story")}</button>}
         <button className="go" onClick={() => { setOpen(null); go("book"); }}>{t("See it in the book")}</button>
         <button className="text" onClick={() => go("home")}>{t("Back to start")}</button>
+      </>}
+
+      {screen === "stories" && <>
+        <header>{back()}<h1>{t("Story time")}</h1></header>
+        <p className="lead">{t("Very short stories, told by a voice that laughs, whispers and calls out.")}</p>
+        <div className="tiles">{[...pages.filter((p) => p.story?.length).reverse().map((p) => ({ id: p.id, page: p, story: storyOf(p)! })), ...ready(language).map((s) => ({ id: s.letter, page: undefined, story: s }))].map(({ id, page, story }) => {
+          const pic = story.words.find((w) => hasPicture(w) || page?.words.find((x) => x.text === w)?.drawing);
+          return <button key={id} className={`tile ${paper(story.letter)}`} lang={tag} onClick={() => tellStory(story, "stories", page)}>
+            {pic && <Picture word={pic} drawing={page?.words.find((x) => x.text === pic)?.drawing} />}<b>{story.words.join(" · ")}</b>{page && <small>{date(new Date(`${page.day}T12:00`))}</small>}</button>; })}</div>
+        <button className="wide" onClick={() => go("tell")}>{t("Make a story from today")}</button>
+        {!abc.reviewed && <p className="small">{t("No {language} speaker has checked these stories yet.")}</p>}
+      </>}
+
+      {screen === "story" && tale && <>
+        <header>{back(tale.back)}<h1 className="quiet" lang={tag}>{tale.story.words.join(" · ")}</h1></header>
+        <Story story={tale.story} drawings={tale.drawings} onProblem={(e) => setProblem(PROBLEMS[e.message] ? e.message : e.message === "Failed to fetch" ? "offline" : "other")} onNext={{ text: tale.back === "stories" ? "More stories" : "Go on", go: () => go(tale.back) }} />
+        {say2}
       </>}
 
       {screen === "book" && !open && <>
@@ -261,6 +316,7 @@ export function App() {
         <header><button className="back" onClick={() => { go("book"); setOpen(null); }} aria-label={t("Back")}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button><h1 className="quiet">{t("Tap to listen")}</h1></header>
         {pageView(open)}
         {say2}
+        {storyOf(open) && <button className="go" onClick={() => tellStory(storyOf(open)!, "book", open)}>{t("Hear the story")}</button>}
         <button className="text" onClick={() => { if (confirm(t("Delete this page? This can't be undone."))) { keep(all.filter((p) => p.id !== open.id)); setOpen(null); } }}>{t("Delete this page")}</button>
       </>}
     </main>
