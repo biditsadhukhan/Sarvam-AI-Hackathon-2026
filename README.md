@@ -24,7 +24,7 @@
 5. Then [explain a prescription](https://sarvam-ai-hackathon-2026.vercel.app/health): tap **Try an example**, tick each medicine, and **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
 6. Go back and choose someone else. **A customer** has insurance terms, **My grandmother** has [the challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge), **My child** has letters and [stories](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories), and **Just me** shows which words you borrow.
 
-Lost? Tap **Talk to me**, the glowing button in the corner, and ask out loud in your own language.
+Lost? Tap **Talk to me**, the glowing button at the top, or in the corner on a phone, and ask out loud in your own language.
 
 ## Who it is for
 
