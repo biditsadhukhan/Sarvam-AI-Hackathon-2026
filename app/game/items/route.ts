@@ -10,11 +10,11 @@ export async function GET(req: Request) {
   const mode = q.get("mode") ?? "name";
   if (!isLanguage(language) || (mode !== "name" && mode !== "swap")) return fail("bad_request", 400);
   if (mode === "swap") {
-    const lines = liveLines(language).map((l) => ({ id: l.id, draft: !l.reviewer, words: l.words.map((w) => ({ text: w.text, roman: w.roman, swap: !!w.item })) }));
+    const lines = liveLines(language).map((l) => ({ id: l.id, words: l.words.map((w) => ({ text: w.text, roman: w.roman, swap: !!w.item })) }));
     return Response.json({ items: lines }, { headers: { "Cache-Control": "no-store" } });
   }
   const items = liveItems(language)
-    .map((i) => [Math.random(), { id: i.id, difficulty: i.difficulty, draft: !i.reviewer }] as const)
+    .map((i) => [Math.random(), { id: i.id, difficulty: i.difficulty }] as const)
     .sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   return Response.json({ items }, { headers: { "Cache-Control": "no-store" } });
 }

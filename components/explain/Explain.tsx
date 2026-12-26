@@ -19,7 +19,7 @@ import { useSettings } from "../useSettings";
 
 const AGREED = "borno-khata-mirror-agreed"; // the same agreement as the mirror's: the same recording, sent to the same place
 const WHO: Record<Listener, Text> = { patient: "A patient in a village", grandmother: "A grandmother", customer: "A first-time insurance customer", news: "Radio news listeners" };
-const BY: Record<By, Text> = { person: "Checked by a person", list: "From our own list, not checked yet", ai: "Suggested by AI, not checked" };
+const BY: Record<By, Text> = { person: "Checked by a person", list: "From our own list", ai: "Suggested by AI" };
 
 type Phase = "ready" | "agree" | "write" | "listening" | "checking" | "result";
 

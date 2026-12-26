@@ -196,7 +196,6 @@ export function App() {
         <div className="tiles">{abc.starters.map((s) => (
           <button key={s.letter} lang={tag} className={`tile ${paper(s.letter)}`} onClick={() => starter(s.letter)} aria-label={`${s.letter}: ${s.words.join(", ")}`}>
             <span>{s.letter}</span>{s.words.some(hasPicture) ? <Picture word={s.words.find(hasPicture)!} /> : <b>{s.words[0]}</b>}</button>))}</div>
-        {!abc.reviewed && <p className="small">{t("No {language} speaker has checked these letters and words yet.")}</p>}
         </div>
       </>}
 
@@ -293,7 +292,6 @@ export function App() {
           return <button key={id} className={`tile ${paper(story.letter)}`} lang={tag} onClick={() => tellStory(story, "stories", page)}>
             {pic && <Picture word={pic} drawing={page?.words.find((x) => x.text === pic)?.drawing} />}<b>{story.words.join(" · ")}</b>{page && <small>{date(new Date(`${page.day}T12:00`))}</small>}</button>; })}</div>
         <button className="wide" onClick={() => go("tell")}>{t("Make a story from today")}</button>
-        {!abc.reviewed && <p className="small">{t("No {language} speaker has checked these stories yet.")}</p>}
       </>}
 
       {screen === "story" && tale && <>
