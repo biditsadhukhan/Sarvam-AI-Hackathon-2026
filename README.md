@@ -71,7 +71,7 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 
 - `npm run explain-test`: in 20 typed sentences, 29 of 29 expected hard words were marked, and 5 words were marked that should not have been. One run, 25 December 2026.
 - `npm run message-test`: of 35 rewrites that changed or dropped something, 1 slipped through; of 35 good ones, 2 were doubted.
-- We wrote those sentences ourselves. **No health worker, insurance expert or native speaker has checked the word lists yet.** Each suggestion shows whether it came from a person, our own list or AI.
+- We wrote those sentences ourselves. **No health worker, insurance expert or native speaker has checked the word lists yet.** Each suggestion shows whether it came from a person, our own list or AI. Speakers can now check the health and insurance words at `/review`.
 - The listener is played by AI. In the test runs of 26 December 2026 she asked sensible questions in all ten languages, but a real person may understand more or less. Once she turned salt into pickle in Kannada, so what she says back is now checked against the points before it is shown.
 - The app never rewrites a message, and never touches numbers or the words beside them, so it cannot change a dose. A person decides.
 - The example messages of all ten languages went through the app on 26 December 2026: the formal ones had 4 to 8 hard words, the simple ones none, and all their points were found. We wrote them, so this shows that the path works, not how well it judges your words.
@@ -119,6 +119,15 @@ npm test        # answer matching, points, the word bank, hard words and every l
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Accounts, for the leaderboard. Without them the login link is hidden |
 | `CONNECTOR_KEY` | Turns on the connector for Indus Cowork at `/mcp`. A random key of 24 letters or more; without it the connector is off |
 | `GAME_DRAFT_WORDS=1` | Lets the live site use words nobody has reviewed. They are always on in `npm run dev` and on Vercel preview links |
+
+## Limits
+
+Every call to Sarvam counts against three limits in `lib/server.ts`: one for each browser and one for each address, both in ten minutes, and one for everyone in a day. A browser is told apart by a random number in a cookie (`proxy.ts`), kept for a day. So ten busy people can share one Wi-Fi, and a script that throws the cookie away still meets the limit of its address. They are counted in the memory of each server instance. Sarvam's own limit for the API key comes on top of these.
+
+## Checking words, and testing with people
+
+- **Checking**: `/review` lists the health and insurance words in Hindi, Bengali and Malayalam. A speaker who knows the field marks each as right, corrects it or calls it wrong, and saves a file. `npm run review -- file.json` puts their name, and their corrections, into `data/`. What they called wrong is printed and stays unchecked. The words for the games are not on it yet.
+- **Testing**: `docs/user-test.md` is the plan for 5 to 10 people on their own phones. `/results` shows the first tries kept in a browser as lines for a spreadsheet. No session has been held yet.
 
 ## Look
 
