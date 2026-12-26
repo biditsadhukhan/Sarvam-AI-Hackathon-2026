@@ -102,6 +102,8 @@ npm test        # answer matching, points, the word bank, hard words and every l
 
 ## Look
 
+The parts of the app are listed once, in `components/places.tsx`: the bar on a wide screen, the menu on a phone and the cards on the home page all come from it.
+
 Both apps are drawn like scenes from the manim animation library. Shared colours, type and buttons are in `app/globals.css`, and the game's own parts are in `app/game/game.css`. A picture is a list of outlines in `components/Picture.tsx` or `components/game/GamePicture.tsx`; `components/Strokes.tsx` draws them in order. Latin text and numbers use KaTeX's Computer Modern files in `app/fonts` (MIT), and Indian scripts use the Tiro faces, or Noto Serif for Gujarati, Malayalam and Odia.
 
 ## Flow
