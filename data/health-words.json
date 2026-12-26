@@ -63,5 +63,14 @@
   {"hard":["পার্শ্বপ্রতিক্রিয়া","side effect","side effects"],"easy":{"text":"ওষুধ থেকে হওয়া অসুবিধা","roman":"oshudh theke hooa oshubidha"},"reviewer":null},
   {"hard":["follow up","follow-up"],"easy":{"text":"আবার দেখাতে আসা","roman":"abar dekhate asha"},"reviewer":null},
   {"hard":["দীর্ঘস্থায়ী","chronic"],"easy":{"text":"অনেক দিনের","roman":"onek diner"},"reviewer":null}
+ ],
+ "ml": [
+  {"hard":["ഉയർന്ന രക്തസമ്മർദ്ദം","ഉയർന്ന രക്തസമ്മർദ്ദമുള്ള","ഉയർന്ന രക്തസമ്മർദം","hypertension","high blood pressure"],"easy":{"text":"കൂടിയ ബിപി","roman":"koodiya BP"},"reviewer":null},
+  {"hard":["ഔഷധം"],"easy":{"text":"മരുന്ന്","roman":"marunnu"},"reviewer":null},
+  {"hard":["സേവിക്കുക","സേവിക്കുകയും","സേവിക്കണം"],"easy":{"text":"കഴിക്കുക","roman":"kazhikkuka"},"reviewer":null},
+  {"hard":["മുടങ്ങാതെ"],"easy":{"text":"ഒരു ദിവസവും വിടാതെ","roman":"oru divasavum vidathe"},"reviewer":null},
+  {"hard":["പുനഃപരിശോധന","പുനഃപരിശോധനയ്ക്കായി","പുനഃപരിശോധനയ്ക്ക്"],"easy":{"text":"വീണ്ടും നോക്കൽ","roman":"veendum nokkal"},"reviewer":null},
+  {"hard":["ഹാജരാകുക"],"easy":{"text":"വരിക","roman":"varika"},"reviewer":null},
+  {"hard":["നിയന്ത്രിക്കുക","നിയന്ത്രിക്കുകയും"],"easy":{"text":"കുറയ്ക്കുക","roman":"kuraykkuka"},"reviewer":null}
  ]
 }

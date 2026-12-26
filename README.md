@@ -1,20 +1,29 @@
 # Akshara
 
-**You said it. But did they understand it?** Akshara helps health workers, insurance agents and anyone who has to explain something learn to say it in words their listener knows. Say it, see the words a village patient or a first-time customer may miss, say it again, and watch the count drop.
+**You said it. But did they understand it?** Explaining something simply is a skill, and Akshara helps you learn it, a few minutes a day. It is for health workers, insurance agents, and anyone whose New Year resolution is to be understood by the people they talk to.
 
-**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 3 min 21 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill
+**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 2 min 55 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill · Ten Indian languages · Every bit of AI runs on Sarvam
 
-[![A message about high blood pressure with 7 hard words marked; the second try has none](docs/demo.gif)](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)
+[![A message about high blood pressure with 7 hard words marked; the second try has none, and the words come back as practice](docs/demo.gif)](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)
 
-## Try it in one minute, without a microphone
+## How you learn it
 
-1. Open [the app](https://sarvam-ai-hackathon-2026.vercel.app). **A patient** is already chosen. Tap **Try an example** (Hindi or Bengali), then **Check it**. The hard words are marked, with everyday ones beside them.
-2. Change the message and check it again. The count drops, and **Compare them** shows both versions in English and what may have gone missing.
-3. Follow **What next?** to **Explain a prescription**, tap **Try an example**, and read a made-up prescription. Tick each medicine, then **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
-4. Go back and choose someone else. **A customer** has insurance terms, **My child** has letters and [stories](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories), and **Just me** shows which words you borrow.
-5. Lost? Tap **Help** at the top and ask out loud, in your own language.
+1. **Say it.** Choose who you are talking to, and explain something out loud in your language, or write it.
+2. **See it.** The words this person may miss are marked, with everyday ones beside them, and so is anything you left out.
+3. **Say it again.** The count drops while every point is still there.
+4. **Remember it.** The hard words you said come back in **My practice**: the same day, then after 1, 3, 7, 21 and 60 days. You say the easier word from memory, and Saaras checks it. A word you miss, or say again later, starts over.
 
-With a microphone, tap **Start talking**, or choose **My grandmother** and take [the challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge).
+**How you can tell it works for you**: My practice shows how many hard words each *first* try had. A second try is always better, because the answers were just on the screen. The first try is the skill, and that is the number that should go down.
+
+## Try it in one minute, without a microphone or a keyboard
+
+1. Open [the app](https://sarvam-ai-hackathon-2026.vercel.app). **A patient** is already chosen. Tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
+2. Tap **See it said simply**. The count drops to nothing or nearly so. **Compare them** shows both versions in English, and what may have gone missing.
+3. Tap **Practise 7 words** (the number differs). Tap **Show me** to see each answer, or **Say it** if you have a microphone.
+4. Then [explain a prescription](https://sarvam-ai-hackathon-2026.vercel.app/health): tap **Try an example**, tick each medicine, and **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
+5. Go back and choose someone else. **A customer** has insurance terms, **My grandmother** has [the challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge), **My child** has letters and [stories](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories), and **Just me** shows which words you borrow.
+
+Lost? Tap **Help** at the top and ask out loud, in your own language.
 
 ## Who it is for
 
@@ -63,8 +72,10 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 - `npm run message-test`: of 35 rewrites that changed or dropped something, 1 slipped through; of 35 good ones, 2 were doubted.
 - We wrote those sentences ourselves. **No health worker, insurance expert or native speaker has checked the word lists yet.** Each suggestion shows whether it came from a person, our own list or AI.
 - The app never rewrites a message, and never touches numbers or the words beside them, so it cannot change a dose. A person decides.
+- The example messages of all ten languages went through the app on 26 December 2026: the formal ones had 4 to 8 hard words, the simple ones none, and all their points were found. We wrote them, so this shows that the path works, not how well it judges your words.
+- Nobody has used My practice for weeks yet, so we do not know how fast people improve.
 - Tested with generated voices in Chromium, not yet with real speakers, on a real phone or in Safari.
-- Recordings and texts go to Sarvam. This app stores neither.
+- Recordings and texts go to Sarvam. This app stores neither. The words you practise stay in your browser.
 
 ## Everything in the app
 
@@ -79,7 +90,7 @@ The app asks one question, **who are you talking to?**, and every part belongs t
 | **My grandmother** | The challenge (`/challenge`): half a minute without English words, and a score. Or explain something to her (`/`) |
 | **My child** | Letters (`/letters`): a letter a day for children of 3 to 5, from what they did that day. Story time (`/letters?stories`): very short stories, acted out by Bulbul v4 Pro |
 | **Radio listeners** | Say the news without English words (`/`) |
-| **Just me** | The language mirror (`/mirror`): talk, and see which languages your words came from. Listen and repeat (`/learn`) and Word games (`/game/play`) are built, but hidden on the live site until a native speaker has reviewed their words |
+| **Just me** | My practice (`/practice`): the hard words you said come back until the easy ones come first. The language mirror (`/mirror`): talk, and see which languages your words came from. Listen and repeat (`/learn`) and Word games (`/game/play`) are built, but hidden on the live site until a native speaker has reviewed their words |
 
 **Help**, on every first screen, and the guide at `/guide` answer questions about the app out loud.
 
@@ -115,8 +126,8 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 ## Flow
 
 - **First page** (`components/explain/Home.tsx`): who you are talking to, what you want to do, and one button. The sentence at the top (`lib/explain/hero.ts`) turns its hard words into everyday ones; no native speaker has checked it. `/?to=grandmother` opens it with someone chosen.
-- **One path** (`components/explain/Explain.tsx`): say it, see it, say it again. `components/Steps.tsx` shows where you are, here and in the prescription helper.
-- **Every part leads on** (`components/Onward.tsx`): from a clear message to the prescription, from the mirror to someone who would miss those words, from the challenge back to explaining.
+- **One path** (`components/explain/Explain.tsx`): say it, see it, say it again, remember it. `components/Steps.tsx` shows where you are, here and in the prescription helper.
+- **Every part leads on** (`components/Onward.tsx`): from a clear message to practising its words and the prescription, from the mirror to someone who would miss those words, from the challenge back to explaining.
 - **The mirror's first screen** (`components/mirror/Landing.tsx`): a question, an example sentence that answers it, and one button. `example.ts` draws the sentence: its borrowed words light up and turn native where they stand. The native words need endings to fit; those are in `lib/mirror/speech.ts` and no native speaker has checked them.
 - **Try an example** in the mirror sends `public/samples`, a generated recording of that sentence, through the same `POST /game/mirror` as a real one. `npm run samples` makes the recordings again after a change to the sentences.
 - **Talking**: the first time, one screen shows a question to talk about and asks for agreement. After that the button starts at once. The browser's back button returns to the first screen of the part.
@@ -157,12 +168,23 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Insurance terms are explained, not replaced**: premium or waiting period stands in the policy, so it has to be said. A term stops counting as hard once the speaker also says what it means. The explanations are in `data/insurance-words.json` (Hindi and Bengali). A model may mark further words for a customer but its wording is never shown, and the amounts and dates are shown as locked.
 - **Did you say it all?** Each topic has points the listener has to take away (`lib/explain/topics.ts`), so dropping half the message does not count as a better try.
 - **Numbers left out**: an amount, dose or date in digits that was in the first try and is missing from a later one is pointed out.
-- **Where the easier words come from**: `data/health-words.json` first (Hindi and Bengali), then `gemma4`, which proposes words and checks them in a second call. A word without a clear yes stays marked with nothing offered. The screen says which are unchecked. Claude wrote the list; put a name in `reviewer` once someone who knows the field and speaks the language has checked an entry.
+- **Where the easier words come from**: `data/health-words.json` first (Hindi and Bengali, and a few words in Malayalam), then `gemma4`, which proposes words and checks them in a second call. A word without a clear yes stays marked with nothing offered. The screen says which are unchecked. Claude wrote the list; put a name in `reviewer` once someone who knows the field and speaks the language has checked an entry.
 - **Filling the message box** (`components/message/Fill.tsx`, `POST /explain/read`): a photo of a leaflet is read by Document AI; a spoken message is written down by Dictate, without the ums and with "two, no, one tablet" as one; a text in English letters goes through Language ID, and is then translated by Mayura when it is English, or put in its own letters by Transliterate when it is Hindi typed as "roz ek goli". Language ID also notices a message in another language than the one chosen.
 - **Does it still say the same?** (`components/message/Same.tsx`, `POST /explain/same`): the first message and the latest are shown in English by Sarvam Translate. Prism and `gemma4` check every sentence of the first one, and it is listed as lost unless both find it in the new message. `npm run message-test` measures this on 70 sentences Claude wrote: 1 of 35 changes was missed and 2 of 35 good ones doubted.
 - **Limits kept in code** (`lib/explain/find.ts`): numbers and the words next to them are never touched, so no dose changes, and the app never rewrites a message by itself.
 - **Privacy**: `POST /explain/check` passes the recording or the text to Sarvam and stores neither. The same goes for `/explain/read` and `/explain/same`. Sarvam itself keeps documents: its pages on Document AI say 45 days in one place and 8 in another, so the app says up to 45 and asks for printed pages without patient details. The browser shrinks a photo first, which also drops its location.
 - **Check**: `npm run explain-test` reads 20 typed sentences and reports hard words missed and words marked for nothing. It needs `SARVAM_API_KEY`.
+
+## My practice
+
+`/practice` (`components/practice/`) is where the hard words of every first try go, if there is an easier word for them.
+
+- **When a word comes back** is in `lib/practice/deck.ts`: after 1, 3, 7, 21 and 60 days, and the same day when it was missed. At most 8 words a round.
+- **Checking**: `POST /api/say`, as in Listen and repeat. "खाना या लेना" is two answers, and either counts. A meaning of more than four words can be said in many ways, so the learner judges that alone.
+- **First tries** are counted from your own words, never from the example.
+- **Someone new** can start with five words from our list, where we have one.
+- **Privacy**: words, results and days are kept in the browser under `akshara-practice`, and can be deleted on the page.
+- **The examples** are in `lib/explain/topics.ts`, a formal and a simple one for each language. Claude wrote them, and no native speaker has checked them.
 
 ## Prescription helper
 

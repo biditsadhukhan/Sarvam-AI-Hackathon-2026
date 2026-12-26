@@ -2,27 +2,28 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { hush, say } from "@/lib/audio";
 import type { Heard } from "@/lib/explain/ask";
-import { lost, once, type By, type Hard, type Listener } from "@/lib/explain/find";
+import { BY, lost, once, type Hard, type Listener } from "@/lib/explain/find";
 import { example, topic as find, topicsFor } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { TALK_LIMIT_MS } from "@/lib/game/report";
-import type { Text } from "@/lib/messages";
 import { LONGEST } from "@/lib/message/text";
+import { addFirst, keep } from "@/lib/practice/deck";
+import { today } from "@/lib/store";
 import { NumberLine, VoiceGraph } from "../game/Scene";
 import { PROBLEMS } from "../game/shared";
 import { Fill } from "../message/Fill";
 import { Same } from "../message/Same";
 import { Onward } from "../Onward";
-import { homeOf, isPerson, person, type Person } from "../places";
+import { homeOf, isPerson, part, person, type Person } from "../places";
+import { change } from "../practice/useDeck";
 import { Steps } from "../Steps";
 import { useSettings } from "../useSettings";
 import { Home } from "./Home";
 
 const AGREED = "borno-khata-mirror-agreed"; // the same agreement as the mirror's: the same recording, sent to the same place
 const NEXT = { patient: "health", grandmother: "challenge", customer: "mirror", news: "mirror" } as const satisfies Record<Listener, string>;
-const BY: Record<By, Text> = { person: "Checked by a person", list: "From our own list", ai: "Suggested by AI" };
 
 type Phase = "ready" | "agree" | "write" | "listening" | "checking" | "result";
 
@@ -51,6 +52,7 @@ export function Explain() {
   const [written, setWritten] = useState(false); // whether the last message was typed
   const [heard, setHeard] = useState<Heard | null>(null);
   const [tries, setTries] = useState<{ text: string; hard: number }[]>([]); // each try at this message, first to last
+  const [kept, setKept] = useState(0); // how many words of the first try went to practice
   const [problem, setProblem] = useState("");
   const mic = useRef<MediaStream | null>(null);
   const take = useRef<ReturnType<typeof record> | null>(null);
@@ -117,20 +119,27 @@ export function Explain() {
       const out = await ask({ language, listener, ...(topic ? { topic: topic.id } : {}) });
       if (mine !== visit.current) return;
       setHeard(out); setWritten(typed);
+      if (out.words.length && !tries.length) store(out, typed);
       if (out.words.length) setTries((all) => [...all, { text: out.words.join(" "), hard: once(out.hard).length }]);
       setPhase("result"); window.scrollTo(0, 0);
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase(typed ? "write" : tries.length ? "result" : "ready"); } }
   }
-  const checkText = () => check(true, async (fields) => {
+  /** The hard words of a first try are what there is to learn. The example's are too, but its number says nothing about the speaker. */
+  function store(out: Heard, typed: boolean) {
+    const hard = once(out.hard), day = today(), own = !typed || draft !== sample?.formal;
+    change((d) => { const next = keep(d, hard, language, day); return own ? addFirst(next, { language, listener, topic: topic?.id ?? "", day, hard: hard.length }) : next; });
+    setKept(hard.filter((h) => h.easy).length);
+  }
+  const checkText = (text = draft) => check(true, async (fields) => {
     const form = new FormData();
-    for (const [k, v] of Object.entries({ ...fields, text: draft })) form.set(k, v);
+    for (const [k, v] of Object.entries({ ...fields, text })) form.set(k, v);
     let res: Response;
     try { res = await fetch("/explain/check", { method: "POST", body: form }); } catch { throw new Error("offline"); }
     const out = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(out.error ?? "other");
     return out;
   });
-  function leave() { shut(); setProblem(""); setHeard(null); setTries([]); setPhase("ready"); }
+  function leave() { shut(); setProblem(""); setHeard(null); setTries([]); setKept(0); setPhase("ready"); }
   const talk = () => { setProblem(""); if (agreed) start(); else setPhase("agree"); };
   const agree = (yes: boolean) => { setAgreed(yes); try { localStorage.setItem(AGREED, yes ? "1" : "0"); } catch {} };
 
@@ -139,7 +148,7 @@ export function Explain() {
     {topic && <><p>{t("Say these in your own words:")}</p><ul className="points">{topic.points.map((p) => <li key={p}><span aria-hidden="true">·</span>{t(p)}</li>)}</ul></>}</div>;
 
   /** The example is about the first topic, so that its points can be ticked off. */
-  const trySample = () => { setAbout(topicsFor(listener)[0].id); setDraft(sample!); setSource(""); setProblem(""); setPhase("write"); };
+  const trySample = () => { setAbout(topicsFor(listener)[0].id); setDraft(sample!.formal); setSource(""); setProblem(""); setPhase("write"); };
   const choose = (p: Person) => { setWho(p); setAbout(person(p).first); setProblem(""); history.replaceState(null, "", homeOf(p)); }; // so that coming back finds the same person
 
   if (phase === "ready") return <Home who={who} about={about} alert={alert} agreed={agreed} onWho={choose} onAbout={setAbout} onTalk={talk}
@@ -147,11 +156,13 @@ export function Explain() {
 
   const gone = heard && tries.length > 1 ? lost(tries[0].text, heard.words.join(" ")) : [];
   const hard = heard ? once(heard.hard) : [], most = Math.max(1, ...tries.map((x) => x.hard));
+  const fromSample = written && !!sample && draft === sample.formal; // the simple one is ready, for whoever has no keyboard for the language
+  const ready = kept > 0 && tries.length > 1 && !hard.length; // it is clear now, so the next thing is to remember the words
   const now = tries.at(-1)?.text, first = (written && source) || tries[0]?.text;
   return <main className={`scene on-explain at-${phase}`}>
     <header><button className="back" onClick={leave} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <h1 className="quiet">{t(person(who).title)}</h1></header>
-    <Steps of={["Say it", "See it", "Say it again"]} at={phase === "checking" ? 1 : phase === "result" ? (tries.length > 1 ? 2 : 1) : tries.length ? 2 : 0} />
+    <Steps of={["Say it", "See it", "Say it again", "Remember it"]} at={phase === "checking" ? 1 : phase === "result" ? (tries.length > 1 ? 2 : 1) : tries.length ? 2 : 0} />
 
     {phase === "agree" && <>{task}
       <p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
@@ -162,7 +173,7 @@ export function Explain() {
       {sample && !draft.trim() && <button className="text" onClick={trySample}>{t("Fill in an example")}</button>}
       <Fill text={draft} agreed={agreed} onAgree={() => agree(true)} onText={(text, from) => { setDraft(text); if (from) setSource(from); }} />
       <p className="small">{t("The text goes to Sarvam AI. This app does not keep it. Leave out names and anything private.")}</p>
-      {alert}<button className="main" disabled={!draft.trim()} onClick={checkText}>{t("Check it")}</button></>}
+      {alert}<button className="main" disabled={!draft.trim()} onClick={() => checkText()}>{t("Check it")}</button></>}
 
     {phase === "listening" && <>{task}
       {hard.some((h) => h.easy) && <p className="kept" lang={tag}>{hard.filter((h) => h.easy).map((h) => <span key={h.from}>{h.easy!.text}</span>)}</p>}
@@ -189,8 +200,8 @@ export function Explain() {
         {now && first && first !== now && <Same key={now} before={first} now={now} />}
         <p className="small">{t(listener === "customer" ? "Explanations can be wrong, and policies differ. The policy document decides. Amounts, dates and conditions are never changed." : "Suggestions can be wrong. For a real health message, have a health worker check it first. Medicine names and amounts are never changed.")}</p></>}
       {alert}
-      <div className="next">{written ? <button className="main" onClick={() => setPhase("write")}>{t("Change it and check again")}</button> : <button className="main" onClick={talk}>{t("Say it again")}</button>}
+      <div className="next">{ready ? <><a className="main link" href={part("words").href}>{t("Practise {n} words", { n: num(kept) })}</a><button className="text" onClick={written ? () => setPhase("write") : talk}>{t(written ? "Change it and check again" : "Say it again")}</button></> : written ? fromSample ? <><button className="main" onClick={() => { setDraft(sample!.simple); checkText(sample!.simple); }}>{t("See it said simply")}</button><button className="text" onClick={() => setPhase("write")}>{t("Change it and check again")}</button></> : <button className="main" onClick={() => setPhase("write")}>{t("Change it and check again")}</button> : <button className="main" onClick={talk}>{t("Say it again")}</button>}
         <button className="text" onClick={leave}>{t("Explain something else")}</button></div>
-      {heard.words.length > 0 && (tries.length > 1 || !hard.length) && <Onward to={NEXT[listener]} />}</>}
+      {heard.words.length > 0 && (tries.length > 1 || !hard.length) && <Onward to={kept && !ready ? ["words", NEXT[listener]] : NEXT[listener]} />}</>}
   </main>;
 }

@@ -1,6 +1,7 @@
 import HEALTH from "@/data/health-words.json";
 import INSURANCE from "@/data/insurance-words.json";
 import type { Language } from "@/lib/game/languages";
+import type { Text } from "@/lib/messages";
 import { bare, split } from "@/lib/mirror/read";
 
 /**
@@ -14,6 +15,7 @@ export const isListener = (x: unknown): x is Listener => LISTENERS.includes(x as
 export type Easy = { text: string; roman: string };
 /** `by` says where the easier words come from: a person checked them, they are on our list but unchecked, or a language model proposed them. */
 export type By = "person" | "list" | "ai";
+export const BY: Record<By, Text> = { person: "Checked by a person", list: "From our own list", ai: "Suggested by AI" };
 /** Words `from` up to and including `to` of what was said. Without `easy`, no safe replacement is known. */
 export type Hard = { from: number; to: number; said: string; easy?: Easy; by: By };
 
