@@ -5,7 +5,7 @@ import { morph } from "./morph";
 import { blend, clamp, css, mix, smooth } from "./scene";
 
 export type VerseLabels = { from: Record<Origin, string>; share: string };
-export type Verse = { height: number; length: number; draw: (pen: CanvasRenderingContext2D, t: number) => void };
+export type Verse = { height: number; length: number; /** When the hard words light up, and when the last one has turned. */ lit: number; turned: number; draw: (pen: CanvasRenderingContext2D, t: number) => void };
 
 /**
  * The landing page's sentence, as a function of time. It writes itself, its borrowed words light up with where they came from,
@@ -13,7 +13,7 @@ export type Verse = { height: number; length: number; draw: (pen: CanvasRenderin
  */
 export function verse(words: (Word & { to?: string })[], labels: VerseLabels, family: string, width: number, sharp: number): Verse {
   // Every language gets the same height, so the button under the sentence stays where it is. A long sentence is set smaller.
-  for (let size = Math.round(Math.min(58, Math.max(27, width * .054))); ; size -= 1) {
+  for (let size = Math.round(Math.min(58, Math.max(27, width * .085))); ; size -= 1) {
     const out = set(words, labels, family, width, sharp, size);
     if (out.height <= ROOM(width) || size <= 18) return out;
   }
@@ -29,14 +29,16 @@ function set(words: (Word & { to?: string })[], labels: VerseLabels, family: str
   const turning = words.flatMap((w, i) => (w.to ? [i] : []));
   const cast = words.map((w) => {
     const from = w.kind === "loan" ? labels.from[w.from ?? "en"] : "";
-    return { ...w, from, before: Math.max(wide(w.text, size), wide(from, small)), after: w.to ? Math.max(wide(w.to, size), wide(w.text, small)) : 0 };
+    return { ...w, from, before: wide(w.text, size), after: w.to ? wide(w.to, size) : 0, label: wide(from, small), was: w.to ? wide(w.text, small) : 0 };
   });
+  // What stands under a word may reach below the next one, unless that one has a line of its own there.
+  cast.forEach((w, i) => { if (cast[i + 1]?.from) { w.before = Math.max(w.before, w.label); if (w.to) w.after = Math.max(w.after, w.was); } });
   // Lines are broken for the wider of the two words, so that no word changes its line halfway.
   const lines: number[][] = [[]];
   let used = 0;
   cast.forEach((w, i) => {
     const room = Math.max(w.before, w.after);
-    if (used && used + room > width) { lines.push([]); used = 0; }
+    if (used && used + Math.max(room, w.label, w.was) > width) { lines.push([]); used = 0; }
     lines.at(-1)!.push(i); used += room + gap;
   });
   const made = new Map<number, ReturnType<typeof morph>>();
@@ -87,5 +89,5 @@ function set(words: (Word & { to?: string })[], labels: VerseLabels, family: str
       pen.globalAlpha = grown; pen.font = font(small + 2); pen.fillStyle = M.blue; pen.fillText(labels.share, 0, barY + small * 1.8); pen.globalAlpha = 1;
     }
   }
-  return { height, length, draw };
+  return { height, length, lit, turned: changing + turning.length * BEAT, draw };
 }

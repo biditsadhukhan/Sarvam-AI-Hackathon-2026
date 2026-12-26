@@ -5,7 +5,6 @@ import { LANGUAGES } from "@/lib/game/languages";
 import { surprises, type Origin } from "@/lib/mirror/loans";
 import { count } from "@/lib/mirror/read";
 import { example, native } from "@/lib/mirror/speech";
-import { Powered } from "../Powered";
 import { Tongues } from "../Tongues";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
@@ -27,7 +26,6 @@ export function Landing({ from, alert, agreed, onTalk, onUpload, onSample, onFor
           <button className="text" onClick={onUpload}>{t("Upload a voice note")}</button>
           <button className="text" onClick={onSample}>{t("Try an example")}</button></div>
         <p className="small">{t("Talk for half a minute. See which words you borrowed, and from where.")}</p>
-        <Powered />
         {agreed && <p className="small">{t("The recording and its text go to Sarvam AI. This app keeps neither.")} <button className="plain" onClick={onForget}>{t("Undo my agreement")}</button></p>}
       </div>
     </section>

@@ -11,6 +11,7 @@ import { PROBLEMS } from "../game/shared";
 import { VoiceGraph } from "../game/Scene";
 import { MicIcon } from "../guide/Guide";
 import { person } from "../places";
+import { Fading } from "../Sketch";
 import { Steps } from "../Steps";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
@@ -95,7 +96,7 @@ export function Practice() {
   return <main className="scene on-landing on-practice">
     <Top at="words" />
     <Steps of={["Say it", "See it", "Say it again", "Remember it"]} at={3} />
-    <section className="first"><h1>{t(round ? "Well done. That is today's practice." : "Make the easy word come first")}</h1>
+    <section className="first with-sketch"><Fading /><h1>{t(round ? "Well done. That is today's practice." : "Make the easy word come first")}</h1>
       <p className="lead">{round ? t("You knew {n} of {all}.", { n: num(right), all: num(round.length) }) : t("Explaining simply is a skill. The hard words you say come back here, today, tomorrow, and then less and less often, until the easy ones come by themselves.")}</p>
       {all > 0 && <dl className="sums"><div><dt>{t("Words to say today")}</dt><dd>{num(waiting.length)}</dd></div><div><dt>{t("Words you know now")}</dt><dd>{num(known(deck, language))}<small>/{num(all)}</small></dd></div><div><dt>{t("Days practised")}</dt><dd>{num(deck.days.length)}</dd></div></dl>}
       <div className="act">{first.length > 0 ? <button className="main" onClick={() => begin(first)}>{all ? t("Practise {n} words", { n: num(first.length) }) : t("Start with {n} common words", { n: num(first.length) })}</button>
