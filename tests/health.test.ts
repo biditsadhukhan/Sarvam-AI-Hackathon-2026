@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 import { at, explain, facts, line, LINES, said } from "@/lib/health/lines";
-import { clean, read, TIMES, type Medicine } from "@/lib/health/plan";
+import { clean, read, saidAll, TIMES, type Medicine } from "@/lib/health/plan";
 
 const rx = (how_often: string, more: object = {}) => read({ name: "Tab. Test 5 mg", how_often, ...more })!;
 
@@ -51,4 +51,12 @@ for (const l of LANGUAGE_LIST) test(`${l}: the voice helper has every line, in i
   assert.ok(explain(m, l).startsWith("Dolo"));
   TIMES.forEach((time, i) => assert.deepEqual(said(at(time, l), l), TIMES.map((_, j) => i === j), time));
   assert.equal(new Set(facts({ ...m, doses: [1, 1, 1, 1] }, l)).size, 6);
+});
+
+test("a talk that ended early does not count as every medicine said back", () => {
+  const daily: Medicine = { name: "Dolo", unit: "tablet", how: "daily", doses: [1, 0, 0, 0], food: null, days: null }, needed: Medicine = { ...daily, how: "needed", doses: [0, 0, 0, 0] };
+  assert.equal(saidAll([daily, daily, needed], [true, true, null]), true);
+  assert.equal(saidAll([daily, daily], [true, null]), false);
+  assert.equal(saidAll([daily, daily], [true, false]), false);
+  assert.equal(saidAll([needed], [null]), false);
 });
