@@ -13,19 +13,20 @@ export function Verse({ words, from, share, label, t, onMood }: { words: (Word &
   const [run, setRun] = useState(0), [done, setDone] = useState(false);
   useEffect(() => {
     const canvas = ref.current!, pen = canvas.getContext("2d")!, sharp = Math.min(2, window.devicePixelRatio || 1);
-    let frame = 0, at = 0, last = 0, width = 0, gone = false, scene: ReturnType<typeof verse> | null = null;
+    let frame = 0, at = 0, last = 0, width = 0, zoom = 1, gone = false, scene: ReturnType<typeof verse> | null = null;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches && run === 0) at = Infinity;
-    const show = () => { pen.setTransform(sharp, 0, 0, sharp, 0, 0); scene!.draw(pen, Math.min(at, scene!.length)); };
+    const show = () => { pen.setTransform(sharp * zoom, 0, 0, sharp * zoom, 0, 0); scene!.draw(pen, Math.min(at, scene!.length)); };
     const step = (now: number) => {
       if (last) at += Math.min(.1, (now - last) / 1000);
       last = now; show(); onMood?.(at < scene!.lit ? "listening" : at < scene!.turned - .6 ? "puzzled" : "glad");
       if (at < scene!.length) frame = requestAnimationFrame(step); else setDone(true);
     };
     const fit = (faces: string) => { // also when the window changes: the lines are broken again, and the play goes on
-      if (gone || !box.current || box.current.clientWidth === width) return;
-      width = box.current.clientWidth; last = 0;
-      scene = verse(words, { from, share }, faces, width, sharp);
-      canvas.width = width * sharp; canvas.height = scene.height * sharp; canvas.style.height = `${scene.height}px`;
+      const grown = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; // the page's text is larger on a big screen, and so is this
+      if (gone || !box.current || (box.current.clientWidth === width && grown === zoom)) return;
+      width = box.current.clientWidth; zoom = grown; last = 0;
+      scene = verse(words, { from, share }, faces, width / zoom, sharp * zoom);
+      canvas.width = width * sharp; canvas.height = scene.height * zoom * sharp; canvas.style.height = `${scene.height * zoom}px`;
       cancelAnimationFrame(frame); frame = requestAnimationFrame(step);
     };
     let watch: ResizeObserver | null = null;
