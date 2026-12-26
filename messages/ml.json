@@ -473,11 +473,9 @@
  "Take me there": "എന്നെ അവിടെ കൊണ്ടുപോകൂ",
  "Listening… tap when you are done": "കേൾക്കുന്നു… കഴിഞ്ഞാൽ ടാപ്പ് ചെയ്യുക",
  "Thinking…": "ചിന്തിക്കുന്നു…",
- "Ask out loud": "ഉറക്കെ ചോദിക്കുക",
  "Your voice goes to Sarvam AI to be turned into text. This app does not keep it.": "നിങ്ങളുടെ ശബ്ദം എഴുത്താക്കാൻ Sarvam AI-ലേക്ക് പോകുന്നു. ഈ ആപ്പ് അത് സൂക്ഷിച്ചുവെക്കുന്നില്ല.",
  "Read the guide": "ഗൈഡ് വായിക്കുക",
  "Guide": "ഗൈഡ്",
- "Help": "സഹായം",
  "Open": "തുറക്കുക",
  "Hear it": "ഇത് കേൾക്കുക",
  "Not sure where to start? Just ask.": "എവിടെ തുടങ്ങണമെന്ന് ഉറപ്പില്ലേ? ചോദിച്ചാൽ മതി.",
@@ -565,5 +563,10 @@
  "Making it…": "തയ്യാറാക്കുന്നു…",
  "Share the voice note": "വോയ്‌സ് നോട്ട് ഷെയർ ചെയ്യാം",
  "Save the voice note": "വോയ്‌സ് നോട്ട് സേവ് ചെയ്യാം",
- "Bulbul's voice, not yours. Listen to all of it before you send it.": "ഇത് ബുൾബുളിന്റെ ശബ്ദമാണ്, നിങ്ങളുടേതല്ല. അയക്കുന്നതിന് മുമ്പ് മുഴുവനും കേട്ട് നോക്കൂ."
+ "Bulbul's voice, not yours. Listen to all of it before you send it.": "ഇത് ബുൾബുളിന്റെ ശബ്ദമാണ്, നിങ്ങളുടേതല്ല. അയക്കുന്നതിന് മുമ്പ് മുഴുവനും കേട്ട് നോക്കൂ.",
+ "Talk to me": "എന്നോട് സംസാരിക്കൂ",
+ "Tap to talk": "സംസാരിക്കാൻ ടാപ്പ് ചെയ്യൂ",
+ "Tap to cut in": "ഇടയ്ക്ക് സംസാരിക്കാൻ ടാപ്പ് ചെയ്യൂ",
+ "End the talk": "സംസാരം അവസാനിപ്പിക്കൂ",
+ "All right. I am here when you need me.": "ശരി. ആവശ്യമുള്ളപ്പോൾ ഞാൻ ഇവിടെത്തന്നെ ഉണ്ടാകും."
 }

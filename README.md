@@ -24,7 +24,7 @@
 5. Then [explain a prescription](https://sarvam-ai-hackathon-2026.vercel.app/health): tap **Try an example**, tick each medicine, and **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
 6. Go back and choose someone else. **A customer** has insurance terms, **My grandmother** has [the challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge), **My child** has letters and [stories](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories), and **Just me** shows which words you borrow.
 
-Lost? Tap **Help** at the top and ask out loud, in your own language.
+Lost? Tap **Talk to me**, the glowing button in the corner, and ask out loud in your own language.
 
 ## Who it is for
 
@@ -94,7 +94,7 @@ The app asks one question, **who are you talking to?**, and every part belongs t
 | **Radio listeners** | Say the news without English words (`/`) |
 | **Just me** | My practice (`/practice`): the hard words you said come back until the easy ones come first. The language mirror (`/mirror`): talk, and see which languages your words came from. Listen and repeat (`/learn`) and Word games (`/game/play`) are built, but hidden on the live site until a native speaker has reviewed their words |
 
-**Help**, on every first screen, and the guide at `/guide` answer questions about the app out loud.
+**Talk to me**, the voice agent on every first screen, and the guide at `/guide` answer questions about the app out loud.
 
 All of them have Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
 
@@ -219,9 +219,13 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 
 ## Guide and voice guide
 
-`/guide` says what each part does, in writing and out loud. **Help**, at the top of every part, opens the voice guide over the page: ask in any of the ten languages or English, and it answers in the language you spoke. "Open a story for my daughter" takes you there, and "what do I do here?" is about the page you are on.
+`/guide` says what each part does, in writing and out loud. **Talk to me**, the glowing button on every first screen (`components/guide/Guide.tsx`), is a voice agent:
 
-It cannot make up a feature: the model only picks one of the twelve topics in `lib/guide/topics.ts`, and the answer is that topic's own text. Anything else, such as what a medicine is for, gets "I can only help with this app".
+- One tap starts a talk. It greets, listens, answers in the language you spoke (ten Indian languages or English), and listens again.
+- "Open a story for my daughter" opens the part without ending the talk, and the agent explains it there. "How does that work?" is about what it said last, and "what do I do here?" about the page you are on.
+- A tap on the orb cuts in while it speaks. The talk ends when nobody speaks, when you say you are done, or as soon as you use the page, so the microphone is never on without the glowing orb.
+
+Saaras hears, Gemma 4 picks, Bulbul v4 Flash speaks. It cannot make up a feature: the model only picks a topic in `lib/guide/topics.ts`, and the answer is that topic's own text. Anything else, such as what a medicine is for, gets "I can only help with this app".
 
 ## The grandmother challenge
 

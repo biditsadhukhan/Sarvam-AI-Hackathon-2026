@@ -26,7 +26,7 @@ export const isTopic = (x: unknown): x is TopicId => typeof x === "string" && Ob
 export const goes = (id: TopicId): string | undefined => (TOPICS[id] as Topic).href;
 
 /** What the guide says besides the topics. */
-export const SAYINGS = { hello: "Hello! What do you want to do? Ask me in your own words.", going: "All right, I am opening it.", lost: "I can only help with this app. You can ask what it does, how a part works, or say “open the stories”.", silent: "I did not hear anything. Tap the button and speak." } as const satisfies Record<string, Text>;
+export const SAYINGS = { hello: "Hello! What do you want to do? Ask me in your own words.", going: "All right, I am opening it.", lost: "I can only help with this app. You can ask what it does, how a part works, or say “open the stories”.", bye: "All right. I am here when you need me.", silent: "I did not hear anything. Tap the button and speak." } as const satisfies Record<string, Text>;
 export type Saying = keyof typeof SAYINGS;
 export const isSaying = (x: unknown): x is Saying => typeof x === "string" && Object.hasOwn(SAYINGS, x);
 
