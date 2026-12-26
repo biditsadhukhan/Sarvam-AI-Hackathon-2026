@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { once, type Hard } from "@/lib/explain/find";
+import { example } from "@/lib/explain/topics";
+import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
+import { repeated } from "@/lib/game/repeat";
+import { addFirst, after, answered, due, EMPTY, firsts, forms, keep, known, nextDay, parse, starters } from "@/lib/practice/deck";
+
+const word = (said: string, easy?: string): Hard => ({ from: 0, to: 0, said, by: "list", ...(easy ? { easy: { text: easy, roman: "x" } } : {}) });
+const DAY = "2026-12-30";
+
+test("a hard word is kept once, in its language, and only when there is an easier one", () => {
+  const deck = keep(keep(EMPTY, once([word("औषधि", "दवा"), word("biopsy")]), "hi", DAY), [word("औषधि", "दवा")], "hi", DAY);
+  assert.deepEqual(due(deck, "hi", DAY).map((c) => c.hard), ["औषधि"]);
+  assert.deepEqual(due(deck, "bn", DAY), []);
+});
+test("a word that is known comes back later each time, over the new year too, and a missed one the same day", () => {
+  let deck = keep(EMPTY, [word("औषधि", "दवा")], "hi", DAY), day = DAY;
+  const gaps = [1, 3, 7, 21, 60, 60];
+  for (const gap of gaps) {
+    deck = answered(deck, due(deck, "hi", day)[0], true, day);
+    assert.equal(nextDay(deck, "hi", day), after(day, gap));
+    assert.deepEqual(due(deck, "hi", day), []);
+    day = after(day, gap);
+  }
+  assert.equal(after(DAY, 3), "2027-01-02");
+  assert.equal(known(deck, "hi"), 1);
+  deck = answered(deck, due(deck, "hi", day)[0], false, day);
+  assert.equal(due(deck, "hi", day).length, 1);
+  assert.equal(known(deck, "hi"), 0);
+  assert.equal(deck.days.length, gaps.length + 1);
+});
+test("saying a known word again starts it over", () => {
+  let deck = keep(EMPTY, [word("औषधि", "दवा")], "hi", DAY);
+  for (let i = 0; i < 3; i++) deck = answered(deck, deck.cards[0], true, DAY);
+  assert.equal(due(keep(deck, [word("औषधि", "दवा")], "hi", DAY), "hi", DAY).length, 1);
+});
+test("only the newest first tries are shown, for one language", () => {
+  let deck = EMPTY;
+  for (let i = 0; i < 12; i++) deck = addFirst(deck, { language: i % 2 ? "hi" : "bn", listener: "patient", topic: "bp", day: DAY, hard: i });
+  assert.deepEqual(firsts(deck, "hi").map((f) => f.hard), [1, 3, 5, 7, 9, 11]);
+});
+test("what the browser kept is read back, and anything else is an empty deck", () => {
+  const deck = keep(EMPTY, [word("औषधि", "दवा")], "hi", DAY);
+  assert.deepEqual(parse(JSON.stringify(deck)), deck);
+  for (const bad of [null, "", "{", "[]", '{"cards":[null,{"hard":1}],"firsts":3}']) assert.deepEqual(parse(bad), EMPTY);
+});
+test("either half of an answer with an or in it counts, and the hard word does not", () => {
+  const f = forms({ text: "खाना या लेना", roman: "" });
+  assert.ok(repeated("word", f, "लेना।") && repeated("word", f, "खाना") && !repeated("word", f, "सेवन"));
+  for (const l of ["hi", "bn"] as const) for (const c of starters(l, DAY)) assert.ok(repeated("word", forms(c.easy), c.easy.text) && !repeated("word", forms(c.easy), c.hard), c.hard);
+  assert.equal(starters("hi", DAY).length, 5);
+});
+test("every language has a formal example and a simple one, in its own letters", () => {
+  for (const l of LANGUAGE_LIST) { const x = example(l, "patient")!, own = new RegExp(`[${LANGUAGES[l].letters}]`); assert.ok(own.test(x.formal) && own.test(x.simple) && x.formal !== x.simple, l); }
+});

@@ -42,7 +42,7 @@ test("a number that goes missing is noticed, in any script", () => {
   assert.deepEqual(lost("৫ mg", "5 mg"), []);
 });
 test("no easier word on the list is itself on the list as hard", () => {
-  for (const list of ["health", "insurance"] as const) for (const l of ["hi", "bn"] as const) for (const e of entries(l, list)) {
+  for (const list of ["health", "insurance"] as const) for (const l of ["hi", "bn", "ml"] as const) for (const e of entries(l, list)) {
     assert.ok(new RegExp(`[${LANGUAGES[l].letters}]`).test(e.easy.text) && /[a-z]/i.test(e.easy.roman), e.easy.text);
     assert.deepEqual(listed(split(e.easy.text, l), l, list), [], e.easy.text);
   }

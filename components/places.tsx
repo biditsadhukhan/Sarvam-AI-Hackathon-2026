@@ -8,6 +8,7 @@ export const PLACES = {
   mirror: { href: "/mirror", title: "Which words do I borrow?", about: "Talk for half a minute. See which words you borrowed, and from where.", hue: "blue", icon: <><circle cx="24" cy="18" r="13" /><path d="M24 31v11M15 42h18M18 14c2-3 5-4 8-4" /></> },
   challenge: { href: "/challenge", title: "The grandmother challenge", about: "Half a minute, only {language}. Can you do it?", hue: "yellow", icon: <path d="M14 6h20v12a10 10 0 0 1-20 0zM14 10H6c0 8 3 11 8 11M34 10h8c0 8-3 11-8 11M24 28v8M15 42h18M18 42c0-4 2-6 6-6s6 2 6 6" /> },
   health: { href: "/health", title: "Explain a prescription", about: "For health workers. A voice explains the medicines and checks that the patient understood.", hue: "teal", icon: <path d="M10 5h20l8 8v30H10zM30 5v8h8M24 19v12M18 25h12M17 37h14" /> },
+  words: { href: "/practice", title: "My practice", about: "The hard words you said come back until the easy ones come first.", hue: "yellow", icon: <path d="M9 24a15 15 0 1 1 5 11M9 40v-7h7M24 15v10l7 4" /> },
   practise: { href: "/learn", title: "Listen and repeat", about: "Listen first, then say it", hue: "green", waits: true, icon: <path d="M8 20v8h7l10 8V12l-10 8zM32 18a9 9 0 0 1 0 12M37 12a17 17 0 0 1 0 24" /> },
   games: { href: "/game/play", title: "Word game", about: "You know “chair”. Do you know the other word too?", hue: "gold", waits: true, icon: <path d="M6 14h22v16H6zM20 30v4h22V18H28M12 22h10M34 26h2" /> },
   letters: { href: "/letters", title: "Letters", about: "One {language} letter a day, from what your child did today.", hue: "purple", icon: <path d="M24 12c-5-4-11-5-19-5v30c8 0 14 1 19 5 5-4 11-5 19-5V7c-8 0-14 1-19 5zM24 12v30M11 16c3 0 5 .5 8 2M11 24c3 0 5 .5 8 2" /> },
@@ -31,7 +32,7 @@ export const PEOPLE = {
   grandmother: { title: "My grandmother", hue: "gold", listener: "grandmother", also: ["challenge"], first: "challenge", icon: <><circle cx="24" cy="19" r="9" /><circle cx="24" cy="6" r="4" /><path d="M8 43c0-9 6-14 16-14s16 5 16 14M24 29l-5 14" /><circle cx="20.500" cy="19" r="2.500" /><circle cx="27.500" cy="19" r="2.500" /></> },
   child: { title: "My child", hue: "purple", also: ["letters", "stories"], first: "letters", icon: <><circle cx="24" cy="20" r="11" /><path d="M24 9c0-4 3-6 6-5M20 23c2 3 6 3 8 0M20 17v.5M28 17v.5M13 43c0-7 4-11 11-11s11 4 11 11" /></> },
   news: { title: "Radio listeners", hue: "red", listener: "news", also: [], first: "bp", icon: <><path d="M6 17h36v24H6zM12 17L34 6" /><circle cx="17" cy="29" r="6" /><path d="M29 25h8M29 33h8" /></> },
-  me: { title: "Just me", hue: "green", also: ["mirror", "practise", "games"], first: "mirror", icon: PLACES.mirror.icon },
+  me: { title: "Just me", hue: "green", also: ["mirror", "words", "practise", "games"], first: "mirror", icon: PLACES.mirror.icon },
 } as const satisfies Record<string, Someone>;
 export type Person = keyof typeof PEOPLE;
 export const PERSONS = Object.keys(PEOPLE) as Person[];

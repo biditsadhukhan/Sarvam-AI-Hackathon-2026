@@ -102,6 +102,8 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 @media (max-width: 59.99rem) { .on-who .tongue, .on-who .verse .text { display: none; } .on-who .act, .on-who .doors { display: contents; } .on-who .doors .main { position: sticky; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 1; max-width: none; } .on-who .doors .text { justify-self: start; } }
 @media (min-width: 60rem) { .on-who .ask { margin-top: 1rem; } }
 
+@media (max-width: 24rem) { .people > * { padding-inline: .15rem; font-size: .95rem; } }
+
 /* The steps of a part */
 .trail { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--grey); } .trail li { display: flex; align-items: center; gap: .5rem; } .trail b { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid var(--rule); border-radius: 50%; font-size: 1rem; }
 .trail .past b { border-color: var(--teal); color: var(--teal); } .trail [aria-current] { color: var(--white); } .trail [aria-current] b { border-color: var(--yellow); color: var(--yellow); }
@@ -206,3 +208,12 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 @keyframes rise { from { opacity: 0; transform: translateY(.6rem); } }
 @keyframes hop { 40% { transform: translateY(-1rem) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* My practice: a hard word, and under it the easier one once you have tried */
+.habit { color: var(--grey); font-size: 1.2rem; } .habit a { color: var(--yellow); text-underline-offset: .3em; }
+.on-practice { --hue: var(--yellow); } .sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0; } .sums div { display: flex; flex-direction: column; justify-content: space-between; gap: .3rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); } .sums dt { color: var(--grey); font-size: 1rem; line-height: 1.35; } .sums dd { margin: 0; font-size: 2.4rem; line-height: 1.2; } .sums small { font-size: 1.2rem; color: var(--grey); }
+@media (max-width: 40rem) { .sums { grid-template-columns: minmax(0, 1fr); gap: 0; } .sums div { flex-direction: row; align-items: center; padding: .4rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; } .sums dd { font-size: 1.8rem; } }
+.on-practice .act .main { max-width: 24rem; width: 100%; } .on-practice .act .text { justify-self: start; padding: 0; } .firsts { display: grid; gap: .75rem; max-width: 46rem; } .firsts .tries li { grid-template-columns: minmax(8.5rem, 12rem) 1fr 2.5rem; } .firsts .tries small { display: block; color: var(--grey); }
+.at-card > * { width: 100%; max-width: 46rem; margin-inline: auto; } .at-card .next { display: grid; gap: .75rem; }
+.flip { min-height: 15rem; padding: 1.5rem; display: grid; gap: .6rem; align-content: center; justify-items: center; text-align: center; border: 1px solid var(--line); border-radius: 22px; background: radial-gradient(24rem 12rem at 50% 0, rgb(240 172 95 / .16), transparent), var(--glass); overflow-wrap: anywhere; } .flip small { color: var(--grey); font-size: 1rem; }
+.flip .was { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); line-height: 1.4; color: var(--gold); transition: font-size .3s; } .flip.turned .was { font-size: 1.5rem; color: var(--grey); } .flip .now { display: grid; gap: .3rem; padding: 0; animation: write .7s cubic-bezier(.45, 0, .3, 1) backwards; } .flip .now span { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); line-height: 1.4; color: var(--yellow); } .flip .now i { color: var(--grey); }
