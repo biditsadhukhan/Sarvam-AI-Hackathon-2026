@@ -2,9 +2,9 @@
 
 **You said it. But did they understand it?** Explaining something simply is a skill, and Akshara helps you learn it, a few minutes a day. It is for health workers, insurance agents, and anyone whose New Year resolution is to be understood by the people they talk to.
 
-**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill · Ten Indian languages · Every bit of AI runs on Sarvam
+**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 2 min 55 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill · Ten Indian languages · Every bit of AI runs on Sarvam
 
-[![A message about high blood pressure with 7 hard words marked; the second try has none](docs/demo.gif)](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)
+[![A message about high blood pressure with 7 hard words marked; the second try has none, and the words come back as practice](docs/demo.gif)](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)
 
 ## How you learn it
 
