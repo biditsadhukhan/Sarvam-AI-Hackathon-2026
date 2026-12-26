@@ -13,6 +13,8 @@
 3. On the [first page](https://sarvam-ai-hackathon-2026.vercel.app), tap **Try an example**. A generated recording goes through the same steps as your own voice would, and each borrowed word turns into an older one.
 
 4. Open [/health](https://sarvam-ai-hackathon-2026.vercel.app/health), tap **Try an example**, and read a made-up prescription. Tick each medicine, then **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
+5. Open [Story time](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories) with the sound on, and tap a story.
+6. Lost? Tap **Help** at the top and ask out loud, in your own language.
 
 With a microphone, tap **Start talking** on either page, or take [the grandmother challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge).
 
@@ -28,20 +30,34 @@ With a microphone, tap **Start talking** on either page, or take [the grandmothe
 
 ## Sarvam inside
 
-| Sarvam API | What it does here | Where |
+Every bit of AI in the app runs on Sarvam. No other AI service is used.
+
+### Models, and where each one works
+
+| Model | What it does here | Where in the app | Code |
+| --- | --- | --- | --- |
+| **Bulbul v4 Pro** `bulbul:v4-pro` | Acts out children's stories: it laughs, whispers, gets scared and calls out | Story time, the family's own story | `lib/story/write.ts`, `scripts/stories.ts` |
+| **Bulbul v4 Flash** `bulbul:v4-flash` | Everything that must answer at once: words, letters, the talk with a patient, the voice guide | Mirror, Letters, Games, Health, Guide | `app/api/speak`, `app/health/speak`, `lib/guide/ask.ts` |
+| **Saaras v4** `saaras:v4` | Hears every recording. Code-mixed mode keeps English words in Latin letters, the first clue to a borrowed word. For the guide it also finds out which language was spoken | Everywhere you speak | `lib/game/hear.ts`, `lib/guide/ask.ts` |
+| **Sarvam 105B** `sarvam-105b` | Picks a child's letter of the day, writes its rhyme, checks that a new story is safe for a child, and translated most of the screens | Letters, Story time | `app/api/page`, `lib/story/write.ts`, `scripts/translate.ts` |
+| **Gemma 4**, on Sarvam's API `gemma4` | Finds hard words and easier ones, writes the stories, understands the patient's answers, and picks the guide's topic | Mirror, Explain, Story time, Health, Guide | `lib/explain/ask.ts`, `lib/mirror/ask.ts`, `lib/health/ask.ts`, `lib/guide/ask.ts` |
+| **Prism** `sarvam-prism` | Labels where each word came from, and checks that a simpler message still says the same | Mirror, Explain | `lib/mirror/ask.ts`, `lib/message/ask.ts` |
+| **Mayura** `mayura:v1` | Translates an English message into everyday words | Explain | `lib/message/ask.ts` |
+| **Sarvam Translate** `sarvam-translate:v1` | Shows the first and the latest message in English, to compare them | Explain | `lib/message/ask.ts` |
+
+### Other Sarvam products
+
+| Product | What it does here | Code |
 | --- | --- | --- |
-| Speech to text, Saaras v4 | Hears every recording. Its code-mixed mode keeps English words in Latin letters, which is the first clue to a borrowed word | `lib/game/hear.ts` |
-| Text to speech, Bulbul v4 flash | Says every easier or older word in ten languages | `app/api/speak` |
+| Document AI | Copies each medicine off a prescription, and reads a photo of a printed leaflet | `lib/health/ask.ts`, `lib/message/ask.ts` |
 | Instant voice cloning | Says your own sentence back in your voice with the older words put in. Adults only, asked each time, never stored | `lib/mirror/voice.ts` |
-| Document AI | Reads a photo of a printed leaflet into the message box, and copies each medicine off a prescription | `lib/message/ask.ts`, `lib/health/ask.ts` |
 | Dictate | Writes down a spoken message without the ums and slips | `lib/message/ask.ts` |
 | Language ID | Tells English from Hindi typed in English letters, and notices a message in another language than the one chosen | `lib/message/ask.ts` |
 | Transliterate | Turns "roz ek goli" into रोज़ एक गोली | `lib/message/ask.ts` |
-| Mayura | Translates an English message into everyday words | `lib/message/ask.ts` |
-| Sarvam Translate | Shows the first and the latest message in English, to compare them | `lib/message/ask.ts` |
-| Prism | Labels where each word came from, and checks that a simpler message still says the same | `lib/mirror/ask.ts`, `lib/message/ask.ts` |
-| Gemma 4, on Sarvam's API | Finds hard words, proposes easier ones, checks them in a separate call, and votes with Prism | `lib/explain/ask.ts`, `lib/mirror/ask.ts`, `lib/message/ask.ts` |
-| Sarvam 105B | Picks a child's letter of the day, and translated most of the screens | `app/api/page`, `scripts/translate.ts` |
+
+### Why Pro for stories and Flash for the rest
+
+Pro performs a script instead of reading it, takes about two seconds a line, and allows only a few calls at once. That suits a story, which can be recorded before anyone listens. A word tapped in a lesson has to sound at once, and a patient hearing about medicines needs a calm voice, not an actor. Those stay on Flash.
 
 ## How we know it works, and where it does not
 
@@ -150,6 +166,22 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **No AI writes what the patient hears.** Every sentence is put together from fixed parts in `lib/health/lines.ts`. The routes take a medicine or the name of a line, never free text. The model only picks a code: which times were said, or which medicine a question is about.
 - **Not checked yet**: no doctor and no native speaker has read these sentences, and only made-up prescriptions have been tried, none in real handwriting.
 - **Privacy**: photos and recordings are passed to Sarvam and not stored here. Sarvam may keep a document for up to 45 days.
+
+## Story time
+
+`/letters?stories` has three tiny stories in each of the ten languages, about the two words of a letter: a spoon that cannot see until it puts on the glasses, a fox that meets itself in the river. The picture of whoever is speaking bounces, shivers or droops with the voice, and the letter's words are lit up in the text.
+
+- **Ready stories** are in `data/stories.json`. `npm run stories` has Bulbul v4 Pro perform each line, has Saaras listen to the take, and keeps the closest of up to three. The recordings are in `public/stories`, so playing them needs no call and no wait.
+- **The family's own story**: when a parent tells what the child did today, the app also writes a story around the two words of the page. The parent reads and can change it before the child hears it. Pro performs it line by line while the lesson runs. If Pro is busy, Flash reads the line plainly.
+- **Six feelings and two sounds** are used: happy, sad, fear, confused, whisper, shout, a laugh and a sigh. Pro's other tags never reach it (`lib/story/parts.ts`), and tags typed into a story are refused.
+- Pro is in limited access: the API key needs it switched on by Sarvam. Without it, new stories are read by Flash, and the ready ones play as they are.
+- **Not checked yet**: AI helped write the stories, and no native speaker has read them.
+
+## Guide and voice guide
+
+`/guide` says what each part does, in writing and out loud. **Help**, at the top of every part, opens the voice guide over the page: ask in any of the ten languages or English, and it answers in the language you spoke. "Open a story for my daughter" takes you there, and "what do I do here?" is about the page you are on.
+
+It cannot make up a feature: the model only picks one of the twelve topics in `lib/guide/topics.ts`, and the answer is that topic's own text. Anything else, such as what a medicine is for, gets "I can only help with this app".
 
 ## The grandmother challenge
 

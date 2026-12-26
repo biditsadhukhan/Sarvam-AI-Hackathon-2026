@@ -9,5 +9,5 @@ export function Powered() {
 }
 export function Foot() {
   const { t } = useSettings();
-  return <footer className="foot"><p>{t("Made by {names}", { names: MAKERS.join(" & ") })}</p><Powered /></footer>;
+  return <footer className="foot"><p>{t("Made by {names}", { names: MAKERS.join(" & ") })}</p><a href="/guide">{t("Guide")}</a><Powered /></footer>;
 }

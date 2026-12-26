@@ -5,7 +5,7 @@ const MINUTE = 60_000;
 /** The waits before asking again, unless a caller has more patience. */
 const BUSY_MS = [1_000, 3_000];
 /** Per visitor in ten minutes, and for everyone on this server instance in a day. */
-const LIMITS = { listen: [12, 300], page: [20, 400], speak: [80, 1200], attempt: [60, 2000], mirror: [40, 1000], explain: [40, 1000], read: [30, 600], same: [20, 400], voice: [12, 200], say: [90, 2000], board: [120, 20000], who: [300, 40000], account: [40, 3000], challenge: [30, 800], rx: [15, 300], tell: [120, 3000], answer: [60, 1500] } as const;
+const LIMITS = { listen: [12, 300], page: [20, 400], speak: [80, 1200], attempt: [60, 2000], mirror: [40, 1000], explain: [40, 1000], read: [30, 600], same: [20, 400], voice: [12, 200], say: [90, 2000], board: [120, 20000], who: [300, 40000], account: [40, 3000], challenge: [30, 800], rx: [15, 300], tell: [120, 3000], answer: [60, 1500], story: [20, 400], perform: [90, 900], ask: [40, 1500], guide: [80, 3000] } as const;
 const hits = new Map<string, { n: number; until: number }>();
 
 export const fail = (error: string, status: number) => Response.json({ error }, { status });
