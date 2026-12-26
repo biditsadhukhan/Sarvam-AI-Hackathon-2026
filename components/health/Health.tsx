@@ -5,6 +5,8 @@ import { clean, LONGEST_NAME, MOST, saidAll, TIMES, UNITS, type Field, type Foun
 import { loadMessages, type Text } from "@/lib/messages";
 import { PROBLEMS as SHARED } from "../game/shared";
 import { shrink } from "../message/photo";
+import { Onward } from "../Onward";
+import { Steps } from "../Steps";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 import { picture } from "./card";
@@ -63,20 +65,20 @@ export function Health() {
 
   if (phase === "start") return <main className="scene on-landing on-health">
     <Top at="health" />
-    <section className="first"><p className="eyebrow">{t("For health workers")}</p>
+    <section className="first">
       <h1>{t("Turn a prescription into a talk your patient understands")}</h1>
       <ol className="steps">{(["Take a photo of the prescription", "Compare what was read with the paper", "A voice explains it in {language} and asks the patient to say it back"] as Text[]).map((x, i) => <li key={x}><b>{num(i + 1)}</b><span>{t(x)}</span></li>)}</ol>
       <div className="act">{alert}<div className="doors"><label className="main pick">{t("Take or choose a photo")}<input type="file" accept="image/*" onChange={(e) => { open(e.target.files?.[0]); e.target.value = ""; }} /></label>
         <button className="text" disabled={busy} onClick={example}>{t("Try an example")}</button><button className="text" onClick={() => { setRows([blank()]); go("check"); }}>{t("Fill it in by hand")}</button></div>
         <p className="small">{t("The photo goes to Sarvam AI, which can keep it for up to 45 days. You can black out the patient's name first. This app keeps nothing.")}</p></div>
     </section>
-    <section className="other"><h2>{t("Explaining something else?")}</h2><p>{t("Say or write a health message and see which words your patient may miss.")}</p><a className="wide link" href="/explain">{t("Check my words")}</a></section>
   </main>;
 
   const heading: Record<Exclude<Phase, "start">, Text> = { cover: "Hide the patient's name", reading: "Reading the prescription…", check: "Is this what the paper says?", talk: "Hold the phone near the patient", plan: "The plan" };
   const back: Record<Exclude<Phase, "start">, Phase> = { cover: "start", reading: "start", check: "start", talk: "check", plan: "check" };
   return <main className={`scene on-health narrow at-${phase}`}>
     <header><button className="back" onClick={() => go(back[phase])} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><h1 className="quiet" ref={title} tabIndex={-1}>{t(heading[phase])}</h1></header>
+    <Steps of={["Photo", "Check", "Talk", "Plan"]} at={{ cover: 0, reading: 0, check: 1, talk: 2, plan: 3 }[phase]} />
     {phase === "cover" && photo && <Cover photo={photo} onDone={read} onProblem={() => { go("start"); setProblem("bad_photo"); }} />}
     {phase === "reading" && <p className="hint" aria-live="polite">{t("This takes about ten seconds.")}</p>}
 
@@ -111,6 +113,7 @@ export function Health() {
         <ul className="facts">{facts(m, language).map((f) => <li key={f}>{f}</li>)}</ul></section>)}</div>
       {alert}<button className="main" disabled={busy} onClick={share}>{t("Save or send as a picture")}</button>
       <button className="wide" onClick={() => { setRows([]); setPhoto(null); setOutcome(null); go("start"); }}>{t("Next patient")}</button>
-      <p className="small">{t("This helps you explain a prescription. It is not medical advice.")}</p></>}
+      <p className="small">{t("This helps you explain a prescription. It is not medical advice.")}</p>
+      <Onward to="patient" /></>}
   </main>;
 }

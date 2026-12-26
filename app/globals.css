@@ -66,20 +66,18 @@ a.back { display: grid; place-items: center start; } .back svg { stroke-width: 1
 
 /* The bar on the first screen of every part */
 .top { flex-wrap: wrap; gap: .25rem 1rem; } .top .brand { text-decoration: none; font-size: 1.7rem; }
-.top > nav, .top > .who { display: none; } .top > nav { flex-wrap: wrap; gap: .25rem; margin-left: .5rem; }
+.top > .who { display: none; }
 .burger { flex: none; width: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; } .burger svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.top > nav a { flex: none; min-height: 2.75rem; padding: 0 1rem; display: grid; align-content: center; border: 1px solid transparent; border-radius: 999px; color: var(--grey); text-decoration: none; transition: color .2s, background .2s; } .top > nav a:focus-visible { outline-offset: -2px; }
-.top > nav [aria-current] { color: var(--white); border-color: var(--line); background: rgb(255 255 255 / .1); }
 .top > .who { min-height: 2.75rem; max-width: 9rem; padding: 0 1rem; align-content: center; border: 1px solid var(--yellow); border-radius: 999px; color: var(--yellow); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (hover: hover) { .top > nav a:hover { color: var(--white); background: rgb(255 255 255 / .06); } }
 .top { flex-wrap: nowrap; gap: .5rem; } .top .switch { min-width: 0; } .top .switch span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (min-width: 72rem) { .top { flex-wrap: wrap; gap: .25rem 1rem; } .top > nav { display: flex; } .top > .who { display: grid; } .top > .burger { display: none; } }
+@media (min-width: 48rem) { .top { gap: 1rem; } .top > .who { display: grid; } }
 
-/* The menu, a panel from the right. Every part with what it is for */
+/* The menu, a panel from the right. The parts, under the person each is for */
 .menu { position: fixed; inset: 0 0 0 auto; width: min(100%, 26rem); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: inherit; background: #0a1114; border-left: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain; } .menu[open] { animation: slide .25s ease-out; } .menu::backdrop { background: rgb(0 0 0 / .65); }
 html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; display: grid; align-content: start; gap: .5rem; padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom)); }
-.menu-head { display: flex; justify-content: space-between; align-items: center; } .menu-head b { font-size: 1.5rem; } .menu nav { display: grid; } .menu nav a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: .8rem .75rem; margin-inline: -.75rem; border-radius: var(--round); text-decoration: none; overflow-wrap: anywhere; }
-.menu nav svg { width: 2.4rem; fill: none; stroke: var(--hue); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .menu nav b { display: block; font-size: 1.25rem; line-height: 1.4; } .menu small { display: block; font-size: 1rem; line-height: 1.4; color: var(--grey); } .menu nav [aria-current] { background: color-mix(in srgb, var(--hue) 18%, transparent); } @media (hover: hover) { .menu nav a:hover { background: rgb(255 255 255 / .06); } }
+.menu-head { display: flex; justify-content: space-between; align-items: center; } .menu-head b { font-size: 1.5rem; } .menu nav { display: grid; gap: .25rem; }
+.menu nav section { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .menu nav svg { width: 2.4rem; fill: none; stroke: var(--hue); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.menu nav b { display: block; font-size: 1.25rem; line-height: 1.4; } .menu nav a { display: grid; align-content: center; min-height: 2.75rem; color: var(--grey); text-decoration: none; } .menu nav [aria-current] { color: var(--hue); } @media (hover: hover) { .menu nav a:hover { color: var(--white); } }
 .hue-blue { --hue: var(--blue); } .hue-yellow { --hue: var(--yellow); } .hue-teal { --hue: var(--teal); } .hue-green { --hue: var(--green); } .hue-gold { --hue: var(--gold); } .hue-purple { --hue: var(--purple); } .hue-red { --hue: var(--red); }
 @keyframes slide { from { transform: translateX(3rem); opacity: 0; } }
 
@@ -87,12 +85,26 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 .powered { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; min-height: 2.75rem; color: var(--grey); font-size: 1rem; text-decoration: none; } .powered img { display: block; width: auto; height: 1.6rem; }
 .foot { max-width: 74rem; margin: 0 auto; padding: 1rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; border-top: 1px solid var(--line); } .foot p { font-style: italic; color: var(--grey); }
 
-/* Everything there is to do, on the landing page */
+/* A way on to another part */
 .first { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
-.cards { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: .75rem; } .todo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 2rem; } .cards a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .1rem 1rem; align-items: center; align-content: center; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(18rem 10rem at 0 0, color-mix(in srgb, var(--hue) 24%, transparent), transparent), var(--glass); text-decoration: none; transition: transform .25s, border-color .25s; }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: .75rem; } .cards a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .1rem 1rem; align-items: center; align-content: center; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(18rem 10rem at 0 0, color-mix(in srgb, var(--hue) 24%, transparent), transparent), var(--glass); text-decoration: none; transition: transform .25s, border-color .25s; }
 .cards svg { grid-row: span 2; width: 100%; fill: none; stroke: var(--hue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .cards b { font-size: 1.25rem; line-height: 1.35; } .cards span { color: var(--grey); line-height: 1.4; font-size: 1rem; }
-@media (hover: hover) { .cards a:hover { transform: translateY(-3px); border-color: var(--hue); } } @media (min-width: 48rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; } .cards a { grid-template-columns: 3.4rem minmax(0, 1fr); padding: 1.5rem; } .cards b { font-size: 1.4rem; } } @media (min-width: 72rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.eyebrow { color: var(--teal); font-size: 1.1rem; }
+@media (hover: hover) { .cards a:hover { transform: translateY(-3px); border-color: var(--hue); } }
+.onward { display: grid; gap: .75rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+/* Who you are talking to: the choice on the home page, and the line that keeps it in sight elsewhere */
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; } .onward .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } .people > * { min-width: 0; min-height: 6.6rem; padding: .7rem .4rem; display: grid; justify-items: center; align-content: center; gap: .35rem; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); color: var(--white); font-size: 1rem; line-height: 1.3; text-align: center; text-decoration: none; overflow-wrap: anywhere; transition: border-color .2s, background .2s; }
+.people svg { width: 2.8rem; fill: none; stroke: var(--hue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .people [aria-pressed="true"] { border-color: var(--hue); background: color-mix(in srgb, var(--hue) 22%, #000); } @media (hover: hover) { .people > *:hover { border-color: var(--hue); } }
+@media (min-width: 60rem) { .people { grid-template-columns: repeat(6, minmax(0, 1fr)); } .people > * { min-height: 8.5rem; font-size: 1.15rem; } .people svg { width: 3.6rem; } }
+.talking { display: flex; align-items: center; gap: .6rem; color: var(--hue); } .talking svg { width: 1.8rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .talking a { min-height: 2.75rem; padding: 0 .4rem; align-content: center; color: var(--grey); text-underline-offset: .3em; } .on-pick > .talking, .at-home > .talking, .on-home > .talking { grid-column: 1 / -1; }
+.on-who .verse { min-height: 170px; } .on-who .ask { margin-top: .4rem; }
+/* On a phone the button stays in reach while you choose. The language is one tap away in the bar. */
+@media (max-width: 59.99rem) { .on-who .tongue, .on-who .verse .text { display: none; } .on-who .act, .on-who .doors { display: contents; } .on-who .doors .main { position: sticky; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 1; max-width: none; } .on-who .doors .text { justify-self: start; } }
+@media (min-width: 60rem) { .on-who .ask { margin-top: 1rem; } }
+
+/* The steps of a part */
+.trail { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--grey); } .trail li { display: flex; align-items: center; gap: .5rem; } .trail b { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid var(--rule); border-radius: 50%; font-size: 1rem; }
+.trail .past b { border-color: var(--teal); color: var(--teal); } .trail [aria-current] { color: var(--white); } .trail [aria-current] b { border-color: var(--yellow); color: var(--yellow); }
 
 /* The challenge, and logging in */
 .on-challenge .dare { display: grid; gap: .4rem; justify-items: start; padding: 1.4rem; border: 1px solid color-mix(in srgb, var(--yellow) 45%, #000); border-radius: 22px; background: radial-gradient(24rem 12rem at 100% 0, rgb(255 238 88 / .16), transparent), var(--glass); } .dare .said { color: var(--yellow); } .dare .text { padding: 0; }

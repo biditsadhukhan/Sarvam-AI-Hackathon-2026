@@ -36,7 +36,7 @@ test("a written story counts only with four good lines and both words", () => {
 });
 
 test("the voice guide knows which part a page belongs to, and its links are real pages", () => {
-  assert.equal(topicOf("/"), "mirror"); assert.equal(topicOf("/health"), "health"); assert.equal(topicOf("/challenge"), "challenge"); assert.equal(topicOf("/letters"), "letters"); assert.equal(topicOf("/login"), "board"); assert.equal(topicOf("/guide"), "app");
+  assert.equal(topicOf("/"), "explain"); assert.equal(topicOf("/mirror"), "mirror"); assert.equal(topicOf("/health"), "health"); assert.equal(topicOf("/challenge"), "challenge"); assert.equal(topicOf("/letters"), "letters"); assert.equal(topicOf("/login"), "board"); assert.equal(topicOf("/guide"), "app");
   for (const id of TOPIC_LIST) { const to = goes(id)?.split("?")[0]; assert.ok(!to || existsSync(`app${to === "/" ? "" : to}/page.tsx`), id); }
   assert.equal(isTopic("toString"), false);
 });
