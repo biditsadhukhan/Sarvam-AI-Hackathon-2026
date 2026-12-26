@@ -12,7 +12,9 @@
 2. Change the message and check it again. The count drops, and **Compare them** shows both versions in English and what may have gone missing.
 3. On the [first page](https://sarvam-ai-hackathon-2026.vercel.app), tap **Try an example**. A generated recording goes through the same steps as your own voice would, and each borrowed word turns into an older one.
 
-With a microphone, tap **Start talking** on either page.
+4. Open [/health](https://sarvam-ai-hackathon-2026.vercel.app/health), tap **Try an example**, and read a made-up prescription. Tick each medicine, then **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
+
+With a microphone, tap **Start talking** on either page, or take [the grandmother challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge).
 
 ## Who it is for
 
@@ -31,7 +33,7 @@ With a microphone, tap **Start talking** on either page.
 | Speech to text, Saaras v4 | Hears every recording. Its code-mixed mode keeps English words in Latin letters, which is the first clue to a borrowed word | `lib/game/hear.ts` |
 | Text to speech, Bulbul v4 flash | Says every easier or older word in ten languages | `app/api/speak` |
 | Instant voice cloning | Says your own sentence back in your voice with the older words put in. Adults only, asked each time, never stored | `lib/mirror/voice.ts` |
-| Document AI | Reads a photo of a printed leaflet into the message box | `lib/message/ask.ts` |
+| Document AI | Reads a photo of a printed leaflet into the message box, and copies each medicine off a prescription | `lib/message/ask.ts`, `lib/health/ask.ts` |
 | Dictate | Writes down a spoken message without the ums and slips | `lib/message/ask.ts` |
 | Language ID | Tells English from Hindi typed in English letters, and notices a message in another language than the one chosen | `lib/message/ask.ts` |
 | Transliterate | Turns "roz ek goli" into रोज़ एक गोली | `lib/message/ask.ts` |
@@ -79,6 +81,7 @@ npm test        # answer matching, points, the word bank, hard words and every l
 | --- | --- |
 | `SARVAM_API_KEY` | Speech-to-text, text-to-speech and the letter picker. Server only |
 | `DATABASE_URL` | Any Postgres. The game makes its one table on first use. Without it, the game plays but every try is practice |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Accounts, for the leaderboard. Without them the login link is hidden |
 | `GAME_DRAFT_WORDS=1` | Lets the live site use words nobody has reviewed. They are always on in `npm run dev` and on Vercel preview links |
 
 ## Look
@@ -134,6 +137,34 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Privacy**: `POST /explain/check` passes the recording or the text to Sarvam and stores neither. The same goes for `/explain/read` and `/explain/same`. Sarvam itself keeps documents: its pages on Document AI say 45 days in one place and 8 in another, so the app says up to 45 and asks for printed pages without patient details. The browser shrinks a photo first, which also drops its location.
 - **Check**: `npm run explain-test` reads 20 typed sentences and reports hard words missed and words marked for nothing. It needs `SARVAM_API_KEY`.
 
+## Prescription helper
+
+`/health` turns a prescription into a talk the patient can follow, in `components/health/`.
+
+1. **Photo**: the worker blacks out the patient's name. The boxes are drawn into the picture before it leaves the phone.
+2. **Reading**: Document AI copies each medicine's words off the paper. Plain code in `lib/health/plan.ts`, not an AI, turns "1-0-1", "BD" or "SOS" into times of the day. Whatever is unclear is marked, and a weekly medicine is never read out as daily.
+3. **Checking**: nothing is spoken until the worker has compared every medicine with the paper and ticked it.
+4. **Talk**: Bulbul explains each medicine and asks when the patient will take it. Saaras hears the answer, and a wrong one is explained again. Then the patient can ask questions. Only what stands on the paper is answered; the rest is listed for the worker.
+5. **Plan**: a picture in the patient's language to send or print.
+
+- **No AI writes what the patient hears.** Every sentence is put together from fixed parts in `lib/health/lines.ts`. The routes take a medicine or the name of a line, never free text. The model only picks a code: which times were said, or which medicine a question is about.
+- **Not checked yet**: no doctor and no native speaker has read these sentences, and only made-up prescriptions have been tried, none in real handwriting.
+- **Privacy**: photos and recordings are passed to Sarvam and not stored here. Sarvam may keep a document for up to 45 days.
+
+## The grandmother challenge
+
+`/challenge` gives a silly task and half a minute. English words that have a word of the language cost points; "bus", and old borrowed words such as দোকান, are free. The score is 100 × (share of words that were not such English ones)², and less for fewer than 25 different words (`lib/challenge/score.ts`). The server works it out. The first try at each task each day goes on the leaderboard of someone who is logged in; for others it is practice.
+
+## Accounts
+
+`/login` asks for a language first, then an email and password, then the name for the leaderboard. Supabase keeps the accounts, and only this server talks to it (`lib/account.ts`): the tokens are in cookies that scripts cannot read. Only the leaderboard needs a login. To switch it on:
+
+1. Make a Supabase project. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `DATABASE_URL` (its connection pooler's address).
+2. Under Authentication, URL Configuration, set the site URL and allow `https://your-address/login` as a redirect.
+3. Supabase's own mail sends only a few messages an hour. Set up SMTP, or turn off **Confirm email** for a demo.
+
+Without these settings the login link is hidden and everything else works.
+
 ## Word game
 
 - **Words** are in `data/game-words.json`. A word goes live once a native speaker has checked it and put their name in `reviewer`.
@@ -144,3 +175,7 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Moving on**: in Name it, a pause of 1.5 seconds after speaking ends the answer, and a right answer moves to the next picture. In Swap it, a line with every word swapped moves to the next line.
 - **Free talk and upload** are no longer in the game, since the mirror does both; `POST /game/attempts` still answers them. They report how much of the speech is native: 100 × (1 − borrowed words ÷ all words), above 10 words. They earn no points and nothing is stored. The browser cuts an upload of up to 3 minutes into pieces of at most 25 seconds, because Sarvam's quick endpoint takes 30.
 - **Endpoints**: `GET /game/items`, `POST /game/attempts`, `GET /game/leaderboard`. Recordings are passed to Sarvam and never stored.
+
+---
+
+Made by **Bidit** and **Debarshi** for the Sarvam AI hackathon. The Sarvam logo belongs to Sarvam AI.

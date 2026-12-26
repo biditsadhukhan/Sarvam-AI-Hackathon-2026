@@ -1,3 +1,4 @@
+import { who } from "@/lib/account";
 import { fail, guard, readBody } from "@/lib/server";
 import { isLanguage, liveItems, liveLines } from "@/lib/game/bank";
 import { board, hasDb, known, record } from "@/lib/game/db";
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
   try { form = await new Response(new Uint8Array(raw!), { headers: { "Content-Type": req.headers.get("content-type") ?? "" } }).formData(); }
   catch { return fail("bad_request", 400); }
 
-  const language = form.get("language"), mode = form.get("mode"), userId = form.get("userId"), nickname = cleanName(form.get("nickname"));
+  const language = form.get("language"), mode = form.get("mode"), me = await who(), userId = me?.nickname ? me.id : form.get("userId"), nickname = me?.nickname || cleanName(form.get("nickname"));
   if (!isLanguage(language)) return fail("bad_request", 400);
   const items = liveItems(language);
   if (mode === "talk" || mode === "upload") { // never ranked, so it needs no player; an upload comes in pieces

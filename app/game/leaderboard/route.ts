@@ -1,9 +1,10 @@
+import { who } from "@/lib/account";
 import { fail, guard } from "@/lib/server";
 import { isLanguage, liveItems } from "@/lib/game/bank";
 import { board, hasDb, known } from "@/lib/game/db";
 import { isId } from "@/lib/game/player";
 
-/** One language's board. The player's id comes in a header, so that it stays out of addresses and logs. */
+/** One language's board. The player is whoever is logged in, or else the id in a header, so that it stays out of addresses and logs. */
 export async function GET(req: Request) {
   const no = guard(req, "board");
   if (no) return no;
@@ -11,7 +12,7 @@ export async function GET(req: Request) {
   const language = q.get("language"), period = q.get("period") ?? "week";
   if (!isLanguage(language) || (period !== "week" && period !== "all")) return fail("bad_request", 400);
   if (!hasDb()) return fail("no_db", 503);
-  const id = req.headers.get("x-user-id");
+  const id = (await who())?.id ?? req.headers.get("x-user-id");
   const userId = isId(id) ? id : null;
   try {
     const [rows, ids] = await Promise.all([board(language, period, userId), userId ? known(language, userId) : []]);
