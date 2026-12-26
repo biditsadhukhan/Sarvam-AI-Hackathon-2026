@@ -8,11 +8,11 @@ const place = (c?: string) => (c?.codePointAt(0) ?? 0) % 0x80;
 const isVowel = (letter: string) => place(letter) >= 0x05 && place(letter) <= 0x14;
 
 export type Starter = { letter: string; words: string[]; rhyme: string };
-type Abc = { letters: string[]; starters: Starter[]; example: string; reviewed: boolean; examples: string[] };
+type Abc = { letters: string[]; starters: Starter[]; example: string; examples: string[] };
 export const ABC = Object.fromEntries(LANGUAGE_LIST.map((l) => {
-  const { letters, starters, example, reviewer } = data[l];
+  const { letters, starters, example } = data[l];
   const ready = starters.map((s) => ({ letter: nfc(s.letter), words: s.words.map(nfc), rhyme: nfc(s.rhyme) }));
-  return [l, { letters: letters.map(nfc), starters: ready, example, reviewed: !!reviewer, examples: ready.find((s) => !isVowel(s.letter))!.words }];
+  return [l, { letters: letters.map(nfc), starters: ready, example, examples: ready.find((s) => !isVowel(s.letter))!.words }];
 })) as Record<Language, Abc>;
 
 const start = (l: Language) => parseInt(LANGUAGES[l].letters.slice(2, 6), 16);

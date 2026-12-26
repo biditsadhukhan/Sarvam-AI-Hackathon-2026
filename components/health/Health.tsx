@@ -111,6 +111,6 @@ export function Health() {
         <ul className="facts">{facts(m, language).map((f) => <li key={f}>{f}</li>)}</ul></section>)}</div>
       {alert}<button className="main" disabled={busy} onClick={share}>{t("Save or send as a picture")}</button>
       <button className="wide" onClick={() => { setRows([]); setPhoto(null); setOutcome(null); go("start"); }}>{t("Next patient")}</button>
-      <p className="small">{t("This helps you explain a prescription. It is not medical advice, and no doctor or {language} speaker has checked its sentences yet.")}</p></>}
+      <p className="small">{t("This helps you explain a prescription. It is not medical advice.")}</p></>}
   </main>;
 }

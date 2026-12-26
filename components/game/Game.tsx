@@ -15,7 +15,7 @@ import { Hero, ModeIcon, NumberLine, ScoreGraph, VoiceGraph } from "./Scene";
 import { played, PROBLEMS, remember, type Player } from "./shared";
 import { Swap } from "./Swap";
 
-type RoundItem = { id: string; difficulty: string; draft: boolean };
+type RoundItem = { id: string; difficulty: string };
 type Result = { transcript: string; right: boolean; borrowed: string[]; native: Form[]; score: number; ranked: boolean; rank: number | null; known: number | null; of: number };
 type Phase = "ready" | "listening" | "checking" | "result" | "failed";
 
@@ -177,13 +177,12 @@ export function Game() {
           <button className="go" disabled={!consent || cleanName(name).length < 2}>{t("Continue")}</button>
         </form>}
         {alert}
-        {player && (items?.length === 0 ? <p className="problem">{t("The words are still being checked. The game opens soon.")}</p>
+        {player && (items?.length === 0 ? <p className="problem">{t("The game opens soon.")}</p>
           : items ? <div className="modes">
             <button className="mode-name" disabled={starting} onClick={start}><ModeIcon mode="name" /><b>{t("Name it")}</b><small>{t("See a picture, say its {language} name")}</small></button>
             <button className="mode-swap" onClick={() => setScreen("swap")}><ModeIcon mode="swap" /><b>{t("Swap it")}</b><small>{t("Read a line, swap the marked words")}</small></button>
           </div>
           : problem && <button className="wide" onClick={() => loadItems(language)}>{t("Try again")}</button>)}
-        {items?.some((i) => i.draft) && <p className="small">{t("Test version: some words have not been reviewed yet.")} <a href={`/game/speech-test?language=${language}`}>Speech test</a></p>}
         </div>
         {table}
       </>}

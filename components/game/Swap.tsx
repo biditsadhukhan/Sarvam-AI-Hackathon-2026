@@ -9,7 +9,7 @@ import type { T } from "@/lib/messages";
 import { played, PROBLEMS, remember, type Player } from "./shared";
 
 type Text = { text: string; roman: string };
-type Line = { id: string; draft: boolean; words: (Text & { swap: boolean })[] };
+type Line = { id: string; words: (Text & { swap: boolean })[] };
 type Result = { transcript: string; score: number; words: (Text & { swapped: boolean; native: Form[] })[]; ranked: boolean; rank: number | null };
 
 /** Pick a line, read it aloud and say the marked borrowed words in the native language. The microphone is open only while reading. */
@@ -97,7 +97,7 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
       <p className="lead">{t("Pick a line. Read it aloud, and say a {language} word in place of each marked one.")}</p>
       {alert}
       {problem && !lines && <button className="wide" onClick={loadLines}>{t("Try again")}</button>}
-      {lines?.length === 0 && <p className="problem">{t("The lines are still being checked.")}</p>}
+      {lines?.length === 0 && <p className="problem">{t("The lines are coming soon.")}</p>}
       <div className="lines">{lines?.map((l) => <button key={l.id} onClick={() => open(l)}>{text(l)}{done.includes(`${language}:${l.id}`) && <small>{t("Read today")}</small>}</button>)}</div>
     </>;
   }

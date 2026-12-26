@@ -63,7 +63,7 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 
 - `npm run explain-test`: in 20 typed sentences, 29 of 29 expected hard words were marked, and 5 words were marked that should not have been. One run, 25 December 2026.
 - `npm run message-test`: of 35 rewrites that changed or dropped something, 1 slipped through; of 35 good ones, 2 were doubted.
-- We wrote those sentences ourselves. **No health worker, insurance expert or native speaker has checked the word lists yet**, and the screen says so beside each suggestion.
+- We wrote those sentences ourselves. **No health worker, insurance expert or native speaker has checked the word lists yet.** Each suggestion shows whether it came from a person, our own list or AI.
 - The app never rewrites a message, and never touches numbers or the words beside them, so it cannot change a dose. A person decides.
 - Tested with generated voices in Chromium, not yet with real speakers, on a real phone or in Safari.
 - Recordings and texts go to Sarvam. This app stores neither.
@@ -119,7 +119,7 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 
 - **Texts of the screens** are in `messages/`, one file for each language, with the English as the key. `npm run translate -- hi` has Sarvam fill in what a file lacks and leaves the rest alone, so corrections stay. All but the Bengali were translated by machine and need a native speaker's eye.
 - **To learn**: `lib/game/languages.ts` lists the languages. Each also has its letters, first words and pictures in `data/letters.json`, its game words and sentences in `data/`, its name in the others in `data/language-names.json`, its prompts in `lib/game/prompts.ts`, its noun endings in `lib/game/endings.ts`, and its examples for the mirror in `lib/mirror/speech.ts`.
-- **Letters** follow one set of rules for every script (`lib/letters.ts`), because Unicode lays them out alike. The Letters page says so while nobody has checked a language's letters: put a name in `reviewer` once someone has. Only Bengali has ready rhymes; elsewhere a page can do without one.
+- **Letters** follow one set of rules for every script (`lib/letters.ts`), because Unicode lays them out alike. `reviewer` in the letters' data holds the name of whoever has checked them. Only Bengali has ready rhymes; elsewhere a page can do without one.
 - Storage keys still begin with `borno-khata`, the app's first name, so that saved letter books are not lost.
 
 ## Listen and repeat
@@ -135,7 +135,7 @@ Both apps are drawn like scenes from the manim animation library. Shared colours
 - **Sorting** is in `lib/mirror`. Saaras writes down the speech, with English words in Latin script. Sarvam Prism (`sarvam-prism`) and `gemma4` then each label every word. Where they disagree the word is shown as unsure, is not counted, and the speaker can settle it. The game's word bank overrules both.
 - **What counts as borrowed**: words from English; Persian, Arabic or Turkish (shown together, since most arrived in Persian); Portuguese; another Indian language; or anywhere else. Words from Sanskrit count as native. Names and numbers are left out. A percentage needs more than 10 words.
 - **Older loans** such as জানালা (Portuguese) are in `data/loans.json`, with a native word where one is known. Claude wrote that list and no native speaker has checked it. For words not on it, `gemma4` and Sarvam Prism must both name the same origin; otherwise the word counts as native. No word on the list is ever offered as a native one, even if the word game accepts it.
-- **Native words** come from the word bank or `data/loans.json`, or are proposed and then checked by `gemma4`. They are not reviewed by a person, so the screen says so and each can be left out.
+- **Native words** come from the word bank or `data/loans.json`, or are proposed and then checked by `gemma4`. They are not reviewed by a person; the screen says that AI suggested them and can be wrong, and each can be left out.
 - **Own voice**: after a recording made in the app (not an upload), an adult can agree to hear their richest sentence in their own voice, with the native words put in. Sarvam's instant voice cloning gets 12 seconds of that recording with the one request, so no voice is saved. The server signs the words it heard with a fingerprint of the recording (`lib/mirror/voice.ts`), so the voice can say nothing else. They agree again each time.
 - **Check**: `npm run mirror-test` has Bulbul say 10 Bengali sentences and reports how they were sorted; `npm run mirror-test -- all` tries one sentence in each of the other languages. It needs `SARVAM_API_KEY`.
 - **Animation**: `components/mirror/scene.ts` draws the scene as a function of time, for the screen and the video alike. `morph.ts` blends the outlines of two words, in any script. `clip.ts` makes the video in the browser with Mediabunny (MPL-2.0).

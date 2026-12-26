@@ -12,5 +12,5 @@ export default function Page() {
     words: liveItems(l).map((i) => ({ id: i.id, native: i.native })),
     lines: (lines[l] as LearnLine[]).filter((x) => x.reviewer || DRAFTS),
   }])) as Lessons;
-  return <Learn lessons={lessons} drafts={DRAFTS} />;
+  return <Learn lessons={lessons} />;
 }

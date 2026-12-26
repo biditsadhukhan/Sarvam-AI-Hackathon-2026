@@ -14,7 +14,7 @@ type Card = Say & { roman: string; en: string };
 const back = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>;
 
 /** Hear a word or a sentence and say it back. No points: it shows the answers that the word game asks for. */
-export function Learn({ lessons, drafts }: { lessons: Lessons; drafts: boolean }) {
+export function Learn({ lessons }: { lessons: Lessons }) {
   const { language, t, num } = useSettings();
   const [kind, setKind] = useState<"word" | "line" | null>(null);
   const [at, setAt] = useState(0);
@@ -33,10 +33,9 @@ export function Learn({ lessons, drafts }: { lessons: Lessons; drafts: boolean }
       <p className="lead">{t("Listen, then say it. When you get it right, the next one comes by itself. You can also tap Next.")}</p>
     </div>
     <div className="kinds">
-      {words.length + lines.length === 0 && <p className="problem">{t("The words are still being checked.")}</p>}
+      {words.length + lines.length === 0 && <p className="problem">{t("The words are coming soon.")}</p>}
       {words.length > 0 && <button className="main" onClick={() => open("word")}>{t("Words")} · {num(words.length)}</button>}
       {lines.length > 0 && <button className="wide" onClick={() => open("line")}>{t("Sentences")} · {num(lines.length)}</button>}
-      {drafts && <p className="small">{t("Test version: some words and sentences have not been reviewed yet.")}</p>}
     </div>
   </main>;
 
