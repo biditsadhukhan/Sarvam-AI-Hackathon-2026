@@ -1,7 +1,4 @@
-import type { Metadata } from "next";
-import { Explain } from "@/components/explain/Explain";
-import "../game/game.css";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Will they understand you?", description: "Explain something about health, see which words your listener may miss, and say it again." };
-
-export default function Page() { return <Explain />; }
+/** Explaining something is the home page now, and links to this one have been shared. */
+export default function Page() { redirect("/"); }

@@ -8,14 +8,13 @@
 
 ## Try it in one minute, without a microphone
 
-1. Open [/explain](https://sarvam-ai-hackathon-2026.vercel.app/explain), tap **Check a written message**, **Fill in an example** (Hindi or Bengali), then **Check it**. The hard words are marked, with everyday ones beside them. Pick **A first-time insurance customer** first to see the insurance version.
+1. Open [the app](https://sarvam-ai-hackathon-2026.vercel.app). **A patient** is already chosen. Tap **Try an example** (Hindi or Bengali), then **Check it**. The hard words are marked, with everyday ones beside them.
 2. Change the message and check it again. The count drops, and **Compare them** shows both versions in English and what may have gone missing.
-3. On the [first page](https://sarvam-ai-hackathon-2026.vercel.app), tap **Try an example**. A generated recording goes through the same steps as your own voice would, and each borrowed word turns into an older one.
-4. Open [/health](https://sarvam-ai-hackathon-2026.vercel.app/health), tap **Try an example**, and read a made-up prescription. Tick each medicine, then **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
-5. Open [Story time](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories) with the sound on, and tap a story.
-6. Lost? Tap **Help** at the top and ask out loud, in your own language.
+3. Follow **What next?** to **Explain a prescription**, tap **Try an example**, and read a made-up prescription. Tick each medicine, then **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
+4. Go back and choose someone else. **A customer** has insurance terms, **My child** has letters and [stories](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories), and **Just me** shows which words you borrow.
+5. Lost? Tap **Help** at the top and ask out loud, in your own language.
 
-With a microphone, tap **Start talking** on either page, or take [the grandmother challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge).
+With a microphone, tap **Start talking**, or choose **My grandmother** and take [the challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge).
 
 ## Who it is for
 
@@ -71,14 +70,18 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 
 Akshara (अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ) means "letter" in nearly every Indian language.
 
-- **Language mirror** at `/`, the first thing anyone sees: talk, and see which languages your words came from.
-- **The grandmother challenge** at `/challenge`: half a minute on a silly task without English words, and a score.
-- **Health** at `/health`: read a prescription, check it against the paper, and let a voice explain it and ask the patient to say it back.
-- **Explain** at `/explain`: pick a listener, explain something, and see which words they may miss.
-- **Letters** at `/letters`: a letter a day for children of 3 to 5, from what they did that day.
-- **Story time** at `/letters?stories`: very short stories, acted out by Bulbul v4 Pro.
-- **Guide** at `/guide`, and **Help** on every first screen: ask out loud where to go.
-- **Listen and repeat** at `/learn` and **Word games** at `/game/play`: built, but hidden on the live site until a native speaker has reviewed their words.
+The app asks one question, **who are you talking to?**, and every part belongs to one of the answers.
+
+| Who | What you can do |
+| --- | --- |
+| **A patient** | Explain a health topic or check a message (`/`). Explain a prescription (`/health`): a voice goes through it and asks the patient to say it back |
+| **A customer** | Explain an insurance policy (`/`) |
+| **My grandmother** | The challenge (`/challenge`): half a minute without English words, and a score. Or explain something to her (`/`) |
+| **My child** | Letters (`/letters`): a letter a day for children of 3 to 5, from what they did that day. Story time (`/letters?stories`): very short stories, acted out by Bulbul v4 Pro |
+| **Radio listeners** | Say the news without English words (`/`) |
+| **Just me** | The language mirror (`/mirror`): talk, and see which languages your words came from. Listen and repeat (`/learn`) and Word games (`/game/play`) are built, but hidden on the live site until a native speaker has reviewed their words |
+
+**Help**, on every first screen, and the guide at `/guide` answer questions about the app out loud.
 
 All of them have Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
 
@@ -86,7 +89,7 @@ All of them have Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Mala
 
 Next.js and TypeScript, on Vercel. The rest of this page is for people working on the code.
 
-Nobody is asked anything before the first page. The app starts in English, and the language to learn starts as an Indian language among the browser's own, or Hindi. The landing page changes it in one tap; the button at the top of each part opens both choices. Both are kept in the browser (`components/useSettings.ts`). The app's name is in `lib/brand.ts`.
+Nobody is asked anything before the first page. The app starts in English, and the language to learn starts as an Indian language among the browser's own, or Hindi. The globe at the top of every part opens both choices, and a wide screen also lists the languages on the first page. Both are kept in the browser (`components/useSettings.ts`). The app's name is in `lib/brand.ts`.
 
 ```
 npm install
@@ -105,18 +108,21 @@ npm test        # answer matching, points, the word bank, hard words and every l
 
 ## Look
 
-The parts of the app are listed once, in `components/places.tsx`: the bar on a wide screen, the menu on a phone and the cards on the home page all come from it.
+The people, and the parts that belong to each, are listed once in `components/places.tsx`: the first page, the menu and the line under the bar all come from it.
 
 Both apps are drawn like scenes from the manim animation library. Shared colours, type and buttons are in `app/globals.css`, and the game's own parts are in `app/game/game.css`. A picture is a list of outlines in `components/Picture.tsx` or `components/game/GamePicture.tsx`; `components/Strokes.tsx` draws them in order. Latin text and numbers use KaTeX's Computer Modern files in `app/fonts` (MIT), and Indian scripts use the Tiro faces, or Noto Serif for Gujarati, Malayalam and Odia.
 
 ## Flow
 
-- **Landing page** (`components/mirror/Landing.tsx`): a question, an example sentence that answers it, and one button. `example.ts` draws the sentence: its borrowed words light up and turn native where they stand. The native words need endings to fit; those are in `lib/mirror/speech.ts` and no native speaker has checked them.
-- **Try an example** sends `public/samples`, a generated recording of that sentence, through the same `POST /game/mirror` as a real one. `npm run samples` makes the recordings again after a change to the sentences.
-- **Talking**: the first time, one screen shows a question to talk about and asks for agreement. After that the button starts at once. The browser's back button returns to the landing page.
-- **The bar at the top** (`components/Top.tsx`) is the same on Mirror, Practise, Games and Letters. Practise and Games are left out of it while a language has no reviewed words.
+- **First page** (`components/explain/Home.tsx`): who you are talking to, what you want to do, and one button. The sentence at the top (`lib/explain/hero.ts`) turns its hard words into everyday ones; no native speaker has checked it. `/?to=grandmother` opens it with someone chosen.
+- **One path** (`components/explain/Explain.tsx`): say it, see it, say it again. `components/Steps.tsx` shows where you are, here and in the prescription helper.
+- **Every part leads on** (`components/Onward.tsx`): from a clear message to the prescription, from the mirror to someone who would miss those words, from the challenge back to explaining.
+- **The mirror's first screen** (`components/mirror/Landing.tsx`): a question, an example sentence that answers it, and one button. `example.ts` draws the sentence: its borrowed words light up and turn native where they stand. The native words need endings to fit; those are in `lib/mirror/speech.ts` and no native speaker has checked them.
+- **Try an example** in the mirror sends `public/samples`, a generated recording of that sentence, through the same `POST /game/mirror` as a real one. `npm run samples` makes the recordings again after a change to the sentences.
+- **Talking**: the first time, one screen shows a question to talk about and asks for agreement. After that the button starts at once. The browser's back button returns to the first screen of the part.
+- **The bar at the top** (`components/Top.tsx`) is the same everywhere. Under it, each part says who it is for, with **Change** to choose someone else. Listen and repeat and Word games are left out while a language has no reviewed words.
 - **One yellow button** (`.main`) on a screen: the thing to do next.
-- `/game` sends old links to the landing page.
+- Old links still work: `/explain` goes to the first page and `/game` to the mirror.
 
 ## Languages
 

@@ -14,6 +14,7 @@ import { LANGUAGES } from "@/lib/game/languages";
 import { useReady } from "../FirstRun";
 import { useSettings } from "../useSettings";
 import { canClip, clip } from "./clip";
+import { Listeners } from "../Onward";
 import { OwnVoice } from "./OwnVoice";
 import { Landing } from "./Landing";
 import { build, fonts, H, W, type Labels, type Scene } from "./scene";
@@ -257,6 +258,7 @@ export function Mirror() {
         <details><summary>{t("What we heard")}</summary><p>{words.map((w) => w.text).join(" ")}</p></details>
         <div className="next"><button className="wide" onClick={talk}>{t("Talk again")}</button>
           {practise && <a className="wide link" href="/learn">{t("Listen and repeat")}</a>}</div>
+        {borrowed.length > 0 && <Listeners title="Who would miss these words?" />}
       </div></div>}
   </main>;
 }

@@ -1,28 +1,27 @@
 "use client";
 import { type ReactNode } from "react";
 import { say } from "@/lib/audio";
-import { LANGUAGE_LIST, LANGUAGES, type Language } from "@/lib/game/languages";
+import { LANGUAGES } from "@/lib/game/languages";
 import { surprises, type Origin } from "@/lib/mirror/loans";
+import { count } from "@/lib/mirror/read";
+import { example, native } from "@/lib/mirror/speech";
 import { Powered } from "../Powered";
-import { part, PlaceIcon, usePlaces } from "../places";
+import { Tongues } from "../Tongues";
 import { Top } from "../Top";
-import { pick, useSettings } from "../useSettings";
+import { useSettings } from "../useSettings";
 import { Verse } from "./Verse";
 
-/** The first thing anyone sees: the question, an example of the answer in their language, and one button. */
+/** The first screen of the mirror: the question, an example of the answer in their language, and one button. */
 export function Landing({ from, alert, agreed, onTalk, onUpload, onSample, onForget, onTrouble }: { from: Record<Origin, string>; alert: ReactNode; agreed: boolean; onTalk: () => void; onUpload: () => void; onSample: () => void; onForget: () => void; onTrouble: (e: unknown) => void }) {
-  const { screens, language, t, num } = useSettings();
+  const { language, t, num } = useSettings();
   const tag = LANGUAGES[language].tag;
-  const places = usePlaces("mirror"), speak = (l: Language) => { pick(l, screens).catch(() => {}); };
   return <main className="scene on-landing">
     <Top at="mirror" />
     <section className="first">
       <h1>{t("How much of your {language} is {language}?")}</h1>
-      <Verse key={language} language={language} from={from} t={t} num={num} />
+      <Verse key={language} words={example(language).map((w) => ({ ...w, to: native(w, language) }))} from={from} share={`${num(count(example(language)).percent!)}% ${t("{language}")}`} label={t("Example: the borrowed words of a sentence turn into {language}")} t={t} />
       <div className="act">
-        <label className="tongue">{t("The language you speak")}<select value={language} onChange={(e) => speak(e.target.value as Language)}>{LANGUAGE_LIST.map((l) => <option key={l} value={l} lang={LANGUAGES[l].tag}>{LANGUAGES[l].name}</option>)}</select></label>
-        <div className="tongues" role="group" aria-label={t("The language you speak")}>{LANGUAGE_LIST.map((l) =>
-          <button key={l} lang={LANGUAGES[l].tag} aria-pressed={l === language} aria-label={`${LANGUAGES[l].name}, ${LANGUAGES[l].en}`} onClick={() => speak(l)}>{LANGUAGES[l].name}</button>)}</div>
+        <Tongues />
         {alert}
         <div className="doors"><button className="main" onClick={onTalk}>{t("Start talking")}</button>
           <button className="text" onClick={onUpload}>{t("Upload a voice note")}</button>
@@ -31,10 +30,6 @@ export function Landing({ from, alert, agreed, onTalk, onUpload, onSample, onFor
         <Powered />
         {agreed && <p className="small">{t("The recording and its text go to Sarvam AI. This app keeps neither.")} <button className="plain" onClick={onForget}>{t("Undo my agreement")}</button></p>}
       </div>
-    </section>
-    <section className="todo">
-      <h2>{t("What you can do here")}</h2>
-      <nav className="cards" aria-label={t("What else you can do")}>{places.filter((p) => p !== "mirror").map((p) => <a key={p} className={`hue-${part(p).hue}`} href={part(p).href}><PlaceIcon of={p} /><b>{t(part(p).title)}</b><span>{t(part(p).about)}</span></a>)}</nav>
     </section>
     <section className="guess">
       <h2>{t("You may not know these are borrowed")}</h2>

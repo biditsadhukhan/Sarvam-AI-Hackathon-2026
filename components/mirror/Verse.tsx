@@ -1,21 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { Language } from "@/lib/game/languages";
 import type { Origin } from "@/lib/mirror/loans";
-import { count } from "@/lib/mirror/read";
-import { example, native } from "@/lib/mirror/speech";
+import type { Word } from "@/lib/mirror/read";
 import type { T } from "@/lib/messages";
 import { family } from "./scene";
 import { verse } from "./example";
 
-/** Plays the example sentence once and rests on its last picture. Another language plays its own. */
-export function Verse({ language, from, t, num }: { language: Language; from: Record<Origin, string>; t: T; num: (n: number) => string }) {
+/** Plays an example sentence once and rests on its last picture. `share` stands under the line, and `label` tells what happens to those who cannot see it. Give it a new key for another sentence. */
+export function Verse({ words, from, share, label, t }: { words: (Word & { to?: string })[]; from: Record<Origin, string>; share: string; label: string; t: T }) {
   const ref = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(0), [done, setDone] = useState(false);
-  const share = `${num(count(example(language)).percent!)}% ${t("{language}")}`;
   useEffect(() => {
     const canvas = ref.current!, pen = canvas.getContext("2d")!, sharp = Math.min(2, window.devicePixelRatio || 1);
-    const words = example(language).map((w) => ({ ...w, to: native(w, language) }));
     let frame = 0, at = 0, last = 0, width = 0, gone = false, scene: ReturnType<typeof verse> | null = null;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches && run === 0) at = Infinity;
     const show = () => { pen.setTransform(sharp, 0, 0, sharp, 0, 0); scene!.draw(pen, Math.min(at, scene!.length)); };
@@ -38,9 +34,9 @@ export function Verse({ language, from, t, num }: { language: Language; from: Re
       watch = new ResizeObserver(() => fit(faces)); watch.observe(box.current!);
     });
     return () => { gone = true; watch?.disconnect(); cancelAnimationFrame(frame); };
-  }, [language, share, Object.values(from).join(), run]);
+  }, [share, Object.values(from).join(), run]);
   return <div className="verse" ref={box}>
-    <canvas ref={ref} role="img" aria-label={t("Example: the borrowed words of a sentence turn into {language}")} />
+    <canvas ref={ref} role="img" aria-label={label} />
     <button className="text" style={{ visibility: done ? "visible" : "hidden" }} onClick={() => setRun(run + 1)}>{t("Play again")}</button>
   </div>;
 }

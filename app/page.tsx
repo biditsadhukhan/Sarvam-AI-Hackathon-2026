@@ -1,4 +1,4 @@
-import { Mirror } from "@/components/mirror/Mirror";
+import { Explain } from "@/components/explain/Explain";
 import "./game/game.css";
 
-export default function Home() { return <Mirror />; }
+export default function Home() { return <Explain />; }

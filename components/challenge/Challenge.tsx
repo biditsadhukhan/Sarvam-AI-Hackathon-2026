@@ -10,6 +10,7 @@ import { useAccount } from "../account/useAccount";
 import { Board } from "../game/Board";
 import { NumberLine, VoiceGraph } from "../game/Scene";
 import { PROBLEMS } from "../game/shared";
+import { Onward } from "../Onward";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 
@@ -106,6 +107,7 @@ export function Challenge() {
       {free.length > 0 && <p className="kept"><small>{t("Free of charge")}:</small> {free.map((w) => <span key={w.said}>{w.said}</span>)}</p>}
       {alert}<div className="next"><button className="main" onClick={dare}>{copied ? t("Copied. Now send it!") : t("Challenge a friend")}</button>
         <button className="wide" onClick={() => { another(); setPhase("ready"); }}>{t("Next challenge")}</button><button className="text" onClick={start}>{t("Try this one again")}</button></div>
+      <Onward to="grandmother" />
       <Board fresh={result} /></>)}
   </main>;
 }
