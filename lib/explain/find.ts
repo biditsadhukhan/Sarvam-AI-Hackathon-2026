@@ -83,6 +83,9 @@ export function merge(first: Hard[], more: Hard[]) {
 /** Each hard word once, however often it was said. */
 export const once = (hard: Hard[]) => hard.filter((h, i) => hard.findIndex((x) => plain(x.said) === plain(h.said)) === i);
 
+/** Reads a model's "1 Y" lines. A number it left out has no verdict. */
+export const verdicts = (text: string) => new Map([...text.matchAll(/^\W*(\d+)\W+([YN])\b/gm)].map((m) => [Number(m[1]) - 1, m[2] === "Y"]));
+
 const numbers = (text: string) => [...text.matchAll(/\p{Nd}+(?:[.,/]\p{Nd}+)*/gu)].map((m) => m[0].replace(/,/g, "").replace(/\p{Nd}/gu, (d) => { let c = d.codePointAt(0)!, n = 0; while (/\p{Nd}/u.test(String.fromCodePoint(--c)) && n < 9) n++; return String(n); }));
 /** Amounts, doses and dates of the first try that a later one no longer says. Leaving them out makes a message shorter, not clearer. */
 export const lost = (first: string, now: string) => { const has = new Set(numbers(now)); return [...new Set(numbers(first))].filter((n) => !has.has(n)); };
