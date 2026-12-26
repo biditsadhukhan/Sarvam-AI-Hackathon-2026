@@ -2,8 +2,8 @@
 .on-health { --hue: var(--teal); } .narrow > * { width: 100%; max-width: 46rem; margin-inline: auto; }
 .steps { list-style: none; padding: 0; display: grid; gap: .75rem; } .steps li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; align-items: center; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: var(--round); background: var(--glass); }
 .steps b { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: color-mix(in srgb, var(--teal) 22%, #000); color: var(--teal); font-size: 1.3rem; }
-@media (min-width: 60rem) { .steps { grid-template-columns: repeat(3, 1fr); } .steps li { grid-template-columns: 1fr; align-content: start; padding: 1.4rem; } }
-canvas.cover { display: block; width: auto; max-width: 100%; max-height: 62dvh; border-radius: var(--round); touch-action: none; cursor: crosshair; }
+@media (min-width: 60rem) { .steps { gap: .6rem; } }
+canvas.cover { display: block; width: auto; max-width: min(100%, 46rem); max-height: 62dvh; border-radius: var(--round); touch-action: none; cursor: crosshair; }
 .rx { display: grid; gap: .9rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--round); background: var(--glass); min-width: 0; } .rx.done { border-color: var(--teal); } .rx h2 { overflow-wrap: anywhere; }
 .rx .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; } .choice { display: grid; gap: .3rem; align-content: end; min-width: 0; color: var(--grey); font-size: 1rem; }
 .choice select, .choice input, .doses input { width: 100%; min-width: 0; min-height: 3rem; padding: .3rem .6rem; font: inherit; font-size: 1.125rem; color: var(--white); background: #0b1114; border: 1px solid var(--rule); border-radius: 10px; }

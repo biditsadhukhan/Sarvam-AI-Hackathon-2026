@@ -13,6 +13,8 @@ export const useReady = () => useContext(Ready);
 export function FirstRun({ ready, children }: { ready: Language[]; children: ReactNode }) {
   const saved = useSaved();
   useEffect(() => { begin(); }, []);
+  const choosing = saved?.choosing, was = useRef(false);
+  useEffect(() => { if (was.current && !choosing) window.scrollTo(0, 0); was.current = !!choosing; }, [choosing]); // back at the top of the page, not where the button for the languages was
   if (!saved) return <main className="scene" aria-busy="true" />;
   return <Ready value={ready}>{saved.choosing ? <Choose was={saved} /> : children}</Ready>;
 }

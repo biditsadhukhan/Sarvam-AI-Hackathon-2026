@@ -4,10 +4,11 @@ import type { Origin } from "@/lib/mirror/loans";
 import type { Word } from "@/lib/mirror/read";
 import type { T } from "@/lib/messages";
 import { family } from "./scene";
+import type { Mood } from "../Listener";
 import { verse } from "./example";
 
 /** Plays an example sentence once and rests on its last picture. `share` stands under the line, and `label` tells what happens to those who cannot see it. Give it a new key for another sentence. */
-export function Verse({ words, from, share, label, t }: { words: (Word & { to?: string })[]; from: Record<Origin, string>; share: string; label: string; t: T }) {
+export function Verse({ words, from, share, label, t, onMood }: { words: (Word & { to?: string })[]; from: Record<Origin, string>; share: string; label: string; t: T; /** How someone who hears the sentence would look by now. */ onMood?: (m: Mood) => void }) {
   const ref = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(0), [done, setDone] = useState(false);
   useEffect(() => {
@@ -17,7 +18,7 @@ export function Verse({ words, from, share, label, t }: { words: (Word & { to?: 
     const show = () => { pen.setTransform(sharp, 0, 0, sharp, 0, 0); scene!.draw(pen, Math.min(at, scene!.length)); };
     const step = (now: number) => {
       if (last) at += Math.min(.1, (now - last) / 1000);
-      last = now; show();
+      last = now; show(); onMood?.(at < scene!.lit ? "listening" : at < scene!.turned - .6 ? "puzzled" : "glad");
       if (at < scene!.length) frame = requestAnimationFrame(step); else setDone(true);
     };
     const fit = (faces: string) => { // also when the window changes: the lines are broken again, and the play goes on

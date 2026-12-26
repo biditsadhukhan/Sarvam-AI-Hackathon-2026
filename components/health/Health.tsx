@@ -6,6 +6,7 @@ import { loadMessages, type Text } from "@/lib/messages";
 import { PROBLEMS as SHARED } from "../game/shared";
 import { shrink } from "../message/photo";
 import { Onward } from "../Onward";
+import { Prescription } from "../Sketch";
 import { Steps } from "../Steps";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
@@ -65,7 +66,8 @@ export function Health() {
 
   if (phase === "start") return <main className="scene on-landing on-health">
     <Top at="health" />
-    <section className="first">
+    <section className="first with-sketch">
+      <Prescription />
       <h1>{t("Turn a prescription into a talk your patient understands")}</h1>
       <ol className="steps">{(["Take a photo of the prescription", "Compare what was read with the paper", "A voice explains it in {language} and asks the patient to say it back"] as Text[]).map((x, i) => <li key={x}><b>{num(i + 1)}</b><span>{t(x)}</span></li>)}</ol>
       <div className="act">{alert}<div className="doors"><label className="main pick">{t("Take or choose a photo")}<input type="file" accept="image/*" onChange={(e) => { open(e.target.files?.[0]); e.target.value = ""; }} /></label>
