@@ -2,7 +2,7 @@
 
 **You said it. But did they understand it?** Akshara helps health workers, insurance agents and anyone who has to explain something learn to say it in words their listener knows. Say it, see the words a village patient or a first-time customer may miss, say it again, and watch the count drop.
 
-**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 2 min 31 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill
+**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 3 min 21 s](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill
 
 [![A message about high blood pressure with 7 hard words marked; the second try has none](docs/demo.gif)](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)
 
@@ -11,7 +11,6 @@
 1. Open [/explain](https://sarvam-ai-hackathon-2026.vercel.app/explain), tap **Check a written message**, **Fill in an example** (Hindi or Bengali), then **Check it**. The hard words are marked, with everyday ones beside them. Pick **A first-time insurance customer** first to see the insurance version.
 2. Change the message and check it again. The count drops, and **Compare them** shows both versions in English and what may have gone missing.
 3. On the [first page](https://sarvam-ai-hackathon-2026.vercel.app), tap **Try an example**. A generated recording goes through the same steps as your own voice would, and each borrowed word turns into an older one.
-
 4. Open [/health](https://sarvam-ai-hackathon-2026.vercel.app/health), tap **Try an example**, and read a made-up prescription. Tick each medicine, then **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
 5. Open [Story time](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories) with the sound on, and tap a story.
 6. Lost? Tap **Help** at the top and ask out loud, in your own language.
@@ -73,11 +72,15 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 Akshara (अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ) means "letter" in nearly every Indian language.
 
 - **Language mirror** at `/`, the first thing anyone sees: talk, and see which languages your words came from.
+- **The grandmother challenge** at `/challenge`: half a minute on a silly task without English words, and a score.
+- **Health** at `/health`: read a prescription, check it against the paper, and let a voice explain it and ask the patient to say it back.
 - **Explain** at `/explain`: pick a listener, explain something, and see which words they may miss.
 - **Letters** at `/letters`: a letter a day for children of 3 to 5, from what they did that day.
+- **Story time** at `/letters?stories`: very short stories, acted out by Bulbul v4 Pro.
+- **Guide** at `/guide`, and **Help** on every first screen: ask out loud where to go.
 - **Listen and repeat** at `/learn` and **Word games** at `/game/play`: built, but hidden on the live site until a native speaker has reviewed their words.
 
-All five have Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
+All of them have Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
 
 # How it is built
 

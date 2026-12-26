@@ -72,3 +72,6 @@ export function clean(x: unknown): Medicine | null {
   if (m.days !== null && !(Number.isInteger(m.days) && m.days > 0 && m.days <= 365)) return null;
   return { name, unit: m.unit, how: m.how, doses, food: m.food, days: m.days };
 }
+
+/** Whether the patient said back every medicine that the talk asks about. One that was skipped, because the talk ended early, does not count as known. */
+export const saidAll = (medicines: Medicine[], knows: (boolean | null)[]) => medicines.some((m) => m.how === "daily") && medicines.every((m, i) => m.how !== "daily" || knows[i] === true);

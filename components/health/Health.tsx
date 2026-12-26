@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { facts } from "@/lib/health/lines";
-import { clean, LONGEST_NAME, MOST, TIMES, UNITS, type Field, type Found, type How, type Medicine, type Time, type Unit } from "@/lib/health/plan";
+import { clean, LONGEST_NAME, MOST, saidAll, TIMES, UNITS, type Field, type Found, type How, type Medicine, type Time, type Unit } from "@/lib/health/plan";
 import { loadMessages, type Text } from "@/lib/messages";
 import { PROBLEMS as SHARED } from "../game/shared";
 import { shrink } from "../message/photo";
@@ -105,7 +105,7 @@ export function Health() {
       {outcome && outcome.knows.includes(false) && <div className="note"><h2>{t("Explain these again yourself")}</h2><ul>{medicines.filter((_, i) => outcome.knows[i] === false).map((m) => <li key={m.name}>{m.name}</li>)}</ul></div>}
       {medicines.some((m) => m.how === "other") && <div className="note"><h2>{t("Not every day. Tell the patient which day")}</h2><ul>{medicines.filter((m) => m.how === "other").map((m) => <li key={m.name}>{m.name}</li>)}</ul></div>}
       {outcome && outcome.questions.length > 0 && <div className="note"><h2>{t("The patient asked, and the paper has no answer")}</h2><ul>{outcome.questions.map((q, i) => <li key={i}>“{q}”</li>)}</ul></div>}
-      {outcome && outcome.knows.some((k) => k !== null) && !outcome.knows.includes(false) && <p className="lead">{t("The patient said every medicine back correctly.")}</p>}
+      {outcome && saidAll(medicines, outcome.knows) && <p className="lead">{t("The patient said every medicine back correctly.")}</p>}
       <div className="plan">{medicines.map((m, i) => <section key={i} className="rx"><h2>{m.name}{outcome?.knows[i] && <span className="ok"> ✓</span>}</h2>
         {m.how === "daily" && <div className="doses" aria-hidden="true">{TIMES.map((time, j) => <div key={time} className={m.doses[j] ? "on" : ""}><TimeIcon time={time} /><b>{m.doses[j] ? m.unit === "use" ? "✓" : num(m.doses[j]) : "–"}</b></div>)}</div>}
         <ul className="facts">{facts(m, language).map((f) => <li key={f}>{f}</li>)}</ul></section>)}</div>
