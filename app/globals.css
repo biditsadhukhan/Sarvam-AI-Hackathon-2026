@@ -6,11 +6,11 @@
   /* What stands on a button, and on a person's colour; the marks behind words; a drawing's lines and its white parts. */
   --on: #fff; --on-rec: #fff; --glow: rgb(8 119 90 / .65); --veil: rgb(15 40 36 / .45); --link: #08775a; --logo: #08775a; --on-hue: #fff; --rec: #c2332c; --easy-bg: #d3efe5; --easy-ink: #055c45; --hard-bg: #ffe6d1; --hard-bar: #eb9a5c; --bad-bg: #fdeae8; --bad-ink: #8f1f19; --off: #dfe7e6; --button-edge: #b9c9c6; --field: #fff; --draw: #33454f; --paper: #fff; --hair: #2b2430;
   /* The ground, and the cards on it. Inside a white card what can be tapped takes the tone of the ground (see .pane). Three corners: --small for fields and rows, --round for buttons and tiles, --large for cards. */
-  --ground: #f1f7f5; --card: #fff; --small: 12px; --round: 16px; --large: 28px; --line: #dfe8e6; --edge: #83959b; --glass: #fff; --touch: #fff; --touched: #e6f2ee; --shadow: 0 1px 2px rgb(20 50 45 / .05), 0 12px 32px -20px rgb(20 50 45 / .28); }
+  --ground: #f1f7f5; --foot: #13212a; --card: #fff; --small: 12px; --round: 16px; --large: 28px; --line: #dfe8e6; --edge: #83959b; --glass: #fff; --touch: #fff; --touched: #e6f2ee; --shadow: 0 1px 2px rgb(20 50 45 / .05), 0 12px 32px -20px rgb(20 50 45 / .28); }
 /* Dark is a neutral charcoal. The button to press is white there, so that green is left to the easy word alone. */
 [data-theme="dark"] { color-scheme: dark; --ink: #f4f4f5; --grey: #a9a9b2; --rule: #36363c; --brand: #f4f4f5; --brand-dark: #d6d6db; --link: #8dbcff; --logo: #12876a; --easy: #6ed8a5; --hard: #ffab6b; --blue: #82b5f7; --teal: #7ab8e0; --yellow: #e6bb4e; --gold: #ffab6b; --red: #ff938b; --purple: #bd9ef2; --green: #dcc3a1; --pink: #f291c0;
   --on: #18181b; --glow: transparent; --veil: rgb(0 0 0 / .6); --on-hue: #141416; --easy-bg: #1d4030; --easy-ink: #9aebc3; --hard-bg: #4b2d17; --hard-bar: #d9854a; --bad-bg: #48211e; --bad-ink: #ffbdb7; --off: #36363c; --button-edge: #54545d; --field: #111113; --draw: #d0d0d6; --paper: #37373e; --hair: #55495c;
-  --ground: #111113; --card: #1d1d20; --line: #303036; --edge: #80808a; --glass: #1d1d20; --touch: #1d1d20; --touched: #2a2a2f; --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -18px rgb(0 0 0 / .8); }
+  --ground: #111113; --foot: #1a1a1d; --card: #1d1d20; --line: #303036; --edge: #80808a; --glass: #1d1d20; --touch: #1d1d20; --touched: #2a2a2f; --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -18px rgb(0 0 0 / .8); }
 [data-theme="dark"] .orb { background: var(--brand); }
 /* A child's drawing is kept in dark ink. */
 [data-theme="dark"] :is(.pad canvas, img.pic) { background: #fff; border-radius: var(--round); }
@@ -114,8 +114,10 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 @keyframes slide { from { transform: translateX(3rem); opacity: 0; } }
 
 /* Whose models these are */
-.powered { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; min-height: 2.75rem; color: var(--grey); font-size: 1rem; text-decoration: none; } /* The logo is white, so it stands on a dark plate. */ .powered img { display: block; box-sizing: content-box; width: auto; height: 1.15rem; padding: .5rem .8rem; border-radius: 10px; background: #17242b; }
-.foot { max-width: 120rem; margin: 0 auto; padding: 1rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; border-top: 1px solid var(--line); } .foot p { color: var(--grey); }
+/* The footer: one dark band across the window in both looks, because Sarvam's logo is white. Inside it the usual colour names are set to their light-on-dark values. */
+.foot { --ink: #f4f4f5; --grey: #b3bcc2; --line: rgb(255 255 255 / .14); background: var(--foot); color: var(--ink); } .foot > div { max-width: 120rem; margin: 0 auto; padding: 1.5rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+.makers > span, .powered span { display: block; color: var(--grey); font-size: .95rem; line-height: 1.4; } .makers p { display: flex; flex-wrap: wrap; gap: 0 2.5rem; } .makers b { padding-right: .2em; font: 400 2.3rem/1.35 var(--signature), cursive; white-space: nowrap; }
+.powered { display: grid; gap: .5rem; min-height: 2.75rem; text-decoration: none; } .powered img { display: block; width: auto; height: 1.9rem; }
 
 /* A way on to another part */
 .first { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
@@ -264,7 +266,7 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 /* The voice agent, and the written guide */
 .with-mic svg { width: 1.4rem; flex: none; } .with-mic { display: flex; align-items: center; justify-content: center; gap: .6rem; }
 /* The agent's button floats on the first screen of every part (those with the bar), never over a recording */
-.agent { display: none; position: fixed; z-index: 15; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); min-height: 3.75rem; max-width: calc(100vw - 2rem); align-items: center; gap: .7rem; padding: .4rem 1.2rem .4rem .4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 600; box-shadow: 0 10px 30px -10px rgb(15 50 44 / .4); font-size: 1.15rem; } body:has(.top) .agent { display: flex; } body:has(.top) .foot { padding-bottom: 6.5rem; }
+.agent { display: none; position: fixed; z-index: 15; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); min-height: 3.75rem; max-width: calc(100vw - 2rem); align-items: center; gap: .7rem; padding: .4rem 1.2rem .4rem .4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 600; box-shadow: 0 10px 30px -10px rgb(15 50 44 / .4); font-size: 1.15rem; } body:has(.top) .agent { display: flex; } body:has(.top) .foot > div { padding-bottom: 6.5rem; } body:has(.on-tour, .on-guide) .foot > div { padding-bottom: 2rem; }
 .agent[data-small] { padding: .4rem; } .agent[data-small] > span { display: none; } .agent .orb { width: 2.9rem; } @media (hover: hover) { .agent:hover { background: var(--touched); } }
 /* On the phone home page it sits in the bar, beside the main button, so it covers no card. */
 @media (max-width: 59.99rem) { body:has(.on-who .doors) .agent { bottom: calc(max(.5rem, env(safe-area-inset-bottom)) - .1rem); padding: .4rem; } body:has(.on-who .doors) .agent > span { display: none; } .on-who .doors .main { flex-basis: calc(100% - 5rem) !important; margin-right: 5rem; } }
@@ -282,7 +284,7 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 @media (min-width: 60rem) {
   .voice { height: 7rem; } .on-pick { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; align-content: start; } .on-pick > header { grid-column: 1 / -1; }
   .on-learn { display: grid; grid-template: auto 1fr / 1.7fr 1fr; gap: 1.5rem 4rem; } .on-learn > header { grid-column: 1 / -1; } .kinds { align-content: start; } .on-learn .card { min-height: 60dvh; } .on-learn .card .pic { width: 40dvh; } .on-learn .along { align-content: center; }
-  .scene, .foot { padding-inline: max(3rem, 5vw); } .scene { padding-top: var(--bar); gap: 2rem; } h1 { font-size: 3rem; } h1.quiet { font-size: 2rem; } .lead { font-size: 1.4rem; }
+  .scene, .foot > div { padding-inline: max(3rem, 5vw); } .scene { padding-top: var(--bar); gap: 2rem; } h1 { font-size: 3rem; } h1.quiet { font-size: 2rem; } .lead { font-size: 1.4rem; }
   .at-home, .at-tell, .at-learn { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem 5rem; align-content: start; } .at-home > .top { grid-column: 1 / -1; }
   .at-tell { align-content: center; align-items: center; } .at-tell > header { grid-column: 1 / -1; } .talk { width: 17rem; height: 17rem; font-size: 1.25rem; }
   .at-learn { grid-template: auto 1fr / 1.7fr 1fr; gap: 1.5rem 4rem; } .at-learn > header { grid-column: 1 / -1; } .at-learn .card { min-height: 60dvh; } .at-learn .card .pic { width: 46dvh; } .at-learn .half { align-content: center; } .big { font-weight: 600; font-size: 24rem; } .card-word { font-size: 5rem; }
@@ -293,7 +295,7 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 
 /* A wide screen has room in the middle of the bar, where the voice agent can never cover anything. It scrolls away with the bar. */
 @media (min-width: 60rem) { body { position: relative; } body .agent, body .agent[data-small] { position: absolute; top: var(--bar); right: auto; bottom: auto; left: min(50%, 50% - (75rem - 100vw) / 4); translate: -50%; min-height: 3rem; padding: .3rem 1.1rem .3rem .35rem; font-size: 1.1rem; } .agent .orb { width: 2.3rem; } .agent[data-small] > span { display: inline; }
-  body:has(.top) .foot { padding-bottom: 1.5rem; } .on-guide .lead { max-width: 52rem; } }
+  body:has(.top) .foot > div { padding-bottom: 1.5rem; } .on-guide .lead { max-width: 52rem; } }
 @media (min-width: 100rem) { .topics { grid-template-columns: repeat(3, 1fr); } }
 
 @keyframes ripple { to { transform: scale(1.2); opacity: 0; } }
@@ -348,7 +350,7 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
   .on-choose .languages button { min-height: min(6rem, 9.5dvh); } .on-choose .stay { align-self: start; min-width: 24rem; } .on-choose > :not(header, .two) { flex: none; } .on-choose:has(.stay)::after { display: none; } .at-language .whose:not(#_) { display: block; justify-items: normal; } .at-language h1 { text-align: left; }
 }
 /* Low laptop windows: the bar and the gaps give way first. */
-@media (min-width: 60rem) and (max-height: 60rem) { html { --bar: 1rem; } .scene { row-gap: 1.25rem; padding-bottom: 1.25rem; } .foot, body:has(.top) .foot { padding-block: .5rem; } .on-choose { gap: 1rem !important; } .on-choose h1 { font-size: 2.4rem; } .onward { margin-top: 1rem; } .two .points { gap: .3rem; } .on-landing { row-gap: .9rem; } .at-home .tile .pic { width: 64%; } .with-sketch h1:not(#_), .with-face h1:not(#_) { font-size: clamp(2.4rem, 3.4vw, 3.2rem); } .first:not(#_) { row-gap: 1rem; } .at-write .pane:not(#_) { gap: .5rem; padding: 1.25rem 1.5rem; } }
+@media (min-width: 60rem) and (max-height: 60rem) { html { --bar: 1rem; } .scene { row-gap: 1.25rem; padding-bottom: 1.25rem; } body:not(:has(.on-tour, .on-guide)) .foot > div:not(#_) { padding-block: .5rem; } body:not(:has(.on-tour, .on-guide)) .makers { display: flex; align-items: center; gap: 1.25rem; } body:not(:has(.on-tour, .on-guide)) .makers b { font-size: 1.8rem; } body:not(:has(.on-tour, .on-guide)) .powered { display: flex; align-items: center; } body:not(:has(.on-tour, .on-guide)) .powered img { height: 1.4rem; } .on-choose { gap: 1rem !important; } .on-choose h1 { font-size: 2.4rem; } .onward { margin-top: 1rem; } .two .points { gap: .3rem; } .on-landing { row-gap: .9rem; } .at-home .tile .pic { width: 64%; } .with-sketch h1:not(#_), .with-face h1:not(#_) { font-size: clamp(2.4rem, 3.4vw, 3.2rem); } .first:not(#_) { row-gap: 1rem; } .at-write .pane:not(#_) { gap: .5rem; padding: 1.25rem 1.5rem; } }
 /* The lowest ones: smaller type and rows, so that the main button is still in the first view. */
 @media (min-width: 60rem) and (max-height: 45rem) { .on-landing:not(.on-who) h1 { font-size: 2.5rem; } .menu > div { gap: .5rem; padding-bottom: 1rem; } .menu-head { padding-top: .6rem; } .menu nav { gap: .5rem; } .menu nav section { padding: .6rem .9rem .7rem; } .menu > div > .wide { min-height: 2.6rem; }
   .on-login .pane:not(#_) { gap: .8rem; padding: 1.25rem 1.5rem; } .on-login .join { gap: .9rem; }

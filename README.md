@@ -135,7 +135,7 @@ Every call to Sarvam counts against three limits in `lib/server.ts`: one for eac
 
 The people, and the parts that belong to each, are listed once in `components/places.tsx`: the first page, the menu and the line under the bar all come from it.
 
-The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange always marks a word that may be hard for the listener, and green the word to say instead. The one button to press next is green in the light look and white in the dark one, which is a neutral charcoal. The app follows the device, and the sun or moon in the bar changes it by hand; `components/theme.ts` does that, and every colour is named twice at the top of `app/globals.css`. Shared type and buttons are in the same file, and the game's own parts are in `app/game/game.css`. A picture is a list of flat shapes in `components/Picture.tsx` or `components/game/GamePicture.tsx`, drawn by `components/Strokes.tsx`. The type is Anek by Ek Type (OFL, from Google Fonts), one design for English and all ten scripts.
+The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange always marks a word that may be hard for the listener, and green the word to say instead. The one button to press next is green in the light look and white in the dark one, which is a neutral charcoal. The app follows the device, and the sun or moon in the bar changes it by hand; `components/theme.ts` does that, and every colour is named twice at the top of `app/globals.css`. Shared type and buttons are in the same file, and the game's own parts are in `app/game/game.css`. A picture is a list of flat shapes in `components/Picture.tsx` or `components/game/GamePicture.tsx`, drawn by `components/Strokes.tsx`. The type is Anek by Ek Type (OFL, from Google Fonts), one design for English and all ten scripts. The two signatures in the footer are set in Allura (also OFL).
 
 ## Flow
 
@@ -278,4 +278,4 @@ Without these settings the login link is hidden and everything else works.
 
 ---
 
-Made by **Bidit** and **Debarshi** for the Sarvam AI hackathon. The Sarvam logo belongs to Sarvam AI.
+Made by **Bidit Sadhukhan** and **Debarshi Chakraborty** for the Sarvam AI hackathon. The Sarvam logo belongs to Sarvam AI.
