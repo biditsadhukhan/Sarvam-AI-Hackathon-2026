@@ -17,7 +17,7 @@ In Vercel, add it to the project as `CONNECTOR_KEY` for Production, marked as se
 Add your own connector with:
 
 - **Name**: Akshara
-- **Server address**: `https://sarvam-ai-hackathon-2026.vercel.app/mcp`
+- **Server address**: `https://akshara.biditsadhukhan.in/mcp`
 - **Sign-in**: a shared key, the one from step 1
 
 Test the connection. It should list three tools. Sarvam may review a new connector before it can be used. Cowork's screens may use other words than these.
