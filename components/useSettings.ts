@@ -44,6 +44,6 @@ export function useSettings() {
     const own = { language: nameIn(screens, language) };
     const tag = screens === "en" ? "en-IN" : `${LANGUAGES[screens].tag}-IN`;
     const t: T = (text, parts) => fill(messages[text] ?? text, { ...own, ...parts });
-    return { screens, language, t, num: (n: number) => n.toLocaleString(tag), date: (d: Date) => d.toLocaleDateString(tag, { day: "numeric", month: "short" }) };
+    return { screens, language, t, num: (n: number) => n.toLocaleString(tag), days: (n: number) => n.toLocaleString(tag, { style: "unit", unit: "day", unitDisplay: "long" }), date: (d: Date) => d.toLocaleDateString(tag, { day: "numeric", month: "short" }) };
   }, [screens, language, messages]);
 }

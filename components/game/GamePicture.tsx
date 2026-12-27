@@ -1,6 +1,6 @@
 import { box, M, oval, Strokes, type Stroke } from "../Strokes";
 
-const { white: W, grey: S, blue: B, teal: T, green: G, yellow: Y, gold: O, red: R, purple: P } = M;
+const { ink: W, grey: S, blue: B, teal: T, green: G, yellow: Y, gold: O, red: R, purple: P } = M;
 
 /* Named by concept rather than by word, so a picture never gives the answer away. */
 export const GAME_ART: Record<string, Stroke[]> = {

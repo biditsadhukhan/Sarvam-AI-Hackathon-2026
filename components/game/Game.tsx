@@ -11,7 +11,7 @@ import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 import { Board } from "./Board";
 import { GamePicture } from "./GamePicture";
-import { Hero, ModeIcon, NumberLine, ScoreGraph, VoiceGraph } from "./Scene";
+import { Hero, ModeIcon, TimeLeft, ScoreGraph, VoiceGraph } from "./Scene";
 import { played, PROBLEMS, remember, type Player } from "./shared";
 import { Swap } from "./Swap";
 
@@ -195,7 +195,7 @@ export function Game() {
         <div className="panel">
         {phase === "listening" && <>
           <VoiceGraph stream={mic.current} />
-          <NumberLine ms={LIMIT_MS} num={num} />
+          <TimeLeft ms={LIMIT_MS} />
           <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… say its {language} name")}</p>
           <button className="go" onClick={() => finish(item)}>{t("Done")}</button></>}
         {phase === "checking" && <p className="hint" aria-live="polite">{t("Checking…")}</p>}

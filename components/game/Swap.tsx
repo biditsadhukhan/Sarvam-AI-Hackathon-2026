@@ -4,7 +4,7 @@ import { hush, say } from "@/lib/audio";
 import { LINE_LIMIT_MS, type Form } from "@/lib/game/judge";
 import type { Language } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
-import { NumberLine, VoiceGraph } from "./Scene";
+import { TimeLeft, VoiceGraph } from "./Scene";
 import type { T } from "@/lib/messages";
 import { played, PROBLEMS, remember, type Player } from "./shared";
 
@@ -107,7 +107,7 @@ export function Swap({ language, t, num, roman, player, onExit }: { language: La
     {phase === "ready" && <>{alert}<button className="go" onClick={() => start(line)}>{t("Start reading")}</button></>}
     {phase === "listening" && <>
       <VoiceGraph stream={mic.current} />
-      <NumberLine ms={LINE_LIMIT_MS} num={num} />
+      <TimeLeft ms={LINE_LIMIT_MS} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening…")}</p>
       <button className="go" onClick={() => finish(line)}>{t("Done")}</button></>}
     {phase === "checking" && <p className="hint" aria-live="polite">{t("Checking…")}</p>}

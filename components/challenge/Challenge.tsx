@@ -8,7 +8,7 @@ import { TALK_LIMIT_MS } from "@/lib/game/report";
 import { loans, type Word } from "@/lib/mirror/read";
 import { useAccount } from "../account/useAccount";
 import { Board } from "../game/Board";
-import { NumberLine, VoiceGraph } from "../game/Scene";
+import { TimeLeft, VoiceGraph } from "../game/Scene";
 import { PROBLEMS } from "../game/shared";
 import { Listener } from "../Listener";
 import { Onward } from "../Onward";
@@ -80,7 +80,7 @@ export function Challenge() {
 
   if (phase === "ready") return <main className="scene on-landing on-challenge">
     <Top at="challenge" />
-    <section className="first with-face hue-gold">
+    <section className="first with-face hue-pink">
       <Listener of="grandmother" mood="listening" />
       <h1>{t("Can you speak only {language} for half a minute?")}</h1>
       <div className="dare"><p className="small">{t("Your challenge")}</p><p className="said">{t(asked.text)}</p><button className="text" onClick={another}>{t("Give me another one")}</button></div>
@@ -94,12 +94,12 @@ export function Challenge() {
       <h1 className="quiet">{t("Only {language}")}</h1></header>
     {phase === "agree" && <div className="two"><p className="said">{t(asked.text)}</p><div className="pane"><p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
       {alert}<button className="main" onClick={() => { setAgreed(true); try { localStorage.setItem(AGREED, "1"); } catch {} start(); }}>{t("I agree, start talking")}</button></div></div>}
-    {phase === "listening" && <div className="two"><p className="said">{t(asked.text)}</p><div className="pane"><VoiceGraph stream={mic.current} /><NumberLine ms={TALK_LIMIT_MS} num={num} />
+    {phase === "listening" && <div className="two"><p className="said">{t(asked.text)}</p><div className="pane"><VoiceGraph stream={mic.current} /><TimeLeft ms={TALK_LIMIT_MS} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… no English words!")}</p><button className="main" onClick={finish}>{t("Done")}</button></div></div>}
     {phase === "checking" && <p className="said">{t(asked.text)}</p>}
-    {phase === "checking" && <div className="thinking hue-gold"><Listener of="grandmother" mood="puzzled" /><p className="hint" aria-live="polite">{t("Your grandmother is thinking…")}</p></div>}
+    {phase === "checking" && <div className="thinking hue-pink"><Listener of="grandmother" mood="puzzled" /><p className="hint" aria-live="polite">{t("Your grandmother is thinking…")}</p></div>}
     {phase === "result" && result && (result.native + result.missed + free.length === 0 ? <><p className="lead">{t("No words were heard.")}</p><button className="main" onClick={start}>{t("Try again")}</button></> : <><div className="two">
-      <div className="mark hue-gold" aria-live="polite"><Listener of="grandmother" mood={result.score >= 75 ? "glad" : result.score >= 55 ? "listening" : "puzzled"} /><p className="score">{num(result.score)}<small>/{num(100)}</small></p><p className="said">{t(verdict(result.score))}</p>
+      <div className="mark hue-pink" aria-live="polite"><Listener of="grandmother" mood={result.score >= 75 ? "glad" : result.score >= 55 ? "listening" : "puzzled"} /><p className="score">{num(result.score)}<small>/{num(100)}</small></p><p className="said">{t(verdict(result.score))}</p>
         {result.short && <p className="small">{t("That was short. Say more to earn more.")}</p>}
         {player?.nickname && me?.board && <p>{result.ranked ? t("Saved to the leaderboard.") : t("Practice. Each challenge counts once a day, on the first try.")}{result.rank ? ` ${t("Rank this week")}: ${num(result.rank)}` : ""}</p>}{join}</div><div>
       {missed.length > 0 && <section><h2>{t("These cost you points")}</h2>
