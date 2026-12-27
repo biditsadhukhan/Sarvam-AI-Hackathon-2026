@@ -115,12 +115,9 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 
 /* Whose models these are */
 /* The footer: one dark band across the window in both looks, because Sarvam's logo is white. Inside it the usual colour names are set to their light-on-dark values. */
-.foot { --ink: #f4f4f5; --grey: #b3bcc2; --line: rgb(255 255 255 / .14); background: var(--foot); color: var(--ink); } .foot > div { max-width: 120rem; margin: 0 auto; padding: 1.5rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); display: grid; gap: 2rem; }
-.foot a { text-decoration: none; } .foot nav a, .powered { transition: color .2s; } .foot nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
-.foot-more { display: none; } body:has(.on-tour, .on-guide) .foot-more { display: grid; gap: 1.75rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); } body:has(.on-tour, .on-guide) .foot > div { padding-top: 2.75rem; }
-.foot .brand { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.7rem; } .foot .brand svg { width: 2.4rem; } .foot-more p { margin-top: .5rem; color: var(--grey); font-size: 1.15rem; } .foot nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; } .foot nav a { min-height: 2.75rem; padding-block: .5rem; color: var(--grey); font-size: 1.05rem; line-height: 1.4; overflow-wrap: anywhere; }
-.foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; } .makers > span, .powered span { display: block; color: var(--grey); font-size: .95rem; line-height: 1.4; } .makers p { display: flex; flex-wrap: wrap; gap: 0 2.5rem; } .makers b { padding-right: .2em; font: 400 2.3rem/1.35 var(--signature), cursive; white-space: nowrap; }
-.powered { display: grid; gap: .5rem; min-height: 2.75rem; } .powered img { display: block; width: auto; height: 1.9rem; }
+.foot { --ink: #f4f4f5; --grey: #b3bcc2; --line: rgb(255 255 255 / .14); background: var(--foot); color: var(--ink); } .foot > div { max-width: 120rem; margin: 0 auto; padding: 1.5rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+.makers > span, .powered span { display: block; color: var(--grey); font-size: .95rem; line-height: 1.4; } .makers p { display: flex; flex-wrap: wrap; gap: 0 2.5rem; } .makers b { padding-right: .2em; font: 400 2.3rem/1.35 var(--signature), cursive; white-space: nowrap; }
+.powered { display: grid; gap: .5rem; min-height: 2.75rem; text-decoration: none; } .powered img { display: block; width: auto; height: 1.9rem; }
 
 /* A way on to another part */
 .first { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
@@ -269,7 +266,7 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 /* The voice agent, and the written guide */
 .with-mic svg { width: 1.4rem; flex: none; } .with-mic { display: flex; align-items: center; justify-content: center; gap: .6rem; }
 /* The agent's button floats on the first screen of every part (those with the bar), never over a recording */
-.agent { display: none; position: fixed; z-index: 15; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); min-height: 3.75rem; max-width: calc(100vw - 2rem); align-items: center; gap: .7rem; padding: .4rem 1.2rem .4rem .4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 600; box-shadow: 0 10px 30px -10px rgb(15 50 44 / .4); font-size: 1.15rem; } body:has(.top) .agent { display: flex; } body:has(.top) .foot > div { padding-bottom: 6.5rem; } body:has(.on-tour, .on-guide) .foot > div:not(#_) { padding-bottom: 2rem; }
+.agent { display: none; position: fixed; z-index: 15; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); min-height: 3.75rem; max-width: calc(100vw - 2rem); align-items: center; gap: .7rem; padding: .4rem 1.2rem .4rem .4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 600; box-shadow: 0 10px 30px -10px rgb(15 50 44 / .4); font-size: 1.15rem; } body:has(.top) .agent { display: flex; } body:has(.top) .foot > div { padding-bottom: 6.5rem; } body:has(.on-tour, .on-guide) .foot > div { padding-bottom: 2rem; }
 .agent[data-small] { padding: .4rem; } .agent[data-small] > span { display: none; } .agent .orb { width: 2.9rem; } @media (hover: hover) { .agent:hover { background: var(--touched); } }
 /* On the phone home page it sits in the bar, beside the main button, so it covers no card. */
 @media (max-width: 59.99rem) { body:has(.on-who .doors) .agent { bottom: calc(max(.5rem, env(safe-area-inset-bottom)) - .1rem); padding: .4rem; } body:has(.on-who .doors) .agent > span { display: none; } .on-who .doors .main { flex-basis: calc(100% - 5rem) !important; margin-right: 5rem; } }
@@ -287,7 +284,7 @@ html:has(.menu[open]) { overflow: hidden; } .menu > div { min-height: 100%; disp
 @media (min-width: 60rem) {
   .voice { height: 7rem; } .on-pick { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5rem; align-content: start; } .on-pick > header { grid-column: 1 / -1; }
   .on-learn { display: grid; grid-template: auto 1fr / 1.7fr 1fr; gap: 1.5rem 4rem; } .on-learn > header { grid-column: 1 / -1; } .kinds { align-content: start; } .on-learn .card { min-height: 60dvh; } .on-learn .card .pic { width: 40dvh; } .on-learn .along { align-content: center; }
-  .scene, .foot > div { padding-inline: max(3rem, 5vw); } body:has(.on-tour, .on-guide) .foot-more { grid-template-columns: 1fr minmax(0, 1.6fr); gap: 4rem; } .foot nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } .scene { padding-top: var(--bar); gap: 2rem; } h1 { font-size: 3rem; } h1.quiet { font-size: 2rem; } .lead { font-size: 1.4rem; }
+  .scene, .foot > div { padding-inline: max(3rem, 5vw); } .scene { padding-top: var(--bar); gap: 2rem; } h1 { font-size: 3rem; } h1.quiet { font-size: 2rem; } .lead { font-size: 1.4rem; }
   .at-home, .at-tell, .at-learn { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem 5rem; align-content: start; } .at-home > .top { grid-column: 1 / -1; }
   .at-tell { align-content: center; align-items: center; } .at-tell > header { grid-column: 1 / -1; } .talk { width: 17rem; height: 17rem; font-size: 1.25rem; }
   .at-learn { grid-template: auto 1fr / 1.7fr 1fr; gap: 1.5rem 4rem; } .at-learn > header { grid-column: 1 / -1; } .at-learn .card { min-height: 60dvh; } .at-learn .card .pic { width: 46dvh; } .at-learn .half { align-content: center; } .big { font-weight: 600; font-size: 24rem; } .card-word { font-size: 5rem; }
