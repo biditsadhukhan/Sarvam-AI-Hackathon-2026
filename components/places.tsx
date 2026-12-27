@@ -26,14 +26,14 @@ export const PlaceIcon = ({ of }: { of: Place }) => <svg viewBox="0 0 48 48" ari
  * Who the app helps you talk to. This is the one choice that everything else follows from: the home page, the bar and the menu are all made from it.
  * With a `listener` you can explain something to them; `also` lists the other parts for the same person.
  */
-type Someone = { title: Text; hue: string; listener?: Listener; also: readonly Place[]; /** What is chosen until you choose. A topic or a part. */ first: string };
+type Someone = { title: Text; about: Text; hue: string; listener?: Listener; also: readonly Place[]; /** What is chosen until you choose. A topic or a part. */ first: string };
 export const PEOPLE = {
-  patient: { title: "A patient", hue: "teal", listener: "patient", also: ["health"], first: "bp" },
-  customer: { title: "A customer", hue: "blue", listener: "customer", also: [], first: "waiting" },
-  grandmother: { title: "My grandmother", hue: "pink", listener: "grandmother", also: ["challenge"], first: "challenge" },
-  child: { title: "My child", hue: "purple", also: ["letters", "stories"], first: "letters" },
-  news: { title: "Radio listeners", hue: "red", listener: "news", also: [], first: "bp" },
-  me: { title: "Just me", hue: "green", also: ["mirror", "words", "practise", "games"], first: "mirror" },
+  patient: { title: "A patient", about: "About an illness, a medicine or a prescription", hue: "teal", listener: "patient", also: ["health"], first: "bp" },
+  customer: { title: "A customer", about: "About a policy, in plain words", hue: "blue", listener: "customer", also: [], first: "waiting" },
+  grandmother: { title: "My grandmother", about: "Anything, or the funny challenge", hue: "pink", listener: "grandmother", also: ["challenge"], first: "challenge" },
+  child: { title: "My child", about: "Letters and very short stories", hue: "purple", also: ["letters", "stories"], first: "letters" },
+  news: { title: "Radio listeners", about: "News that everyone can follow", hue: "red", listener: "news", also: [], first: "bp" },
+  me: { title: "Just me", about: "See your own words, and practise", hue: "green", also: ["mirror", "words", "practise", "games"], first: "mirror" },
 } as const satisfies Record<string, Someone>;
 export type Person = keyof typeof PEOPLE;
 export const PERSONS = Object.keys(PEOPLE) as Person[];
