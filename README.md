@@ -2,9 +2,9 @@
 
 **You said it. But did they understand it?** Explaining something simply is a skill, and Akshara helps you learn it, a few minutes a day. It is for health workers, insurance agents, and anyone whose New Year resolution is to be understood by the people they talk to.
 
-**[Open the app](https://sarvam-ai-hackathon-2026.vercel.app)** · **[Watch the demo, 3 min](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill · Ten Indian languages · Every bit of AI runs on Sarvam
+**[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the demo, 3 min](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill · Ten Indian languages · Every bit of AI runs on Sarvam
 
-[![A message about high blood pressure with 7 hard words marked; the patient asks what one means, gets an answer, and says back what she understood](docs/demo.gif)](https://sarvam-ai-hackathon-2026.vercel.app/demo.mp4)
+[![A message about high blood pressure with 7 hard words marked; the patient asks what one means, gets an answer, and says back what she understood](docs/demo.gif)](https://akshara.biditsadhukhan.in/demo.mp4)
 
 ## How you learn it
 
@@ -17,12 +17,12 @@
 
 ## Try it in one minute, without a microphone or a keyboard
 
-1. Open [the app](https://sarvam-ai-hackathon-2026.vercel.app). **A patient** is already chosen. Tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
+1. Open [the app](https://akshara.biditsadhukhan.in). **A patient** is already chosen. Tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
 2. Tap **Hear what they ask**. The patient asks her first question out loud, with the English under it. Tap **Give me an answer**, or answer yourself. After three questions she says what she understood.
 3. Tap **See it said simply** to see the same message without the hard words, and **Make a voice note** to get it as a sound file to send.
 4. Tap **Hear what they understood**, then **Practise 7 words** (the number differs). Tap **Show me** to see each answer, or **Say it** if you have a microphone.
-5. Then [explain a prescription](https://sarvam-ai-hackathon-2026.vercel.app/health): tap **Try an example**, tick each medicine, and **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
-6. Go back and choose someone else. **A customer** has insurance terms, **My grandmother** has [the challenge](https://sarvam-ai-hackathon-2026.vercel.app/challenge), **My child** has letters and [stories](https://sarvam-ai-hackathon-2026.vercel.app/letters?stories), and **Just me** shows which words you borrow.
+5. Then [explain a prescription](https://akshara.biditsadhukhan.in/health): tap **Try an example**, tick each medicine, and **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
+6. Go back and choose someone else. **A customer** has insurance terms, **My grandmother** has [the challenge](https://akshara.biditsadhukhan.in/challenge), **My child** has letters and [stories](https://akshara.biditsadhukhan.in/letters?stories), and **Just me** shows which words you borrow.
 
 Lost? Tap **Talk to me**, the glowing button at the top, or in the corner on a phone, and ask out loud in your own language.
 
