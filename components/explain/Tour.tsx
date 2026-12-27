@@ -21,10 +21,10 @@ import { useAlso } from "../useAlso";
 import { choose, useSettings } from "../useSettings";
 
 const STEPS: readonly (readonly [Text, Text])[] = [
-  ["Say it", "Explain it out loud, the way you would to them."],
-  ["See it", "Orange words are the ones they may miss."],
-  ["Answer them", "They ask about what was not clear. Answer with the green words."],
-  ["Remember it", "The hard words you said come back until the easy ones come first."],
+  ["Say it", "Explain it out loud, as you normally would."],
+  ["See it", "Words that may be hard for them are marked in orange."],
+  ["Answer them", "The app asks you questions, like your listener would. Answer with the easier words, marked in green."],
+  ["Remember it", "Practise the easier words, until they are the first ones you think of."],
 ];
 const EACH_MS = 4500;
 
@@ -75,11 +75,11 @@ export function Tour() {
   return <main className="scene on-tour">
     <Top />
     <section className="opening">
-      <h1>{t("Say it so they understand")}</h1>
-      <p className="lead">{t("Say it, see which words they may miss, and say it again.")}</p>
+      <h1>{t("Explain things in simple words")}</h1>
+      <p className="lead">{t("Speak in your own language. The app shows which of your words are hard to understand, and gives you easier ones.")}</p>
       <div className="opening-do"><a className="wide link" href="#how">{t("See how it works")}</a>{again > 0 && <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a>}</div>
-      <h2>{t("Who are you talking to?")} <span>{t("Choose a person to start.")}</span></h2>
-      <nav className="lineup" aria-label={t("Who are you talking to?")}>{PERSONS.map((p) => <a key={p} className={`hue-${person(p).hue}`} href={homeOf(p)}><Listener of={p} mood="glad" /><b>{t(person(p).title)}</b><span>{t(person(p).about)}</span></a>)}</nav>
+      <h2>{t("What do you want to do?")}</h2>
+      <nav className="lineup" aria-label={t("What do you want to do?")}>{PERSONS.map((p) => <a key={p} className={`hue-${person(p).hue}`} href={homeOf(p)}><Listener of={p} mood="glad" /><p><b>{t(person(p).does)}</b><span>{t(person(p).about)}</span></p></a>)}</nav>
     </section>
     <section id="how"><h2>{t("How it works")}</h2><Demo /></section>
     <section><h2>{t("What you can do here")}</h2><div className="bento">{PERSONS.flatMap(also).map(tile)}</div></section>

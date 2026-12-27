@@ -257,7 +257,7 @@ export function Mirror() {
         <details><summary>{t("What we heard")}</summary><p>{words.map((w) => w.text).join(" ")}</p></details>
         <div className="next"><button className="wide" onClick={talk}>{t("Talk again")}</button>
           {practise && <a className="wide link" href="/learn">{t("Listen and repeat")}</a>}</div>
-        {borrowed.length > 0 && <Listeners title="Who would miss these words?" />}
+        {borrowed.length > 0 && <Listeners title="Who may not understand these words?" />}
       </div></div>}
   </main>;
 }

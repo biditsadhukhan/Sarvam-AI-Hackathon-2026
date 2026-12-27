@@ -21,12 +21,12 @@ export function Home({ who, about, alert, agreed, onWho, onAbout, onTalk, onWrit
     <Top />
     <section className="first">
       <div className={`told-to hue-${person(who).hue}`}>
-        <h1>{t("Say it so they understand")}</h1>
-        <p className="lead">{t("Say it, see which words they may miss, and say it again.")}</p>
+        <h1>{t("Explain things in simple words")}</h1>
+        <p className="lead">{t("Speak in your own language. The app shows which of your words are hard to understand, and gives you easier ones.")}</p>
         <Example words={hero(language)} of={who} label={t("Example: the hard words of a sentence turn into everyday ones")} />
         {again > 0 && <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a>}</div>
       <div className="choosing">
-      <div className="ask" role="group" aria-labelledby="who"><h2 id="who"><b aria-hidden="true">{num(1)}</b>{t("Who are you talking to?")}</h2>
+      <div className="ask" role="group" aria-labelledby="who"><h2 id="who"><b aria-hidden="true">{num(1)}</b>{t("Who is this for?")}</h2>
         <div className="people">{PERSONS.map((p) => <button key={p} className={`hue-${person(p).hue}`} aria-pressed={p === who} onClick={() => onWho(p)}><PersonIcon of={p} />{t(person(p).title)}</button>)}</div></div>
       <div className="ask" role="group" aria-labelledby="what"><h2 id="what"><b aria-hidden="true">{num(2)}</b>{t(listener ? "What will you explain?" : "What do you want to do?")}</h2>
         <div className="options">{what.map((x) => <button key={x.id} aria-pressed={x.id === about} onClick={() => onAbout(x.id)}>{t(x.title)}</button>)}

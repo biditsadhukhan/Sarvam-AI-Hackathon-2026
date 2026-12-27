@@ -193,8 +193,8 @@ export function Explain() {
 
     {phase === "result" && heard && <><div className="two"><div>
       {!heard.words.length ? <p className="lead">{t("No words were heard.")}</p> : <>
-        <h2 aria-live="polite">{hard.length ? t("Words they may miss: {n}", { n: num(hard.length) }) : t("We found no hard words.")}</h2>
-        {hard.length > 0 && <p className="small">{t("Orange words are the ones they may miss.")}</p>}
+        <h2 aria-live="polite">{hard.length ? t("Hard words: {n}", { n: num(hard.length) }) : t("We found no hard words.")}</h2>
+        {hard.length > 0 && <p className="small">{t("Words that may be hard for them are marked in orange.")}</p>}
         {tries.length > 1 && <ol className="tries">{tries.map((x, i) => <li key={i}><span>{t("Try {n}", { n: num(i + 1) })}</span><i style={{ "--part": x.hard / most } as CSSProperties} /><b>{num(x.hard)}</b></li>)}</ol>}
         <p className="told" lang={tag}><Told {...heard} locked={listener === "customer"} /></p>
         {gone.length > 0 && <p className="problem">{t("Numbers from your first try that are missing now: {numbers}", { numbers: gone.join(", ") })}</p>}
