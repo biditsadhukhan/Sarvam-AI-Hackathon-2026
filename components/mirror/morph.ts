@@ -1,5 +1,5 @@
 /**
- * Turns one written word into another the way manim's Transform does. Each word becomes a distance field (how far every point is from the
+ * Turns one written word into another. Each word becomes a distance field (how far every point is from the
  * nearest edge of the letters), and a blend of two fields has a clean outline at every step. It works for any script the browser can draw.
  */
 type Field = { w: number; h: number; d: Float32Array };

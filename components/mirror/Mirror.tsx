@@ -7,7 +7,7 @@ import { PROMPTS } from "@/lib/game/prompts";
 import { TALK_LIMIT_MS } from "@/lib/game/report";
 import type { Origin } from "@/lib/mirror/loans";
 import { count, loans, stem, type Word } from "@/lib/mirror/read";
-import { NumberLine, VoiceGraph } from "../game/Scene";
+import { TimeLeft, VoiceGraph } from "../game/Scene";
 import { PROBLEMS as SHARED } from "../game/shared";
 import type { Text } from "@/lib/messages";
 import { LANGUAGES } from "@/lib/game/languages";
@@ -221,7 +221,7 @@ export function Mirror() {
 
     {phase === "listening" && <div className="two"><div>{question}</div><div className="pane">
       <VoiceGraph stream={mic.current} />
-      <NumberLine ms={TALK_LIMIT_MS} num={num} />
+      <TimeLeft ms={TALK_LIMIT_MS} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… talk the way you always do")}</p>
       <button className="main" onClick={finish}>{t("Done")}</button></div></div>}
     {phase === "checking" && <p className="hint" aria-live="polite">{t("Sorting your words…")}</p>}

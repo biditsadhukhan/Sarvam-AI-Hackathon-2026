@@ -12,7 +12,7 @@ import { TALK_LIMIT_MS } from "@/lib/game/report";
 import { LONGEST } from "@/lib/message/text";
 import { addFirst, keep } from "@/lib/practice/deck";
 import { today } from "@/lib/store";
-import { NumberLine, VoiceGraph } from "../game/Scene";
+import { TimeLeft, VoiceGraph } from "../game/Scene";
 import { PROBLEMS } from "../game/shared";
 import { Fill } from "../message/Fill";
 import { Same } from "../message/Same";
@@ -183,7 +183,7 @@ export function Explain() {
 
     {phase === "listening" && <div className="two"><div>{task}
       {hard.some((h) => h.easy) && <p className="kept" lang={tag}>{hard.filter((h) => h.easy).map((h) => <span key={h.from}>{h.easy!.text}</span>)}</p>}</div><div className="pane">
-      <VoiceGraph stream={mic.current} /><NumberLine ms={TALK_LIMIT_MS} num={num} />
+      <VoiceGraph stream={mic.current} /><TimeLeft ms={TALK_LIMIT_MS} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… explain it to them")}</p>
       <button className="main" onClick={finish}>{t("Done")}</button></div></div>}
     {phase === "checking" && <p className="hint" aria-live="polite">{t("Looking for hard words…")}</p>}

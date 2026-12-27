@@ -1,12 +1,13 @@
-import type { CSSProperties } from "react";
-
-/* Manim's own colour names. Each picture is a list of outlines, drawn one after another and then tinted, like DrawBorderThenFill. */
-export const M = { white: "#ffffff", grey: "#9a9a9a", blue: "#58c4dd", teal: "#5cd0b3", green: "#83c167", yellow: "#ffee58", gold: "#f0ac5f", red: "#fc6255", purple: "#b189c6" };
+/* The colours of the pictures. A picture is a list of shapes: with a `tint` a shape is filled, without one it is a line. */
+export const M = { ink: "#33454f", grey: "#93a4ab", blue: "#3f8fe0", teal: "#1fa39a", green: "#5aa845", yellow: "#f0b323", gold: "#ee8a3a", red: "#e5574e", purple: "#9166d6" };
 export type Stroke = [d: string, color: string, tint?: number];
 
 export const box = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}z`;
 export const oval = (x: number, y: number, a: number, b = a) => `M${x - a} ${y}a${a} ${b} 0 1 1 ${2 * a} 0a${a} ${b} 0 1 1 ${-2 * a} 0z`;
 
-const at = (i: number, n: number) => ({ "--at": (i / n).toFixed(2) }) as CSSProperties;
-export const Strokes = ({ of }: { of: Stroke[] }) => <>{of.map(([d, color, tint], i) =>
-  <path key={i} className="stroke" d={d} pathLength={1} stroke={color} fill={tint ? color : "none"} fillOpacity={tint ?? 0} style={at(i, of.length)} />)}</>;
+const mix = (color: string, part: number, other = 255) => `#${[1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * part + other * (1 - part)).toString(16).padStart(2, "0")).join("")}`;
+/** Solid shapes. A light tint gives a light tone of the colour, and the rim is a darker tone of the same colour, so that shapes of one colour stay apart. White paper and metal have an ink rim. */
+export const Strokes = ({ of }: { of: Stroke[] }) => <g strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">{of.map(([d, color, tint], i) => {
+  const solid = color === M.ink ? (tint === 1 ? color : "#ffffff") : mix(color, Math.min(1, .5 + (tint ?? 0)));
+  return <path key={i} d={d} fill={tint ? solid : "none"} stroke={tint && color !== M.ink ? mix(color, .82, 0) : color} />;
+})}</g>;

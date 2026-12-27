@@ -1,37 +1,53 @@
-import type { CSSProperties } from "react";
 import type { Person } from "./places";
-import { M } from "./Strokes";
 
 export type Mood = "listening" | "puzzled" | "glad";
-type Line = [d: string, color?: "hue" | "soft"];
+/** A filled shape, or a line when it has a width. "hue" is the person's own colour. */
+type Shape = [d: string, color: string, width?: number];
+const HAIR = "#2b2430", SILVER = "#d3d7dc", WHITE = "#ffffff", INK = "#3a2a2a", HUE = "var(--hue)";
+const SHOULDERS = "M28 160c0-32 18-48 52-48s52 16 52 48z";
 
-/** What tells the six apart, drawn around the same face. The head is a circle of 30 around 80, 66. */
-const LOOKS: Record<Person, { head: Line[]; body: Line[]; glasses?: true }> = {
-  patient: { head: [["M50 62c0-20 13-32 32-31 17 1 28 12 28 30-10-2-17-7-21-14-8 9-22 14-39 15z"]], body: [["M30 156c2-30 18-46 50-46s48 16 50 46"], ["M66 112l14 15 14-15"], ["M108 130v18M99 139h18", "hue"]] },
-  customer: { head: [["M50 60c-1-18 11-30 30-30s31 12 30 30c-5-3-8-8-9-14-13 5-30 5-42 0-1 6-4 11-9 14z"]], body: [["M30 156c2-30 18-46 50-46s48 16 50 46"], ["M64 112l16 14 16-14M80 126l-6 8 6 20 6-20z"], ["M104 128h26v28h-26M110 137h14M110 145h14", "hue"]] },
-  grandmother: { head: [["M51 58c2-17 13-26 29-26s27 9 29 26c-10-4-21-10-29-24-8 14-19 20-29 24z"], ["M68 24a12 10 0 1 1 24 0 12 10 0 0 1-24 0z"], ["M80 45v1", "hue"]], body: [["M26 156c3-32 20-46 54-46s51 14 54 46"], ["M60 113c12 12 34 24 46 43M46 119c14 10 32 22 40 37", "hue"]], glasses: true },
-  child: { head: [["M80 36c-2-10 4-18 14-19M80 36c-4-7-10-10-17-9"], ["M53 54c6-12 16-18 27-18s21 6 27 18", "soft"]], body: [["M40 156c1-26 14-42 40-42s39 16 40 42"], ["M62 118v18h36v-18M62 136v20M98 136v20", "hue"]] },
-  news: { head: [["M50 60c0-18 12-29 30-29s30 11 30 29c-14-1-24-6-30-14-6 8-16 13-30 14z"], ["M45 62c-2-26 13-42 35-42s37 16 35 42M40 60h10v18H40zM110 60h10v18h-10z", "hue"]], body: [["M30 156c2-30 18-46 50-46s48 16 50 46"], ["M68 112c4 7 20 7 24 0"]] },
-  me: { head: [["M50 63c-1-20 12-33 31-33 18 0 30 13 29 33-4-4-6-9-6-14-14 1-26-2-34-8-4 9-10 17-20 22z"]], body: [["M30 156c2-30 18-46 50-46s48 16 50 46"], ["M64 112c2 12 30 12 32 0", "hue"]] },
+/** What tells the six apart. The head is about 60 wide around 80, 66. `back` lies behind the head and `front` on top of it. */
+const LOOKS: Record<Person, { skin: string; back?: Shape[]; body: Shape[]; front: Shape[]; glasses?: true }> = {
+  patient: { skin: "#c98a5e", body: [[SHOULDERS, HUE], ["M66 112l14 18 14-18z", WHITE], ["M106 126h7v7h7v7h-7v7h-7v-7h-7v-7h7z", WHITE]],
+    front: [["M49 64c-4-24 12-36 32-35 20 1 32 14 30 35-5-2-7-8-8-14-14 4-30 3-42-3-3 7-7 13-12 17z", HAIR], ["M68 77q6-4 12-1 6-3 12 1-6 4-12 2-6 2-12-2z", HAIR]] },
+  customer: { skin: "#e0a878", body: [[SHOULDERS, HUE], ["M62 113l18 20 18-20-6-4H68z", WHITE], ["M76 128h8l4 24-8 8-8-8z", "#f0b323"]],
+    front: [["M49 62c-3-22 11-34 32-34 20 0 33 12 30 34-5-2-7-7-8-13-8-6-14-8-20-8-12 0-20 4-26 9-1 6-3 10-8 12z", HAIR]] },
+  grandmother: { skin: "#d49a6c", back: [["M66 24a14 12 0 1 1 28 0 14 12 0 0 1-28 0z", SILVER], ["M47 70c-3-28 12-42 33-42s36 14 33 42c-4 14-62 14-66 0z", SILVER]],
+    body: [["M24 160c1-34 20-49 56-49s55 15 56 49z", WHITE], ["M46 116c14 12 40 26 58 44h32c-1-30-18-46-38-49-8 8-28 10-36 0z", HUE], ["M50 113c16 14 44 28 62 47", "#f0b323", 4]],
+    front: [["M52 58c4-18 13-26 28-26s24 8 28 26c-12-3-22-9-28-19-6 10-16 16-28 19z", SILVER], ["M77 48a3 3 0 1 1 6 0 3 3 0 0 1-6 0z", "#c2332c"]], glasses: true },
+  child: { skin: "#d99e70", body: [["M38 160c0-30 14-44 42-44s42 14 42 44z", "#f0b323"], ["M58 160v-22h44v22z", HUE], ["M60 140V118M100 140V118", HUE, 7]],
+    front: [["M49 62c-3-22 12-33 31-33s34 11 31 33c-6-10-14-16-31-16s-25 6-31 16z", HAIR], ["M78 32c-3-10 3-17 13-18-4 6-4 12-3 18z", HAIR]] },
+  news: { skin: "#b97b52", back: [["M44 92c-6-42 8-64 36-64s42 22 36 64c-8 8-20 8-26 4H70c-6 4-18 4-26-4z", HAIR]], body: [[SHOULDERS, HUE], ["M66 112c4 12 24 12 28 0z", "#b97b52"]],
+    front: [["M50 60c0-18 12-28 30-28s30 10 30 28c-14 0-24-5-30-13-6 8-16 13-30 13z", HAIR], ["M44 62c-2-26 13-42 36-42s38 16 36 42", "#4b5a63", 5], ["M38 58h9q3 0 3 3v16q0 3-3 3h-4q-7-2-7-11 0-8 2-11zM122 58h-9q-3 0-3 3v16q0 3 3 3h4q7-2 7-11 0-8-2-11z", HUE]] },
+  me: { skin: "#d59565", back: [["M46 84c-6-36 8-56 34-56s40 20 34 56c-2 10-10 14-14 12H60c-4 2-12-2-14-12z", HAIR]], body: [[SHOULDERS, HUE], ["M64 112c3 13 29 13 32 0z", "#d59565"]],
+    front: [["M49 66c-2-22 11-35 32-35 19 0 32 13 30 35-6-4-9-10-10-16-14 1-24-2-32-8-3 10-10 19-20 24z", HAIR]] },
 };
-const FACES: Record<Mood, Line[]> = {
-  listening: [["M62 56q6-4 12 0M86 56q6-4 12 0", "soft"], ["M74 84h12"]],
-  puzzled: [["M61 57l13-3M86 51q7-5 13 1"], ["M71 86q5-5 9-1t9-1"], ["M124 26c0-8 14-9 14 1 0 7-7 7-7 14M131 49v1", "hue"]],
-  glad: [["M61 55q7-6 13-1M86 54q6-5 13 1"], ["M67 81q13 15 26 0"], ["M124 40l10-6M120 28l6-10M128 52h10", "hue"]],
+const FACES: Record<Mood, Shape[]> = {
+  listening: [["M62 57q6-4 12 0M86 57q6-4 12 0", INK, 2.6], ["M73 84q7 4 14 0", INK, 2.8]],
+  puzzled: [["M61 58l13-4M86 52q7-5 13 1", INK, 2.6], ["M71 87q5-5 9-1t9-1", INK, 2.8], ["M126 24c0-9 15-10 15 1 0 8-8 8-8 15M133 48v1", "#b34700", 5]],
+  glad: [["M61 56q7-6 13-1M86 55q6-5 13 1", INK, 2.6], ["M67 79h26c-1 9-6 14-13 14s-12-5-13-14z", "#8c2f2a"], ["M69 79h22l-1 4H70z", WHITE], ["M124 40l10-6M120 28l6-10M128 52h10", "#f0b323", 4]],
 };
-const color = (c?: "hue" | "soft") => (c === "hue" ? "var(--hue)" : c === "soft" ? M.grey : "currentColor");
-const lines = (of: Line[], first = 0) => of.map(([d, c], i) => <path key={d} className="stroke" d={d} pathLength={1} stroke={color(c)} style={{ "--at": .12 * (first + i) } as CSSProperties} />);
+const shapes = (of: Shape[]) => of.map(([d, c, width]) => <path key={d} d={d} fill={width ? "none" : c} stroke={width ? c : "none"} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />);
 
-/** Whoever you are talking to, in a few lines. The face follows how much of it they got: it says nothing that the words beside it do not. */
+/** Whoever you are talking to. The face follows how much of it they got: it says nothing that the words beside it do not. */
 export function Listener({ of, mood }: { of: Person; mood: Mood }) {
-  const { head, body, glasses } = LOOKS[of];
-  return <svg key={of} className={`listener is-${mood}`} viewBox="0 0 160 160" aria-hidden="true">
-    {lines(body, 3)}
+  return <svg key={of} className={`listener is-${mood}`} viewBox="0 0 160 160" aria-hidden="true"><Figure of={of} mood={mood} /></svg>;
+}
+/** The same person as a small round portrait. */
+export const Portrait = ({ of }: { of: Person }) => <svg className="portrait-icon" viewBox="0 0 160 160" aria-hidden="true">
+  <circle cx="80" cy="80" r="80" fill="color-mix(in srgb, var(--hue) 20%, #fff)" /><g transform="translate(4 12) scale(.95)"><Figure of={of} mood="listening" /></g></svg>;
+
+function Figure({ of, mood }: { of: Person; mood: Mood }) {
+  const { skin, back = [], body, front, glasses } = LOOKS[of];
+  return <>
+    <g className="head">{shapes(back)}</g>
+    {shapes([["M68 88h24v26q-12 12-24 0z", skin]])}<path d="M68 96q12 8 24 0v8q-12 8-24 0z" fill="#000" opacity=".12" />
+    {shapes(body)}
     <g className="head">
-      {lines([["M50 66a30 30 0 0 1 60 0 30 32 0 0 1-60 0z"]])}{lines(head, 2)}
-      {glasses && lines([["M57 66a10 10 0 1 1 20 0 10 10 0 0 1-20 0zM83 66a10 10 0 1 1 20 0 10 10 0 0 1-20 0zM77 65q3-3 6 0", "hue"]], 4)}
-      <g className="eyes"><circle cx="68" cy="67" r="2.6" /><circle cx="92" cy="67" r="2.6" /></g>
-      {(Object.keys(FACES) as Mood[]).map((m) => <g key={m} className="face" data-on={m === mood || undefined}>{FACES[m].map(([d, c]) => <path key={d} d={d} stroke={color(c)} />)}</g>)}
-    </g>
-  </svg>;
+      {shapes([["M46 68a7 8 0 1 1 14 0 7 8 0 0 1-14 0zM100 68a7 8 0 1 1 14 0 7 8 0 0 1-14 0z", skin], ["M50 64a30 31 0 0 1 60 0c0 20-12 36-30 36S50 84 50 64z", skin]])}
+      {shapes(front)}
+      <g className="eyes" fill={INK}><circle cx="68" cy="67" r="3.2" /><circle cx="92" cy="67" r="3.2" /></g>
+      {glasses && shapes([["M57 67a11 11 0 1 1 22 0 11 11 0 0 1-22 0zM81 67a11 11 0 1 1 22 0 11 11 0 0 1-22 0z", "#5b4636", 2.6]])}
+      {(Object.keys(FACES) as Mood[]).map((m) => <g key={m} className="face" data-on={m === mood || undefined}>{shapes(FACES[m])}</g>)}
+    </g></>;
 }

@@ -3,12 +3,11 @@ import { type ReactNode } from "react";
 import { say } from "@/lib/audio";
 import { LANGUAGES } from "@/lib/game/languages";
 import { surprises, type Origin } from "@/lib/mirror/loans";
-import { count } from "@/lib/mirror/read";
 import { example, native } from "@/lib/mirror/speech";
-import { Tongues } from "../Tongues";
+import { Example } from "../Example";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
-import { Verse } from "./Verse";
+import { MicIcon } from "../guide/Guide";
 
 /** The first screen of the mirror: the question, an example of the answer in their language, and one button. */
 export function Landing({ from, alert, agreed, onTalk, onUpload, onSample, onForget, onTrouble }: { from: Record<Origin, string>; alert: ReactNode; agreed: boolean; onTalk: () => void; onUpload: () => void; onSample: () => void; onForget: () => void; onTrouble: (e: unknown) => void }) {
@@ -18,13 +17,12 @@ export function Landing({ from, alert, agreed, onTalk, onUpload, onSample, onFor
     <Top at="mirror" />
     <section className="first">
       <h1>{t("How much of your {language} is {language}?")}</h1>
-      <Verse key={language} words={example(language).map((w) => ({ ...w, to: native(w, language) }))} from={from} share={`${num(count(example(language)).percent!)}% ${t("{language}")}`} label={t("Example: the borrowed words of a sentence turn into {language}")} t={t} />
+      <Example words={example(language).map((w) => ({ ...w, to: native(w, language) }))} of="me" label={t("Example: the borrowed words of a sentence turn into {language}")} />
       <div className="act">
-        <Tongues />
         {alert}
-        <div className="doors"><button className="main" onClick={onTalk}>{t("Start talking")}</button>
-          <button className="text" onClick={onUpload}>{t("Upload a voice note")}</button>
-          <button className="text" onClick={onSample}>{t("Try an example")}</button></div>
+        <div className="doors"><button className="main" onClick={onTalk}><span className="with-mic"><MicIcon />{t("Start talking")}</span></button>
+          <button className="wide" onClick={onUpload}>{t("Upload a voice note")}</button>
+          <button className="wide" onClick={onSample}>{t("Try an example")}</button></div>
         <p className="small">{t("Talk for half a minute. See which words you borrowed, and from where.")}</p>
         {agreed && <p className="small">{t("The recording and its text go to Sarvam AI. This app keeps neither.")} <button className="plain" onClick={onForget}>{t("Undo my agreement")}</button></p>}
       </div>

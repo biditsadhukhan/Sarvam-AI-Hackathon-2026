@@ -1,6 +1,5 @@
 import { count, excerpt, loans, stem, type Word } from "@/lib/mirror/read";
 import type { Origin } from "@/lib/mirror/loans";
-import { M } from "../Strokes";
 import { morph } from "./morph";
 
 /** The clip is upright, like a phone story. Everything is placed on this grid, whatever size it is shown at. */
@@ -14,13 +13,15 @@ type Spot = { x: number; y: number; size: number };
 type Actor = { word: Word; text: string; start: Spot; home: Spot | null; color: string };
 
 export const clamp = (x: number) => Math.min(1, Math.max(0, x));
-/** Manim's `smooth`: slow, fast, slow. */
+/** Slow, fast, slow. */
 export const smooth = (x: number) => { const t = clamp(x); return t * t * t * (t * (6 * t - 15) + 10); };
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 export const blend = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return x.map((v, i) => Math.round(mix(v, y[i], t))) as [number, number, number]; };
 export const css = (c: [number, number, number]) => `rgb(${c.join()})`;
-const COLORS = { native: M.blue, loan: M.gold, unsure: M.grey, skip: M.grey };
+/** On white paper: green is their own language, orange is borrowed, as everywhere in the app. */
+const C = { ink: "#17242b", grey: "#55636c", easy: "#08775a", hard: "#b34700" };
+const COLORS = { native: C.easy, loan: C.hard, unsure: C.grey, skip: C.grey };
 
 /** Lays words out in centred lines inside a box, at the largest size that fits. */
 function flow(pen: CanvasRenderingContext2D, font: (px: number) => string, texts: string[], top: number, height: number, max: number): Spot[] {
@@ -48,7 +49,7 @@ function flow(pen: CanvasRenderingContext2D, font: (px: number) => string, texts
 export async function family(text: string) {
   const faces = getComputedStyle(document.body).fontFamily;
   // One face at a time: a stand-in that this device does not have fails, and asking for all at once would then give up on the rest.
-  await Promise.allSettled(faces.split(",").flatMap((f) => [document.fonts.load(`40px ${f}`, text), document.fonts.load(`italic 40px ${f}`, text)]));
+  await Promise.allSettled(faces.split(",").map((f) => document.fonts.load(`600 40px ${f}`, text)));
   return faces;
 }
 export const fonts = (words: Word[], labels: Labels) =>
@@ -57,8 +58,7 @@ export const fonts = (words: Word[], labels: Labels) =>
 /** The whole animation as a function of time, so the screen and the saved clip show the same thing. */
 export function build(all: Word[], labels: Labels, family: string): Scene {
   const pen = document.createElement("canvas").getContext("2d")!;
-  const font = (px: number, style = "") => `${style} ${px}px ${family}`;
-  const plain = (px: number) => font(px);
+  const plain = (px: number) => `600 ${px}px ${family}`;
   const words = excerpt(all), sum = count(all);
   const pairs = loans(words).filter((w) => w.swap).slice(0, SHOWN);
 
@@ -92,17 +92,13 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
     long.forEach((l, i) => { const k = clamp(left / l); if (left > 0) pen.lineTo(mix(d[i][0], d[i + 1][0], k), mix(d[i][1], d[i + 1][1], k)); left -= l; });
     pen.strokeStyle = color; pen.lineWidth = width; pen.lineCap = pen.lineJoin = "round"; pen.stroke();
   };
-  /** Manim's Write: the outline runs in from the left, then the letters fill. */
-  const write = (pen: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, color: string, t: number, style = "", align: "center" | "left" | "right" = "center") => {
+  /** Text that comes up into its place. */
+  const write = (pen: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, color: string, t: number, align: "center" | "left" | "right" = "center") => {
     if (t <= 0) return;
     pen.save();
-    pen.font = font(size, style); pen.textAlign = "left";
-    const w = pen.measureText(text).width, left = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
-    if (t < 1) { pen.beginPath(); pen.rect(left - 6, y - size * 1.4, (w + 12) * smooth(t / .7), size * 2.2); pen.clip(); }
-    const fill = clamp((t - .5) / .5);
-    pen.fillStyle = color;
-    if (fill < 1) { pen.strokeStyle = color; pen.lineWidth = Math.max(1, size / 40); pen.globalAlpha *= 1 - fill * .999; pen.strokeText(text, left, y); pen.globalAlpha /= 1 - fill * .999; }
-    pen.globalAlpha *= fill; pen.fillText(text, left, y);
+    const k = smooth(t / .7);
+    pen.font = plain(size); pen.textAlign = align; pen.fillStyle = color; pen.globalAlpha *= k;
+    pen.fillText(text, x, y + (1 - k) * size * .35);
     pen.restore();
   };
   const bar = (pen: CanvasRenderingContext2D, y: number, t: number) => { // native and English shares of one line
@@ -110,21 +106,20 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
     if (t <= 0 || !total) return;
     const cut = SIDE + ((W - 2 * SIDE) * sum.native) / total;
     const now = mix(SIDE, W - SIDE, smooth(t));
-    for (const [from, to, color] of [[SIDE, cut, M.blue], [cut, W - SIDE, M.gold]] as const) {
+    for (const [from, to, color] of [[SIDE, cut, C.easy], [cut, W - SIDE, C.hard]] as const) {
       const end = Math.min(to, now);
       if (end - from < 3) continue;
-      pen.globalAlpha = .4; pen.fillStyle = color; pen.fillRect(from, y, end - from, 26);
-      pen.globalAlpha = 1; pen.strokeStyle = color; pen.lineWidth = 3; pen.strokeRect(from + 1.5, y, end - from - 3, 26);
+      pen.fillStyle = color; pen.fillRect(from + (from === SIDE ? 0 : 3), y, end - from - (from === SIDE ? 0 : 3), 26);
     }
   };
 
   function draw(pen: CanvasRenderingContext2D, t: number) {
     pen.save();
-    pen.globalAlpha = 1; pen.fillStyle = "#000"; pen.fillRect(0, 0, W, H);
+    pen.globalAlpha = 1; pen.fillStyle = "#ffffff"; pen.fillRect(0, 0, W, H);
     pen.textBaseline = "alphabetic";
-    write(pen, labels.title, W / 2, 130, 40, M.white, t / .9);
+    write(pen, labels.title, W / 2, 130, 40, C.ink, t / .9);
 
-    write(pen, labels.app, W / 2, 1220, 30, M.grey, t / .9);
+    write(pen, labels.app, W / 2, 1220, 30, C.grey, t / .9);
 
     const parting = smooth((t - parted) / 1.2);
     const solo = smooth((t - changing) / .6) , over = smooth((t - ending) / .6);
@@ -139,23 +134,23 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
       if (alpha <= 0 || (a === changes[0]?.actor && t >= changing)) return;
       const shade = smooth((t - colored - (i / words.length) * .5) / .5);
       pen.globalAlpha = alpha;
-      write(pen, a.text, x, y, size, css(blend(M.white, a.color, shade)), (t - .4 - i * each) / .6);
+      write(pen, a.text, x, y, size, css(blend(C.ink, a.color, shade)), (t - .4 - i * each) / .6);
       if (a.word.kind === "unsure" && shade > 0) {
         pen.font = plain(size); const w = pen.measureText(a.text).width;
         pen.globalAlpha = alpha * shade; pen.setLineDash([4, 7]);
-        line(pen, [[x - w / 2, y + size * .3], [x + w / 2, y + size * .3]], M.grey, 2, 1); pen.setLineDash([]);
+        line(pen, [[x - w / 2, y + size * .3], [x + w / 2, y + size * .3]], C.grey, 2, 1); pen.setLineDash([]);
       }
       pen.globalAlpha = 1;
     });
     if (t > parted && stay > 0) {
       pen.globalAlpha = stay;
-      write(pen, `${labels.native}  ${labels.say(sum.native)}`, W / 2, 206, 36, M.blue, (t - parted - .8) / .8);
-      write(pen, `${labels.loans}  ${labels.say(sum.loans)}`, W / 2, 796, 36, M.gold, (t - parted - .8) / .8);
+      write(pen, `${labels.native}  ${labels.say(sum.native)}`, W / 2, 206, 36, C.easy, (t - parted - .8) / .8);
+      write(pen, `${labels.loans}  ${labels.say(sum.loans)}`, W / 2, 796, 36, C.hard, (t - parted - .8) / .8);
       pen.globalAlpha = 1;
       if (sum.percent !== null) {
         const k = smooth((t - counted) / 1.2);
         pen.globalAlpha = stay;
-        write(pen, `${labels.say(Math.round(sum.percent * k))}%`, W / 2, 688, 84, M.white, (t - counted) / .3);
+        write(pen, `${labels.say(Math.round(sum.percent * k))}%`, W / 2, 688, 84, C.ink, (t - counted) / .3);
         pen.globalAlpha = 1;
       }
       pen.save(); if (stay < 1) pen.translate((stay - 1) * W, 0);
@@ -171,15 +166,15 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
       const come = smooth(s / .6);
       pen.globalAlpha = (now === 0 ? 1 : come) * (1 - out);
       if (turn <= 0) {
-        pen.font = plain(mix(from.size, c.sizes[0], come)); pen.textAlign = "center"; pen.fillStyle = M.gold;
+        pen.font = plain(mix(from.size, c.sizes[0], come)); pen.textAlign = "center"; pen.fillStyle = C.hard;
         pen.fillText(c.said, mix(from.x, W / 2, come), mix(from.y, y, come));
-      } else c.turn(pen, W / 2, y, turn, blend(M.gold, M.yellow, turn));
+      } else c.turn(pen, W / 2, y, turn, blend(C.hard, C.easy, turn));
       const lit = pen.globalAlpha;
-      if (s > 1.2) write(pen, c.swap.roman, W / 2, y + 120, 40, M.white, (s - 1.2) / .5, "italic");
-      if (s > .3) { pen.globalAlpha = lit * .9; write(pen, c.said, W / 2, y - 250, 40, M.gold, (s - .6) / .5); write(pen, labels.from[c.from], W / 2, y - 206, 28, M.grey, (s - .6) / .5); pen.globalAlpha = lit; }
-      if (s > .7) line(pen, [[W / 2, y - 180], [W / 2, y - 140], [W / 2 - 10, y - 152], [W / 2, y - 140], [W / 2 + 10, y - 152]], M.white, 3, (s - .7) / .5);
+      if (s > 1.2) write(pen, c.swap.roman, W / 2, y + 120, 40, C.ink, (s - 1.2) / .5);
+      if (s > .3) { pen.globalAlpha = lit * .9; write(pen, c.said, W / 2, y - 250, 40, C.hard, (s - .6) / .5); write(pen, labels.from[c.from], W / 2, y - 206, 28, C.grey, (s - .6) / .5); pen.globalAlpha = lit; }
+      if (s > .7) line(pen, [[W / 2, y - 180], [W / 2, y - 140], [W / 2 - 10, y - 152], [W / 2, y - 140], [W / 2 + 10, y - 152]], C.ink, 3, (s - .7) / .5);
       pen.globalAlpha = 1;
-      changes.forEach((_, i) => { pen.beginPath(); pen.arc(W / 2 + (i - (changes.length - 1) / 2) * 34, 1130, 6, 0, 7); pen.strokeStyle = pen.fillStyle = i <= now ? M.yellow : M.grey; pen.lineWidth = 2; pen.globalAlpha = 1 - over; if (i <= now) pen.fill(); else pen.stroke(); });
+      changes.forEach((_, i) => { pen.beginPath(); pen.arc(W / 2 + (i - (changes.length - 1) / 2) * 34, 1130, 6, 0, 7); pen.strokeStyle = pen.fillStyle = i <= now ? C.easy : C.grey; pen.lineWidth = 2; pen.globalAlpha = 1 - over; if (i <= now) pen.fill(); else pen.stroke(); });
       pen.globalAlpha = 1;
     }
 
@@ -189,16 +184,16 @@ export function build(all: Word[], labels: Labels, family: string): Scene {
       pen.translate(0, changes.length ? (SHOWN - changes.length) * tall * .4 : 0); // fewer lines sit lower
       const big = sum.percent !== null ? `${labels.say(sum.percent)}%` : labels.many;
       pen.font = plain(200);
-      write(pen, big, W / 2, changes.length ? 400 : 560, Math.min(sum.percent !== null ? 200 : 76, (200 * (W - 2 * SIDE)) / pen.measureText(big).width), M.yellow, e / .9);
-      if (sum.percent !== null) write(pen, labels.percent, W / 2, changes.length ? 480 : 640, 40, M.white, (e - .4) / .8);
+      write(pen, big, W / 2, changes.length ? 400 : 560, Math.min(sum.percent !== null ? 200 : 76, (200 * (W - 2 * SIDE)) / pen.measureText(big).width), C.easy, e / .9);
+      if (sum.percent !== null) write(pen, labels.percent, W / 2, changes.length ? 480 : 640, 40, C.ink, (e - .4) / .8);
       bar(pen, changes.length ? 530 : 700, (e - .5) / 1);
       changes.forEach((c, i) => {
         const y = top + i * tall, k = (e - .8 - i * .25) / .6;
-        const fit = (text: string, max: number, room: number, style = "") => { pen.font = font(max, style); return Math.min(max, (max * room) / pen.measureText(text).width); };
-        write(pen, c.said, 300, y, fit(c.said, 44, 244), M.gold, k, "", "right");
-        line(pen, [[322, y - 13], [378, y - 13], [368, y - 21], [378, y - 13], [368, y - 5]], M.white, 2.5, k);
+        const fit = (text: string, max: number, room: number) => { pen.font = plain(max); return Math.min(max, (max * room) / pen.measureText(text).width); };
+        write(pen, c.said, 300, y, fit(c.said, 44, 244), C.hard, k, "right");
+        line(pen, [[322, y - 13], [378, y - 13], [368, y - 21], [378, y - 13], [368, y - 5]], C.ink, 2.5, k);
         const word = labels.roman ? c.swap.roman : c.swap.text;
-        write(pen, word, 400, y, fit(word, 48, 264, labels.roman ? "italic" : ""), M.yellow, k - .3, labels.roman ? "italic" : "", "left");
+        write(pen, word, 400, y, fit(word, 48, 264), C.easy, k - .3, "left");
       });
     }
     pen.restore();

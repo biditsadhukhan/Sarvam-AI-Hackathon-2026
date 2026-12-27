@@ -8,7 +8,7 @@ import { TALK_LIMIT_MS } from "@/lib/game/report";
 import type { Text } from "@/lib/messages";
 import type { Filled } from "@/lib/message/ask";
 import { english, fit } from "@/lib/message/text";
-import { NumberLine, VoiceGraph } from "../game/Scene";
+import { TimeLeft, VoiceGraph } from "../game/Scene";
 import { PROBLEMS as SHARED } from "../game/shared";
 import { pick, useSettings } from "../useSettings";
 import { shrink } from "./photo";
@@ -114,7 +114,7 @@ export function Fill({ text, agreed, onAgree, onText }: { text: string; agreed: 
       <div className="ways"><button className="wide" onClick={() => { onAgree(); talk(); }}>{t("I agree, start talking")}</button>
         <button className="text" onClick={() => setDoing("nothing")}>{t("Not now")}</button></div></div>}
     {doing === "listening" && <div className="step">
-      <VoiceGraph stream={mic.current} /><NumberLine ms={TALK_LIMIT_MS} num={num} />
+      <VoiceGraph stream={mic.current} /><TimeLeft ms={TALK_LIMIT_MS} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… say your message")}</p>
       <button className="wide" onClick={done}>{t("Done")}</button></div>}
     <div aria-live="polite">{NOW[doing] && <p className="hint">{t(NOW[doing])}</p>}
