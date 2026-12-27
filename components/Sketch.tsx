@@ -23,8 +23,8 @@ export function Fading() {
   const { days } = useSettings();
   return <svg className="sketch" viewBox="0 0 480 300" aria-hidden="true">
     {DAYS.map((day, i) => { const x = 20 + i * 90, high = 50 + i * 38; return <g key={day}>
-      <rect x={x} y={252 - high} width="78" height={high} rx="14" fill={`color-mix(in srgb, var(--brand) ${22 + i * 18}%, #fff)`} />
-      <circle cx={x + 39} cy={252 - high} r="19" fill="#fff" stroke="var(--brand)" strokeWidth="4" /><path d={`M${x + 31} ${252 - high}l6 6 11-12`} fill="none" stroke="var(--brand)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x={x} y={252 - high} width="78" height={high} rx="14" fill={`color-mix(in srgb, var(--brand) ${22 + i * 18}%, var(--card))`} />
+      <circle cx={x + 39} cy={252 - high} r="19" fill="var(--card)" stroke="var(--easy)" strokeWidth="4" /><path d={`M${x + 31} ${252 - high}l6 6 11-12`} fill="none" stroke="var(--easy)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
       <text x={x + 39} y="284" textAnchor="middle">{days(day)}</text></g>; })}
   </svg>;
 }

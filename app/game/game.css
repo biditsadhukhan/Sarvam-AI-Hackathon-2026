@@ -1,7 +1,7 @@
 /* The word game's own parts. The look they share with the letter app is in ../globals.css. */
 .scene.on-swap { --hue: var(--gold); }
 @media (hover: hover) {
-  .scene .modes button:hover, .scene .lines button:hover { background: color-mix(in srgb, var(--hue) 10%, #fff); }
+  .scene .modes button:hover, .scene .lines button:hover { background: color-mix(in srgb, var(--hue) 10%, var(--card)); }
 }
 
 /* First screen */
@@ -33,7 +33,7 @@
 .graph { display: block; width: 100%; max-width: 38rem; margin: 0 auto; } .graph text { fill: var(--grey); font-size: 14px; } .graph .sum { fill: var(--ink); font-weight: 650; font-size: 16px; }
 
 /* Swap it, Free talk and Upload */
-.scene mark { padding: .06em .28em; margin-inline: -.06em; border-radius: .35em; background: #ffe6d1; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: var(--hard); font-weight: 600; }
+.scene mark { padding: .06em .28em; margin-inline: -.06em; border-radius: .35em; background: var(--hard-bg); -webkit-box-decoration-break: clone; box-decoration-break: clone; color: var(--hard); font-weight: 600; }
 .lines { display: grid; gap: 0; } .lines button { color: var(--ink); padding: 1rem .5rem; text-align: left; font-size: 1.35rem; line-height: 1.6; border-top: 1px solid var(--rule); transition: background .2s; } .lines small { display: block; font-size: 1rem; color: var(--grey); }
 .scene .line { padding: 1.5rem 0; font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3rem); line-height: 1.6; text-align: center; text-wrap: balance; }
 .pick { position: relative; display: grid; place-items: center; cursor: pointer; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -65,10 +65,10 @@
 
 /* Will they understand you? */
 .on-explain { --hue: var(--teal); } .on-explain .ask { display: grid; gap: .6rem; min-width: 0; } .on-explain .options { display: flex; flex-wrap: wrap; gap: .5rem; }
-.on-explain .options button { min-height: 2.75rem; padding: .25rem 1rem; text-align: left; color: var(--ink); font-size: 1.1rem; line-height: 1.35; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); transition: background .2s, color .2s; } .on-explain .options [aria-pressed="true"] { color: #fff; border-color: var(--brand); background: var(--brand); }
+.on-explain .options button { min-height: 2.75rem; padding: .25rem 1rem; text-align: left; color: var(--ink); font-size: 1.1rem; line-height: 1.35; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); transition: background .2s, color .2s; } .on-explain .options [aria-pressed="true"] { color: var(--on); border-color: var(--brand); background: var(--brand); }
 @media (hover: hover) { .on-explain .options button:not([aria-pressed="true"]):hover { color: var(--ink); background: var(--touched); } }
 .points { list-style: none; padding: 0; display: grid; gap: .5rem; } .points li { display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; } .points li:has(> [aria-hidden]) { grid-template-columns: .5rem 1fr; } .points > li > [aria-hidden] { color: var(--hue); } .points .yes { color: var(--teal); } .points .no { color: var(--red); } .points svg { width: 1.3rem; margin-top: .25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.tries { list-style: none; padding: 0; display: grid; gap: .6rem; } .tries li { display: grid; grid-template-columns: minmax(5.5rem, auto) 1fr 2.5rem; align-items: center; gap: .8rem; color: var(--grey); } .tries i { height: .55rem; width: calc(var(--part) * 100%); min-width: .55rem; border-radius: 99px; background: #eb9a5c; transform-origin: left; animation: grow .8s backwards; } .tries li:last-child { color: var(--ink); } .tries li:last-child i { background: var(--easy); } .tries b { text-align: right; font-size: 1.5rem; }
+.tries { list-style: none; padding: 0; display: grid; gap: .6rem; } .tries li { display: grid; grid-template-columns: minmax(5.5rem, auto) 1fr 2.5rem; align-items: center; gap: .8rem; color: var(--grey); } .tries i { height: .55rem; width: calc(var(--part) * 100%); min-width: .55rem; border-radius: 99px; background: var(--hard-bar); transform-origin: left; animation: grow .8s backwards; } .tries li:last-child { color: var(--ink); } .tries li:last-child i { background: var(--easy); } .tries b { text-align: right; font-size: 1.5rem; }
 .on-explain .told { padding: 1.4rem 1.5rem; border-radius: var(--large); background: var(--glass); font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem); line-height: 1.75; overflow-wrap: anywhere; } .on-explain section { display: grid; gap: .5rem; }
 .on-explain .swaps li { grid-template-columns: 1fr 1.6fr; } .on-explain .swaps li > :last-child { position: relative; padding-left: 2.6rem; } .on-explain .swaps button::before { content: ""; position: absolute; left: 0; top: 50%; width: 1.5rem; height: .7rem; margin-top: -.35rem; background: var(--grey); clip-path: polygon(0 44%, 78% 44%, 60% 6%, 68% 0, 100% 50%, 68% 100%, 60% 94%, 78% 56%, 0 56%); } .on-explain .swaps li > span { color: var(--hard); overflow-wrap: anywhere; } .on-explain .swaps button, .on-explain .swaps em { font-size: 1.3rem; } .on-explain .swaps small { display: block; font-size: 1rem; color: var(--grey); } .on-explain .swaps em { font-style: normal; color: var(--grey); font-size: 1.05rem; }
 .on-explain .locked { color: var(--teal); border-bottom: 2px dotted var(--teal); }

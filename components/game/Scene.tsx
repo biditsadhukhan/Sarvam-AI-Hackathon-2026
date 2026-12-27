@@ -43,7 +43,7 @@ export function VoiceGraph({ stream }: { stream: MediaStream | null }) {
       pen.setTransform(dpr, 0, 0, dpr, 0, 0);
       pen.clearRect(0, 0, w, h);
       const bars = Math.max(12, Math.floor(w / 14)), each = Math.floor(wave.length / bars);
-      pen.strokeStyle = "#08775a"; pen.lineWidth = 6; pen.lineCap = "round"; pen.beginPath();
+      pen.strokeStyle = getComputedStyle(canvas).color; pen.lineWidth = 6; pen.lineCap = "round"; pen.beginPath();
       for (let i = 0; i < bars; i++) {
         let loud = 0;
         for (let j = 0; j < each; j++) loud = Math.max(loud, Math.abs(wave[i * each + j]));

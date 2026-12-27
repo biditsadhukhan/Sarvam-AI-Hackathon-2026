@@ -3,7 +3,7 @@ import type { Person } from "./places";
 export type Mood = "listening" | "puzzled" | "glad";
 /** A filled shape, or a line when it has a width. "hue" is the person's own colour. */
 type Shape = [d: string, color: string, width?: number];
-const HAIR = "#2b2430", SILVER = "#d3d7dc", WHITE = "#ffffff", INK = "#3a2a2a", HUE = "var(--hue)";
+const HAIR = "var(--hair)", SILVER = "#d3d7dc", WHITE = "#ffffff", INK = "#3a2a2a", HUE = "var(--hue)";
 const SHOULDERS = "M28 160c0-32 18-48 52-48s52 16 52 48z";
 
 /** What tells the six apart. The head is about 60 wide around 80, 66. `back` lies behind the head and `front` on top of it. */
@@ -18,13 +18,13 @@ const LOOKS: Record<Person, { skin: string; back?: Shape[]; body: Shape[]; front
   child: { skin: "#d99e70", body: [["M38 160c0-30 14-44 42-44s42 14 42 44z", "#f0b323"], ["M58 160v-22h44v22z", HUE], ["M60 140V118M100 140V118", HUE, 7]],
     front: [["M49 62c-3-22 12-33 31-33s34 11 31 33c-6-10-14-16-31-16s-25 6-31 16z", HAIR], ["M78 32c-3-10 3-17 13-18-4 6-4 12-3 18z", HAIR]] },
   news: { skin: "#b97b52", back: [["M44 92c-6-42 8-64 36-64s42 22 36 64c-8 8-20 8-26 4H70c-6 4-18 4-26-4z", HAIR]], body: [[SHOULDERS, HUE], ["M66 112c4 12 24 12 28 0z", "#b97b52"]],
-    front: [["M50 60c0-18 12-28 30-28s30 10 30 28c-14 0-24-5-30-13-6 8-16 13-30 13z", HAIR], ["M44 62c-2-26 13-42 36-42s38 16 36 42", "#4b5a63", 5], ["M38 58h9q3 0 3 3v16q0 3-3 3h-4q-7-2-7-11 0-8 2-11zM122 58h-9q-3 0-3 3v16q0 3 3 3h4q7-2 7-11 0-8-2-11z", HUE]] },
+    front: [["M50 60c0-18 12-28 30-28s30 10 30 28c-14 0-24-5-30-13-6 8-16 13-30 13z", HAIR], ["M44 62c-2-26 13-42 36-42s38 16 36 42", "#6b7d87", 5], ["M38 58h9q3 0 3 3v16q0 3-3 3h-4q-7-2-7-11 0-8 2-11zM122 58h-9q-3 0-3 3v16q0 3 3 3h4q7-2 7-11 0-8-2-11z", HUE]] },
   me: { skin: "#d59565", back: [["M46 84c-6-36 8-56 34-56s40 20 34 56c-2 10-10 14-14 12H60c-4 2-12-2-14-12z", HAIR]], body: [[SHOULDERS, HUE], ["M64 112c3 13 29 13 32 0z", "#d59565"]],
     front: [["M49 66c-2-22 11-35 32-35 19 0 32 13 30 35-6-4-9-10-10-16-14 1-24-2-32-8-3 10-10 19-20 24z", HAIR]] },
 };
 const FACES: Record<Mood, Shape[]> = {
   listening: [["M62 57q6-4 12 0M86 57q6-4 12 0", INK, 2.6], ["M73 84q7 4 14 0", INK, 2.8]],
-  puzzled: [["M61 58l13-4M86 52q7-5 13 1", INK, 2.6], ["M71 87q5-5 9-1t9-1", INK, 2.8], ["M126 24c0-9 15-10 15 1 0 8-8 8-8 15M133 48v1", "#b34700", 5]],
+  puzzled: [["M61 58l13-4M86 52q7-5 13 1", INK, 2.6], ["M71 87q5-5 9-1t9-1", INK, 2.8], ["M126 24c0-9 15-10 15 1 0 8-8 8-8 15M133 48v1", "var(--hard)", 5]],
   glad: [["M61 56q7-6 13-1M86 55q6-5 13 1", INK, 2.6], ["M67 79h26c-1 9-6 14-13 14s-12-5-13-14z", "#8c2f2a"], ["M69 79h22l-1 4H70z", WHITE], ["M124 40l10-6M120 28l6-10M128 52h10", "#f0b323", 4]],
 };
 const shapes = (of: Shape[]) => of.map(([d, c, width]) => <path key={d} d={d} fill={width ? "none" : c} stroke={width ? c : "none"} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />);
@@ -35,7 +35,7 @@ export function Listener({ of, mood }: { of: Person; mood: Mood }) {
 }
 /** The same person as a small round portrait. */
 export const Portrait = ({ of }: { of: Person }) => <svg className="portrait-icon" viewBox="0 0 160 160" aria-hidden="true">
-  <circle cx="80" cy="80" r="80" fill="color-mix(in srgb, var(--hue) 20%, #fff)" /><g transform="translate(4 12) scale(.95)"><Figure of={of} mood="listening" /></g></svg>;
+  <circle cx="80" cy="80" r="80" fill="color-mix(in srgb, var(--hue) 20%, var(--card))" /><g transform="translate(4 12) scale(.95)"><Figure of={of} mood="listening" /></g></svg>;
 
 function Figure({ of, mood }: { of: Person; mood: Mood }) {
   const { skin, back = [], body, front, glasses } = LOOKS[of];
