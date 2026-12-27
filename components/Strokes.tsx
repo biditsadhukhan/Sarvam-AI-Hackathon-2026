@@ -8,6 +8,6 @@ export const oval = (x: number, y: number, a: number, b = a) => `M${x - a} ${y}a
 const mix = (color: string, part: number, other = 255) => `#${[1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * part + other * (1 - part)).toString(16).padStart(2, "0")).join("")}`;
 /** Solid shapes. A light tint gives a light tone of the colour, and the rim is a darker tone of the same colour, so that shapes of one colour stay apart. White paper and metal have an ink rim. */
 export const Strokes = ({ of }: { of: Stroke[] }) => <g strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">{of.map(([d, color, tint], i) => {
-  const solid = color === M.ink ? (tint === 1 ? color : "#ffffff") : mix(color, Math.min(1, .5 + (tint ?? 0)));
-  return <path key={i} d={d} fill={tint ? solid : "none"} stroke={tint && color !== M.ink ? mix(color, .82, 0) : color} />;
+  const solid = color === M.ink ? (tint === 1 ? "var(--draw)" : "var(--paper)") : mix(color, Math.min(1, .5 + (tint ?? 0)));
+  return <path key={i} d={d} fill={tint ? solid : "none"} stroke={tint && color !== M.ink ? mix(color, .82, 0) : color === M.ink ? "var(--draw)" : color} />;
 })}</g>;

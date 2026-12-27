@@ -572,5 +572,7 @@
  "This page is not here.": "এই পাতাটা এখানে নেই।",
  "The link may be old, or have a typing mistake in it.": "লিংকটা হয়তো পুরোনো, বা লেখায় কোনো ভুল আছে।",
  "Something went wrong on this page.": "এই পাতায় কিছু একটা গোলমাল হয়েছে।",
- "Try again. If it still does not work, go back to start.": "আবার চেষ্টা করুন। তাতেও কাজ না হলে শুরুতে ফিরে যান।"
+ "Try again. If it still does not work, go back to start.": "আবার চেষ্টা করুন। তাতেও কাজ না হলে শুরুতে ফিরে যান।",
+ "Dark mode": "ডার্ক মোড",
+ "Light mode": "লাইট মোড"
 }

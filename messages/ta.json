@@ -572,5 +572,7 @@
  "This page is not here.": "இந்த பக்கம் இங்கே இல்லை.",
  "The link may be old, or have a typing mistake in it.": "லிங்க் பழையதாக இருக்கலாம், அல்லது அதில் தட்டச்சுப் பிழை இருக்கலாம்.",
  "Something went wrong on this page.": "இந்த பக்கத்தில் ஏதோ தவறு நடந்துவிட்டது.",
- "Try again. If it still does not work, go back to start.": "மீண்டும் முயற்சிக்கவும். இன்னும் வேலை செய்யவில்லை என்றால், ஆரம்பத்திற்குச் செல்லவும்."
+ "Try again. If it still does not work, go back to start.": "மீண்டும் முயற்சிக்கவும். இன்னும் வேலை செய்யவில்லை என்றால், ஆரம்பத்திற்குச் செல்லவும்.",
+ "Dark mode": "டார்க் மோடு",
+ "Light mode": "லைட் மோடு"
 }
