@@ -80,7 +80,7 @@ h1 { font-size: 2.1rem; line-height: 1.25; font-weight: 700; letter-spacing: -.0
 /* Light or dark, beside the language */
 .theme { flex: none; width: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--glass); } .theme svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } @media (hover: hover) { .theme:hover { background: var(--touched); } }
 /* No room for it in a phone's bar: there it stands in the menu, with its name. */
-@media (max-width: 47.99rem) { .top > .theme { display: none; } } @media (min-width: 48rem) { .menu-end .theme-row { display: none; } } .theme-row svg { width: 1.3rem; margin-right: .5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 47.99rem) { .top > .theme { display: none; } } @media (min-width: 48rem) { .menu-end .theme-row:not(#_) { display: none; } } .theme-row svg { width: 1.3rem; margin-right: .5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The bar on the first screen of every part */
 .top { flex-wrap: wrap; gap: .25rem 1rem; } .top .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; font-size: 1.5rem; } .brand svg { width: 2.1rem; flex: none; }
