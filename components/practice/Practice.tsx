@@ -101,7 +101,7 @@ export function Practice() {
       {all > 0 && <dl className="sums"><div><dt>{t("Words to say today")}</dt><dd>{num(waiting.length)}</dd></div><div><dt>{t("Words you know now")}</dt><dd>{num(known(deck, language))}<small>/{num(all)}</small></dd></div><div><dt>{t("Days practised")}</dt><dd>{num(deck.days.length)}</dd></div></dl>}
       <div className="act">{first.length > 0 ? <button className="main" onClick={() => begin(first)}>{all ? t("Practise {n} words", { n: num(first.length) }) : t("Start with {n} common words", { n: num(first.length) })}</button>
         : <a className="main link" href={homeOf("patient")}>{t("Explain something")}</a>}
-        {first.length === 0 && <p className="small">{back ? t("Your words come back on {date}.", { date: date(new Date(`${back}T12:00`)) }) : t("Explain something first. The words your listener may miss are kept here.")}</p>}
+        {first.length === 0 && <p className="small">{back ? t("Your words come back on {date}.", { date: date(new Date(`${back}T12:00`)) }) : t("Explain something first. The words that may be hard for your listener are kept here.")}</p>}
         {first.length > 0 && <a className="text link" href={homeOf("patient")}>{t("Explain something")}</a>}</div>
     </section>
     {tries.length > 0 && <section className="firsts"><h2>{t("Hard words in your first try")}</h2><p className="small">{t("This is the number that should go down.")}</p>

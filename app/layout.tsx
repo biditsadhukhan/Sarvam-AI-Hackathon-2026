@@ -22,7 +22,7 @@ const gujarati = Anek_Gujarati({ subsets: ["gujarati"], variable: "--gujarati", 
 const malayalam = Anek_Malayalam({ subsets: ["malayalam"], variable: "--malayalam", preload: false });
 const odia = Anek_Odia({ subsets: ["oriya"], variable: "--odia", preload: false });
 
-export const metadata: Metadata = { title: { default: APP_NAME, template: `%s · ${APP_NAME}` }, description: APP_ABOUT };
+export const metadata: Metadata = { metadataBase: new URL("https://akshara.biditsadhukhan.in"), title: { default: APP_NAME, template: `%s · ${APP_NAME}` }, description: APP_ABOUT };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 const READY = LANGUAGE_LIST.filter((l) => liveItems(l).length > 0);

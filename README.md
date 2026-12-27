@@ -8,8 +8,8 @@
 
 ## How you learn it
 
-1. **Say it.** Choose who you are talking to, and explain something out loud in your language, or write it.
-2. **See it.** The words this person may miss are marked, with everyday ones beside them, and so is anything you left out.
+1. **Say it.** Choose who it is for, and explain something out loud in your language, or write it.
+2. **See it.** The words that may be hard for this person are marked, with everyday ones beside them, and so is anything you left out.
 3. **Answer them.** Now the person you were talking to talks back. She asks out loud about a word she did not know, or about something you left out ("If I feel fine, can I stop the medicine?"). You answer by voice. If it helped, she says what she now understands; if you said the opposite of what she needs to know, the app tells you. At the end she says back what she will take away.
 4. **Remember it.** The hard words you said come back in **My practice**: the same day, then after 1, 3, 7, 21 and 60 days. You say the easier word from memory, and Saaras checks it. A word you miss, or say again later, starts over.
 
@@ -135,11 +135,11 @@ Every call to Sarvam counts against three limits in `lib/server.ts`: one for eac
 
 The people, and the parts that belong to each, are listed once in `components/places.tsx`: the first page, the menu and the line under the bar all come from it.
 
-The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange always marks a word the listener may miss, and green the word to say instead; the one button to press next is green too. There is a light and a dark look. The app follows the device, and the sun or moon in the bar (in the menu on a phone) changes it by hand; `components/theme.ts` does that, and every colour is named twice at the top of `app/globals.css`. Shared type and buttons are in the same file, and the game's own parts are in `app/game/game.css`. A picture is a list of flat shapes in `components/Picture.tsx` or `components/game/GamePicture.tsx`, drawn by `components/Strokes.tsx`. The type is Anek by Ek Type (OFL, from Google Fonts), one design for English and all ten scripts.
+The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange always marks a word that may be hard for the listener, and green the word to say instead. The one button to press next is green in the light look and white in the dark one, which is a neutral charcoal. The app follows the device, and the sun or moon in the bar changes it by hand; `components/theme.ts` does that, and every colour is named twice at the top of `app/globals.css`. Shared type and buttons are in the same file, and the game's own parts are in `app/game/game.css`. A picture is a list of flat shapes in `components/Picture.tsx` or `components/game/GamePicture.tsx`, drawn by `components/Strokes.tsx`. The type is Anek by Ek Type (OFL, from Google Fonts), one design for English and all ten scripts.
 
 ## Flow
 
-- **First page** (`components/explain/Tour.tsx`): shows what the app is before asking for anything. The six people to start with, the four steps shown as a short demo that plays by itself (not with reduced motion), a tile for every part, and what happens to your voice.
+- **First page** (`components/explain/Tour.tsx`): shows what the app is before asking for anything. Six things to do, each with the person it is for (`does` in `components/places.tsx`), the four steps shown as a short demo that plays by itself (not with reduced motion), a tile for every part, and what happens to your voice.
 - **Explaining to someone** (`components/explain/Home.tsx`) opens at `/?to=grandmother`: who you are talking to, what you want to do, and one button. An example (`components/Example.tsx`, with the sentences of `lib/explain/hero.ts`) shows one sentence with hard words and again with everyday ones; no native speaker has checked it.
 - **How to use it** (`components/HowTo.tsx`): three steps for every part, on its tile and at the top of its page, with **Hear it** to have the part explained aloud. The card opens by itself the first time someone visits a part; the browser remembers which were seen.
 - **One path** (`components/explain/Explain.tsx`): say it, see it, answer them, remember it. `components/Steps.tsx` shows where you are, here and in the prescription helper.
