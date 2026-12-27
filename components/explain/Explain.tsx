@@ -5,24 +5,26 @@ import { hush, say } from "@/lib/audio";
 import type { Heard } from "@/lib/explain/ask";
 import { BY, lost, once, type Hard, type Listener } from "@/lib/explain/find";
 import { gaps, talks } from "@/lib/explain/gaps";
-import { example, topic as find, topicsFor } from "@/lib/explain/topics";
+import { example, lessonAt, LESSONS, topic as find, topicsFor } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
 import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { TALK_LIMIT_MS } from "@/lib/game/report";
 import { LONGEST } from "@/lib/message/text";
-import { addFirst, keep } from "@/lib/practice/deck";
+import { addFirst, keep, understood } from "@/lib/practice/deck";
 import { today } from "@/lib/store";
 import { TimeLeft, VoiceGraph } from "../game/Scene";
 import { PROBLEMS } from "../game/shared";
+import { MicIcon } from "../guide/Guide";
 import { Fill } from "../message/Fill";
 import { Same } from "../message/Same";
 import { Onward } from "../Onward";
-import { homeOf, isPerson, part, person, type Person } from "../places";
-import { change } from "../practice/useDeck";
+import { homeOf, isPerson, lessonOf, part, person, type Person } from "../places";
+import { change, useDeck } from "../practice/useDeck";
 import { Steps } from "../Steps";
 import { useSettings } from "../useSettings";
 import { Home } from "./Home";
+import { Lesson, nextLesson } from "./Lesson";
 import { Note } from "./Note";
 import { Talk } from "./Talk";
 import { Tour } from "./Tour";
@@ -44,10 +46,10 @@ function Told({ words, hard, locked }: { words: string[]; hard: Hard[]; locked: 
   return <>{out}</>;
 }
 
-/** The first page, until a person is chosen: `/?to=patient`. After that, the app's one path: choose who you are talking to, say it, see the words they may miss, answer their questions, and remember the easier words. The parts for the same person hang off its first screen. */
+/** The first page, until there is someone to talk to: `/?to=patient&lesson=bp` for a lesson, `/?to=patient` for something of your own. After that, the app's one path: say it, see the words they may miss, ask what they understood, answer their questions, and remember the easier words. */
 export function Explain() {
   const { language, t, num } = useSettings();
-  const [phase, setPhase] = useState<Phase>("ready"), to = useSearchParams().get("to");
+  const [phase, setPhase] = useState<Phase>("ready"), query = useSearchParams(), to = query.get("to"), lesson = query.get("lesson") ?? "", [deck] = useDeck();
   const [who, setWho] = useState<Person>("patient");
   const [about, setAbout] = useState<string>(person("patient").first); // a topic, a part of the app, or "" for something else
   const listener = person(who).listener ?? "patient";
@@ -58,6 +60,7 @@ export function Explain() {
   const [heard, setHeard] = useState<Heard | null>(null);
   const [tries, setTries] = useState<{ text: string; hard: number }[]>([]); // each try at this message, first to last
   const [kept, setKept] = useState(0); // how many words of the first try went to practice
+  const [end, setEnd] = useState<{ all: boolean; own: boolean } | null>(null); // how the talk went: whether everything came across, and whether the speaker did it alone
   const [problem, setProblem] = useState("");
   const mic = useRef<MediaStream | null>(null);
   const take = useRef<ReturnType<typeof record> | null>(null);
@@ -80,7 +83,7 @@ export function Explain() {
     return () => { document.removeEventListener("visibilitychange", hidden); shut(); };
   }, []);
 
-  useEffect(() => { if (isPerson(to)) { setWho(to); setAbout(person(to).first); } }, [to]);
+  useEffect(() => { if (isPerson(to)) { setWho(to); setAbout(find(lesson, person(to).listener ?? "patient") ? lesson : person(to).first); } }, [to, lesson]);
 
   // The phone's own back button goes back to the first screen, not out of this part.
   const away = phase !== "ready", stepped = useRef(false);
@@ -144,8 +147,8 @@ export function Explain() {
     if (!res.ok) throw new Error(out.error ?? "other");
     return out;
   });
-  function leave() { shut(); setProblem(""); setHeard(null); setTries([]); setKept(0); setPhase("ready"); }
-  const talk = () => { setProblem(""); if (agreed) start(); else { setPhase("agree"); window.scrollTo(0, 0); }; };
+  function leave() { shut(); setProblem(""); setHeard(null); setTries([]); setKept(0); setEnd(null); setPhase("ready"); }
+  const talk = () => { setProblem(""); setEnd(null); if (agreed) start(); else { setPhase("agree"); window.scrollTo(0, 0); }; };
   const agree = (yes: boolean) => { setAgreed(yes); try { localStorage.setItem(AGREED, yes ? "1" : "0"); } catch {} };
 
   const alert = <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem] ?? PROBLEMS.other)}</p>}</div>;
@@ -157,17 +160,28 @@ export function Explain() {
   const choose = (p: Person) => { setWho(p); setAbout(person(p).first); setProblem(""); history.replaceState(null, "", homeOf(p)); }; // so that coming back finds the same person
 
   if (phase === "ready" && !isPerson(to)) return <Tour />;
-  if (phase === "ready") return <Home who={who} about={about} alert={alert} agreed={agreed} onWho={choose} onAbout={setAbout} onTalk={talk}
-    onWrite={() => { setProblem(""); setPhase("write"); }} onSample={sample ? trySample : undefined} onForget={() => agree(false)} />;
+  const doors = { alert, agreed, onTalk: talk, onWrite: () => { setProblem(""); setPhase("write"); }, onSample: sample && (!topic || topic.id === topicsFor(listener)[0].id) ? trySample : undefined, onForget: () => agree(false) };
+  const number = isPerson(to) ? lessonAt(person(to).listener ?? "news", lesson) : -1;
+  if (phase === "ready" && number >= 0) return <Lesson at={number} {...doors} />;
+  if (phase === "ready") return <Home who={who} about={about} onWho={choose} onAbout={setAbout} {...doors} />;
 
   const gone = heard && tries.length > 1 ? lost(tries[0].text, heard.words.join(" ")) : [];
   const hard = heard ? once(heard.hard) : [], most = Math.max(1, ...tries.map((x) => x.hard));
   const fromSample = written && !!sample && draft === sample.formal; // the simple one is ready, for whoever has no keyboard for the language
   const now = tries.at(-1)?.text, first = (written && source) || tries[0]?.text;
+  const sampled = written && !!sample && (fromSample || draft === sample.simple); // the app said it, not the speaker
   const meets = !!heard?.words.length && talks(listener); // someone who can answer back
-  const practise = <a className="main link" href={part("words").href}>{t("Practise {n} words", { n: num(kept) })}</a>;
+  const words = kept === 1 ? t("Practise 1 word") : t("Practise {n} words", { n: num(kept) });
+  const practise = <a className="main link" href={part("words").href}>{words}</a>;
   /** Another try at the whole message. */
   const again = (main: boolean) => <button className={main ? "main" : "text"} onClick={!written ? talk : fromSample ? () => { setDraft(sample!.simple); checkText(sample!.simple); } : () => setPhase("write")}>{t(!written ? "Say it again" : fromSample ? "See it said simply" : "Change it and check again")}</button>;
+  /** The talk is over. What came across counts for the lesson only when the speaker did it alone. */
+  const over = (n: number, helped: boolean) => {
+    const own = !helped && !sampled, of = topic?.points.length ?? 0;
+    if (topic && own) change((d) => understood(d, { language, listener, topic: topic.id, of, day: today() }, n));
+    setEnd({ all: n >= of, own });
+  };
+  const next = nextLesson(deck, language, topic && lessonAt(listener, topic.id)), learnt = !!topic && !!end?.own && end.all;
   return <main className={`scene on-explain at-${phase}`}>
     <header><button className="back" onClick={phase === "talk" ? () => setPhase("result") : leave} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <h1 className="quiet">{t(person(who).title)}</h1></header>
@@ -210,13 +224,17 @@ export function Explain() {
               : <em>{t("No safe suggestion. Explain it in your own words.")}</em>}</li>)}</ul></section>}
         {now && first && first !== now && <Same key={now} before={first} now={now} />}
         {now && !hard.length && now.length <= LONGEST && <Note key={`note ${now}`} text={now} />}
-        <p className="small">{t(listener === "customer" ? "Explanations can be wrong, and policies differ. The policy document decides. Amounts, dates and conditions are never changed." : "Suggestions can be wrong. For a real health message, have a health worker check it first. Medicine names and amounts are never changed.")}</p></>}
+        <p className="small">{t(listener === "grandmother" ? "Suggestions can be wrong. Use the ones that sound right to you." : listener === "customer" ? "Explanations can be wrong, and policies differ. The policy document decides. Amounts, dates and conditions are never changed." : "Suggestions can be wrong. For a real health message, have a health worker check it first. Medicine names and amounts are never changed.")}</p></>}
       {alert}
-      <div className="next">{meets ? <button className="main" onClick={() => { setPhase("talk"); window.scrollTo(0, 0); }}>{t(gaps(heard).length ? "Hear what they ask" : "Hear what they understood")}</button> : kept > 0 && practise}{again(!meets && !kept)}
+      <div className="next">{meets ? <button className="main" onClick={() => { setPhase("talk"); window.scrollTo(0, 0); }}>{t("Did they understand?")}</button> : kept > 0 && practise}{again(!meets && !kept)}
         <button className="text" onClick={leave}>{t("Explain something else")}</button></div></div></div>
       {heard.words.length > 0 && (tries.length > 1 || !hard.length) && <Onward to={kept && meets ? ["words", NEXT[listener]] : NEXT[listener]} />}</>}
 
-    {phase === "talk" && heard && <Talk who={who} listener={listener} topic={topic} heard={heard} agreed={agreed} onAgree={() => agree(true)}>
-      {kept > 0 && practise}{again(!kept)}<button className="text" onClick={leave}>{t("Explain something else")}</button></Talk>}
+    {phase === "talk" && heard && <Talk who={who} listener={listener} topic={topic} heard={heard} agreed={agreed} onAgree={() => agree(true)} onEnd={over}>
+      {topic && end && <p className="verdict">{t(learnt ? "They understood all of it. You have learned this lesson." : end.own ? "Something is still missing. Say it again, with what you know now." : "This time the app helped you. Now say it in your own words, so that it counts.")}</p>}
+      {learnt && next >= 0 ? <><a className="main link" href={lessonOf(LESSONS[next])}>{t("Next lesson")}: {t(LESSONS[next].topic.title)}</a>{kept > 0 && <a className="wide link" href={part("words").href}>{words}</a>}</>
+        : topic && !learnt ? <><button className="main" onClick={talk}><span className="with-mic"><MicIcon />{t("Say it again")}</span></button>{kept > 0 && <a className="wide link" href={part("words").href}>{words}</a>}{sampled && again(false)}</>
+        : <>{kept > 0 && practise}{again(!kept)}</>}
+      <a className="text link" href="/#lessons">{t("All lessons")}</a></Talk>}
   </main>;
 }

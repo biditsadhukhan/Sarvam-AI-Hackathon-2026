@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { once, type Hard } from "@/lib/explain/find";
-import { example } from "@/lib/explain/topics";
+import { COURSE, example, lessonAt, LESSONS, NOD, SAY_BACK, topicsFor } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 import { repeated } from "@/lib/game/repeat";
-import { addFirst, after, answered, due, EMPTY, firsts, forms, keep, known, nextDay, parse, starters } from "@/lib/practice/deck";
+import { addFirst, after, answered, due, EMPTY, firsts, forms, keep, known, learned, nextDay, parse, result, starters, understood } from "@/lib/practice/deck";
 
 const word = (said: string, easy?: string): Hard => ({ from: 0, to: 0, said, by: "list", ...(easy ? { easy: { text: easy, roman: "x" } } : {}) });
 const DAY = "2026-12-30";
@@ -53,4 +53,22 @@ test("either half of an answer with an or in it counts, and the hard word does n
 });
 test("every language has a formal example and a simple one, in its own letters", () => {
   for (const l of LANGUAGE_LIST) { const x = example(l, "patient")!, own = new RegExp(`[${LANGUAGES[l].letters}]`); assert.ok(own.test(x.formal) && own.test(x.simple) && x.formal !== x.simple, l); }
+});
+test("a lesson is learned when everything came across, and the first time stays as it was", () => {
+  const at = { language: "hi", listener: "patient", topic: "bp", of: 3, day: DAY } as const;
+  let deck = understood(EMPTY, at, 1);
+  assert.equal(learned(result(deck, "hi", "patient", "bp")), false);
+  deck = understood(understood(deck, at, 3), at, 2);
+  assert.deepEqual(result(deck, "hi", "patient", "bp"), { ...at, first: 1, best: 3 });
+  assert.equal(learned(result(deck, "hi", "patient", "bp")), true);
+  assert.equal(result(deck, "bn", "patient", "bp"), undefined);
+  assert.deepEqual(parse(JSON.stringify(deck)), deck);
+  assert.deepEqual(parse(JSON.stringify({ cards: [], firsts: [], days: [] })).took, []); // what a browser kept before there were lessons
+});
+test("the lessons are the topics of all three listeners, each once, and she can nod in every language", () => {
+  assert.equal(LESSONS.length, COURSE.reduce((n, c) => n + topicsFor(c.listener).length, 0));
+  assert.equal(new Set(LESSONS.map((l) => `${l.listener} ${l.topic.id}`)).size, LESSONS.length);
+  LESSONS.forEach((l, i) => assert.equal(lessonAt(l.listener, l.topic.id), i));
+  assert.equal(lessonAt("patient", "nothing"), -1);
+  for (const l of LANGUAGE_LIST) for (const x of [NOD[l], SAY_BACK[l]]) assert.match(x, new RegExp(`[${LANGUAGES[l].letters}]`));
 });

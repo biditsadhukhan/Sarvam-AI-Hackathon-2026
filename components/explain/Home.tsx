@@ -12,7 +12,7 @@ import { Top } from "../Top";
 import { useAlso } from "../useAlso";
 import { useSettings } from "../useSettings";
 
-/** Where you start: who are you talking to, what do you want to do, and one button. */
+/** For something of your own: who are you talking to, what do you want to do, and one button. */
 export function Home({ who, about, alert, agreed, onWho, onAbout, onTalk, onWrite, onSample, onForget }: { who: Person; about: string; alert: ReactNode; agreed: boolean; onWho: (p: Person) => void; onAbout: (id: string) => void; onTalk: () => void; onWrite: () => void; onSample?: () => void; onForget: () => void }) {
   const { language, t, num } = useSettings(), [deck] = useDeck(), again = deck ? due(deck, language, today()).length : 0, also = useAlso(), { listener } = person(who);
   const place = isPlace(about) ? part(about) : null;
@@ -21,8 +21,8 @@ export function Home({ who, about, alert, agreed, onWho, onAbout, onTalk, onWrit
     <Top />
     <section className="first">
       <div className={`told-to hue-${person(who).hue}`}>
-        <h1>{t("Explain things in simple words")}</h1>
-        <p className="lead">{t("Speak in your own language. The app shows which of your words are hard to understand, and gives you easier ones.")}</p>
+        <h1>{t(person(who).does)}</h1>
+        <p className="lead">{t(person(who).about)}</p>
         <Example words={hero(language)} of={who} label={t("Example: the hard words of a sentence turn into everyday ones")} />
         {again > 0 && <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a>}</div>
       <div className="choosing">

@@ -1,0 +1,42 @@
+# Text for the hackathon
+
+Ready to copy into the update form, the submission and posts. Track: **Learn a New Skill** (Resolution 04, "Build a tutor or practice app for learning something new").
+
+## One line
+
+You explained it. Did they understand? Akshara teaches you to explain things so that people really follow you, out loud and in ten Indian languages.
+
+## The problem
+
+Many people nod even when they did not follow. The patient goes home without knowing which medicine to take. The customer signs, and learns what is not covered when they need the money. A grandmother does not know what an OTP is for, but the caller who asks for it does. Neither side notices it. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute.
+
+## What we built
+
+A tutor for one skill: explaining. It covers six problems with one cause, which is that someone is left out by words they do not know.
+
+1. At the clinic: explain an illness and its medicines
+2. Selling insurance: explain a policy before it is signed
+3. With your grandmother: explain fake calls, phone payments and AI
+4. When code is explained in English: read a real GitHub or GitLab project in your own language, line by line
+5. With your child: teach the first letters, from your own day
+6. In your own words: find the everyday words you have replaced with English ones
+
+You explain something out loud. The words that this listener may not know are marked. Then the listener, played by AI, nods, as people do. You ask what she understood, she asks back, and you answer. The hard words you used come back as practice until the easy ones come first.
+
+## What is different
+
+A speaking coach asks how you sound. A translator asks how to say it in another language. A study app asks whether you know it. Akshara asks whether they understood you.
+
+## Sarvam inside
+
+Every bit of AI runs on Sarvam: Saaras v4 hears, Bulbul v4 Pro and Flash speak, Gemma 4 plays the listener and explains code, Sarvam 105B writes a child's page, Prism, Mayura and Sarvam Translate check a message, Document AI reads prescriptions and leaflets, and Dictate, Language ID, Transliterate and instant voice cloning do the rest.
+
+## What we do not claim
+
+No study has shown yet that Akshara makes people easier to understand. No doctor, insurance expert or native speaker has checked all of its words. The app says where a suggestion comes from, and that it can be wrong.
+
+## Links
+
+- App: https://akshara.biditsadhukhan.in
+- First lesson: https://akshara.biditsadhukhan.in/?to=patient&lesson=bp
+- A project explained in your language: https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd

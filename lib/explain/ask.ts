@@ -9,7 +9,7 @@ const WHO: Record<Exclude<Listener, "news">, (name: string) => string> = {
   grandmother: (name) => `a grandmother who speaks everyday ${name} at home and knows no English. This listener misses English words, medical terms and official language`,
   customer: (name) => `someone buying insurance for the first time, who speaks everyday ${name}. This listener misses insurance terms, legal and official language, and less common English words`,
 };
-const FIND = (name: string, who: Exclude<Listener, "news">) => `You help ${who === "customer" ? "insurance agents" : "health workers"} in India to be understood. The user gives numbered words of something said in ${name}. The listener is ${WHO[who](name)}.
+const FIND = (name: string, who: Exclude<Listener, "news">) => `You help ${who === "customer" ? "insurance agents" : who === "patient" ? "health workers" : "people"} in India to be understood. The user gives numbered words of something said in ${name}. The listener is ${WHO[who](name)}.
 Find each word or fixed phrase this listener may not understand. For each write one line: number or first-last | easier everyday words | how those are said, in English letters
 Rules:
 - Only words that are really hard for this listener. Ordinary words such as salt, food, water, daily, child, come or medicine are not hard. Often nothing is hard.
