@@ -78,13 +78,14 @@ export function Health() {
 
   const heading: Record<Exclude<Phase, "start">, Text> = { cover: "Hide the patient's name", reading: "Reading the prescription…", check: "Is this what the paper says?", talk: "Hold the phone near the patient", plan: "The plan" };
   const back: Record<Exclude<Phase, "start">, Phase> = { cover: "start", reading: "start", check: "start", talk: "check", plan: "check" };
-  return <main className={`scene on-health narrow at-${phase}`}>
+  return <main className={`scene on-health at-${phase}`}>
     <header><button className="back" onClick={() => go(back[phase])} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><h1 className="quiet" ref={title} tabIndex={-1}>{t(heading[phase])}</h1></header>
     <Steps of={["Photo", "Check", "Talk", "Plan"]} at={{ cover: 0, reading: 0, check: 1, talk: 2, plan: 3 }[phase]} />
     {phase === "cover" && photo && <Cover photo={photo} onDone={read} onProblem={() => { go("start"); setProblem("bad_photo"); }} />}
     {phase === "reading" && <p className="hint" aria-live="polite">{t("This takes about ten seconds.")}</p>}
 
     {phase === "check" && <><p>{t("The app can misread handwriting. Compare every line with the paper, and ask the doctor if you cannot read it.")}</p>
+      <div className="two"><div>
       {rows.map((r) => { const see = (f: Field) => (r.look.includes(f) ? "look" : undefined); return <section key={r.id} className={`rx ${r.checked ? "done" : ""}`}>
         <label className={`field ${see("name") ?? ""}`}>{t("Medicine")}<input value={r.name} maxLength={LONGEST_NAME} onChange={(e) => change(r.id, { name: e.target.value }, "name")} /></label>
         {r.paper && <p className="small">{t("On the paper")}: <b>{r.paper}</b></p>}
@@ -98,24 +99,24 @@ export function Health() {
         {!clean(r) && <p className="warn">{t("Fill in the name, and at least one time of day.")}</p>}
         <div className="ends"><label className="tick"><input type="checkbox" checked={r.checked} disabled={!clean(r)} onChange={(e) => change(r.id, { checked: e.target.checked })} /><span>{t("I compared this with the paper. It is right.")}</span></label>
           <button className="text" onClick={() => setRows(rows.filter((x) => x.id !== r.id))}>{t("Remove")}</button></div></section>; })}
-      {rows.length < MOST && <button className="text" onClick={() => setRows([...rows, blank()])}>{t("Add a medicine")}</button>}
+      {rows.length < MOST && <button className="text" onClick={() => setRows([...rows, blank()])}>{t("Add a medicine")}</button>}</div><div className="pane">
       {alert}<p className="small">{t("The patient's voice goes to Sarvam AI to be turned into text, and this app does not keep it. Tell the patient, and start only if they agree.")}</p>
       <button className="main" disabled={!ready} onClick={() => { setOutcome(null); go("talk"); }}>{ready ? t("The patient agrees. Start talking in {language}") : t("Check every medicine first")}</button>
-      <button className="wide" disabled={!ready} onClick={() => { setOutcome(null); go("plan"); }}>{t("Only make the plan")}</button></>}
+      <button className="wide" disabled={!ready} onClick={() => { setOutcome(null); go("plan"); }}>{t("Only make the plan")}</button></div></div></>}
 
     {phase === "talk" && <>{alert}<Talk medicines={medicines} onProblem={trouble} onEnd={(o) => { setOutcome(o); go("plan"); }} /></>}
 
-    {phase === "plan" && <>
+    {phase === "plan" && <><div className="two"><div>
       {outcome && outcome.knows.includes(false) && <div className="note"><h2>{t("Explain these again yourself")}</h2><ul>{medicines.filter((_, i) => outcome.knows[i] === false).map((m) => <li key={m.name}>{m.name}</li>)}</ul></div>}
       {medicines.some((m) => m.how === "other") && <div className="note"><h2>{t("Not every day. Tell the patient which day")}</h2><ul>{medicines.filter((m) => m.how === "other").map((m) => <li key={m.name}>{m.name}</li>)}</ul></div>}
       {outcome && outcome.questions.length > 0 && <div className="note"><h2>{t("The patient asked, and the paper has no answer")}</h2><ul>{outcome.questions.map((q, i) => <li key={i}>“{q}”</li>)}</ul></div>}
       {outcome && saidAll(medicines, outcome.knows) && <p className="lead">{t("The patient said every medicine back correctly.")}</p>}
       <div className="plan">{medicines.map((m, i) => <section key={i} className="rx"><h2>{m.name}{outcome?.knows[i] && <span className="ok"> ✓</span>}</h2>
         {m.how === "daily" && <div className="doses" aria-hidden="true">{TIMES.map((time, j) => <div key={time} className={m.doses[j] ? "on" : ""}><TimeIcon time={time} /><b>{m.doses[j] ? m.unit === "use" ? "✓" : num(m.doses[j]) : "–"}</b></div>)}</div>}
-        <ul className="facts">{facts(m, language).map((f) => <li key={f}>{f}</li>)}</ul></section>)}</div>
+        <ul className="facts">{facts(m, language).map((f) => <li key={f}>{f}</li>)}</ul></section>)}</div></div><div className="pane">
       {alert}<button className="main" disabled={busy} onClick={share}>{t("Save or send as a picture")}</button>
       <button className="wide" onClick={() => { setRows([]); setPhoto(null); setOutcome(null); go("start"); }}>{t("Next patient")}</button>
-      <p className="small">{t("This helps you explain a prescription. It is not medical advice.")}</p>
+      <p className="small">{t("This helps you explain a prescription. It is not medical advice.")}</p></div></div>
       <Onward to="patient" /></>}
   </main>;
 }

@@ -77,10 +77,10 @@ export function Practice() {
   if (card) return <main className="scene on-practice at-card">
     <header><button className="back" onClick={() => { clear(); setRound(null); }} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <h1 className="quiet">{t("Say it in easier words")}</h1><span className="count">{num(at + 1)}/{num(round!.length)}</span></header>
-    <div className={`flip ${phase === "shown" ? "turned" : ""}`}><p className="was" lang={tag}>{card.hard}</p>
+    <div className="two"><div className={`flip ${phase === "shown" ? "turned" : ""}`}><p className="was" lang={tag}>{card.hard}</p>
       {phase === "shown" && <button key={card.hard} className="now" onClick={() => say(card.easy.text, language).catch(trouble)} aria-label={t("Hear {word}", { word: card.easy.roman })}><span lang={tag}>{card.easy.text}</span><i>{card.easy.roman}</i></button>}
       {phase === "shown" && <small>{t(BY[card.by])}</small>}</div>
-    {phase === "agree" && <><p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
+    <div>{phase === "agree" && <><p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
       <button className="main" onClick={() => { try { localStorage.setItem(AGREED, "1"); } catch {} listen(); }}>{t("I agree, start talking")}</button></>}
     {phase === "listening" && <VoiceGraph stream={stream} />}
     <p className="hint" aria-live="polite">{phase === "listening" ? <><span className="dot" />{t("Listening… your turn to say it")}</> : phase === "checking" ? t("Checking…") : phase !== "shown" ? "" : knew ? t("That's it!") : knew === false ? <>{t("Heard")}: {heard || t("nothing")}. {t("This one will come back today.")}</> : t("Did you know it?")}</p>
@@ -89,7 +89,7 @@ export function Practice() {
       : <><p>{t("Say it out loud to yourself, then look.")}</p><button className="main" onClick={() => show(null)}>{t("Show me")}</button></>}</div>}
     {phase === "listening" && <button className="main" onClick={() => { early.current = true; }}>{t("Done")}</button>}
     {phase === "shown" && (knew === null ? <div className="next"><button className="main" onClick={() => judge(true)}>{t("I knew it")}</button><button className="wide" onClick={() => judge(false)}>{t("Not yet")}</button></div>
-      : <button className="main" onClick={next}>{t("Next")}</button>)}
+      : <button className="main" onClick={next}>{t("Next")}</button>)}</div></div>
   </main>;
 
   const tries = firsts(deck, language), most = Math.max(1, ...tries.map((f) => f.hard)), back = nextDay(deck, language, day);

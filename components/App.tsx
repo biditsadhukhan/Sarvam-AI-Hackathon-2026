@@ -222,6 +222,7 @@ export function App() {
         const twins = words[0] === words[1];
         return <>
           <header>{back("tell")}<h1>{t("Check the page")}</h1></header>
+          <div className="two"><div>
           <div className="check-letter" aria-label={t("Letter")}>{first}</div>
           {draft.words.map((w, i) => <div className="check-word" key={i}>
             <label className="field">{t(i ? "Second word" : "First word")}{draft.fromNote && <em>{draft.fromNote[i] ? t("from your note") : t("from the ready words")}</em>}
@@ -233,7 +234,7 @@ export function App() {
             {hasPicture(words[i]) ? <Picture word={words[i]} /> : ok[i] && <div><p className="small">{t("No picture for this one. Draw it together, or leave it blank.")}</p>
               <DrawPad key={words[i]} word={words[i]} clear={t("Clear")} onDraw={(d) => setDrawings((x) => ({ ...x, [words[i]]: d }))} /></div>}
           </div>)}
-          {(ok.includes(false) || twins) && <p className="problem">{t("Use two different words that both start with “{letter}”. A consonant must have no vowel sign or conjunct, as in {examples}.", { letter: first, examples: abc.examples.join(", ") })}</p>}
+          {(ok.includes(false) || twins) && <p className="problem">{t("Use two different words that both start with “{letter}”. A consonant must have no vowel sign or conjunct, as in {examples}.", { letter: first, examples: abc.examples.join(", ") })}</p>}</div><div className="pane">
           <label className="field">{t("Rhyme")}
             <textarea rows={3} maxLength={130} lang={tag} value={draft.rhyme} onChange={(e) => setDraft({ ...draft, rhyme: e.target.value })} /></label>
           <button className="text" disabled={busy || ok.includes(false) || twins} onClick={() => {
@@ -245,7 +246,7 @@ export function App() {
           <p className="small">{t("Read it before your child hears it. Change it if you like, or clear it to leave it out.")}</p>
           <button className="text" disabled={busy || writing.busy || ok.includes(false) || twins} onClick={() => { setProblem(""); writeStory(words); }}>{t(writing.busy ? "Writing a story…" : writing.text ? "Write another story" : "Write a story")}</button>
           {say2}
-          <button className="go" disabled={busy || ok.includes(false) || twins} onClick={approve}>{busy ? t("Getting it ready…") : t("Looks good, start")}</button>
+          <button className="go" disabled={busy || ok.includes(false) || twins} onClick={approve}>{busy ? t("Getting it ready…") : t("Looks good, start")}</button></div></div>
         </>;
       })()}
 
@@ -277,11 +278,11 @@ export function App() {
 
       {screen === "done" && lesson && <>
         <header><h1>{t("Today's page is ready")}</h1></header>
-        {pageView(lesson.page)}
+        <div className="two">{pageView(lesson.page)}<div className="pane">
         {say2}
         {storyOf(lesson.page) && <button className="main" onClick={() => tellStory(storyOf(lesson.page)!, "done", lesson.page)}>{t("Hear the story")}</button>}
         <button className="go" onClick={() => { setOpen(null); go("book"); }}>{t("See it in the book")}</button>
-        <button className="text" onClick={() => go("home")}>{t("Back to start")}</button>
+        <button className="text" onClick={() => go("home")}>{t("Back to start")}</button></div></div>
       </>}
 
       {screen === "stories" && <>
@@ -312,10 +313,10 @@ export function App() {
 
       {screen === "book" && open && <>
         <header><button className="back" onClick={() => { go("book"); setOpen(null); }} aria-label={t("Back")}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button><h1 className="quiet">{t("Tap to listen")}</h1></header>
-        {pageView(open)}
+        <div className="two">{pageView(open)}<div className="pane">
         {say2}
         {storyOf(open) && <button className="go" onClick={() => tellStory(storyOf(open)!, "book", open)}>{t("Hear the story")}</button>}
-        <button className="text" onClick={() => { if (confirm(t("Delete this page? This can't be undone."))) { keep(all.filter((p) => p.id !== open.id)); setOpen(null); } }}>{t("Delete this page")}</button>
+        <button className="text" onClick={() => { if (confirm(t("Delete this page? This can't be undone."))) { keep(all.filter((p) => p.id !== open.id)); setOpen(null); } }}>{t("Delete this page")}</button></div></div>
       </>}
     </main>
   );

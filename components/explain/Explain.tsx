@@ -170,25 +170,25 @@ export function Explain() {
       <h1 className="quiet">{t(person(who).title)}</h1></header>
     <Steps of={["Say it", "See it", "Answer them", "Remember it"]} at={phase === "talk" ? 2 : phase === "checking" ? 1 : phase === "result" ? (tries.length > 1 ? 2 : 1) : tries.length ? 2 : 0} />
 
-    {phase === "agree" && <>{task}
+    {phase === "agree" && <div className="two"><div>{task}</div><div className="pane">
       <p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
-      {alert}<button className="main" onClick={() => { agree(true); start(); }}>{t("I agree, start talking")}</button></>}
+      {alert}<button className="main" onClick={() => { agree(true); start(); }}>{t("I agree, start talking")}</button></div></div>}
 
-    {phase === "write" && <>{task}
+    {phase === "write" && <div className="two"><div>{task}</div><div className="pane">
       <label className="field">{t("Your message")}<textarea lang={tag} rows={5} maxLength={LONGEST} value={draft} onChange={(e) => { setDraft(e.target.value); if (!e.target.value.trim()) setSource(""); }} /></label>
       {sample && !draft.trim() && <button className="text" onClick={trySample}>{t("Fill in an example")}</button>}
       <Fill text={draft} agreed={agreed} onAgree={() => agree(true)} onText={(text, from) => { setDraft(text); if (from) setSource(from); }} />
       <p className="small">{t("The text goes to Sarvam AI. This app does not keep it. Leave out names and anything private.")}</p>
-      {alert}<button className="main" disabled={!draft.trim()} onClick={() => checkText()}>{t("Check it")}</button></>}
+      {alert}<button className="main" disabled={!draft.trim()} onClick={() => checkText()}>{t("Check it")}</button></div></div>}
 
-    {phase === "listening" && <>{task}
-      {hard.some((h) => h.easy) && <p className="kept" lang={tag}>{hard.filter((h) => h.easy).map((h) => <span key={h.from}>{h.easy!.text}</span>)}</p>}
+    {phase === "listening" && <div className="two"><div>{task}
+      {hard.some((h) => h.easy) && <p className="kept" lang={tag}>{hard.filter((h) => h.easy).map((h) => <span key={h.from}>{h.easy!.text}</span>)}</p>}</div><div className="pane">
       <VoiceGraph stream={mic.current} /><NumberLine ms={TALK_LIMIT_MS} num={num} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… explain it to them")}</p>
-      <button className="main" onClick={finish}>{t("Done")}</button></>}
+      <button className="main" onClick={finish}>{t("Done")}</button></div></div>}
     {phase === "checking" && <p className="hint" aria-live="polite">{t("Looking for hard words…")}</p>}
 
-    {phase === "result" && heard && <>
+    {phase === "result" && heard && <><div className="two"><div>
       {!heard.words.length ? <p className="lead">{t("No words were heard.")}</p> : <>
         <h2 aria-live="polite">{hard.length ? t("Words they may miss: {n}", { n: num(hard.length) }) : t("We found no hard words.")}</h2>
         {tries.length > 1 && <ol className="tries">{tries.map((x, i) => <li key={i}><span>{t("Try {n}", { n: num(i + 1) })}</span><i style={{ "--part": x.hard / most } as CSSProperties} /><b>{num(x.hard)}</b></li>)}</ol>}
@@ -198,7 +198,8 @@ export function Explain() {
         {topic && heard.points && <section><h2>{t("Did you say it all?")}</h2>
           <ul className="points">{topic.points.map((p, i) => <li key={p}>{heard.points![i]
             ? <svg className="yes" viewBox="0 0 24 24" role="img" aria-label={t("Said")}><path d="M4 13l5 5L20 6" /></svg>
-            : <svg className="no" viewBox="0 0 24 24" role="img" aria-label={t("Not heard")}><path d="M6 6l12 12M18 6L6 18" /></svg>}<span>{t(p)}</span></li>)}</ul></section>}
+            : <svg className="no" viewBox="0 0 24 24" role="img" aria-label={t("Not heard")}><path d="M6 6l12 12M18 6L6 18" /></svg>}<span>{t(p)}</span></li>)}</ul></section>}</>}</div><div>
+      {heard.words.length > 0 && <>
         {hard.length > 0 && <section><h2>{t(listener === "customer" ? "Keep the word, and add what it means" : "Say this instead")}</h2>
           <ul className="swaps">{hard.map((h) => <li key={h.from}><span lang={tag}>{h.said}</span>
             {h.easy ? <button onClick={() => say(h.easy!.text, language).catch(trouble)} aria-label={t("Hear {word}", { word: h.easy.roman })}><span lang={tag}>{h.easy.text}</span><small>{t(BY[h.by])}</small></button>
@@ -208,7 +209,7 @@ export function Explain() {
         <p className="small">{t(listener === "customer" ? "Explanations can be wrong, and policies differ. The policy document decides. Amounts, dates and conditions are never changed." : "Suggestions can be wrong. For a real health message, have a health worker check it first. Medicine names and amounts are never changed.")}</p></>}
       {alert}
       <div className="next">{meets ? <button className="main" onClick={() => { setPhase("talk"); window.scrollTo(0, 0); }}>{t(gaps(heard).length ? "Hear what they ask" : "Hear what they understood")}</button> : kept > 0 && practise}{again(!meets && !kept)}
-        <button className="text" onClick={leave}>{t("Explain something else")}</button></div>
+        <button className="text" onClick={leave}>{t("Explain something else")}</button></div></div></div>
       {heard.words.length > 0 && (tries.length > 1 || !hard.length) && <Onward to={kept && meets ? ["words", NEXT[listener]] : NEXT[listener]} />}</>}
 
     {phase === "talk" && heard && <Talk who={who} listener={listener} topic={topic} heard={heard} agreed={agreed} onAgree={() => agree(true)}>

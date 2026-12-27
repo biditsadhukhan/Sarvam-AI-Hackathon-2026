@@ -29,12 +29,12 @@ export function Cover({ photo, onDone, onProblem }: { photo: Blob; onDone: (cove
 
   const spot = (e: React.PointerEvent): [number, number] => { const c = canvas.current!, r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
   const box = (e: React.PointerEvent): Box => { const [x, y] = from.current!, [a, b] = spot(e); return [x, y, a - x, b - y]; };
-  return <><p className="lead">{t("Drag a finger over the patient's name, age and phone number to black them out.")}</p>
+  return <div className="covering"><p className="lead">{t("Drag a finger over the patient's name, age and phone number to black them out.")}</p>
     <canvas className="cover" ref={canvas} aria-label={t("The photo of the prescription")}
       onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); from.current = spot(e); }}
       onPointerMove={(e) => { if (from.current) paint([...boxes, box(e)]); }}
       onPointerUp={(e) => { if (!from.current) return; const b = box(e); from.current = null; if (Math.abs(b[2]) > 8 && Math.abs(b[3]) > 8) setBoxes([...boxes, b]); else paint(boxes); }}
       onPointerCancel={() => { from.current = null; paint(boxes); }} />
     {boxes.length > 0 && <button className="text" onClick={() => setBoxes(boxes.slice(0, -1))}>{t("Undo the last box")}</button>}
-    <button className="main stay" disabled={!ready} onClick={() => canvas.current!.toBlob((b) => (b ? onDone(b) : onProblem()), "image/jpeg", .85)}>{boxes.length ? t("Read the prescription") : t("No name on it. Read it")}</button></>;
+    <button className="main stay" disabled={!ready} onClick={() => canvas.current!.toBlob((b) => (b ? onDone(b) : onProblem()), "image/jpeg", .85)}>{boxes.length ? t("Read the prescription") : t("No name on it. Read it")}</button></div>;
 }

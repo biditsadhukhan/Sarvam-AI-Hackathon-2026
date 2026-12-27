@@ -5,6 +5,7 @@ import { cleanName } from "@/lib/game/player";
 import type { Text } from "@/lib/messages";
 import { PROBLEMS as SHARED } from "../game/shared";
 import { Languages } from "../FirstRun";
+import { Listener } from "../Listener";
 import { pick, useSettings } from "../useSettings";
 import { account, useAccount } from "./useAccount";
 
@@ -46,10 +47,10 @@ export function Login() {
     else if (out.player?.nickname) location.assign("/challenge");
   }); };
   const alert = <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem])}</p>}</div>;
-  const page = (heading: string, body: ReactNode, back?: () => void) => <main className="scene on-choose on-login">
+  const page = (heading: string, body: ReactNode, back?: () => void) => <main className={`scene on-choose on-login ${step === "language" && !player && me?.open ? "at-language" : ""}`}>
     <header>{back ? <button className="back" onClick={back} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       : <a className="back" href="/" aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></a>}<Languages /></header>
-    <h1 ref={title} tabIndex={-1}>{heading}</h1>{body}</main>;
+    <div className="two"><div className="whose hue-blue"><h1 ref={title} tabIndex={-1}>{heading}</h1><Listener of="me" mood="glad" /></div><div className="pane">{body}</div></div></main>;
 
   if (!me) return page(t("Log in"), <p className="hint">{t("Checking…")}</p>);
   if (!me.open) return page(t("Log in"), <><p className="lead">{t(PROBLEMS.closed)}</p><a className="main link" href="/challenge">{t("Take the challenge")}</a></>);
