@@ -46,7 +46,7 @@ function Choose({ was }: { was: { screens: Screens; language: Language; messages
       <b lang={LANGUAGES[l].tag}>{LANGUAGES[l].name}</b><small>{nameIn(screens, l)}</small></button>)}</div>
     <h2>{t("Which language should the app use?")}</h2>
     <p className="lead">{t("Buttons and instructions will be in this language.")}</p>
-    <div className="languages">{(["en", ...LANGUAGE_LIST] as Screens[]).map((l) => <button key={l} aria-pressed={screens === l} onClick={() => show(l)}>
+    <div className="languages and-english">{(["en", ...LANGUAGE_LIST] as Screens[]).map((l) => <button key={l} aria-pressed={screens === l} onClick={() => show(l)}>
       <b lang={l === "en" ? "en" : LANGUAGES[l].tag}>{l === "en" ? "English" : LANGUAGES[l].name}</b>{l !== "en" && <small>{LANGUAGES[l].en}</small>}</button>)}</div>
     <div role="alert">{problem && <p className="problem">{t("No connection.")}</p>}</div>
     <button className="main stay" disabled={busy} onClick={done}>{t("Done")}</button>

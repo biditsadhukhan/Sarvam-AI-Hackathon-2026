@@ -210,21 +210,20 @@ export function Mirror() {
     <header><button className="back" onClick={leave} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <h1 className="quiet">{phase === "result" ? t("My {language}") : t("Language mirror")}</h1></header>
 
-    {phase === "agree" && <>
-      {upload ? <p className="said">{t("Upload a voice note")}</p> : question}
+    {phase === "agree" && <div className="two"><div>
+      {upload ? <p className="said">{t("Upload a voice note")}</p> : question}</div><div className="pane">
       <p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
       {alert}
       {upload ? <><p className="small">{t("Up to 3 minutes. Only upload a voice you have permission to share.")}</p>
         <label className="main pick">{t("I agree, choose a file")}
           <input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) { setSample(false); check(() => pieces(f)); } }} /></label></>
-        : <button className="main" onClick={() => { agree(true); start(); }}>{t("I agree, start talking")}</button>}</>}
+        : <button className="main" onClick={() => { agree(true); start(); }}>{t("I agree, start talking")}</button>}</div></div>}
 
-    {phase === "listening" && <>
-      {question}
+    {phase === "listening" && <div className="two"><div>{question}</div><div className="pane">
       <VoiceGraph stream={mic.current} />
       <NumberLine ms={TALK_LIMIT_MS} num={num} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… talk the way you always do")}</p>
-      <button className="main" onClick={finish}>{t("Done")}</button></>}
+      <button className="main" onClick={finish}>{t("Done")}</button></div></div>}
     {phase === "checking" && <p className="hint" aria-live="polite">{t("Sorting your words…")}</p>}
 
     {phase === "result" && !heard && <><p className="lead">{t("No words were heard.")}</p><button className="main" onClick={talk}>{t("Talk again")}</button></>}

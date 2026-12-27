@@ -5,6 +5,7 @@ import type { Language } from "@/lib/game/languages";
 import { explain, line, type Line } from "@/lib/health/lines";
 import type { Medicine } from "@/lib/health/plan";
 import { VoiceGraph } from "../game/Scene";
+import { follow } from "../follow";
 import { useSettings } from "../useSettings";
 
 type Turn = { who: "helper" | "patient"; text: string };
@@ -37,7 +38,7 @@ function voice(language: Language) {
 export function Talk({ medicines, onEnd, onProblem }: { medicines: Medicine[]; onEnd: (o: Outcome) => void; onProblem: (e: unknown) => void }) {
   const { language, t, num } = useSettings();
   const [phase, setPhase] = useState<Phase>("speaking"), [turns, setTurns] = useState<Turn[]>([]), [at, setAt] = useState(0), [stream, setStream] = useState<MediaStream | null>(null);
-  const live = useRef(true), early = useRef(false), result = useRef<Outcome>({ knows: medicines.map(() => null), questions: [] }), stopAll = useRef(() => {}), end = useRef<HTMLDivElement>(null);
+  const live = useRef(true), early = useRef(false), list = useRef<HTMLOListElement>(null), result = useRef<Outcome>({ knows: medicines.map(() => null), questions: [] }), stopAll = useRef(() => {}), end = useRef<HTMLDivElement>(null);
   const finish = () => { stopAll.current(); onEnd(result.current); };
 
   useEffect(() => {
@@ -98,13 +99,13 @@ export function Talk({ medicines, onEnd, onProblem }: { medicines: Medicine[]; o
     document.addEventListener("visibilitychange", hidden);
     return () => { live.current = false; document.removeEventListener("visibilitychange", hidden); stopAll.current(); };
   }, []);
-  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [turns, phase]); // the braces matter: newer browsers return a promise here
+  useEffect(() => { follow(list.current, end.current); }, [turns, phase]);
 
-  return <><p className="small">{at < medicines.length ? t("Medicine {n} of {all}", { n: num(at + 1), all: num(medicines.length) }) : t("Questions")}</p>
-    <ol className="chat">{turns.map((x, i) => <li key={i} className={x.who}><small>{x.who === "helper" ? t("Voice helper") : t("Patient")}</small><p>{x.text}</p></li>)}</ol>
-    <div className="desk" ref={end}>
+  return <div className="two"><div><p className="small">{at < medicines.length ? t("Medicine {n} of {all}", { n: num(at + 1), all: num(medicines.length) }) : t("Questions")}</p>
+    <ol className="chat" ref={list}>{turns.map((x, i) => <li key={i} className={x.who}><small>{x.who === "helper" ? t("Voice helper") : t("Patient")}</small><p>{x.text}</p></li>)}</ol></div>
+    <div className="desk pane" ref={end}>
       {phase === "listening" && <VoiceGraph stream={stream} />}
       <p className="hint" aria-live="polite">{phase === "listening" ? <><span className="dot" />{t("The patient's turn. Listening…")}</> : phase === "speaking" ? t("The helper is speaking…") : phase === "thinking" ? t("Checking…") : t("The conversation stopped.")}</p>
       {phase === "listening" && <button className="main" onClick={() => { early.current = true; }}>{t("They have answered")}</button>}
-      <button className={phase === "stuck" ? "main" : "text"} onClick={finish}>{t("Go to the plan")}</button></div></>;
+      <button className={phase === "stuck" ? "main" : "text"} onClick={finish}>{t("Go to the plan")}</button></div></div>;
 }

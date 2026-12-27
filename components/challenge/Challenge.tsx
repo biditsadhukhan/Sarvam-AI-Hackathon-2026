@@ -92,23 +92,23 @@ export function Challenge() {
   return <main className={`scene on-mirror on-challenge at-${phase}`}>
     <header><button className="back" onClick={() => { shut(); setProblem(""); setPhase("ready"); }} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <h1 className="quiet">{t("Only {language}")}</h1></header>
-    {phase !== "result" && <p className="said">{t(asked.text)}</p>}
-    {phase === "agree" && <><p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
-      {alert}<button className="main" onClick={() => { setAgreed(true); try { localStorage.setItem(AGREED, "1"); } catch {} start(); }}>{t("I agree, start talking")}</button></>}
-    {phase === "listening" && <><VoiceGraph stream={mic.current} /><NumberLine ms={TALK_LIMIT_MS} num={num} />
-      <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… no English words!")}</p><button className="main" onClick={finish}>{t("Done")}</button></>}
+    {phase === "agree" && <div className="two"><p className="said">{t(asked.text)}</p><div className="pane"><p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>
+      {alert}<button className="main" onClick={() => { setAgreed(true); try { localStorage.setItem(AGREED, "1"); } catch {} start(); }}>{t("I agree, start talking")}</button></div></div>}
+    {phase === "listening" && <div className="two"><p className="said">{t(asked.text)}</p><div className="pane"><VoiceGraph stream={mic.current} /><NumberLine ms={TALK_LIMIT_MS} num={num} />
+      <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… no English words!")}</p><button className="main" onClick={finish}>{t("Done")}</button></div></div>}
+    {phase === "checking" && <p className="said">{t(asked.text)}</p>}
     {phase === "checking" && <div className="thinking hue-gold"><Listener of="grandmother" mood="puzzled" /><p className="hint" aria-live="polite">{t("Your grandmother is thinking…")}</p></div>}
-    {phase === "result" && result && (result.native + result.missed + free.length === 0 ? <><p className="lead">{t("No words were heard.")}</p><button className="main" onClick={start}>{t("Try again")}</button></> : <>
+    {phase === "result" && result && (result.native + result.missed + free.length === 0 ? <><p className="lead">{t("No words were heard.")}</p><button className="main" onClick={start}>{t("Try again")}</button></> : <><div className="two">
       <div className="mark hue-gold" aria-live="polite"><Listener of="grandmother" mood={result.score >= 75 ? "glad" : result.score >= 55 ? "listening" : "puzzled"} /><p className="score">{num(result.score)}<small>/{num(100)}</small></p><p className="said">{t(verdict(result.score))}</p>
         {result.short && <p className="small">{t("That was short. Say more to earn more.")}</p>}
-        {player?.nickname && me?.board && <p>{result.ranked ? t("Saved to the leaderboard.") : t("Practice. Each challenge counts once a day, on the first try.")}{result.rank ? ` ${t("Rank this week")}: ${num(result.rank)}` : ""}</p>}{join}</div>
+        {player?.nickname && me?.board && <p>{result.ranked ? t("Saved to the leaderboard.") : t("Practice. Each challenge counts once a day, on the first try.")}{result.rank ? ` ${t("Rank this week")}: ${num(result.rank)}` : ""}</p>}{join}</div><div>
       {missed.length > 0 && <section><h2>{t("These cost you points")}</h2>
         <ul className="swaps">{missed.map((w) => <li key={w.said}><span>{w.said}{w.times > 1 && ` ×${num(w.times)}`}</span>
           <button onClick={() => say(w.swap!.text, language).catch(trouble)} aria-label={t("Hear {word}", { word: w.swap!.roman })}>{w.swap!.text} <small>{w.swap!.roman}</small></button></li>)}</ul>
         <p className="small">{t("AI chose these words, and it can be wrong. Borrowed words are part of {language} too. This is only a game.")}</p></section>}
       {free.length > 0 && <p className="kept"><small>{t("Free of charge")}:</small> {free.map((w) => <span key={w.said}>{w.said}</span>)}</p>}
       {alert}<div className="next"><button className="main" onClick={dare}>{copied ? t("Copied. Now send it!") : t("Challenge a friend")}</button>
-        <button className="wide" onClick={() => { another(); setPhase("ready"); }}>{t("Next challenge")}</button><button className="text" onClick={start}>{t("Try this one again")}</button></div>
+        <button className="wide" onClick={() => { another(); setPhase("ready"); }}>{t("Next challenge")}</button><button className="text" onClick={start}>{t("Try this one again")}</button></div></div></div>
       <Onward to="grandmother" />
       <Board fresh={result} /></>)}
   </main>;
