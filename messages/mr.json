@@ -568,5 +568,9 @@
  "Tap to talk": "बोलण्यासाठी टॅप करा",
  "Tap to cut in": "मध्येच बोलण्यासाठी टॅप करा",
  "End the talk": "बोलणं संपवा",
- "All right. I am here when you need me.": "ठीक आहे. गरज असेल तेव्हा मी इथेच आहे."
+ "All right. I am here when you need me.": "ठीक आहे. गरज असेल तेव्हा मी इथेच आहे.",
+ "This page is not here.": "हे पान येथे नाही.",
+ "The link may be old, or have a typing mistake in it.": "लिंक जुनी असू शकते, किंवा त्यात टायपिंगची चूक असू शकते.",
+ "Something went wrong on this page.": "या पानावर काहीतरी गडबड झाली आहे.",
+ "Try again. If it still does not work, go back to start.": "पुन्हा प्रयत्न करा. तरीही काम होत नसेल, तर सुरुवातीला परत जा."
 }
