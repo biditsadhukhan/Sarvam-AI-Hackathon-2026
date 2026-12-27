@@ -1,4 +1,5 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { hush, say } from "@/lib/audio";
 import type { Heard } from "@/lib/explain/ask";
@@ -24,6 +25,7 @@ import { useSettings } from "../useSettings";
 import { Home } from "./Home";
 import { Note } from "./Note";
 import { Talk } from "./Talk";
+import { Tour } from "./Tour";
 
 const AGREED = "borno-khata-mirror-agreed"; // the same agreement as the mirror's: the same recording, sent to the same place
 const NEXT = { patient: "health", grandmother: "challenge", customer: "mirror", news: "mirror" } as const satisfies Record<Listener, string>;
@@ -42,10 +44,10 @@ function Told({ words, hard, locked }: { words: string[]; hard: Hard[]; locked: 
   return <>{out}</>;
 }
 
-/** The app's one path: choose who you are talking to, say it, see the words they may miss, answer their questions, and remember the easier words. The parts for the same person hang off its first screen. */
+/** The first page, until a person is chosen: `/?to=patient`. After that, the app's one path: choose who you are talking to, say it, see the words they may miss, answer their questions, and remember the easier words. The parts for the same person hang off its first screen. */
 export function Explain() {
   const { language, t, num } = useSettings();
-  const [phase, setPhase] = useState<Phase>("ready");
+  const [phase, setPhase] = useState<Phase>("ready"), to = useSearchParams().get("to");
   const [who, setWho] = useState<Person>("patient");
   const [about, setAbout] = useState<string>(person("patient").first); // a topic, a part of the app, or "" for something else
   const listener = person(who).listener ?? "patient";
@@ -73,12 +75,12 @@ export function Explain() {
   }
   useEffect(() => {
     try { setAgreed(localStorage.getItem(AGREED) === "1"); } catch {}
-    const to = new URLSearchParams(location.search).get("to");
-    if (isPerson(to)) { setWho(to); setAbout(person(to).first); }
     const hidden = () => { if (document.hidden && mic.current) { shut(); setPhase("ready"); } };
     document.addEventListener("visibilitychange", hidden);
     return () => { document.removeEventListener("visibilitychange", hidden); shut(); };
   }, []);
+
+  useEffect(() => { if (isPerson(to)) { setWho(to); setAbout(person(to).first); } }, [to]);
 
   // The phone's own back button goes back to the first screen, not out of this part.
   const away = phase !== "ready", stepped = useRef(false);
@@ -143,7 +145,7 @@ export function Explain() {
     return out;
   });
   function leave() { shut(); setProblem(""); setHeard(null); setTries([]); setKept(0); setPhase("ready"); }
-  const talk = () => { setProblem(""); if (agreed) start(); else setPhase("agree"); };
+  const talk = () => { setProblem(""); if (agreed) start(); else { setPhase("agree"); window.scrollTo(0, 0); }; };
   const agree = (yes: boolean) => { setAgreed(yes); try { localStorage.setItem(AGREED, yes ? "1" : "0"); } catch {} };
 
   const alert = <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem] ?? PROBLEMS.other)}</p>}</div>;
@@ -154,6 +156,7 @@ export function Explain() {
   const trySample = () => { setAbout(topicsFor(listener)[0].id); setDraft(sample!.formal); setSource(""); setProblem(""); setPhase("write"); };
   const choose = (p: Person) => { setWho(p); setAbout(person(p).first); setProblem(""); history.replaceState(null, "", homeOf(p)); }; // so that coming back finds the same person
 
+  if (phase === "ready" && !isPerson(to)) return <Tour />;
   if (phase === "ready") return <Home who={who} about={about} alert={alert} agreed={agreed} onWho={choose} onAbout={setAbout} onTalk={talk}
     onWrite={() => { setProblem(""); setPhase("write"); }} onSample={sample ? trySample : undefined} onForget={() => agree(false)} />;
 
@@ -191,6 +194,7 @@ export function Explain() {
     {phase === "result" && heard && <><div className="two"><div>
       {!heard.words.length ? <p className="lead">{t("No words were heard.")}</p> : <>
         <h2 aria-live="polite">{hard.length ? t("Words they may miss: {n}", { n: num(hard.length) }) : t("We found no hard words.")}</h2>
+        {hard.length > 0 && <p className="small">{t("Orange words are the ones they may miss.")}</p>}
         {tries.length > 1 && <ol className="tries">{tries.map((x, i) => <li key={i}><span>{t("Try {n}", { n: num(i + 1) })}</span><i style={{ "--part": x.hard / most } as CSSProperties} /><b>{num(x.hard)}</b></li>)}</ol>}
         <p className="told" lang={tag}><Told {...heard} locked={listener === "customer"} /></p>
         {gone.length > 0 && <p className="problem">{t("Numbers from your first try that are missing now: {numbers}", { numbers: gone.join(", ") })}</p>}

@@ -169,7 +169,7 @@ export function Mirror() {
     });
   }
   const leave = () => { shut(); setVoice(null); setProblem(""); setPhase("ready"); };
-  const talk = () => { setPrompt((n) => (n + 1) % PROMPTS.length); if (agreed) start(); else { setUpload(false); setProblem(""); setPhase("agree"); } };
+  const talk = () => { setPrompt((n) => (n + 1) % PROMPTS.length); if (agreed) start(); else { setUpload(false); setProblem(""); setPhase("agree"); window.scrollTo(0, 0); } };
   const agree = (yes: boolean) => { setAgreed(yes); try { localStorage.setItem(AGREED, yes ? "1" : "0"); } catch {} };
 
   const alike = (w: Word, said: string) => stem(w.text).toLowerCase() === said.toLowerCase();
@@ -204,7 +204,7 @@ export function Mirror() {
     <button className="text" onClick={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t("Another question")}</button></div>;
 
   if (phase === "ready") return <Landing from={from} alert={alert} agreed={agreed} onTalk={talk} onForget={() => agree(false)}
-    onSample={trySample} onUpload={() => { setUpload(true); setProblem(""); setPhase("agree"); }} onTrouble={trouble} />;
+    onSample={trySample} onUpload={() => { setUpload(true); setProblem(""); setPhase("agree"); window.scrollTo(0, 0); }} onTrouble={trouble} />;
 
   return <main className={`scene on-mirror at-${phase}`}>
     <header><button className="back" onClick={leave} aria-label={t("Back")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>

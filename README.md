@@ -139,7 +139,9 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 
 ## Flow
 
-- **First page** (`components/explain/Home.tsx`): who you are talking to, what you want to do, and one button. An example (`components/Example.tsx`, with the sentences of `lib/explain/hero.ts`) shows one sentence with hard words and again with everyday ones; no native speaker has checked it. Below it every part has a card. `/?to=grandmother` opens it with someone chosen.
+- **First page** (`components/explain/Tour.tsx`): shows what the app is before asking for anything. The six people to start with, the four steps shown as a short demo that plays by itself (not with reduced motion), a tile for every part, and what happens to your voice.
+- **Explaining to someone** (`components/explain/Home.tsx`) opens at `/?to=grandmother`: who you are talking to, what you want to do, and one button. An example (`components/Example.tsx`, with the sentences of `lib/explain/hero.ts`) shows one sentence with hard words and again with everyday ones; no native speaker has checked it.
+- **How to use it** (`components/HowTo.tsx`): three steps for every part, on its tile and at the top of its page, with **Hear it** to have the part explained aloud. The card opens by itself the first time someone visits a part; the browser remembers which were seen.
 - **One path** (`components/explain/Explain.tsx`): say it, see it, answer them, remember it. `components/Steps.tsx` shows where you are, here and in the prescription helper.
 - **Every part leads on** (`components/Onward.tsx`): from a clear message to practising its words and the prescription, from the mirror to someone who would miss those words, from the challenge back to explaining.
 - **The mirror's first screen** (`components/mirror/Landing.tsx`): a question, an example sentence with its borrowed words marked and again with native ones, and one button. The native words need endings to fit; those are in `lib/mirror/speech.ts` and no native speaker has checked them.

@@ -6,13 +6,13 @@ import { due } from "@/lib/practice/deck";
 import { today } from "@/lib/store";
 import { Example } from "../Example";
 import { MicIcon } from "../guide/Guide";
-import { isPlace, part, person, PERSONS, PersonIcon, PlaceIcon, type Person } from "../places";
+import { isPlace, part, person, PERSONS, PersonIcon, type Person } from "../places";
 import { useDeck } from "../practice/useDeck";
 import { Top } from "../Top";
 import { useAlso } from "../useAlso";
 import { useSettings } from "../useSettings";
 
-/** The first thing anyone sees. Who are you talking to, what do you want to do, and one button. */
+/** Where you start: who are you talking to, what do you want to do, and one button. */
 export function Home({ who, about, alert, agreed, onWho, onAbout, onTalk, onWrite, onSample, onForget }: { who: Person; about: string; alert: ReactNode; agreed: boolean; onWho: (p: Person) => void; onAbout: (id: string) => void; onTalk: () => void; onWrite: () => void; onSample?: () => void; onForget: () => void }) {
   const { language, t, num } = useSettings(), [deck] = useDeck(), again = deck ? due(deck, language, today()).length : 0, also = useAlso(), { listener } = person(who);
   const place = isPlace(about) ? part(about) : null;
@@ -37,7 +37,5 @@ export function Home({ who, about, alert, agreed, onWho, onAbout, onTalk, onWrit
           {onSample && <button className="wide" onClick={onSample}>{t("Try an example")}</button>}
           <button className="wide" onClick={onWrite}>{t("Check a written message")}</button></>}</div>
         {agreed && !place && <p className="small">{t("The recording and its text go to Sarvam AI. This app keeps neither.")} <button className="plain" onClick={onForget}>{t("Undo my agreement")}</button></p>}</div></div>
-    </section>
-    <section className="can-do"><h2>{t("What you can do here")}</h2>
-      <div className="cards">{PERSONS.flatMap(also).map((p) => <a key={p} className={`hue-${part(p).hue}`} href={part(p).href}><PlaceIcon of={p} /><b>{t(part(p).title)}</b><span>{t(part(p).about)}</span></a>)}</div></section></main>;
+    </section></main>;
 }

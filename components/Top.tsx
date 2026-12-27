@@ -3,12 +3,13 @@ import { useRef } from "react";
 import { APP_NAME } from "@/lib/brand";
 import { useAccount } from "./account/useAccount";
 import { Languages } from "./FirstRun";
+import { HowTo } from "./HowTo";
 import { homeOf, part, person, PERSONS, PersonIcon, personOf, type Place } from "./places";
 import { useAlso } from "./useAlso";
 import { flip, useTheme } from "./theme";
 import { useSettings } from "./useSettings";
 
-/** The bar on the first screen of every part. Without `at` it is the home page. Elsewhere a line under it says who the part is for, and leads back to choosing. */
+/** The bar on the first screen of every part. Without `at` it is the home page. Elsewhere a line under it says who the part is for, leads back to choosing, and says how to use it. */
 export function Top({ at }: { at?: Place }) {
   const { t } = useSettings(), also = useAlso(), me = useAccount(), menu = useRef<HTMLDialogElement>(null);
   const shut = () => menu.current?.close(), who = me?.player?.nickname || t("Log in"), to = at && personOf(at);
@@ -29,7 +30,7 @@ export function Top({ at }: { at?: Place }) {
         <ThemeButton row /></div>
     </div></dialog>
   </header>
-  {to && <p className={`talking hue-${person(to).hue}`}><PersonIcon of={to} /><span>{t(person(to).title)}</span><a href={homeOf(to)}>{t("Change")}</a></p>}</>;
+  {to && <div className={`for-whom hue-${person(to).hue}`}><p className="talking"><PersonIcon of={to} /><span>{t(person(to).title)}</span><a href={homeOf(to)}>{t("Change")}</a></p><HowTo key={at} of={at!} greet /></div>}</>;
 }
 /** A sun or a moon in the bar; in a phone's menu, a `row` with its name. */
 function ThemeButton({ row }: { row?: boolean }) {

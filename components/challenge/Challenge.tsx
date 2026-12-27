@@ -66,7 +66,7 @@ export function Challenge() {
       setResult(out); setPhase("result"); window.scrollTo(0, 0);
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase("ready"); } }
   }
-  const go = () => (agreed ? start() : setPhase("agree"));
+  const go = () => { if (agreed) start(); else { setPhase("agree"); window.scrollTo(0, 0); } };
   const another = () => { setAt((at + 1) % TASKS.length); setProblem(""); };
   async function dare() {
     const text = `${t("I scored {n} out of 100 in {language}. Can you do better?", { n: num(result!.score) })} ${t(asked.text)}`, link = `${location.origin}/challenge?task=${asked.id}`;
