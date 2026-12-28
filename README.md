@@ -49,6 +49,7 @@ There are ten lessons. Each has three things the listener should know afterwards
 A lesson counts as learned when all three things came across and the app gave you none of the answers.
 
 - **Before and after**: from the second time on, you see your first time beside this time: how many hard words you said, and how much she understood. You can share it as a picture.
+- **See how the agent would say it**: only after your own try. The agent writes a simpler version, looks for hard words, checks that nothing was lost, added or counted differently, and has the listener say it back. If something is wrong, it tries again, up to three times, and you see every version and what was wrong with it. If it cannot do it without changing the meaning, it offers nothing. Then you say it yourself, or use its text.
 - **Ask a real person**: AI only plays the listener. So send the same message to someone you know, on WhatsApp. They hear it, say back what they understood, and send you the answer. You see which of the three things reached them. They need no account, and the page is in their language. Nothing is stored: the message and the answer are inside the links themselves.
 
 ## Read code in your own language
@@ -117,7 +118,7 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 - **We wrote those tests ourselves. No health worker, insurance expert or native speaker has checked the word lists yet.** Each suggestion shows whether it came from a person, our own list or AI.
 - The listener is played by AI. A real person may understand more, or less. You can ask one, but AI also compares their answer with the lesson, and it can be wrong. On 11 answers we wrote ourselves in Hindi, Bengali and Tamil it was right each time.
 - What the app says about code is written by AI and can be wrong. The page says so.
-- The app never rewrites a message by itself and never touches a number, so it cannot change a dose. A person decides.
+- The app never changes your message by itself. The agent offers another version when you ask for it, and only one with the same numbers, checked by plain code. It does not reword insurance policies or prescriptions. The other checks are made by AI and can miss something, so read it first. A person decides.
 - It was tested with generated voices, not yet with real speakers or on a real phone. Nobody has used it for weeks yet, so we do not know how fast people improve.
 - Recordings and texts go to Sarvam. This app stores neither. The words you practise stay in your browser.
 - **The film** shows the real app and its real answers, cut for length. The scenes before the name of the app, and the closing question, are drawn for the film. Everyone you hear in it is a voice made with Bulbul.
