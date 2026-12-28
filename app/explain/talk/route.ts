@@ -1,7 +1,7 @@
 import { isListener } from "@/lib/explain/find";
 import { talks, type Gap } from "@/lib/explain/gaps";
 import { aloud, question, reply, sayBack, type Scene } from "@/lib/explain/listener";
-import { NOD, topic as find } from "@/lib/explain/topics";
+import { nod, topic as find } from "@/lib/explain/topics";
 import { hear, MAX_FORM, recording } from "@/lib/game/hear";
 import { isLanguage } from "@/lib/game/languages";
 import { fail, guard, readBody } from "@/lib/server";
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const topic = find(form.get("topic"), listener), scene = { language, listener, topic } as Scene, gap = gapOf(list(form.get("gap")), topic?.points.length ?? 0);
   const speak = async <T extends { say: string }>(out: T) => Response.json({ ...out, audio: await aloud(out.say, language) });
   try {
-    if (step === "nod") return await speak({ say: NOD[language], english: "Yes, yes, all right." });
+    if (step === "nod") return await speak({ say: nod(language, listener), english: "Yes, yes, all right." });
     if (step === "ask" && gap && said) return await speak(await question(scene, said, gap));
     if (step === "answer" && gap) {
       const audio = form.has("audio") ? recording(form.get("audio")) : null;

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ABC, findChoices, fits, nfc, phrase } from "@/lib/letters";
+import { ABC, findChoices, fits, GROUPS, mark, nameOf, nfc, phrase, type Row } from "@/lib/letters";
 import { hush, line, prepare, say } from "@/lib/audio";
 import { ready, type Story as Tale } from "@/lib/story/ready";
 import { clean, MOST, type Part } from "@/lib/story/parts";
@@ -10,6 +10,7 @@ import type { Text } from "@/lib/messages";
 import { DrawPad } from "./DrawPad";
 import { HoldToTalk } from "./HoldToTalk";
 import { hasPicture, Picture } from "./Picture";
+import { Tick } from "./places";
 import { SayAlong } from "./SayAlong";
 import { Story } from "./story/Story";
 import { Top } from "./Top";
@@ -27,8 +28,8 @@ const PROBLEMS: Record<string, Text> = {
   too_short: "Keep holding the button until you finish speaking.",
   heard_nothing: "Nothing was heard. Try again, or type it.",
   no_words: "No two words here start with the same letter. Name a few more things: what did they eat or see?",
-  busy: "Too many requests. Try again in a while, or use a ready letter.",
-  offline: "No connection. You can start with a ready letter.",
+  busy: "Too many requests. Try again in a while, or pick a letter from the list.",
+  offline: "No connection. You can pick a letter from the list.",
   bad_text: "Write the rhyme in {language} letters only, in two short lines.",
   no_story: "No story came this time. Try again, or go on without one.",
   bad_story: "Write the story in {language} letters only, in at most 7 short lines.",
@@ -45,6 +46,7 @@ async function post(path: string, body: object) {
   return out;
 }
 
+const HEADS: Record<(typeof GROUPS)[number], Text> = { vowels: "Vowels", consonants: "Consonants", more: "More letters" };
 const paper = (letter: string) => `paper-${(letter.codePointAt(0) ?? 0) % 6}`;
 
 /** The letters, or with `stories` the stories: two pages that share the pages a family has made. */
@@ -84,15 +86,13 @@ export function App({ stories }: { stories?: true }) {
     if (!save({ pages: next, warmedUp: warm })) setProblem("full");
   }
 
+  const met = new Set(pages.map((p) => p.letter)); // the letters the child has a page of
   const latest = pages.at(-1);
   const needsWarmUp = !!latest && latest.day !== today() && warmedUp !== today();
 
   function learn(page: Page, review = false) { setLesson({ page, review }); setStep(0); go("learn"); }
   function startToday() { if (needsWarmUp) learn(latest!, true); else go("tell"); }
-  function starter(letter: string) {
-    const s = abc.starters.find((x) => x.letter === letter)!;
-    learn({ id: crypto.randomUUID(), day: today(), language, letter, words: [{ text: s.words[0] }, { text: s.words[1] }], rhyme: s.rhyme });
-  }
+  const begin = ({ letter, words }: Row) => learn({ id: crypto.randomUUID(), day: today(), language, letter, words: words.map((text) => ({ text })), rhyme: abc.starters.find((s) => s.letter === letter)?.rhyme ?? "" });
 
   async function run(job: () => Promise<void>) {
     setBusy(true); setProblem("");
@@ -128,7 +128,7 @@ export function App({ stories }: { stories?: true }) {
     return parts as Part[];
   }
   /** The story of a page: the family's own, or the ready one with the same two words. */
-  const storyOf = (p: Page): Tale | undefined => p.story?.length ? { letter: p.letter, words: p.words.map((w) => w.text), parts: p.story } : ready(language).find((s) => p.words.every((w) => s.words.includes(w.text)));
+  const storyOf = (p: Page): Tale | undefined => p.story?.length ? { letter: p.letter, words: p.words.map((w) => w.text), parts: p.story } : p.words.length < 2 ? undefined : ready(language).find((s) => p.words.every((w) => s.words.includes(w.text)));
   function tellStory(story: Tale, back: Screen, page?: Page) { setTale({ story, back, drawings: page && Object.fromEntries(page.words.map((w) => [w.text, w.drawing])) }); go("story"); }
   const approve = () => run(async () => {
     const words = draft!.words.map((w) => nfc(w.trim()));
@@ -143,17 +143,17 @@ export function App({ stories }: { stories?: true }) {
   function find(count: number) {
     const l = lesson!.page.letter;
     setRound({ choices: findChoices(l, pages.map((p) => p.letter), count, language), wrong: [], right: false });
-    go("find"); play(l);
+    go("find"); play(nameOf(l, language));
   }
   function saidIt() {
     hush();
-    if (step < 2 && !(lesson!.review && step === 0)) setStep(step + 1); else find(2);
+    if (step < lesson!.page.words.length && !(lesson!.review && step === 0)) setStep(step + 1); else find(2);
   }
   async function choose(l: string) {
     if (round.right || round.wrong.includes(l)) return;
-    if (l !== lesson!.page.letter) { setRound({ ...round, wrong: [...round.wrong, l] }); play(lesson!.page.letter); return; }
+    if (l !== lesson!.page.letter) { setRound({ ...round, wrong: [...round.wrong, l] }); play(nameOf(lesson!.page.letter, language)); return; }
     setRound({ ...round, right: true });
-    play(l);
+    play(nameOf(l, language));
   }
   function afterRound() {
     if (lesson!.review) { keep(all, { ...warmed, [language]: today() }); setLesson(null); go("tell"); return; }
@@ -173,9 +173,9 @@ export function App({ stories }: { stories?: true }) {
 
   const pageView = (p: Page) => (
     <article className="sheet">
-      <button className="sheet-letter write" onClick={() => play(p.letter)}>{p.letter}</button>
-      <div className="sheet-words">{p.words.map((w) => (
-        <button key={w.text} onClick={() => play(phrase(w.text, language))}><Picture word={w.text} drawing={w.drawing} /><span>{w.text}</span></button>))}</div>
+      <button className="sheet-letter write" onClick={() => play(nameOf(p.letter, language))}>{p.letter}</button>
+      <div className={`sheet-words n${p.words.length}`}>{p.words.map((w) => (
+        <button key={w.text} onClick={() => play(phrase(w.text, language, p.letter))}><Picture word={w.text} drawing={w.drawing} /><span>{w.text}</span></button>))}</div>
       {p.rhyme && <button className="rhyme" onClick={() => play(p.rhyme)}>{p.rhyme}{listenIcon}</button>}
     </article>);
 
@@ -189,15 +189,18 @@ export function App({ stories }: { stories?: true }) {
         {loaded && <button className="main" onClick={startToday}>
           {needsWarmUp ? <>{t("Start today")} · <span lang={tag}>{latest!.letter}</span></> : t("Tell today's story")}</button>}
         {loaded && needsWarmUp && <p className="small">{t("First, last time's letter")}</p>}
+        </div>
+        <div className="half also">
         <a className="wide link" href="/stories">{t("Story time")}</a>
-        <button className="text" onClick={() => { setOpen(null); go("book"); }}>{t("Letter book")}{pages.length > 0 && ` · ${num(pages.length)}`}</button>
+        <button className="wide" onClick={() => { setOpen(null); go("book"); }}>{t("Letter book")}{pages.length > 0 && ` · ${num(pages.length)}`}</button>
         </div>
-        <div className="half">
-        <h2>{t("Ready letters")}</h2>
-        <div className="tiles">{abc.starters.map((s) => (
-          <button key={s.letter} lang={tag} className={`tile ${paper(s.letter)}`} onClick={() => starter(s.letter)} aria-label={`${s.letter}: ${s.words.join(", ")}`}>
-            <span>{s.letter}</span>{s.words.some(hasPicture) ? <Picture word={s.words.find(hasPicture)!} /> : <b>{s.words[0]}</b>}</button>))}</div>
-        </div>
+        <section className="abc">
+          <header><h2>{t("All {n} letters", { n: num(abc.letters.length) })}</h2>
+            <p className="small">{met.size > 0 ? t("Learned: {n} of {all}", { n: num(met.size), all: num(abc.letters.length) }) : t("Tap any letter to learn it.")}</p></header>
+          {GROUPS.map((g) => <div key={g}><h3>{t(HEADS[g])}</h3><div className="letters">{abc.alphabet[g].map((x) => { const word = x.words.find(hasPicture) ?? x.words[0]; return (
+            <button key={x.letter} lang={tag} className={`tile ${paper(x.letter)}`} data-done={met.has(x.letter) || undefined} onClick={() => begin(x)} aria-label={[x.letter, x.words.join(", ")].filter(Boolean).join(": ")}>
+              <span>{x.letter}</span>{word && <><Picture word={word} /><b>{word}</b></>}{met.has(x.letter) && <Tick />}</button>); })}</div></div>)}
+        </section>
       </>}
 
       {screen === "tell" && <>
@@ -253,23 +256,24 @@ export function App({ stories }: { stories?: true }) {
 
       {screen === "learn" && lesson && (() => {
         const w = step ? lesson.page.words[step - 1] : null;
-        const text = w ? phrase(w.text, language) : letter;
+        const name = nameOf(letter, language), text = w ? phrase(w.text, language, letter) : name, [before, hit, after] = w ? mark(w.text, letter, language) : [];
         return <>
           <header>{back()}<h1 className="quiet">{lesson.review ? t("Last time's letter") : t("Tap to listen")}</h1></header>
           <button key={step} className="card" onClick={() => setCue(cue + 1)} aria-label={text}>
-            {w ? <><Picture word={w.text} drawing={w.drawing} /><span className="card-word write"><b>{w.text[0]}</b>{w.text.slice(1)}</span></> : <span className="big write">{letter}</span>}
+            {w ? <><Picture word={w.text} drawing={w.drawing} /><span className="card-word write">{before}<b>{hit}</b>{after}</span></> : <span className={`big write ${letter.length > 1 ? "is-wide" : ""}`}>{letter}</span>}
             {listenIcon}
           </button>
           <div className="half">
           <p className="center">{t("Parent: ask your child to say “{text}”", { text })}</p>
-          <SayAlong item={{ id: `${lesson.page.id} ${step}`, kind: w ? "word" : "letter", text, forms: [w ? w.text : letter] }} language={language} t={t} cue={cue} onAgain={() => setCue(cue + 1)} onNext={saidIt} />
+          {!lesson.page.words.length && <p className="center small">{t("No everyday word is written with this letter. Learn to know it when you see it.")}</p>}
+          <SayAlong item={{ id: `${lesson.page.id} ${step}`, kind: w || name !== letter ? "word" : "letter", text, forms: w ? [w.text] : [...new Set([name, letter])] }} language={language} t={t} cue={cue} onAgain={() => setCue(cue + 1)} onNext={saidIt} />
           </div>
         </>;
       })()}
 
       {screen === "find" && <>
         <header>{back()}<h1 className="quiet">{t("Which letter?")}</h1></header>
-        <button className="hear" onClick={() => play(letter)} aria-label={t("Hear it again")}>{listenIcon}</button>
+        <button className="hear" onClick={() => play(nameOf(letter, language))} aria-label={t("Hear it again")}>{listenIcon}</button>
         <div className={`choices n${round.choices.length}`}>{round.choices.map((l) => (
           <button key={l} disabled={round.wrong.includes(l) || (round.right && l !== letter)} className={round.right && l === letter ? "right" : ""} onClick={() => choose(l)}>{l}</button>))}</div>
         {say2}
@@ -308,7 +312,7 @@ export function App({ stories }: { stories?: true }) {
         {pages.length === 0 ? <p className="lead">{t("No pages yet. Finish a letter and it will be kept here.")}</p>
           : <div className="tiles">{[...pages].reverse().map((p) => (
             <button key={p.id} className={`tile ${paper(p.letter)}`} onClick={() => { go("book"); setOpen(p); }} aria-label={`${p.letter}: ${p.words.map((w) => w.text).join(", ")}`}>
-              <span>{p.letter}</span><Picture word={p.words[0].text} drawing={p.words[0].drawing} />
+              <span>{p.letter}</span>{p.words[0] && <Picture word={p.words[0].text} drawing={p.words[0].drawing} />}
               <small>{date(new Date(`${p.day}T12:00`))}</small></button>))}</div>}
         <p className="small">{t("The book is kept only in this browser on this phone.")}</p>
       </>}

@@ -72,7 +72,8 @@ def make(text):
 
 
 manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
-todo = list(words["letters"])
+abc = json.loads((ROOT / "data/alphabets.json").read_text())["bn"]
+todo = [l for l in [*abc["vowels"], *abc["consonants"]] if l not in abc["said"]]  # the ones with a name are said by the app
 for s in words["starters"]:
     todo += [phrase(w) for w in s["words"]] + [s["rhyme"].replace("\n", " ")]
 todo += [phrase(w) for w in words["extras"]]

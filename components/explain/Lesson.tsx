@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import { hero } from "@/lib/explain/hero";
 import { LESSONS, topicsFor } from "@/lib/explain/topics";
+import type { Listener as Listening } from "@/lib/explain/find";
 import type { Language } from "@/lib/game/languages";
 import { learned, result, type Deck } from "@/lib/practice/deck";
 import { Example } from "../Example";
@@ -18,8 +19,6 @@ export function nextLesson(deck: Deck | null, language: Language, who?: string, 
   return left.find((i) => i > from) ?? left[0] ?? -1;
 }
 export const learnedIn = (deck: Deck | null, language: Language, who: string) => (deck ? LESSONS.filter((l) => l.listener === who && learned(result(deck, language, l.listener, l.topic.id))).length : 0);
-
-export const Tick = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7" /></svg>;
 
 type Doors = { problem: NeedId; alert: ReactNode; agreed: boolean; onTalk: () => void; onWrite: () => void; onSample?: () => void; onForget: () => void };
 /** The ways to begin: out loud, with an example, or in writing. */
@@ -61,7 +60,7 @@ export function Yours({ problem, ...doors }: Doors) {
     <section className="first">
       <div className={`told-to hue-${person(to).hue}`}>
         <h1>{t(title)}</h1><p className="lead">{t(about)}</p>
-        <Example words={hero(language)} of={to} label={t("Example: the hard words of a sentence turn into everyday ones")} /></div>
+        <Example words={hero(language, to as Listening)} of={to} label={t("Example: the hard words of a sentence turn into everyday ones")} /></div>
       <div className="choosing">
         <div className="ask"><h2>{t("Explain it the way you would to them.")}</h2><p>{t("Say it in your own words. Half a minute is enough.")}</p></div>
         <Begin {...doors} /></div>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { entries, listed, lost, merge, once, proposed, split } from "@/lib/explain/find";
+import { entries, LINE, listed, lost, merge, once, proposed, split } from "@/lib/explain/find";
 import { LANGUAGES } from "@/lib/game/languages";
 
 const HI = LANGUAGES.hi.letters;
@@ -22,6 +22,12 @@ test("only lines that point at the words, in the language's letters, are kept", 
   const words = split("इस biopsy और doctor से परामर्श करें", "hi");
   const got = proposed("none\n2 | meat test | meat\n4 | वैद्य | vaidya\n6 | सलाह | salah\n9 | क | ka\n1-6 | सब | sab", words, HI);
   assert.deepEqual(got.map((h) => [h.said, h.easy?.text]), [["biopsy", undefined], ["परामर्श", "सलाह"]]);
+});
+test("a word repeated after its number is the same answer, and one that is not the word of that number is left out", () => {
+  const words = split("কাল heavy rain-এর warning আছে", "bn"), BN = LANGUAGES.bn.letters;
+  const got = proposed("2 heavy | ভারী | bhari\n3 rain-এর | বৃষ্টির | brishtir\n1 warning | সতর্কতা | sotorkota", words, BN, true);
+  assert.deepEqual(got.map((h) => [h.said, h.easy?.text]), [["heavy", "ভারী"], ["rain-এর", "বৃষ্টির"]]);
+  assert.ok(LINE.test("2 heavy | ভারী | bhari") && LINE.test("2-3 | ভারী | bhari") && !LINE.test("none") && !LINE.test("heavy | ভারী"));
 });
 test("for news only English words count, also everyday ones", () => {
   const words = split("hospital में उच्च जाँच", "hi");

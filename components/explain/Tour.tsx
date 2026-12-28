@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { APP_NAME } from "@/lib/brand";
 import { hero } from "@/lib/explain/hero";
-import { LESSONS, NOD } from "@/lib/explain/topics";
+import { LESSONS, nod } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 import { TOPICS } from "@/lib/guide/topics";
 import type { Text } from "@/lib/messages";
@@ -26,18 +26,18 @@ const EACH_MS = 4500;
 
 /** The problem in one look: a formal sentence, a polite yes, and what stayed unclear behind it. */
 function Nod() {
-  const { language, t } = useSettings(), tag = LANGUAGES[language].tag, words = hero(language), end = /[\s।,.!?]+$/u;
+  const { language, t } = useSettings(), tag = LANGUAGES[language].tag, words = hero(language, "start"), end = /[\s।,.!?]+$/u;
   return <figure className="nod hue-teal" aria-label={t("They nod. But did they understand?")}>
     <blockquote className="mine"><small>{t("You said")}</small><p lang={tag}>{words.map((w, i) => <span key={i}>{w.to ? <mark>{w.text}</mark> : w.text} </span>)}</p></blockquote>
     <div className="hers"><div className="thought"><small>{t("What they were thinking")}</small><p lang={tag}>{words.filter((w) => w.to).slice(0, 3).map((w) => <span key={w.text}>{w.text.replace(end, "")}?</span>)}</p></div>
       <Listener of="patient" mood="puzzled" />
-      <blockquote><small>{t("What they said")}</small><p lang={tag}>{NOD[language]}</p></blockquote></div>
+      <blockquote><small>{t("What they said")}</small><p lang={tag}>{nod(language)}</p></blockquote></div>
   </figure>;
 }
 
-/** The way through a lesson, played once when it comes into view. A tap on a step shows that one and stops the rest. */
+/** The way through a lesson, with papers for an office as its example, played once when it comes into view. A tap on a step shows that one and stops the rest. */
 function Demo() {
-  const { language, t, num } = useSettings(), tag = LANGUAGES[language].tag, words = hero(language);
+  const { language, t, num } = useSettings(), tag = LANGUAGES[language].tag, words = hero(language, "office");
   const [at, setAt] = useState(0), [playing, setPlaying] = useState(false), box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -51,11 +51,11 @@ function Demo() {
     return () => clearTimeout(timer);
   }, [playing, at]);
   const easy = at === 2;
-  return <div className="demo hue-teal" ref={box}>
+  return <div className="demo hue-pink" ref={box}>
     <ol>{STEPS.map(([name, about], i) => <li key={name}><button aria-current={i === at ? "step" : undefined} data-playing={(playing && i === at) || undefined} onClick={() => { setPlaying(false); setAt(i); }}>
       <b aria-hidden="true">{num(i + 1)}</b><span><strong>{t(name)}</strong>{t(about)}</span></button></li>)}</ol>
     <div className="demo-stage" aria-hidden="true">{at === 3 ? <Fading /> : <>
-      <Listener of="patient" mood={(["listening", "puzzled", "glad"] as const)[at]} />
+      <Listener of="grandmother" mood={(["listening", "puzzled", "glad"] as const)[at]} />
       <blockquote className={easy ? "easy" : undefined}><small>{t(easy ? "Say this instead" : "You said")}</small>
         <p lang={tag}>{words.map((w, i) => <span key={i}>{w.to && at ? <mark key={at}>{easy ? w.to : w.text}</mark> : w.text} </span>)}</p></blockquote></>}</div></div>;
 }
