@@ -33,7 +33,9 @@ export function links(files: File[]): [number, number][] {
   // Packages of the repository's own, by the name they are used with: "@acme/core" in JavaScript, grep_searcher in Rust.
   const packs = new Map<string, string>();
   for (const f of files) { const own = /(?:^|\/)package\.json$/.test(f.path) ? f.text.match(/^\s*"name"\s*:\s*"([^"]+)"/m)?.[1] : /(?:^|\/)cargo\.toml$/i.test(f.path) ? f.text.match(/^name\s*=\s*"([^"]+)"/m)?.[1].replace(/-/g, "_") : null; if (own) packs.set(own, dir(f.path)); }
-  const mod = files.find((f) => /(?:^|\/)go\.mod$/.test(f.path))?.text.match(/^module\s+(\S+)/m)?.[1];
+  // A repository can hold several Go modules, one inside the other: an import belongs to the longest name it starts with.
+  const mods = files.flatMap((f) => { const name = /(?:^|\/)go\.mod$/.test(f.path) && f.text.match(/^module\s+(\S+)/m)?.[1]; return name ? [{ name, home: dir(f.path) }] : []; }).sort((a, b) => b.name.length - a.name.length);
+  const inDir = new Map<string, number>(); if (mods.length) files.forEach((f, i) => { if (/\.go$/.test(f.path) && !isTest(f.path) && !inDir.has(dir(f.path))) inDir.set(dir(f.path), i); });
   files.forEach((f, i) => {
     const kind = kindOf(f.path), here = dir(f.path);
     if (kind === "js") for (const to of all(f.text, JS)) {
@@ -51,7 +53,7 @@ export function links(files: File[]): [number, number][] {
         const subs = names.map((n) => find(p ? `${p}/${n}` : n)).filter((x) => x !== undefined);
         if (subs.length) subs.forEach((x) => add(i, x)); else if (p) add(i, find(p)); }
     }
-    if (kind === "go" && mod) for (const to of all(f.text, /"([^"\s]+)"/g)) if (to.startsWith(`${mod}/`)) { const d = `${to.slice(mod.length + 1)}/`, into = files.findIndex((x) => dir(x.path).endsWith(d) && /\.go$/.test(x.path) && !isTest(x.path)); if (into >= 0) add(i, into); }
+    if (kind === "go") for (const to of all(f.text, /"([^"\s]+)"/g)) { const m = mods.find((x) => to === x.name || to.startsWith(`${x.name}/`)); if (m) add(i, inDir.get(to === m.name ? m.home : `${m.home}${to.slice(m.name.length + 1)}/`)); }
     if (kind === "java") for (const to of all(f.text, /^\s*import\s+(?:static\s+)?([\w.]+)/gm)) { const p = to.split("."); add(i, tail(p.slice(-3).join("/"), i) ?? tail(p.slice(-4, -1).join("/"), i)); }
     if (kind === "rust") for (const to of [...all(f.text, /^\s*(?:pub\s+)?mod\s+(\w+)\s*;/gm), ...all(f.text, /\buse\s+(?:crate|super|self)::([\w:]+)/g)]) { const p = to.split("::"); for (let n = p.length; n; n--) { const x = [tail(p.slice(0, n).join("/"), i), tail(`${p.slice(0, n).join("/")}/mod`, i)].find((y) => y !== undefined && crate(files[y].path) === crate(f.path)); if (x !== undefined) { add(i, x); break; } } }
     if (kind === "rust") for (const to of all(f.text, /^\s*(?:pub\s+)?use\s+(\w+)::/gm)) { const home = packs.get(to); if (home !== undefined) add(i, at.get(`${home}src/lib.rs`)); }
@@ -65,6 +67,10 @@ export function links(files: File[]): [number, number][] {
   const types = new Map<string, number>(), named = (f: File) => ["cs", "swift", "java"].includes(kindOf(f.path)!);
   files.forEach((f, i) => { if (named(f) && !isTest(f.path)) for (const x of all(f.text, /\b(?:class|struct|interface|enum|protocol|record|object)\s+([A-Z]\w{2,})/g)) if (!types.has(`${kindOf(f.path)} ${x}`)) types.set(`${kindOf(f.path)} ${x}`, i); });
   if (types.size) files.forEach((f, i) => { if (named(f)) for (const x of new Set(all(f.text, /\b([A-Z]\w{2,})\b/g))) add(i, types.get(`${kindOf(f.path)} ${x}`)); });
+  // The files of one Go folder see each other's functions and types without an import too.
+  const own = new Map<string, number>(), plain = files.map((f) => (kindOf(f.path) === "go" ? f.text.replace(/\/\/.*$/gm, "") : ""));
+  plain.forEach((text, i) => { if (text && !isTest(files[i].path)) { const here = dir(files[i].path); for (const x of all(text, /^func\s+([A-Za-z]\w{2,})\s*[([]/gm)) if (x !== "init" && x !== "main") own.set(`${here} ${x}(`, i); for (const x of all(text, /^(?:type\s+|\t)([A-Za-z]\w{2,})\s+(?:struct|interface|func)\b/gm)) own.set(`${here} ${x}`, i); } });
+  if (own.size) plain.forEach((text, i) => { const here = dir(files[i].path); if (text) for (const x of new Set([...all(text, /(?<![\w.])([A-Za-z]\w{2,}\()/g), ...all(text, /(?<![\w.])([A-Za-z]\w{2,})(?![\w(:])/g)])) add(i, own.get(`${here} ${x}`)); });
   return edges;
 }
 
@@ -124,6 +130,9 @@ export function planOf(files: File[]): Plan {
   const flows = [...many].map(([k, n]) => [...k.split(" ").map(Number), n] as [number, number, number]);
   return { files: leaves, parts, flows, rows: rowsOf(parts.length, flows) };
 }
+
+/** What a part is called. What is left over has no name of its own, but where it is the biggest part and lies in the main folder it is the project itself, so it takes that name. */
+export const titleOf = (plan: Plan, n: number, project: string) => plan.parts[n].name || (plan.parts.every((p) => p.files.length <= plan.parts[n].files.length && p.name !== plan.files[p.files[0]].path) && plan.parts[n].files.filter((i) => !plan.files[i].path.includes("/")).length * 2 > plan.parts[n].files.length ? project.split("/").at(-1)! : null);
 
 /** The names a file defines, so that a question can find it and a model knows what is in it without reading it. */
 export const namesIn = (text: string, most = 10) => [...new Set(all(text, /^[ \t]*(?:export\s+)?(?:default\s+)?(?:public\s+|private\s+|protected\s+|static\s+|abstract\s+|final\s+|pub(?:\([^)]*\))?\s+|async\s+)*(?:function\*?|class|def|func|fn|interface|struct|enum|trait|type|const|object|module)\s+(?:\([^)]*\)\s*)?([A-Za-z_]\w+)/gm))].slice(0, most);

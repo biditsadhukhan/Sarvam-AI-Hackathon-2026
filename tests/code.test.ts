@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { answer, tellFile, walk } from "@/lib/code/ask";
-import { links, planOf, type File } from "@/lib/code/graph";
+import { links, planOf, titleOf, type File } from "@/lib/code/graph";
 import { linkOf, pageOf, readLink } from "@/lib/code/link";
 
 const file = (path: string, text = "x = 1\n"): File => ({ path, text });
@@ -33,6 +33,8 @@ test("arrows come from the import lines", () => {
   assert.deepEqual(uses([file("pkg/engine.py"), file("pkg/nn.py", "import random\nfrom pkg.engine import Value\n"), file("test/test_nn.py", "from pkg import nn\n")]), ["pkg/nn.py > pkg/engine.py", "test/test_nn.py > pkg/nn.py"]);
   assert.deepEqual(uses([file("src/index.ts", 'import { a } from "./lib/a";\nimport x from "react";\nexport * from "./b";'), file("src/lib/a.ts"), file("src/b/index.tsx")]), ["src/index.ts > src/b/index.tsx", "src/index.ts > src/lib/a.ts"]);
   assert.deepEqual(uses([file("index.js", "module.exports = require('./lib/express');"), file("lib/express.js", "// require('./nothing')\nvar b = require('body-parser');")]), ["index.js > lib/express.js"]);
+  assert.deepEqual(uses([file("go.mod", "module x.org/a/v3\n"), file("a.go", 'import "x.org/a/v3/net"'), file("net/net.go"), file("other/net/n.go"), file("config/go.mod", "module x.org/a/v3/config\n"), file("config/c.go", 'import (\n\t"fmt"\n\tgit "x.org/a/v3"\n)'), file("config/use/u.go", 'import "x.org/a/v3/config"')]), ["a.go > net/net.go", "config/c.go > a.go", "config/use/u.go > config/c.go"], "several Go modules in one repository");
+  assert.deepEqual(uses([file("a.go", "package a\ntype Command struct {\n\tName string\n}\nfunc (c *Command) Run() { check(c) }"), file("args.go", "package a\nfunc check(c *Command) {}\n// Printer is in b.go"), file("b.go", "package a\ntype Printer struct{}\nfunc run() { fmt.check(1) }"), file("sub/c.go", "package sub\nfunc x() { check(1) }")]), ["a.go > args.go", "args.go > a.go"], "Go files of one folder");
 });
 test("the map holds every code file once, tests aside, and a small project file by file", () => {
   const small = planOf([file("m/engine.py"), file("m/nn.py", "from m.engine import Value\n"), file("setup.py"), file("README.md", "# hello\n")]);
@@ -46,6 +48,8 @@ test("the map holds every code file once, tests aside, and a small project file 
   assert.equal(held.length, 36);
   assert.ok(many.parts.length <= 10);
   assert.ok(many.parts.some((p) => p.name === "src/db"));
+  const flat = planOf([file("go.mod", "module x.org/a\n"), ...Array.from({ length: 20 }, (_, i) => file(`f${i}.go`)), ...Array.from({ length: 5 }, (_, i) => file(`in/g${i}.go`))]);
+  assert.deepEqual(flat.parts.map((_, n) => titleOf(flat, n, "x/a")).sort(), ["a", "in"], "what is most of the project has its name");
 });
 test("a walk names the parts it was given, and nothing else", async () => {
   const files = [file("m/engine.py"), file("m/nn.py", "from m.engine import Value\n"), file("setup.py")], plan = planOf(files);

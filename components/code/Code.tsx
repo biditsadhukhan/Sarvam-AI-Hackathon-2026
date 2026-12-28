@@ -2,7 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Told, Walk } from "@/lib/code/ask";
-import type { Plan } from "@/lib/code/graph";
+import { titleOf, type Plan } from "@/lib/code/graph";
 import { linkOf, pageOf, readLink, type Repo } from "@/lib/code/link";
 import { LANGUAGES } from "@/lib/game/languages";
 import type { Text } from "@/lib/messages";
@@ -88,13 +88,13 @@ function Project({ link, repo, plan, file, line }: { link: string; repo: Repo; p
     <File key={file} link={link} repo={repo} plan={plan} index={index} line={line} hear={hear} reading={reading} readAt={reader.at} quiet={quiet} onOpen={openFile} ask={<>{answers}{ask}</>} /></main>;
 
   const shown = part === null ? null : plan.parts[part], uses = plan.flows.filter((f) => f[0] === part).map((f) => f[1]), usedBy = plan.flows.filter((f) => f[1] === part).map((f) => f[0]);
-  const chip = (n: number) => <button key={n} onClick={() => setPart(n)}><b lang="en">{plan.parts[n].name ? nameOf(plan.parts[n].name) : t("Other files")}</b></button>;
+  const chip = (n: number) => <button key={n} onClick={() => setPart(n)}><b lang="en">{nameOf(titleOf(plan, n, repo.name) ?? t("Other files"))}</b></button>;
   return <main className="scene on-code at-map">{head(() => { quiet(); go(null); }, repo.name)}
     <div className="two"><div>
       <p className="small">{t("An arrow goes from a part to what it uses. The arrows come from the code itself, the explanations from AI, which can be wrong.")}</p>
-      <CodeMap plan={plan} about={walk?.parts ?? []} steps={order} at={at} onPick={(n) => { quiet(); setPart(n === part ? null : n); }} /></div>
+      <CodeMap name={repo.name} plan={plan} about={walk?.parts ?? []} steps={order} at={at} onPick={(n) => { quiet(); setPart(n === part ? null : n); }} /></div>
     <div className="pane">
-      {shown ? <><h2 lang="en">{shown.name || t("Other files")}</h2>
+      {shown ? <><h2 lang="en">{titleOf(plan, part!, repo.name) ?? t("Other files")}</h2>
           {walk?.parts[part!] && <Say text={walk.parts[part!]} on={reading === "part"} onHear={() => hear("part", [walk.parts[part!]])} />}
           {uses.length > 0 && <div className="chips"><span>{t("Uses:")}</span>{uses.map(chip)}</div>}{usedBy.length > 0 && <div className="chips"><span>{t("Used by:")}</span>{usedBy.map(chip)}</div>}
           <h3>{t("Open a file")}</h3><div className="files">{shown.files.slice(0, 40).map((i) => <button key={i} onClick={() => openFile(i)}><b lang="en">{nameOf(plan.files[i].path)}</b><small lang="en">{folderOf(plan.files[i].path)}</small><span>{t("{n} lines", { n: num(plan.files[i].lines) })}</span></button>)}</div>

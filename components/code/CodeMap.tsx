@@ -1,6 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
-import type { Plan } from "@/lib/code/graph";
+import { titleOf, type Plan } from "@/lib/code/graph";
 import { useSettings } from "../useSettings";
 
 type Arrow = { key: string; d: string; a: number; b: number; back: boolean };
@@ -14,7 +14,7 @@ export const folderOf = (path: string) => path.split("/").slice(0, -1).join("/")
  * The parts of a project, from the ones that start things at the top to the ones that everything rests on, with an arrow to what each one uses.
  * The boxes are laid out by the browser, so that they fit any screen and any script; the arrows are drawn between them afterwards.
  */
-export function CodeMap({ plan, about, steps, at, onPick }: { plan: Plan; about: string[]; /** The part each step of the walk happens in. */ steps: number[]; at: number | null; onPick: (part: number) => void }) {
+export function CodeMap({ name, plan, about, steps, at, onPick }: { /** The project's own. */ name: string; plan: Plan; about: string[]; /** The part each step of the walk happens in. */ steps: number[]; at: number | null; onPick: (part: number) => void }) {
   const { t, num, language } = useSettings(), box = useRef<HTMLDivElement>(null), [arrows, setArrows] = useState<Arrow[]>([]), [size, setSize] = useState([0, 0]);
   useLayoutEffect(() => {
     const el = box.current!;
@@ -41,7 +41,7 @@ export function CodeMap({ plan, about, steps, at, onPick }: { plan: Plan; about:
     <svg className="arrows" viewBox={`0 0 ${size[0]} ${size[1]}`} width={size[0]} height={size[1]} aria-hidden="true"><defs>{["", "-on"].map((x) => <marker key={x} id={`tip${x}`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" /></marker>)}</defs>
       {arrows.map((r) => { const on = at !== null && (r.a === at || r.b === at); return <path key={r.key} d={r.d} data-on={on || undefined} data-off={(at !== null && !on) || undefined} data-back={r.back || undefined} markerEnd={`url(#tip${on ? "-on" : ""})`} />; })}</svg>
     {plan.rows.map((row, i) => <div className="code-row" key={i}>{row.map((n) => { const part = plan.parts[n], order = steps.flatMap((s, k) => (s === n ? [k + 1] : [])); return <button key={n} data-part={n} aria-pressed={n === at} data-far={!near(n) || undefined} onClick={() => onPick(n)}>
-      <b lang="en">{part.name ? nameOf(part.name) : t("Other files")}</b>{folderOf(part.name) && <small lang="en">{folderOf(part.name)}/</small>}
+      <b lang="en">{nameOf(titleOf(plan, n, name) ?? t("Other files"))}</b>{folderOf(part.name) && <small lang="en">{folderOf(part.name)}/</small>}
       {about[n] && <span className="does" lang={language}>{about[n]}</span>}
       <small className="order">{part.files.length > 1 ? t("{n} files", { n: num(part.files.length) }) : part.name !== plan.files[part.files[0]].path && t("1 file")}{order.map((k) => <i key={k}>{num(k)}</i>)}</small></button>; })}</div>)}
   </div>;
