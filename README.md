@@ -4,15 +4,19 @@
 
 Many people nod even when they did not follow. Akshara teaches you to explain things so that they really understand. You practise out loud, in your own language, with someone who nods first and only then tells you what they did not get.
 
-**[Open the app](https://akshara.biditsadhukhan.in)** · [Demo video, 3 min](https://akshara.biditsadhukhan.in/demo.mp4), recorded before the new first page
+**[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 1:42](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp)
 
-**Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Ten Indian languages. Every bit of AI runs on Sarvam.
+[![A quick test: she says "Yes, understood", and you have three seconds to guess whether she did. Nope. Asked again, she takes high blood pressure for a lack of blood, and a grandmother takes the word for representative for a new city](docs/demo.gif)](https://akshara.biditsadhukhan.in/demo.mp4)
 
-[![The first page: a sentence with three hard words, what the patient thinks, and what she says: yes, yes, all right](docs/first-page.png)](https://akshara.biditsadhukhan.in)
+**Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Six everyday problems, ten lessons, ten Indian languages. Every bit of AI runs on Sarvam.
+
+[Six problems](#six-problems-one-cause) · [How a lesson goes](#how-a-lesson-goes) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#how-we-know-it-works-and-where-it-does-not) · [Run it yourself](#how-it-is-built)
 
 ## Six problems, one cause
 
 Each time, someone is left out by words they do not know. So there are six things to learn here, each on a page of its own.
+
+[![The first page: a sentence with three hard words, what the patient thinks, and what she says: yes, yes, all right](docs/first-page.png)](https://akshara.biditsadhukhan.in)
 
 | | The problem | What you learn | Where |
 | --- | --- | --- | --- |
@@ -123,6 +127,7 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 - On 28 December 2026 the 40 examples for something of your own (four listeners, ten languages) went through the check too, and hard words were found in each.
 - **Code**: the explanations are written by AI and can be wrong; the page says so. We read what it said about four projects in Hindi, Bengali and Tamil on 27 December 2026, and no one who teaches programming in these languages has checked it. The map follows import lines, so what a framework wires together by itself has no arrow. Very large projects are refused.
 - Nobody has used My practice for weeks yet, so we do not know how fast people improve.
+- **The film** shows the real app and its real answers, cut for length; the opening test, the phone call and the closing question are drawn for the film. Everyone you hear in it, the health worker too, is a voice made with Bulbul.
 - Tested with generated voices in Chromium, not yet with real speakers, on a real phone or in Safari.
 - Recordings and texts go to Sarvam. This app stores neither. The words you practise stay in your browser.
 
@@ -132,9 +137,9 @@ Akshara (अक्षर, অক্ষর, అక్షరం, அட்சர�
 
 Everything works in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for. Listen and repeat (`/learn`) and Word games (`/game/play`) are built too, but hidden on the live site until a native speaker has reviewed their words.
 
-# How it is built
+## How it is built
 
-Next.js and TypeScript, on Vercel. The rest of this page is for people working on the code.
+Next.js and TypeScript, on Vercel. The rest of this page is for people working on the code: how to run it first, then one part at a time. Tap a part to open it.
 
 Nobody is asked anything before the first page. The app starts in English, and the language to learn starts as an Indian language among the browser's own, or Hindi. The globe at the top of every part opens both choices, and a wide screen also lists the languages on the first page. Both are kept in the browser (`components/useSettings.ts`). The app's name is in `lib/brand.ts`.
 
@@ -144,7 +149,7 @@ npm run dev     # needs SARVAM_API_KEY in .env
 npm test        # answer matching, points, the word bank, hard words and every language
 ```
 
-## Settings
+### Settings
 
 | Variable | What it does |
 | --- | --- |
@@ -154,25 +159,31 @@ npm test        # answer matching, points, the word bank, hard words and every l
 | `CONNECTOR_KEY` | Turns on the connector for Indus Cowork at `/mcp`. A random key of 24 letters or more; without it the connector is off |
 | `GAME_DRAFT_WORDS=1` | Lets the live site use words nobody has reviewed. They are always on in `npm run dev` and on Vercel preview links |
 
-## Limits
+### Limits
 
 Every call to Sarvam counts against three limits in `lib/server.ts`: one for each browser and one for each address, both in ten minutes, and one for everyone in a day. A browser is told apart by a random number in a cookie (`proxy.ts`), kept for a day. So ten busy people can share one Wi-Fi, and a script that throws the cookie away still meets the limit of its address. They are counted in the memory of each server instance. Sarvam's own limit for the API key comes on top of these.
 
-## Checking words, and testing with people
+### Checking words, and testing with people
 
 - **Checking**: `/review` lists the health and insurance words in Hindi, Bengali and Malayalam. A speaker who knows the field marks each as right, corrects it or calls it wrong, and saves a file. `npm run review -- file.json` puts their name, and their corrections, into `data/`. What they called wrong is printed and stays unchecked. The words for the games are not on it yet.
 - **Hackathon texts**: `docs/submission.md` has the pitch, ready to copy.
 - **Testing**: `docs/user-test.md` is the plan for 5 to 10 people on their own phones. `/results` shows the first tries kept in a browser as lines for a spreadsheet. No session has been held yet.
 
-## Look
+### Part by part
+
+<details>
+<summary><b>Look</b></summary>
 
 `components/Listener.tsx` draws the six people, with a face that shows whether they follow, and `components/Sketch.tsx` has the drawings of the prescription and practice pages.
 
 The people, the parts and the six problems are listed once in `components/places.tsx`: the first page, the page of each problem, its addresses, the menu and the line under the bar all come from it. The listeners speak with women's voices, so they are drawn as women.
 
-The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange always marks a word that may be hard for the listener, and green the word to say instead. The one button to press next is green in the light look and white in the dark one, which is a neutral charcoal. The app follows the device, and the sun or moon in the bar changes it by hand; `components/theme.ts` does that, and every colour is named twice at the top of `app/globals.css`. Shared type and buttons are in the same file, and the game's own parts are in `app/game/game.css`. A picture is a list of flat shapes in `components/Picture.tsx` or `components/game/GamePicture.tsx`, drawn by `components/Strokes.tsx`. The type is Anek by Ek Type (OFL, from Google Fonts), one design for English and all ten scripts. The two signatures in the footer are set in Allura (also OFL).
+The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange always marks a word that may be hard for the listener, and green the word to say instead. The one button to press next is green in the light look and white in the dark one, which is a neutral charcoal. The app follows the device, and the sun or moon in the bar changes it by hand; `components/theme.ts` does that, and every colour is named twice at the top of `app/globals.css`. Shared type and buttons are in the same file, and the game's own parts are in `app/game/game.css`. A picture is a list of flat shapes in `components/Picture.tsx` or `components/game/GamePicture.tsx`, drawn by `components/Strokes.tsx`. The type is Anek by Ek Type (OFL, from Google Fonts), one design for English and all ten scripts.
 
-## Flow
+</details>
+
+<details>
+<summary><b>Flow</b></summary>
 
 - **First page** (`components/explain/Tour.tsx`): the question, the six problems as six cards, how a lesson goes as a short demo that plays by itself (not with reduced motion), what is different, and what happens to your voice.
 - **A page for each problem** (`components/explain/Problem.tsx`): `/clinic`, `/insurance`, `/grandmother`, `/code`, `/child` and `/own-words`. What goes wrong, what you learn, its lessons with your progress, and what else there is for it. Nothing on it belongs to another problem. Below are the problems before and after it.
@@ -186,10 +197,13 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Try an example** in the mirror sends `public/samples`, a generated recording of that sentence, through the same `POST /game/mirror` as a real one. `npm run samples` makes the recordings again after a change to the sentences.
 - **Talking**: the first time, one screen shows a question to talk about and asks for agreement. After that the button starts at once. The browser's back button returns to the first screen of the part.
 - **The bar at the top** (`components/Top.tsx`) is the same everywhere. Its menu has the six problems, your practice and the guide. Listen and repeat and Word games are left out while a language has no reviewed words.
-- **One yellow button** (`.main`) on a screen: the thing to do next.
+- **One main button** (`.main`) on a screen: the thing to do next. It is green in the light look and white in the dark one.
 - Old links still work: `/explain` goes to the first page, `/game` to the mirror, `/?to=patient&lesson=bp` to `/clinic/bp` and `/letters?stories` to `/stories`.
 
-## Languages
+</details>
+
+<details>
+<summary><b>Languages</b></summary>
 
 - **Texts of the screens** are in `messages/`, one file for each language, with the English as the key. `npm run translate -- hi` has Sarvam fill in what a file lacks and leaves the rest alone, so corrections stay. All but the Bengali were translated by machine and need a native speaker's eye.
 - **To learn**: `lib/game/languages.ts` lists the languages. Each also has its whole alphabet with words in `data/alphabets.json`, its first words with a rhyme in `data/letters.json`, its game words and sentences in `data/`, its name in the others in `data/language-names.json`, its prompts in `lib/game/prompts.ts`, its noun endings in `lib/game/endings.ts`, and its examples for the mirror in `lib/mirror/speech.ts`.
@@ -197,14 +211,20 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Letters from your day** follow one set of rules for every script (`lib/letters.ts`), because Unicode lays them out alike. `reviewer` in the letters' data holds the name of whoever has checked them. Only Bengali has ready rhymes; elsewhere a page can do without one.
 - Storage keys still begin with `borno-khata`, the app's first name, so that saved letter books are not lost.
 
-## Listen and repeat
+</details>
+
+<details>
+<summary><b>Listen and repeat</b></summary>
 
 - **Two ways on**: every word, sentence or letter is played, then the learner taps Next, or turns on the microphone and says it. When it is right, the next one comes by itself. The letter app's lessons work the same way (`components/SayAlong.tsx`).
 - **Sentences** are in `data/learn-lines.json`, reviewed like the game's words.
 - **What counts as right** is in `lib/game/repeat.ts`. It is kinder than the game: sounds that learners and Saaras mix up count as the same, and a sentence may miss a small word.
 - **The microphone** opens only after the learner agrees once, listens only after each playback, and turns off after silence, three misses or leaving the page. `POST /api/say` passes the recording to Sarvam and never stores it.
 
-## Language mirror
+</details>
+
+<details>
+<summary><b>Language mirror</b></summary>
 
 - **What it does**: talk for half a minute, or upload up to 3 minutes. The words split into native and borrowed ones. Each borrowed word is listed with where it came from and, when there is one, a native word to hear. Up to five turn native in an animation that can be saved or shared as a silent video.
 - **Sorting** is in `lib/mirror`. Saaras writes down the speech, with English words in Latin script. Sarvam Prism (`sarvam-prism`) and `gemma4` then each label every word. Where they disagree the word is shown as unsure, is not counted, and the speaker can settle it. The game's word bank overrules both.
@@ -216,7 +236,10 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Animation**: `components/mirror/scene.ts` draws the scene as a function of time, for the screen and the video alike. `morph.ts` blends the outlines of two words, in any script. `clip.ts` makes the video in the browser with Mediabunny (MPL-2.0).
 - **Privacy**: `POST /game/mirror` and `POST /game/mirror/voice` pass the recording and its text to Sarvam and store neither. The video is made on the device.
 
-## Explain: will they understand you?
+</details>
+
+<details>
+<summary><b>Explain: will they understand you?</b></summary>
 
 - **What it does**: pick who you are talking to (a patient in a village, a grandmother, a first-time insurance customer, or radio news listeners) and a topic, then say it or paste a written message. The words that listener may miss are marked, each with easier words to hear when there are safe ones. Then say it again and watch the count drop.
 - **Hard is not the same as borrowed**: औषधि is hard for a patient and BP is not. For news it is the other way round: formal words stay, and English ones are marked.
@@ -233,7 +256,10 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Privacy**: `POST /explain/check` passes the recording or the text to Sarvam and stores neither. The same goes for `/explain/read`, `/explain/same`, `/explain/talk` and `/explain/voice`. Sarvam itself keeps documents: its pages on Document AI say 45 days in one place and 8 in another, so the app says up to 45 and asks for printed pages without patient details. The browser shrinks a photo first, which also drops its location.
 - **Check**: `npm run explain-test` reads 20 typed sentences and reports hard words missed and words marked for nothing. It needs `SARVAM_API_KEY`.
 
-## Code: read a project in your own language
+</details>
+
+<details>
+<summary><b>Code: read a project in your own language</b></summary>
 
 `/code?repo=…` (`components/code/`, `app/code/`, `lib/code/`). The address also holds the file and the line, so a place in a project can be shared.
 
@@ -245,7 +271,10 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Speaking and hearing**: Bulbul v4 Flash and Saaras v4, as everywhere (`POST /code/tell`). Recordings are not stored.
 - **Check**: `tests/code.test.ts`.
 
-## My practice
+</details>
+
+<details>
+<summary><b>My practice</b></summary>
 
 `/practice` (`components/practice/`) is where the hard words of every first try go, if there is an easier word for them.
 
@@ -256,7 +285,10 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Privacy**: words, results and days are kept in the browser under `akshara-practice`, and can be deleted on the page.
 - **The examples** of the lessons are in `lib/explain/topics.ts`, a formal and a simple one for each language. Claude wrote them, and no native speaker has checked them.
 
-## Prescription helper
+</details>
+
+<details>
+<summary><b>Prescription helper</b></summary>
 
 `/health` turns a prescription into a talk the patient can follow, in `components/health/`.
 
@@ -270,7 +302,10 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Not checked yet**: no doctor and no native speaker has read these sentences, and only made-up prescriptions have been tried, none in real handwriting.
 - **Privacy**: photos and recordings are passed to Sarvam and not stored here. Sarvam may keep a document for up to 45 days.
 
-## Story time
+</details>
+
+<details>
+<summary><b>Story time</b></summary>
 
 `/stories` has three tiny stories in each of the ten languages, about the two words of a letter: a spoon that cannot see until it puts on the glasses, a fox that meets itself in the river. The picture of whoever is speaking bounces, shivers or droops with the voice, and the letter's words are lit up in the text.
 
@@ -280,7 +315,10 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - Pro is in limited access: the API key needs it switched on by Sarvam. Without it, new stories are read by Flash, and the ready ones play as they are.
 - **Not checked yet**: AI helped write the stories, and no native speaker has read them.
 
-## Guide and voice guide
+</details>
+
+<details>
+<summary><b>Guide and voice guide</b></summary>
 
 `/guide` says what each part does, in writing and out loud. **Talk to me**, the glowing button on every first screen (`components/guide/Guide.tsx`), is a voice agent:
 
@@ -290,7 +328,10 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 
 Saaras hears, Gemma 4 picks, Bulbul v4 Flash speaks. It cannot make up a feature: the model only picks a topic in `lib/guide/topics.ts`, and the answer is that topic's own text. Anything else, such as what a medicine is for, gets "I can only help with this app".
 
-## Connector for Indus Cowork
+</details>
+
+<details>
+<summary><b>Connector for Indus Cowork</b></summary>
 
 `/mcp` lets agents in [Indus Cowork](https://www.sarvam.ai/indus-cowork), or any app that speaks MCP, use the word checker. A health education team can paste a leaflet and get a simpler one, checked, in several languages. Setting it up takes a few minutes: [docs/cowork.md](docs/cowork.md).
 
@@ -302,11 +343,17 @@ Saaras hears, Gemma 4 picks, Bulbul v4 Flash speaks. It cannot make up a feature
 
 The agent rewords; the app checks. The connector needs `CONNECTOR_KEY`, stores nothing, and allows 120 uses in ten minutes on each server instance (`lib/connector`). **Not tried yet** inside Cowork itself, only with the official MCP client.
 
-## The grandmother challenge
+</details>
+
+<details>
+<summary><b>The grandmother challenge</b></summary>
 
 `/challenge` gives a silly task and half a minute. English words that have a word of the language cost points; "bus", and old borrowed words such as দোকান, are free. The score is 100 × (share of words that were not such English ones)², and less for fewer than 25 different words (`lib/challenge/score.ts`). The server works it out. The first try at each task each day goes on the leaderboard of someone who is logged in; for others it is practice.
 
-## Accounts
+</details>
+
+<details>
+<summary><b>Accounts</b></summary>
 
 `/login` asks for a language first, then an email and password, then the name for the leaderboard. Supabase keeps the accounts, and only this server talks to it (`lib/account.ts`): the tokens are in cookies that scripts cannot read. Only the leaderboard needs a login. To switch it on:
 
@@ -316,7 +363,10 @@ The agent rewords; the app checks. The connector needs `CONNECTOR_KEY`, stores n
 
 Without these settings the login link is hidden and everything else works.
 
-## Word game
+</details>
+
+<details>
+<summary><b>Word game</b></summary>
 
 - **Words** are in `data/game-words.json`. A word goes live once a native speaker has checked it and put their name in `reviewer`.
 - **Swap it lines** are in `data/game-lines.json`, reviewed the same way. A line also waits for every word it swaps.
@@ -326,6 +376,8 @@ Without these settings the login link is hidden and everything else works.
 - **Moving on**: in Name it, a pause of 1.5 seconds after speaking ends the answer, and a right answer moves to the next picture. In Swap it, a line with every word swapped moves to the next line.
 - **Free talk and upload** are no longer in the game, since the mirror does both; `POST /game/attempts` still answers them. They report how much of the speech is native: 100 × (1 − borrowed words ÷ all words), above 10 words. They earn no points and nothing is stored. The browser cuts an upload of up to 3 minutes into pieces of at most 25 seconds, because Sarvam's quick endpoint takes 30.
 - **Endpoints**: `GET /game/items`, `POST /game/attempts`, `GET /game/leaderboard`. Recordings are passed to Sarvam and never stored.
+
+</details>
 
 ---
 
