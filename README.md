@@ -4,9 +4,9 @@
 
 Many people nod even when they did not follow. Akshara teaches you to explain things so that they really understand. You practise out loud, in your own language, with someone who nods first and only then tells you what they did not get.
 
-**[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 1:45](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp)
+**[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 1:42](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp)
 
-[![She nods: "Yes, understood." She did not understand. The hard words light up, she asks what high blood pressure means, and at the end she can say all three points back](docs/demo.gif)](https://akshara.biditsadhukhan.in/demo.mp4)
+[![A quick test: she says "Yes, understood", and you have three seconds to guess whether she did. Nope. Asked again, she takes high blood pressure for a lack of blood, and a grandmother takes the word for representative for a new city](docs/demo.gif)](https://akshara.biditsadhukhan.in/demo.mp4)
 
 **Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Six everyday problems, ten lessons, ten Indian languages. Every bit of AI runs on Sarvam.
 
@@ -127,7 +127,7 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 - On 28 December 2026 the 40 examples for something of your own (four listeners, ten languages) went through the check too, and hard words were found in each.
 - **Code**: the explanations are written by AI and can be wrong; the page says so. We read what it said about four projects in Hindi, Bengali and Tamil on 27 December 2026, and no one who teaches programming in these languages has checked it. The map follows import lines, so what a framework wires together by itself has no arrow. Very large projects are refused.
 - Nobody has used My practice for weeks yet, so we do not know how fast people improve.
-- **The film** shows the real app and its real answers, cut for length. Everyone you hear in it, the health worker too, is a voice made with Bulbul.
+- **The film** shows the real app and its real answers, cut for length; the opening test, the phone call and the closing question are drawn for the film. Everyone you hear in it, the health worker too, is a voice made with Bulbul.
 - Tested with generated voices in Chromium, not yet with real speakers, on a real phone or in Safari.
 - Recordings and texts go to Sarvam. This app stores neither. The words you practise stay in your browser.
 
