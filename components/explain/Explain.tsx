@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { hush, say } from "@/lib/audio";
 import type { Heard } from "@/lib/explain/ask";
 import { BY, lost, once, type Hard, type Listener as Listening } from "@/lib/explain/find";
+import { takes, unasked, wordsFor } from "@/lib/explain/draft";
 import { gaps, talks } from "@/lib/explain/gaps";
 import { example, lessonAt, LESSONS, topic as find, topicsFor } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
@@ -25,6 +26,7 @@ import { Steps } from "../Steps";
 import { moodAt, Swap, turn } from "../Swap";
 import { useSettings } from "../useSettings";
 import { Change, type Shot } from "./Change";
+import { Clear } from "./Clear";
 import { Lesson, nextLesson, Yours } from "./Lesson";
 import { Note } from "./Note";
 import { Real } from "./Real";
@@ -61,13 +63,15 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
   const [source, setSource] = useState(""); // the English that the draft was translated from
   const [written, setWritten] = useState(false); // whether the last message was typed
   const [heard, setHeard] = useState<Heard | null>(null);
-  const [tries, setTries] = useState<{ text: string; hard: number; /** One of the app's example sentences. */ given: boolean }[]>([]); // each try at this message, first to last
+  const [tries, setTries] = useState<{ text: string; hard: number; /** Written by the app: one of its examples, or what its agent wrote. */ given: boolean }[]>([]); // each try at this message, first to last
+  const [theirs, setTheirs] = useState(""); // what the agent wrote, when it is used as it is
   const [kept, setKept] = useState(0); // how many words of the first try went to practice
   const [end, setEnd] = useState<{ all: boolean; own: boolean; /** The first time and this time, when there are two to compare. */ change: { before: Shot; now: Shot } | null } | null>(null); // how the talk went: whether everything came across, and whether the speaker did it alone
   const [problem, setProblem] = useState(""), [turned, setTurned] = useState<number[]>([]); // the hard words that were touched
   const mic = useRef<MediaStream | null>(null);
   const take = useRef<ReturnType<typeof record> | null>(null);
   const timer = useRef(0);
+  const firstHard = useRef<Hard[]>([]); // of the first try, with the everyday words that were offered for them
   const visit = useRef(0); // goes up when a try is dropped, so that late answers are too
   const topic = find(about, listener), sample = example(language, listener, own), tag = LANGUAGES[language].tag;
   const trouble = (e: unknown) => { const m = (e as Error).message; setProblem(PROBLEMS[m] ? m : "other"); };
@@ -125,11 +129,13 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
     const mine = visit.current;
     setProblem(""); setPhase("checking");
     try {
-      const out = await ask({ language, listener, ...(topic ? { topic: topic.id } : {}) });
+      const got = await ask({ language, listener, ...(topic ? { topic: topic.id } : {}) });
       if (mine !== visit.current) return;
+      const out = tries.length ? { ...got, hard: unasked(got.hard, firstHard.current) } : got; // whoever says the word they were given has done it right
+      if (!tries.length) firstHard.current = out.hard;
       setHeard(out); setTurned([]); setWritten(typed);
       if (out.words.length && !tries.length) store(out, typed);
-      if (out.words.length) setTries((all) => [...all, { text: out.words.join(" "), hard: once(out.hard).length, given: typed && !!sample && (draft === sample.formal || draft === sample.simple) }]);
+      if (out.words.length) setTries((all) => [...all, { text: out.words.join(" "), hard: once(out.hard).length, given: typed && (out.words.join(" ") === theirs || (!!sample && (draft === sample.formal || draft === sample.simple))) }]);
       setPhase("result"); window.scrollTo(0, 0);
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase(typed ? "write" : tries.length ? "result" : "ready"); } }
   }
@@ -148,7 +154,7 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
     if (!res.ok) throw new Error(out.error ?? "other");
     return out;
   });
-  function leave() { shut(); setAbout(own ? "" : slug); setProblem(""); setHeard(null); setTries([]); setKept(0); setEnd(null); setPhase("ready"); }
+  function leave() { shut(); setAbout(own ? "" : slug); setProblem(""); setHeard(null); setTries([]); setKept(0); setEnd(null); setTheirs(""); setPhase("ready"); }
   const talk = () => { setProblem(""); setEnd(null); if (agreed) start(); else { setPhase("agree"); window.scrollTo(0, 0); }; };
   const agree = (yes: boolean) => { setAgreed(yes); try { localStorage.setItem(AGREED, yes ? "1" : "0"); } catch {} };
 
@@ -166,7 +172,7 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
   const hard = heard ? once(heard.hard) : [], most = Math.max(1, ...tries.map((x) => x.hard));
   const fromSample = written && !!sample && draft === sample.formal; // the simple one is ready, for whoever has no keyboard for the language
   const now = tries.at(-1)?.text, first = (written && source) || tries[0]?.text;
-  const sampled = written && !!sample && (fromSample || draft === sample.simple); // the app said it, not the speaker
+  const sampled = !!tries.at(-1)?.given; // the app said it, not the speaker
   const meets = !!heard?.words.length && talks(listener); // someone who can answer back
   const words = kept === 1 ? t("Practise 1 word") : t("Practise {n} words", { n: num(kept) });
   const practise = <a className="main link" href={part("words").href}>{words}</a>;
@@ -224,6 +230,8 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
           <ul className="swaps">{hard.map((h) => <li key={h.from}><span lang={tag}>{h.said}</span>
             {h.easy ? <button onClick={() => say(h.easy!.text, language).catch(trouble)} aria-label={t("Hear {word}", { word: h.easy.roman })}><span lang={tag}>{h.easy.text}</span><small>{t(BY[h.by])}</small></button>
               : <em>{t("No safe suggestion. Explain it in your own words.")}</em>}</li>)}</ul></section>}
+        {now && hard.length > 0 && wordsFor(listener) && takes(now, LANGUAGES[language].letters) && now.length <= LONGEST && <Clear key={`clear ${now}`} text={now} listener={listener} topic={topic} left={(heard.points ?? []).flatMap((x, i) => (x ? [] : [i]))}
+          onSpeak={talk} onUse={(text) => { setTheirs(text.split(/\s+/).join(" ")); setDraft(text); setSource(""); checkText(text); }} />}
         {now && first && first !== now && <Same key={now} before={first} now={now} />}
         {now && !hard.length && now.length <= LONGEST && <Note key={`note ${now}`} text={now} />}
         <p className="small">{t(listener === "grandmother" ? "Suggestions can be wrong. Use the ones that sound right to you." : listener === "customer" ? "Explanations can be wrong, and policies differ. The policy document decides. Amounts, dates and conditions are never changed." : "Suggestions can be wrong. For a real health message, have a health worker check it first. Medicine names and amounts are never changed.")}</p></>}

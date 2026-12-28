@@ -92,4 +92,6 @@ export const verdicts = (text: string) => new Map([...text.matchAll(/^\W*(\d+)\W
 const numbers = (text: string) => [...text.matchAll(/\p{Nd}+(?:[.,/]\p{Nd}+)*/gu)].map((m) => m[0].replace(/,/g, "").replace(/\p{Nd}/gu, (d) => { let c = d.codePointAt(0)!, n = 0; while (/\p{Nd}/u.test(String.fromCodePoint(--c)) && n < 9) n++; return String(n); }));
 /** Amounts, doses and dates of the first try that a later one no longer says. Leaving them out makes a message shorter, not clearer. */
 export const lost = (first: string, now: string) => { const has = new Set(numbers(now)); return [...new Set(numbers(first))].filter((n) => !has.has(n)); };
+/** Every number in a text, in plain digits. */
+export const count = numbers;
 export { split };

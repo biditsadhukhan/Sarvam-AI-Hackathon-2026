@@ -31,3 +31,8 @@
 .change table { width: 100%; border-collapse: collapse; } .change th, .change td { padding: .7rem .4rem; border-top: 1px solid var(--line); text-align: center; } .change thead :is(th, td) { border: 0; padding-top: 0; color: var(--grey); font-size: 1rem; font-weight: 600; } .change tbody th { width: 46%; padding-left: 0; text-align: left; font-weight: 550; line-height: 1.35; }
 .change tbody td { color: var(--grey); font-size: 2.1rem; font-weight: 750; line-height: 1.1; } .change tbody td:last-child { color: var(--ink); } .change tbody td.good { color: var(--easy); }
 .hand { display: flex; flex-wrap: wrap; gap: .6rem; } .hand > * { flex: 1 1 12rem; }
+/* The agent shows its work: every version, and what it found wrong with it. */
+.clear { padding-top: 1.1rem; border-top: 1px solid var(--line); } .clear .work { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.clear .work > li { display: grid; gap: .5rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--round); background: var(--card); animation: meet-in .35s ease-out; } .clear .work > li > b { color: var(--grey); font-size: 1rem; } .clear .work p { line-height: 1.6; overflow-wrap: anywhere; } .clear .work .points { font-size: 1rem; gap: .3rem; } .clear .work small { display: block; color: var(--grey); }
+.clear .offer { display: grid; gap: .75rem; padding: 1.2rem; border-radius: var(--round); background: var(--easy-bg); color: var(--ink); } .clear .offer h3 { color: var(--easy-ink); font-size: 1.2rem; } .clear .offer blockquote { margin: 0; font-size: 1.3rem; line-height: 1.65; overflow-wrap: anywhere; } .clear .offer .small { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .clear .work > li { animation: none; } }
