@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { backLink, open, toldLink, type Told } from "@/lib/explain/link";
+import { backLink, open, toldLink, words, type Told } from "@/lib/explain/link";
 import { example, LESSONS } from "@/lib/explain/topics";
 import { LANGUAGE_LIST } from "@/lib/game/languages";
 
@@ -26,4 +26,8 @@ test("a link that was cut off, changed or made up opens nothing", () => {
   for (let n = 1; n < 12; n++) assert.equal(open(link.slice(0, -n)), null);
   for (const bad of ["", "#", "hi.patient.bp.5", link.replace("bp", "ors"), link.replace("hi.", "xx."), link.replace("patient", "news"), link.replace(".5.", ".7."), "hi.patient.nothing.1.AAAA", "%%%.a.b.1.c"]) assert.equal(open(bad), null, bad);
   assert.equal(open(toldLink(told({ text: "क".repeat(901) }))), null);
+});
+test("an answer without words is not judged", () => {
+  for (const none of ["", "  ", "???? ??? ??, ???", "...", "123", "👍"]) assert.equal(words(none), false, none);
+  for (const some of ["हाँ", "রোজ ওষুধ", "roz dawa"]) assert.equal(words(some), true, some);
 });

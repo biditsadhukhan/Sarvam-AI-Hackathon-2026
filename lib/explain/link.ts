@@ -11,6 +11,9 @@ export type Told = { language: Language; listener: Exclude<Listener, "news">; to
 /** `got`: which points came across. */
 export type Back = Told & { got: boolean[]; english: string | null };
 
+/** Whether there is anything to judge. Asked about "????", the model once said that two points had come across. Someone may type their language in English letters, so any letters count. */
+export const words = (text: string) => /\p{L}[\p{L}\p{M}]/u.test(text);
+
 const ESCAPE = 1; // the next two bytes are a letter from outside the language's own block, such as ।
 const start = (language: Language) => parseInt(LANGUAGES[language].letters.slice(2, 6), 16);
 function pack(text: string, language: Language): number[] {
