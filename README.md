@@ -62,7 +62,7 @@ Paste the link of a public project on GitHub or GitLab.
 
 ## Why this is a real problem
 
-Neither side notices it.
+When someone does not understand, often nobody notices it. The first page shows the first two as "Did you know?".
 
 - **The speaker does not.** [88% of 82 young doctors](https://pubmed.ncbi.nlm.nih.gov/23577746/) said that they use plain language. With a patient, they then used about two medical terms every minute (USA, 2013).
 - **The listener does not.** When patients had not fully understood what they were told, [they noticed it only 20% of the time](https://pubmed.ncbi.nlm.nih.gov/18619710/) (USA, 2009).
