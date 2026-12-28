@@ -10,7 +10,9 @@ She said "yes", and the tablets stayed in the box. Akshara lets you practise exp
 
 At the clinic she said yes. At home, the tablets are still in the box. The customer signed without asking anything, and then the company did not pay the first hospital bill. You warned your grandmother about calls from "the bank". Will she remember when the phone rings?
 
-You feel you explained it. They feel they understood, and they nod. Often nobody notices the gap. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute. Nobody teaches us to explain, and nobody tells us when it did not work.
+Most people would say that they do not have this problem. That is why it goes on. When someone does not understand you, it looks the same as when they do: they nod and say yes. Someone else pays, later, in another place, so the one who explained seldom finds out.
+
+It has been measured. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute. Of 380 patients at a public hospital in eastern India, only 40% understood well from the prescription how often to take their medicine. We learn to read, to write and to give speeches. Hardly anyone teaches us to check whether we were understood.
 
 ## What we built
 
