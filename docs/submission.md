@@ -4,11 +4,13 @@ Ready to copy into the update form, the submission and posts. Track: **Learn a N
 
 ## One line
 
-Understanding starts in your own language. Akshara helps you see and close the gap between what you mean and what people understand, out loud and in ten Indian languages.
+She said "yes", and the tablets stayed in the box. Akshara lets you practise explaining, out loud and in ten Indian languages, until they really understand.
 
 ## The problem
 
-The communication gap. You feel you explained it. They feel they understood, and they nod. But there is often a gap between the two, even in the same language. The patient goes home without knowing which medicine to take. The customer signs, and learns what is not covered when they need the money. A grandmother does not know what an OTP is for, but the caller who asks for it does. Someone who knows technology opens a project on GitHub and cannot follow it, because it is explained in English. A child speaks its mother tongue but cannot read it. Often nobody notices. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute.
+At the clinic she said yes. At home, the tablets are still in the box. The customer signed without asking anything, and then the company did not pay the first hospital bill. You warned your grandmother about calls from "the bank". Will she remember when the phone rings?
+
+You feel you explained it. They feel they understood, and they nod. Often nobody notices the gap. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute. Nobody teaches us to explain, and nobody tells us when it did not work.
 
 ## What we built
 
@@ -21,7 +23,9 @@ A tutor for one skill: explaining. It covers six problems with one gap: what one
 5. With your child: teach the first letters, from your own day, and hear one sentence in four feelings, acted by Bulbul v4 Pro
 6. In your own words: find the everyday words you have replaced with English ones
 
-You explain something out loud. The words that this listener may not know are marked. Then the listener, played by AI, nods, as people do. You ask what she understood, she asks back, and you answer. The hard words you used come back as practice until the easy ones come first. You see your first time beside this time. An agent can show how it would say it: it drafts, checks its own work for lost meaning, changed numbers and hard words, tries again, and offers nothing when it is not sure. And you can send the same message to a real person on WhatsApp, who says back what they understood.
+It starts with a story you play. She says yes, you guess what she will do, and you see her do it. Then you tap the hard words, and the story ends well.
+
+In a lesson you explain something out loud yourself. The words that this listener may not know are marked. Then the listener, played by AI, nods, as people do. You ask what she understood, she asks back, and you answer. The hard words you used come back as practice until the easy ones come first. At the end you see what she does with what you told her, and your first time beside this time. An agent can show how it would say it: it drafts, checks its own work for lost meaning, changed numbers and hard words, tries again, and offers nothing when it is not sure. And you can send the same message to a real person on WhatsApp, who says back what they understood.
 
 ## What is different
 

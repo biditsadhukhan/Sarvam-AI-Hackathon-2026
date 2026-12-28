@@ -21,7 +21,7 @@ export function GuidePage() {
     <div className="guide-do">{goes(id) && id !== "board" && <a className="wide link" href={goes(id)}>{t("Open")}</a>}<button className="text" aria-pressed={at === id} onClick={() => hear(id)}>{at === id ? t("Stop") : t("Hear it")}</button></div></li>;
   return <main className="scene on-guide">
     <Top at="guide" />
-    <section><h1>{t("Guide")}</h1><p className="lead">{t(TOPICS.app.body)}</p></section>
+    <section><h1>{t("Guide")}</h1><p className="lead">{t(TOPICS.app.body)}</p><a className="wide link" href="/how">{t("How a lesson goes")}</a></section>
     <section className="guide-ask"><h2>{t("Not sure where to start? Just ask.")}</h2>
       <p>{t("The voice guide understands ten Indian languages and English, and answers in the one you speak.")}</p>
       <p className="small">{t("For example: “Open a story for my daughter.” or “Is my voice being saved?”")}</p>
