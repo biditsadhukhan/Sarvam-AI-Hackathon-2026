@@ -22,7 +22,7 @@ What one person means and what the other understands are not the same. That happ
 
 Each of the six has a page of its own.
 
-[![The first page: a sentence with three hard words, what the patient thinks, and what she says: yes, yes, all right](docs/first-page.png)](https://akshara.biditsadhukhan.in)
+[![The first page, with the quick test: a patient hears a sentence in Hindi and says yes, yes, all right. Did she understand? Yes or no](docs/first-page.png)](https://akshara.biditsadhukhan.in)
 
 | | The problem | What you learn | Where |
 | --- | --- | --- | --- |
@@ -88,10 +88,11 @@ These show that the problem exists. They do not show that Akshara solves it: tha
 
 ## Try it in two minutes, without a microphone or a keyboard
 
-1. Open [the first lesson](https://akshara.biditsadhukhan.in/clinic/bp) and tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
-2. Tap **Did they understand?** She nods. Tap **Ask what they understood**, and she asks her first question, with the English under it. Tap **Give me an answer**, or answer yourself.
-3. At the end you see what she took away. **Practise** brings back the hard words.
-4. Open [a small AI project in Hindi](https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd). Tap **Listen to the walk**, then a part of the map, a file, and a line.
+1. Take the quick test at the top of [the first page](https://akshara.biditsadhukhan.in). Three people say yes. Guess who understood. It takes about 20 seconds.
+2. Open [the first lesson](https://akshara.biditsadhukhan.in/clinic/bp) and tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
+3. Tap **Did they understand?** She nods. Tap **Ask what they understood**, and she asks her first question, with the English under it. Tap **Give me an answer**, or answer yourself.
+4. At the end you see what she took away. **Practise** brings back the hard words.
+5. Open [a small AI project in Hindi](https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd). Tap **Listen to the walk**, then a part of the map, a file, and a line.
 
 Lost? Tap **Talk to me**, the button at the top, or in the corner on a phone, and ask out loud in your own language.
 
