@@ -10,8 +10,10 @@ export type Part = { text: string; feel?: Feel; sound?: (typeof SOUNDS)[number] 
 /** Pro takes 500 characters with the tags, but a feeling fades after the first sentence, so each line is a request of its own. */
 export const LONGEST = 130, MOST = 7;
 
-/** One line of a story as Pro reads it, e.g. "<happy>… [LAUGH]". */
-export const script = ({ text, feel, sound }: Part) => `${feel ? `<${feel}>` : ""}${text}${sound ? ` [${sound}]` : ""}`;
+/** A line for Pro that we wrote ourselves can also be angry. */
+export type Acted = Omit<Part, "feel"> & { feel?: Feel | "angry" };
+/** One line as Pro reads it, e.g. "<happy>… [LAUGH]". */
+export const script = ({ text, feel, sound }: Acted) => `${feel ? `<${feel}>` : ""}${text}${sound ? ` [${sound}]` : ""}`;
 
 /** A line made only of the language's own letters and plain punctuation: no tags, no other script, nothing Pro would read out wrongly. Null when it is not. */
 export function clean(value: unknown, language: Language): Part | null {

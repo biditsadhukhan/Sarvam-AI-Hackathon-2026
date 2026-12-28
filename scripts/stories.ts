@@ -1,19 +1,22 @@
 /**
- * Makes public/stories: the ready stories in data/stories.json, performed by Bulbul v4 Pro. Saaras listens to every take, and the one closest
- * to the text is kept, because Pro can miss a word. Run it again after changing a story; a line that has its recording is left alone unless named.
+ * Makes public/stories, the ready stories in data/stories.json, and public/feelings, the two sentences in lib/feelings.ts said in four ways. Bulbul v4 Pro
+ * performs them. Saaras listens to every take, and the one closest to the text is kept, because Pro can miss a word. Run it again after changing a story; a line that has its recording is left alone unless named.
  *
- *   npm run stories -- hi hi-2-3     (needs SARVAM_API_KEY and ffmpeg; every language when none is named, about 4 minutes)
+ *   npm run stories -- hi hi-2-3 bn-did-sad     (needs SARVAM_API_KEY and ffmpeg; every language when none is named, about 4 minutes)
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { basename } from "node:path";
+import { FEELINGS, recording, SCENE_LIST, SCENES } from "@/lib/feelings";
 import { hearRepeat } from "@/lib/game/hear";
 import { isLanguage, LANGUAGE_LIST } from "@/lib/game/languages";
+import type { Acted } from "@/lib/story/parts";
 import { ready } from "@/lib/story/ready";
 import { perform } from "@/lib/story/write";
 
 if (!process.env.SARVAM_API_KEY) throw new Error("Set SARVAM_API_KEY first.");
-const args = process.argv.slice(2), languages = args.filter(isLanguage), lines = args.filter((a) => /^\w\w-\d-\d$/.test(a));
-const TAKES = 3, AT_ONCE = 3, GOOD = .8;
+const args = process.argv.slice(2), languages = args.filter(isLanguage), lines = args.filter((a) => /^\w\w-(\d-\d|[a-z]+-[a-z]+)$/.test(a));
+const TAKES = 3, AT_ONCE = 3, GOOD = .8, MOTHER = "suman_hi_companion"; // a grown-up voice for what is said at home
 
 const bare = (s: string) => s.normalize("NFC").replace(/[\s,।.!?…\-–—'’]/g, "");
 /** How much of the text was heard, 0 to 1, by edit distance. */
@@ -24,13 +27,15 @@ function close(a: string, b: string) {
   return 1 - (row.at(-1) ?? 0) / Math.max(x.length, y.length, 1);
 }
 
-const jobs = LANGUAGE_LIST.flatMap((l) => ready(l).flatMap((s) => s.parts.map((part, i) => ({ l, part, file: `public${s.files![i]}` }))))
-  .filter(({ l, file }) => { const id = file.slice(15, -4); return lines.length || languages.length ? lines.includes(id) || (languages.includes(l) && !existsSync(file)) : !existsSync(file); });
+type Job = { l: (typeof LANGUAGE_LIST)[number]; part: Acted; file: string; speaker?: string };
+const jobs = LANGUAGE_LIST.flatMap((l): Job[] => [...ready(l).flatMap((s) => s.parts.map((part, i) => ({ l, part, file: `public${s.files![i]}` }))),
+  ...SCENE_LIST.flatMap((s) => FEELINGS.map(({ id }) => ({ l, part: { text: SCENES[s].said[l], feel: id }, file: `public${recording(l, s, id)}`, speaker: MOTHER })))])
+  .filter(({ l, file }) => { const id = basename(file, ".mp3"); return lines.length || languages.length ? lines.includes(id) || (languages.includes(l) && !existsSync(file)) : !existsSync(file); });
 
-async function one({ l, part, file }: (typeof jobs)[number]) {
+async function one({ l, part, file, speaker }: Job) {
   let best = { score: -1, heard: "", audio: Buffer.alloc(0) };
   for (let i = 0; i < TAKES && best.score < GOOD; i++) {
-    const { audio, acted } = await perform(part, l);
+    const { audio, acted } = await perform(part, l, speaker);
     if (!acted) { await new Promise((r) => setTimeout(r, 5000)); continue; }
     const listen = (): Promise<string> => hearRepeat(new File([new Uint8Array(audio)], "take.mp3", { type: "audio/mpeg" }), l)
       .catch(async (e: Error) => { if (!/busy|429/.test(e.message)) throw e; await new Promise((r) => setTimeout(r, 5000)); return listen(); }); // the limit is per minute
@@ -43,5 +48,5 @@ async function one({ l, part, file }: (typeof jobs)[number]) {
   rmSync(`${file}.take`);
   console.log(`${best.score < GOOD ? "LOW " : ""}${file} ${best.score.toFixed(2)}${best.score < GOOD ? `\n  ${part.text}\n  ${best.heard}` : ""}`);
 }
-mkdirSync("public/stories", { recursive: true });
+for (const to of ["public/stories", "public/feelings"]) mkdirSync(to, { recursive: true });
 Promise.all(Array.from({ length: AT_ONCE }, async () => { for (let job; (job = jobs.shift());) await one(job); })).catch((e) => { console.error(e); process.exitCode = 1; });

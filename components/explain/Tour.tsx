@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { APP_NAME } from "@/lib/brand";
+import { APP_MOTTO, APP_NAME } from "@/lib/brand";
 import { hero } from "@/lib/explain/hero";
 import { LESSONS, nod } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
@@ -9,12 +9,13 @@ import type { Text } from "@/lib/messages";
 import { due } from "@/lib/practice/deck";
 import { today } from "@/lib/store";
 import { Listener } from "../Listener";
-import { lessonOf, lessonsOf, NeedIcon, needs, part } from "../places";
+import { lessonOf, lessonsOf, need, NeedIcon, needs, part, WAYS } from "../places";
 import { Powered } from "../Powered";
 import { useDeck } from "../practice/useDeck";
 import { Fading } from "../Sketch";
 import { Top } from "../Top";
 import { choose, useSettings } from "../useSettings";
+import { Feelings } from "./Feelings";
 import { learnedIn, nextLesson } from "./Lesson";
 
 const STEPS: readonly (readonly [Text, Text])[] = [
@@ -71,7 +72,7 @@ const FACTS: readonly { of: number; hue: string; who: Text; text: Text; but: Tex
 /** What sets the app apart, as the question that each kind of tool answers. */
 const OTHERS: readonly (readonly [Text, Text])[] = [["A speaking coach", "How do I sound?"], ["A translator", "How do I say it in another language?"], ["A study app", "Do I know it?"]];
 
-/** The first page: the problem in one look, the six places it shows up, each with a page of its own, two facts about it, how a lesson goes, and what is different. */
+/** The first page: the problem in one look, the six places it shows up, each with a page of its own, what the voice adds to the words, two facts, how a lesson goes, and what is different. */
 export function Tour() {
   const { language, t, num } = useSettings(), [deck] = useDeck(), again = deck ? due(deck, language, today()).length : 0;
   // Whoever has begun goes on with the same problem, and only then to the next one.
@@ -81,19 +82,22 @@ export function Tour() {
     <Top />
     <section className="opening">
       <div><Powered />
+        <p className="motto">{t(APP_MOTTO)}</p>
         <h1>{t("You explained it. Did they understand?")}</h1>
-        <p className="lead">{t("Many people nod even when they did not follow. {app} teaches you to explain so that they really understand. You practise out loud, in your own language.", { app: APP_NAME })}</p>
+        <p className="lead">{t("We speak, and believe that others understand it the way we mean it. Often they do not, even in the same language. {app} teaches you to say it in words they understand, out loud and in your own language.", { app: APP_NAME })}</p>
         <div className="opening-do"><a className="main link" href={next < 0 ? "#problems" : lessonOf(LESSONS[next])}>{t(next < 0 ? "All six problems" : last ? "Next lesson" : "Start the first lesson")}</a>
           {again > 0 ? <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a> : <a className="wide link" href="#problems">{t("See the six problems")}</a>}</div></div>
       <Nod />
     </section>
     <section id="problems"><h2>{t("Six problems, one cause")}</h2>
-      <p className="lead">{t("Each time, someone is left out by words they do not know. So there are six things to learn here.")}</p>
-      <div className="needs">{needs.map((x, i) => { const done = learnedIn(deck, language, x.of); return <a key={x.id} className={`hue-${x.hue}`} href={`/${x.id}`}>
-        <div className="need-head"><NeedIcon of={x} /><h3><b aria-hidden="true">{num(i + 1)}</b>{t(x.title)}</h3></div>
-        <p>{t(x.problem)}</p>
-        <p className="skill"><small>{t("What you learn")}</small>{t(x.skill)}</p>
-        <p className="need-do"><span>{t("Open")}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>{done > 0 && <small>{t("Learned: {n} of {all}", { n: num(done), all: num(lessonsOf(x).length) })}</small>}</p></a>; })}</div></section>
+      <p className="lead">{t("The knowledge is there. The feeling is there. But the words do not reach the person.")}</p>
+      <div className="ways">{WAYS.map((way) => <div key={way.title} data-of={way.of.length}><div><h3>{t(way.title)}</h3><p>{t(way.about)}</p></div>
+        <div className="needs">{way.of.map(need).map((x) => { const done = learnedIn(deck, language, x.of); return <a key={x.id} className={`hue-${x.hue}`} href={`/${x.id}`}>
+          <div className="need-head"><NeedIcon of={x} /><h4><b aria-hidden="true">{num(needs.indexOf(x) + 1)}</b>{t(x.title)}</h4></div>
+          <p>{t(x.problem)}</p>
+          <p className="skill"><small>{t("What you learn")}</small>{t(x.skill)}</p>
+          <p className="need-do"><span>{t("Open")}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>{done > 0 && <small>{t("Learned: {n} of {all}", { n: num(done), all: num(lessonsOf(x).length) })}</small>}</p></a>; })}</div></div>)}</div></section>
+    <Feelings scene="came" />
     <section id="facts"><h2>{t("Did you know?")}</h2>
       <p className="lead">{t("When someone does not understand, often nobody notices it. Two studies with doctors and patients show this.")}</p>
       <div className="known">{FACTS.map((f) => <div key={f.of} className={`hue-${f.hue}`}><h3>{t(f.who)}</h3>

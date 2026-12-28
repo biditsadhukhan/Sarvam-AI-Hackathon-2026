@@ -9,6 +9,7 @@ import { useDeck } from "../practice/useDeck";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 import { useShown } from "../useShown";
+import { Feelings } from "./Feelings";
 import { learnedIn, nextLesson } from "./Lesson";
 
 /** The page of one of the six problems: what goes wrong, what you learn, the lessons, and the other things to do about it. Nothing here belongs to another problem. */
@@ -32,6 +33,7 @@ export function Problem({ id }: { id: NeedId }) {
     <section className="part-of"><h2>{t(talks ? "More you can do here" : "What you can do here")}</h2>
       <div className="cards">{shown(x.parts).map((p) => <a key={p} className={`hue-${part(p).hue}`} href={part(p).href}><PlaceIcon of={p} /><b>{t(part(p).title)}</b><span>{t(part(p).about)}</span></a>)}
         {x.free && <a className={`hue-${person(x.free.to).hue}`} href={`/${x.id}/${x.free.slug}`}><PersonIcon of={x.free.to} /><b>{t(x.free.title)}</b><span>{t(x.free.about)}</span></a>}</div></section>
+    {id === "child" && <Feelings scene="did" />}
     <Around id={id} />
   </main>;
 }

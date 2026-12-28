@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
+import { FEELINGS, recording, SCENE_LIST, SCENES } from "@/lib/feelings";
 import { LANGUAGE_LIST } from "@/lib/game/languages";
 import { needs, slugsOf } from "@/components/places";
 import { goes, isTopic, TOPIC_LIST, topicOf } from "@/lib/guide/topics";
@@ -22,9 +23,16 @@ test("every language has three stories, with both words and a recording of each 
   }
 });
 
+test("both sentences are recorded in four feelings in every language, and are the ones shown as their translations", () => {
+  for (const l of LANGUAGE_LIST) for (const s of SCENE_LIST) {
+    for (const f of FEELINGS) assert.ok(statSync(`public${recording(l, s, f.id)}`).size > 4000, `${l} ${s} ${f.id}`);
+    assert.equal(JSON.parse(readFileSync(`messages/${l}.json`, "utf8"))[SCENES[s].english], SCENES[s].said[l], l);
+  }
+});
+
 test("only the tags for a child's story reach Bulbul, and never from the text", () => {
   assert.equal(script({ text: "नमस्ते!", feel: "happy", sound: "LAUGH" }), "<happy>नमस्ते! [LAUGH]");
-  assert.deepEqual(clean({ text: "नमस्ते!", feel: "lust", sound: "CRY" }, "hi"), { text: "नमस्ते!" });
+  for (const feel of ["lust", "angry"]) assert.deepEqual(clean({ text: "नमस्ते!", feel, sound: "CRY" }, "hi"), { text: "नमस्ते!" });
   for (const text of ["<shout>नमस्ते", "नमस्ते [CRY]", "hello", "হ্যালো", "", "न".repeat(200)]) assert.equal(clean({ text }, "hi"), null, text);
 });
 
