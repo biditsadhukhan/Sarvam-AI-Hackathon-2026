@@ -1,5 +1,5 @@
 "use client";
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { LESSONS, nod } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
 import { learned, result } from "@/lib/practice/deck";
@@ -15,6 +15,9 @@ import { learnedIn, nextLesson } from "./Lesson";
 /** The page of one of the six problems: what goes wrong, what you learn, the lessons, and the other things to do about it. Nothing here belongs to another problem. */
 export function Problem({ id }: { id: NeedId }) {
   const { language, t, num } = useSettings(), [deck] = useDeck(), shown = useShown(), x = need(id), lessons = lessonsOf(x), done = learnedIn(deck, language, x.of), next = nextLesson(deck, language, x.of);
+  // She says yes with a smile. A moment later her face says something else.
+  const [mood, setMood] = useState<"glad" | "puzzled">("glad"), falls = x.of !== "child";
+  useEffect(() => { if (!falls) return; const timer = setTimeout(() => setMood("puzzled"), 2200); return () => clearTimeout(timer); }, [falls]);
   const begun = !!deck?.took.some((r) => r.language === language && r.listener === x.of), talks = lessons.length > 0;
   return <main className={`scene on-problem hue-${x.hue}`}>
     <Top problem={id} />
@@ -24,7 +27,7 @@ export function Problem({ id }: { id: NeedId }) {
         <p className="lead">{t(x.problem)}</p>
         <p className="skill"><small>{t("What you learn")}</small>{t(x.skill)}</p>
         {next >= 0 && <a className="main link" href={lessonOf(LESSONS[next])}>{t(begun ? "Next lesson" : "Start the first lesson")}</a>}</div>
-      <figure aria-hidden="true">{talks && <blockquote><small>{t("What they said")}</small><p lang={LANGUAGES[language].tag}>{nod(language, x.of)}</p></blockquote>}<Listener of={x.of} mood={x.of === "child" ? "glad" : "puzzled"} /></figure>
+      <figure aria-hidden="true">{talks && <blockquote><small>{t("What they said")}</small><p lang={LANGUAGES[language].tag}>{nod(language, x.of)}</p></blockquote>}<Listener of={x.of} mood={mood} nods={talks} /></figure>
     </section>
     {talks && <section className="part-of"><h2>{t("Choose a lesson")}</h2>
       {done > 0 && <div className="so-far"><i style={{ "--part": done / lessons.length } as CSSProperties} /><span>{t("Learned: {n} of {all}", { n: num(done), all: num(lessons.length) })}</span></div>}

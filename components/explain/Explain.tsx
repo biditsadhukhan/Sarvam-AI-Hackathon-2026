@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { hush, say } from "@/lib/audio";
 import type { Heard } from "@/lib/explain/ask";
-import { BY, lost, once, type Hard, type Listener } from "@/lib/explain/find";
+import { BY, lost, once, type Hard, type Listener as Listening } from "@/lib/explain/find";
 import { gaps, talks } from "@/lib/explain/gaps";
 import { example, lessonAt, LESSONS, topic as find, topicsFor } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
@@ -17,27 +17,32 @@ import { PROBLEMS } from "../game/shared";
 import { MicIcon } from "../guide/Guide";
 import { Fill } from "../message/Fill";
 import { Same } from "../message/Same";
+import { Listener } from "../Listener";
 import { Onward } from "../Onward";
 import { lessonOf, need, part, person, type NeedId, type Place } from "../places";
 import { change, useDeck } from "../practice/useDeck";
 import { Steps } from "../Steps";
+import { moodAt, Swap, turn } from "../Swap";
 import { useSettings } from "../useSettings";
 import { Lesson, nextLesson, Yours } from "./Lesson";
 import { Note } from "./Note";
 import { Talk } from "./Talk";
 
 const AGREED = "borno-khata-mirror-agreed"; // the same agreement as the mirror's: the same recording, sent to the same place
-const NEXT: Partial<Record<Listener, Place>> = { patient: "health", grandmother: "challenge", news: "mirror" }; // what else there is for the same problem
+const NEXT: Partial<Record<Listening, Place>> = { patient: "health", grandmother: "challenge", news: "mirror" }; // what else there is for the same problem
 
 type Phase = "ready" | "agree" | "write" | "listening" | "checking" | "result" | "talk";
 
 const LOCK = /\p{N}/u;
-/** What was said, with the hard words marked, and for a policy the numbers that have to stay as they are. */
-function Told({ words, hard, locked }: { words: string[]; hard: Hard[]; locked: boolean }) {
+const END = /[\s।,.!?;:]+$/u;
+/** What was said, with the hard words marked, and for a policy the numbers that have to stay as they are. A hard word that has an everyday one turns into it when it is touched. In a policy the word stays, and what it means is added. */
+function Told({ words, hard, locked, turned, onTurn }: { words: string[]; hard: Hard[]; locked: boolean; turned: number[]; onTurn: (i: number) => void }) {
   const out: ReactNode[] = [];
+  const hardWord = (h: Hard) => { const said = words.slice(h.from, h.to + 1).join(" "), end = said.match(END)?.[0] ?? "";
+    return h.easy ? <Swap key={h.from} said={said} easy={(locked ? `${said.replace(END, "")} (${h.easy.text})` : h.easy.text) + end} turned={turned.includes(h.from)} onTurn={() => onTurn(h.from)} /> : <mark key={h.from}>{said}</mark>; };
   for (let i = 0; i < words.length; i++) {
     const h = hard.find((x) => x.from === i);
-    out.push(!h && locked && LOCK.test(words[i]) ? <span key={i} className="locked">{words[i]}</span> : h ? <mark key={i}>{words.slice(h.from, h.to + 1).join(" ")}</mark> : words[i], " ");
+    out.push(!h && locked && LOCK.test(words[i]) ? <span key={i} className="locked">{words[i]}</span> : h ? hardWord(h) : words[i], " ");
     if (h) i = h.to;
   }
   return <>{out}</>;
@@ -57,7 +62,7 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
   const [tries, setTries] = useState<{ text: string; hard: number }[]>([]); // each try at this message, first to last
   const [kept, setKept] = useState(0); // how many words of the first try went to practice
   const [end, setEnd] = useState<{ all: boolean; own: boolean } | null>(null); // how the talk went: whether everything came across, and whether the speaker did it alone
-  const [problem, setProblem] = useState("");
+  const [problem, setProblem] = useState(""), [turned, setTurned] = useState<number[]>([]); // the hard words that were touched
   const mic = useRef<MediaStream | null>(null);
   const take = useRef<ReturnType<typeof record> | null>(null);
   const timer = useRef(0);
@@ -120,7 +125,7 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
     try {
       const out = await ask({ language, listener, ...(topic ? { topic: topic.id } : {}) });
       if (mine !== visit.current) return;
-      setHeard(out); setWritten(typed);
+      setHeard(out); setTurned([]); setWritten(typed);
       if (out.words.length && !tries.length) store(out, typed);
       if (out.words.length) setTries((all) => [...all, { text: out.words.join(" "), hard: once(out.hard).length }]);
       setPhase("result"); window.scrollTo(0, 0);
@@ -191,17 +196,18 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
 
     {phase === "listening" && <div className="two"><div>{task}
       {hard.some((h) => h.easy) && <p className="kept" lang={tag}>{hard.filter((h) => h.easy).map((h) => <span key={h.from}>{h.easy!.text}</span>)}</p>}</div><div className="pane">
-      <VoiceGraph stream={mic.current} /><TimeLeft ms={TALK_LIMIT_MS} />
+      <div className={`hears hue-${person(who).hue}`}><Listener of={who} mood="listening" /><VoiceGraph stream={mic.current} /></div><TimeLeft ms={TALK_LIMIT_MS} />
       <p className="hint" aria-live="polite"><span className="dot" />{t("Listening… explain it to them")}</p>
       <button className="main" onClick={finish}>{t("Done")}</button></div></div>}
-    {phase === "checking" && <p className="hint" aria-live="polite">{t("Looking for hard words…")}</p>}
+    {phase === "checking" && <div className={`thinking hue-${person(who).hue}`}><Listener of={who} mood="listening" /><p className="hint" aria-live="polite">{t("Looking for hard words…")}</p></div>}
 
     {phase === "result" && heard && <><div className="two"><div>
       {!heard.words.length ? <p className="lead">{t("No words were heard.")}</p> : <>
-        <h2 aria-live="polite">{hard.length ? t("Hard words: {n}", { n: num(hard.length) }) : t("We found no hard words.")}</h2>
-        {hard.length > 0 && <p className="small">{t("Words that may be hard for them are marked in orange.")}</p>}
+        <div className={`reacts hue-${person(who).hue}`}><Listener of={who} mood={moodAt(turned.length, heard.hard.length)} /><div>
+          <h2 aria-live="polite">{hard.length ? t("Hard words: {n}", { n: num(hard.length) }) : t("We found no hard words.")}</h2>
+          {hard.length > 0 && <p>{t(hard.some((h) => h.easy) ? "Tap an orange word to see the everyday word." : "Words that may be hard for them are marked in orange.")}</p>}</div></div>
         {tries.length > 1 && <ol className="tries">{tries.map((x, i) => <li key={i}><span>{t("Try {n}", { n: num(i + 1) })}</span><i style={{ "--part": x.hard / most } as CSSProperties} /><b>{num(x.hard)}</b></li>)}</ol>}
-        <p className="told" lang={tag}><Told {...heard} locked={listener === "customer"} /></p>
+        <p className="told" lang={tag}><Told {...heard} locked={listener === "customer"} turned={turned} onTurn={(i) => setTurned(turn(turned, i))} /></p>
         {gone.length > 0 && <p className="problem">{t("Numbers from your first try that are missing now: {numbers}", { numbers: gone.join(", ") })}</p>}
         {heard.explained.length > 0 && <p>{t("You explained: {words}", { words: heard.explained.join(", ") })}</p>}
         {topic && heard.points && <section><h2>{t("Did you say it all?")}</h2>

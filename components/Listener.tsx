@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useRef } from "react";
 import type { Person } from "./places";
 
 export type Mood = "listening" | "puzzled" | "glad";
@@ -29,9 +31,34 @@ const FACES: Record<Mood, Shape[]> = {
 };
 const shapes = (of: Shape[]) => of.map(([d, c, width]) => <path key={d} d={d} fill={width ? "none" : c} stroke={width ? c : "none"} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />);
 
-/** Whoever you are talking to. The face follows how much of it they got: it says nothing that the words beside it do not. */
-export function Listener({ of, mood }: { of: Person; mood: Mood }) {
-  return <svg key={of} className={`listener is-${mood}`} viewBox="0 0 160 160" aria-hidden="true"><Figure of={of} mood={mood} /></svg>;
+/** Everyone on the page looks at the pointer, or at the place that was touched last. One listener on the window serves them all. */
+const lookers = new Set<SVGSVGElement>();
+let at = { x: 0, y: 0 }, frame = 0;
+function look() {
+  frame = 0;
+  const seen = [...lookers].map((el) => [el, el.getBoundingClientRect()] as const).filter(([, r]) => r.width && r.bottom > 0 && r.top < innerHeight); // all is measured before anything is moved
+  for (const [el, r] of seen) {
+    const x = at.x - r.left - r.width / 2, y = at.y - r.top - r.height * .42, far = Math.hypot(x, y) || 1, much = Math.min(1, far / 140) / far;
+    el.style.setProperty("--look-x", (x * much).toFixed(2)); el.style.setProperty("--look-y", (y * much).toFixed(2));
+  }
+}
+const moved = (e: PointerEvent) => { at = { x: e.clientX, y: e.clientY }; frame ||= requestAnimationFrame(look); };
+function useLook() {
+  const svg = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const el = svg.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!lookers.size) for (const e of ["pointermove", "pointerdown"] as const) addEventListener(e, moved, { passive: true });
+    lookers.add(el);
+    return () => { lookers.delete(el); if (!lookers.size) for (const e of ["pointermove", "pointerdown"] as const) removeEventListener(e, moved); };
+  }, []);
+  return svg;
+}
+
+/** Whoever you are talking to. The face follows how much of it they got: it says nothing that the words beside it do not. `nods`: with the yes that is written beside it. */
+export function Listener({ of, mood, nods }: { of: Person; mood: Mood; nods?: boolean }) {
+  const svg = useLook();
+  return <svg ref={svg} className={`listener is-${mood}${nods ? " nods" : ""}`} viewBox="0 0 160 160" aria-hidden="true"><Figure key={of} of={of} mood={mood} /></svg>;
 }
 /** The same person as a small round portrait. */
 export const Portrait = ({ of }: { of: Person }) => <svg className="portrait-icon" viewBox="0 0 160 160" aria-hidden="true">
@@ -46,7 +73,7 @@ function Figure({ of, mood }: { of: Person; mood: Mood }) {
     <g className="head">
       {shapes([["M46 68a7 8 0 1 1 14 0 7 8 0 0 1-14 0zM100 68a7 8 0 1 1 14 0 7 8 0 0 1-14 0z", skin], ["M50 64a30 31 0 0 1 60 0c0 20-12 36-30 36S50 84 50 64z", skin]])}
       {shapes(front)}
-      <g className="eyes" fill={INK}><circle cx="68" cy="67" r="3.2" /><circle cx="92" cy="67" r="3.2" /></g>
+      <g className="look"><g className="eyes" fill={INK}><circle cx="68" cy="67" r="3.2" /><circle cx="92" cy="67" r="3.2" /></g></g>
       {glasses && shapes([["M57 67a11 11 0 1 1 22 0 11 11 0 0 1-22 0zM81 67a11 11 0 1 1 22 0 11 11 0 0 1-22 0z", "#5b4636", 2.6]])}
       {(Object.keys(FACES) as Mood[]).map((m) => <g key={m} className="face" data-on={m === mood || undefined}>{shapes(FACES[m])}</g>)}
     </g></>;
