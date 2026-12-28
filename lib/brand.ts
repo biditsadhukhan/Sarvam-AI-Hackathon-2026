@@ -5,5 +5,5 @@ export type Maker = { name: string; github: string; linkedin: string; site: stri
 /** The people at the foot of every page. An icon whose address is empty is shown, but leads nowhere: put the address between the quotes and it is a link. */
 export const MAKERS: readonly Maker[] = [
   { name: "Bidit", github: "https://github.com/biditsadhukhan", linkedin: "https://www.linkedin.com/in/biditsadhukhan/", site: "https://biditsadhukhan.in", photo: "/bidit.webp" },
-  { name: "Debarshi", github: "", linkedin: "", site: "" },
+  { name: "Debarshi", github: "https://github.com/debarshi29", linkedin: "https://www.linkedin.com/in/debarshi29/", site: "https://debarshi29.github.io", photo: "/debarshi.webp" },
 ];
