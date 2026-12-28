@@ -1,0 +1,9 @@
+/* The page a link leads to: one thing at a time, in large type, for someone who has never seen the app. */
+.on-listen { gap: 1.25rem; } .on-listen > * { width: 100%; max-width: 44rem; margin-inline: auto; } .on-listen > .top { max-width: none; }
+.listen-top { display: flex; align-items: center; justify-content: space-between; } .listen-top .switch { margin: 0; }
+.listen-who { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; align-items: center; } .listen-who h1 { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); line-height: 1.2; } .listen-who .lead { margin-top: .4rem; }
+.on-explain .listen-card { display: grid; gap: .9rem; padding: 1.5rem; border-radius: var(--large); --glass: var(--ground); background: var(--card); box-shadow: var(--shadow); } .listen-card[data-off] { opacity: .55; } .listen-card > [role="alert"]:empty { display: none; } .listen-card .text { justify-self: center; }
+.listen-card .points small { display: block; color: var(--gold); font-size: .95rem; }
+@media (max-width: 30rem) { .listen-who { grid-template-columns: 4.5rem minmax(0, 1fr); } }
+/* The person who was sent a link should have one thing to press. */
+body:has(.on-listen) .agent { display: none !important; }

@@ -48,6 +48,9 @@ There are ten lessons. Each has three things the listener should know afterwards
 
 A lesson counts as learned when all three things came across and the app gave you none of the answers.
 
+- **Before and after**: from the second time on, you see your first time beside this time: how many hard words you said, and how much she understood. You can share it as a picture.
+- **Ask a real person**: AI only plays the listener. So send the same message to someone you know, on WhatsApp. They hear it, say back what they understood, and send you the answer. You see which of the three things reached them. They need no account, and the page is in their language. Nothing is stored: the message and the answer are inside the links themselves.
+
 ## Read code in your own language
 
 Paste the link of a public project on GitHub or GitLab.
@@ -112,7 +115,7 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 
 - In our own test of 20 sentences, all 29 hard words we expected were marked, and 5 were marked that should not have been. Of 35 rewrites that changed or dropped something, 1 slipped through.
 - **We wrote those tests ourselves. No health worker, insurance expert or native speaker has checked the word lists yet.** Each suggestion shows whether it came from a person, our own list or AI.
-- The listener is played by AI. A real person may understand more, or less.
+- The listener is played by AI. A real person may understand more, or less. You can ask one, but AI also compares their answer with the lesson, and it can be wrong. On 11 answers we wrote ourselves in Hindi, Bengali and Tamil it was right each time.
 - What the app says about code is written by AI and can be wrong. The page says so.
 - The app never rewrites a message by itself and never touches a number, so it cannot change a dose. A person decides.
 - It was tested with generated voices, not yet with real speakers or on a real phone. Nobody has used it for weeks yet, so we do not know how fast people improve.
