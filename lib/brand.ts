@@ -1,7 +1,7 @@
 /** The name of the app. अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ: "letter" in nearly every language of India. */
 export const APP_NAME = "Akshara";
 export const APP_MOTTO = "Understanding starts in your own language.";
-export const APP_ABOUT = `${APP_MOTTO} Learn to say things so that people understand what you mean, out loud and in ten Indian languages.`;
+export const APP_ABOUT = `${APP_MOTTO} Learn to close the gap between what you mean and what people understand, out loud and in ten Indian languages.`;
 export type Maker = { name: string; github: string; linkedin: string; site: string; /** A square picture in /public. Without one, the first letter of the name stands in its place. */ photo?: string };
 /** The people at the foot of every page. An icon whose address is empty is shown, but leads nowhere: put the address between the quotes and it is a link. */
 export const MAKERS: readonly Maker[] = [

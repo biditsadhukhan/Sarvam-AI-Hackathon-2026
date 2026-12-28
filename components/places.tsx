@@ -39,7 +39,7 @@ export const PERSONS = Object.keys(PEOPLE) as Person[];
 export const person = (p: Person): Someone => PEOPLE[p];
 
 /**
- * The six problems the app works on. In each of them the knowledge or the feeling is there, but the words do not reach the person. Each has a page of its own at its `id`, and
+ * The six problems the app works on. In each of them there is a gap between what one person means and what the other understands. Each has a page of its own at its `id`, and
  * everything else belongs to exactly one of them: its lessons one level below (`/clinic/bp`), its `parts`, and `free`, for explaining something
  * that is not a lesson. The first page, the menu and the line that says where you are all come from this list.
  */
@@ -56,7 +56,7 @@ export const NEEDS = [
 export type NeedId = (typeof NEEDS)[number]["id"];
 /** The same six, by which way the words go: from you to someone, from someone to you, and on to the next one who will speak your language. */
 export const WAYS: readonly { title: Text; about: Text; of: readonly NeedId[] }[] = [
-  { title: "You explain to someone", about: "You know what you mean. They may understand something else.", of: ["clinic", "insurance", "grandmother"] },
+  { title: "You explain to someone", about: "You know the subject. They may not know your words.", of: ["clinic", "insurance", "grandmother"] },
   { title: "Someone explains to you", about: "What stops you is not the subject. It is the language.", of: ["code"] },
   { title: "You pass your language on", about: "We first heard love, worry and anger in our mother tongue. Keep it close, for you and your child.", of: ["child", "own-words"] },
 ];

@@ -2,7 +2,7 @@
 
 **Understanding starts in your own language.**
 
-You explained it. Did they understand? We speak, and believe that others understand it the way we mean it. Often they do not, even in the same language. Akshara teaches you to say it in words they understand. You practise out loud, in your own language, with someone who nods first and only then tells you what they did not get.
+You explained it. Did they understand? You feel you explained it. They feel they understood. But there is often a gap between the two, even in the same language. Akshara helps you see that gap and close it. You practise out loud, in your own language, with someone who nods first and only then tells you what they did not get.
 
 **[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 2 min](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp)
 
@@ -10,13 +10,13 @@ You explained it. Did they understand? We speak, and believe that others underst
 
 **Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Six everyday problems, ten lessons, ten Indian languages. Every bit of AI runs on Sarvam.
 
-[Six problems](#six-problems-one-cause) · [How a lesson goes](#how-a-lesson-goes) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [For developers](docs/technical.md)
+[Six problems](#six-problems-one-gap) · [How a lesson goes](#how-a-lesson-goes) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [For developers](docs/technical.md)
 
-## Six problems, one cause
+## Six problems, one gap
 
-The knowledge is there. The feeling is there. But the words do not reach the person. That happens in three ways:
+What one person means and what the other understands are not the same. That happens in three ways:
 
-- **You explain to someone** (1 to 3). You know what you mean. They may understand something else.
+- **You explain to someone** (1 to 3). You know the subject. They may not know your words.
 - **Someone explains to you** (4). What stops you is not the subject. It is the language: you know technology, but the project you open is explained in English.
 - **You pass your language on** (5 and 6). We first heard love, worry and anger in our mother tongue. Letters, stories and everyday words keep it close.
 
