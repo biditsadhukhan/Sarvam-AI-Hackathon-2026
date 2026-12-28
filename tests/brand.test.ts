@@ -8,6 +8,6 @@ test("a link of a maker is empty or a full https address of the right place", ()
     for (const link of [m.github, m.linkedin, m.site]) assert.ok(link === "" || (link.startsWith("https://") && URL.canParse(link)), `${m.name}: ${link}`);
     assert.ok(m.github === "" || new URL(m.github).host === "github.com", m.github);
     assert.ok(m.linkedin === "" || /(^|\.)linkedin\.com$/.test(new URL(m.linkedin).host), m.linkedin);
-    assert.ok(!m.mark || existsSync(`public${m.mark}`), m.mark);
+    assert.ok(!m.photo || existsSync(`public${m.photo}`), m.photo);
   }
 });

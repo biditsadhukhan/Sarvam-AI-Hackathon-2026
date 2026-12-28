@@ -14,15 +14,16 @@ const ICONS = {
   linkedin: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></>,
   site: <><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></>,
 };
-function Signature({ of }: { of: Maker }) {
-  return <li lang="en"><b>{of.name}</b><p>{(["linkedin", "github", "site"] as const).map((x) => {
-    const icon = x === "site" && of.mark ? <img src={of.mark} alt="" width="44" height="44" /> : <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[x]}</svg>;
-    if (!of[x]) return <span key={x} aria-hidden="true">{icon}</span>;
-    const says = x === "site" ? of.site.replace(/^https?:\/\/|\/$/g, "") : `${x === "github" ? "GitHub" : "LinkedIn"}: ${of.name}`;
-    return <a key={x} href={of[x]} target="_blank" rel="noopener" aria-label={says} title={says}>{icon}</a>; })}</p></li>;
+function Person({ of }: { of: Maker }) {
+  return <li lang="en">{of.photo ? <img src={of.photo} alt="" width="48" height="48" loading="lazy" /> : <i aria-hidden="true">{of.name[0]}</i>}<b>{of.name}</b>
+    <p>{(["linkedin", "github", "site"] as const).map((x) => {
+      const icon = <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[x]}</svg>;
+      if (!of[x]) return <span key={x} aria-hidden="true">{icon}</span>;
+      const says = x === "site" ? of.site.replace(/^https?:\/\/|\/$/g, "") : `${of.name}, ${x === "github" ? "GitHub" : "LinkedIn"}`;
+      return <a key={x} href={of[x]} target="_blank" rel="noopener" aria-label={says} title={says}>{icon}</a>; })}</p></li>;
 }
 /** The foot of every page: who made the app. The ways to the other parts are in the menu, so they are not repeated here. */
 export function Foot() {
   const { t } = useSettings();
-  return <footer className="foot"><div><div className="makers"><span>{t("Made by")}</span><ul>{MAKERS.map((m) => <Signature key={m.name} of={m} />)}</ul></div></div></footer>;
+  return <footer className="foot"><div><span>{t("Made by")}</span><ul>{MAKERS.map((m) => <Person key={m.name} of={m} />)}</ul></div></footer>;
 }

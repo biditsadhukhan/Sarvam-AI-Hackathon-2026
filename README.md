@@ -329,4 +329,4 @@ Without these settings the login link is hidden and everything else works.
 
 ---
 
-Made by **Bidit Sadhukhan** and **Debarshi Chakraborty** for the Sarvam AI hackathon. Their links in the footer are in `lib/brand.ts`: an icon with an empty address is shown but leads nowhere. The icons there are from [Lucide](https://lucide.dev) (ISC License). The Sarvam logo belongs to Sarvam AI.
+Made by **Bidit Sadhukhan** and **Debarshi Chakraborty** for the Sarvam AI hackathon. Their links and pictures in the footer are in `lib/brand.ts`: an icon with an empty address is shown but leads nowhere, and without a picture the first letter of the name is shown. The icons there are from [Lucide](https://lucide.dev) (ISC License). The Sarvam logo belongs to Sarvam AI.
