@@ -26,3 +26,8 @@
 .meet > ol .now { grid-template-columns: 7rem minmax(0, 1fr); align-items: center; max-width: 38rem; } .meet .portrait { width: 7rem; color: var(--ink); }
 .meet > ol .now > div { border-radius: 20px; }
 @media (max-width: 30rem) { .meet > ol .now { grid-template-columns: 5rem minmax(0, 1fr); } .meet .portrait { width: 5rem; } .meet > ol li { grid-template-columns: 2.4rem minmax(0, 1fr); } .meet > ol li > svg { width: 2.4rem; height: 2.4rem; } }
+/* How the first time compares with this time, and the way to a real listener. */
+.change, .real { display: grid; gap: .75rem; } .real { padding-top: 1.1rem; border-top: 1px solid var(--line); } .real blockquote { margin: 0; padding: .9rem 1.1rem; border-radius: var(--round); background: var(--ground); line-height: 1.6; overflow-wrap: anywhere; }
+.change table { width: 100%; border-collapse: collapse; } .change th, .change td { padding: .7rem .4rem; border-top: 1px solid var(--line); text-align: center; } .change thead :is(th, td) { border: 0; padding-top: 0; color: var(--grey); font-size: 1rem; font-weight: 600; } .change tbody th { width: 46%; padding-left: 0; text-align: left; font-weight: 550; line-height: 1.35; }
+.change tbody td { color: var(--grey); font-size: 2.1rem; font-weight: 750; line-height: 1.1; } .change tbody td:last-child { color: var(--ink); } .change tbody td.good { color: var(--easy); }
+.hand { display: flex; flex-wrap: wrap; gap: .6rem; } .hand > * { flex: 1 1 12rem; }

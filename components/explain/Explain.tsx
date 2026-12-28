@@ -10,7 +10,7 @@ import { close, openMic, record, send } from "@/lib/game/mic";
 import { pieces } from "@/lib/game/pieces";
 import { TALK_LIMIT_MS } from "@/lib/game/report";
 import { LONGEST } from "@/lib/message/text";
-import { addFirst, keep, understood } from "@/lib/practice/deck";
+import { addFirst, keep, result, understood } from "@/lib/practice/deck";
 import { today } from "@/lib/store";
 import { TimeLeft, VoiceGraph } from "../game/Scene";
 import { PROBLEMS } from "../game/shared";
@@ -24,8 +24,10 @@ import { change, useDeck } from "../practice/useDeck";
 import { Steps } from "../Steps";
 import { moodAt, Swap, turn } from "../Swap";
 import { useSettings } from "../useSettings";
+import { Change, type Shot } from "./Change";
 import { Lesson, nextLesson, Yours } from "./Lesson";
 import { Note } from "./Note";
+import { Real } from "./Real";
 import { Talk } from "./Talk";
 
 const AGREED = "borno-khata-mirror-agreed"; // the same agreement as the mirror's: the same recording, sent to the same place
@@ -59,9 +61,9 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
   const [source, setSource] = useState(""); // the English that the draft was translated from
   const [written, setWritten] = useState(false); // whether the last message was typed
   const [heard, setHeard] = useState<Heard | null>(null);
-  const [tries, setTries] = useState<{ text: string; hard: number }[]>([]); // each try at this message, first to last
+  const [tries, setTries] = useState<{ text: string; hard: number; /** One of the app's example sentences. */ given: boolean }[]>([]); // each try at this message, first to last
   const [kept, setKept] = useState(0); // how many words of the first try went to practice
-  const [end, setEnd] = useState<{ all: boolean; own: boolean } | null>(null); // how the talk went: whether everything came across, and whether the speaker did it alone
+  const [end, setEnd] = useState<{ all: boolean; own: boolean; /** The first time and this time, when there are two to compare. */ change: { before: Shot; now: Shot } | null } | null>(null); // how the talk went: whether everything came across, and whether the speaker did it alone
   const [problem, setProblem] = useState(""), [turned, setTurned] = useState<number[]>([]); // the hard words that were touched
   const mic = useRef<MediaStream | null>(null);
   const take = useRef<ReturnType<typeof record> | null>(null);
@@ -127,7 +129,7 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
       if (mine !== visit.current) return;
       setHeard(out); setTurned([]); setWritten(typed);
       if (out.words.length && !tries.length) store(out, typed);
-      if (out.words.length) setTries((all) => [...all, { text: out.words.join(" "), hard: once(out.hard).length }]);
+      if (out.words.length) setTries((all) => [...all, { text: out.words.join(" "), hard: once(out.hard).length, given: typed && !!sample && (draft === sample.formal || draft === sample.simple) }]);
       setPhase("result"); window.scrollTo(0, 0);
     } catch (e) { if (mine === visit.current) { trouble(e); setPhase(typed ? "write" : tries.length ? "result" : "ready"); } }
   }
@@ -173,8 +175,11 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
   /** The talk is over. What came across counts for the lesson only when the speaker did it alone. */
   const over = (n: number, helped: boolean) => {
     const own = !helped && !sampled, of = topic?.points.length ?? 0;
-    if (topic && own) change((d) => understood(d, { language, listener, topic: topic.id, of, day: today() }, n));
-    setEnd({ all: n >= of, own });
+    // Like is compared with like: the speaker's own words with their own first time, also from another day, and the example with the example.
+    const mine = tries.filter((x) => x.given === sampled), had = topic && !sampled && deck ? result(deck, language, listener, topic.id) : undefined;
+    const before: Shot | null = had ? { hard: had.hard ?? (mine.length > 1 ? mine[0].hard : null), took: had.first } : mine.length > 1 ? { hard: mine[0].hard, took: null } : null;
+    if (topic && own) change((d) => understood(d, { language, listener, topic: topic.id, of, hard: mine[0].hard, day: today() }, n));
+    setEnd({ all: n >= of, own, change: before && { before, now: { hard: mine.at(-1)!.hard, took: helped ? null : n } } });
   };
   const all = <a className="text link" href={`/${id}`}>{t("All lessons")}</a>, more = [...(kept && meets ? ["words" as const] : []), ...(NEXT[listener] ? [NEXT[listener]!] : [])];
   const next = nextLesson(deck, language, listener, topic && lessonAt(listener, topic.id)), learnt = !!topic && !!end?.own && end.all;
@@ -232,6 +237,8 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
       {learnt && next >= 0 ? <><a className="main link" href={lessonOf(LESSONS[next])}>{t("Next lesson")}: {t(LESSONS[next].topic.title)}</a>{kept > 0 && <a className="wide link" href={part("words").href}>{words}</a>}</>
         : topic && !learnt ? <><button className="main" onClick={talk}><span className="with-mic"><MicIcon />{t("Say it again")}</span></button>{kept > 0 && <a className="wide link" href={part("words").href}>{words}</a>}{sampled && again(false)}</>
         : <>{kept > 0 && practise}{again(!kept)}</>}
+      {topic && end?.change && <Change title={topic.title} of={topic.points.length} {...end.change} example={sampled} />}
+      {topic && end && heard.points && now && now.length <= LONGEST && listener !== "news" && <Real key={now} language={language} listener={listener} topic={topic} said={heard.points} text={now} />}
       {all}</Talk>}
   </main>;
 }

@@ -21,7 +21,7 @@ A tutor for one skill: explaining. It covers six problems with one gap: what one
 5. With your child: teach the first letters, from your own day, and hear one sentence in four feelings, acted by Bulbul v4 Pro
 6. In your own words: find the everyday words you have replaced with English ones
 
-You explain something out loud. The words that this listener may not know are marked. Then the listener, played by AI, nods, as people do. You ask what she understood, she asks back, and you answer. The hard words you used come back as practice until the easy ones come first.
+You explain something out loud. The words that this listener may not know are marked. Then the listener, played by AI, nods, as people do. You ask what she understood, she asks back, and you answer. The hard words you used come back as practice until the easy ones come first. You see your first time beside this time. And you can send the same message to a real person on WhatsApp, who says back what they understood.
 
 ## What is different
 

@@ -24,7 +24,8 @@ What we want to know: does the app work with real voices on real phones, and doe
 2. They explain it out loud, once. **This is the first number.**
 3. They read the marked words, answer the questions, and do one round of My practice.
 4. Watch without helping. Note where they stop, what they misread, and each time the app heard them wrong.
-5. Open `/results`, type their number, copy the lines into a spreadsheet.
+5. If someone they know is there, let them use **Ask a real person** at the end of the talk. Write down which points reached that person.
+6. Open `/results`, type their number, copy the lines into a spreadsheet.
 
 ## 3 to 7 days later, about 10 minutes
 

@@ -84,3 +84,12 @@ test("the lessons are the topics of all three listeners, each once, and she can 
     for (const x of [...nods, SAY_BACK[l]]) assert.match(x, new RegExp(`[${LANGUAGES[l].letters}]`));
   }
 });
+test("the hard words of the first time stay, so that a later time can be compared with them", () => {
+  const now = { language: "hi", listener: "patient", topic: "bp", of: 3, day: DAY } as const;
+  let deck = understood(understood(EMPTY, { ...now, hard: 6 }, 1), { ...now, hard: 1 }, 3);
+  assert.deepEqual([deck.took[0].hard, deck.took[0].first, deck.took[0].best], [6, 1, 3]);
+  // Kept before the hard words were counted: it must not take a later number for the first one.
+  deck = understood(parse(JSON.stringify({ took: [{ ...now, first: 1, best: 1 }] })), { ...now, hard: 1 }, 3);
+  assert.equal(deck.took[0].hard, undefined);
+  assert.equal(deck.took[0].first, 1);
+});

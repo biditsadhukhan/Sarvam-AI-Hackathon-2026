@@ -9,7 +9,7 @@ export type Card = { language: Language; hard: string; easy: Easy; by: By; /** H
 /** The first try at explaining something: the number that should go down. */
 export type First = { language: Language; listener: Listener; /** Empty when it was about something else. */ topic: string; day: string; hard: number };
 /** How much of a lesson the listener could say back: the first time, and the best time. */
-export type Took = { language: Language; listener: Listener; topic: string; /** How many points there are. */ of: number; first: number; best: number; day: string };
+export type Took = { language: Language; listener: Listener; topic: string; /** How many points there are. */ of: number; first: number; best: number; /** How many hard words the first time had. Missing in what was kept before this was counted. */ hard?: number; day: string };
 export type Deck = { cards: Card[]; firsts: First[]; /** The days on which words were practised. */ days: string[]; took: Took[] };
 export const EMPTY: Deck = { cards: [], firsts: [], days: [], took: [] };
 
@@ -27,7 +27,8 @@ export const addFirst = (deck: Deck, first: First): Deck => ({ ...deck, firsts: 
 /** After a talk. The first time stays as it was, so that it can be compared with the best. */
 export function understood(deck: Deck, now: Omit<Took, "first" | "best">, n: number): Deck {
   const had = result(deck, now.language, now.listener, now.topic);
-  return { ...deck, took: [...deck.took.filter((x) => x !== had), { ...now, first: had?.first ?? n, best: Math.max(had?.best ?? 0, n) }] };
+  const { hard: counted, ...rest } = now, hard = had ? had.hard : counted;
+  return { ...deck, took: [...deck.took.filter((x) => x !== had), { ...rest, ...(hard !== undefined && { hard }), first: had?.first ?? n, best: Math.max(had?.best ?? 0, n) }] };
 }
 export const result = (deck: Deck, language: Language, listener: Listener, topic: string) => deck.took.find((x) => x.language === language && x.listener === listener && x.topic === topic);
 export const learned = (took?: Took) => !!took && took.best >= took.of;
