@@ -4,7 +4,7 @@
 
 She said "yes". At home, the tablets are still in the box.
 
-You feel you explained it. They feel they understood. Often nobody notices the gap, until the tablets stay in the box, the PIN is told to a caller, or the insurance does not pay. Akshara lets you practise first, with someone who nods the way people do. You explain it out loud in your own language, see what she understood and what she does next, and say it again in words she knows. When you are stuck, an agent shows how it would say it, and checks its own work. When you are ready, you test it on a real person.
+Nobody lied, and nobody was careless. One person explained, the other said yes, and both believed that it had worked. Akshara is a place to practise that moment before it counts. You explain something out loud in your own language, see what the other person really understood and what they would do next, and say it again in words they know.
 
 **[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 2 min 19 s](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp)
 
@@ -12,7 +12,60 @@ You feel you explained it. They feel they understood. Often nobody notices the g
 
 **Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Six everyday problems, ten lessons, ten Indian languages. Every bit of AI runs on Sarvam.
 
-[Six problems](#six-problems-one-gap) · [How a lesson goes](#how-a-lesson-goes) · [The agent](#the-agent-shows-its-work) · [A real person](#then-ask-a-real-person) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [For developers](docs/technical.md)
+[Why it matters](#i-explain-things-clearly-everyone-thinks-so) · [Fair questions](#fair-questions) · [What it does](#what-akshara-does) · [Six problems](#six-problems-one-gap) · [How a lesson goes](#how-a-lesson-goes) · [The agent](#the-agent-shows-its-work) · [A real person](#then-ask-a-real-person) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [For developers](docs/technical.md)
+
+## "I explain things clearly." Everyone thinks so
+
+Most people would say that they do not have this problem. That is exactly why it goes on. When someone does not understand you, it looks the same as when they do: they nod and say yes.
+
+**Try it now.** Tap a song that everyone knows on the table, and ask someone to name it. You hear the music in your head. They hear knocks. In [a well-known experiment](https://en.wikipedia.org/wiki/Curse_of_knowledge), the people who tapped expected that half of the songs would be guessed. It was 3 out of 120.
+
+Explaining is like that. You hear the whole meaning. They hear only your words.
+
+| You said | They said | They thought | Then |
+| --- | --- | --- | --- |
+| "In case of high blood pressure, take the medication regularly." | "Yes, yes, all right." | "Is my blood running low?" | The tablets stay in the box. |
+| "During the waiting period, no claim is admissible." | "Oh, I see." | "So I have to wait at the office?" | The first hospital bill is not paid. |
+| "Never share your OTP." | "Yes, dear." | "What is an OTP?" | A caller asks for "the six numbers", and she reads them out. |
+
+You are the listener too. You open a project on GitHub, explained in English. You know the idea, but you do not follow the sentence, and you close the tab.
+
+We wrote these examples ourselves. The pattern behind them has been measured:
+
+- **The one who speaks does not notice.** [88% of 82 young doctors](https://pubmed.ncbi.nlm.nih.gov/23577746/) said that they use plain language. With a patient, they then used about two medical terms every minute (USA, 2013). It is not only doctors: in experiments, [speakers in general](https://pubmed.ncbi.nlm.nih.gov/12009039/) expected to be understood more often than they were (USA, 2002).
+- **The one who listens does not notice either.** When patients had not fully understood what they were told, [they noticed it only 20% of the time](https://pubmed.ncbi.nlm.nih.gov/18619710/) (USA, 2009).
+- **It is not better with the people we love.** People overestimated how well they were understood [more with a friend or their own husband or wife than with a stranger](https://business.columbia.edu/faculty/research/closeness-communication-bias-increased-egocentrism-among-friends-versus-strangers) (USA, 2011).
+- **It happens in India too.** Of 380 patients at a public hospital in eastern India, [only 40% understood well how often to take their medicine](https://pubmed.ncbi.nlm.nih.gov/40509762/) from the prescription. One of the suggestions for doing better: prescriptions in the local language (2025).
+
+### Why hardly anyone talks about it
+
+Because the person who explained seldom finds out. The doctor sees the next patient. The agent has the signature. You put the phone down and feel that you have warned your grandmother. **Someone else pays, later, in another place.** And that person may think that it was their own fault: "I should have asked."
+
+So hardly anyone complains, and hardly anyone practises. We learn to read, to write and to give speeches. Hardly anyone teaches us to check whether we were understood.
+
+## Fair questions
+
+**"If they do not understand, why do they not just ask?"** Because it can be embarrassing, and because they often do not know that they missed something. A US health agency advises doctors not to ask "Do you understand?" at all, since [patients are likely to say yes either way](https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html).
+
+**"We speak the same language. Where is the problem?"** Often in that same language. औषधि is correct Hindi for medicine. The word people use at home is दवा. In a trial of a WhatsApp helper for Indian health workers, pilot users found its Hindi ["too pure"](https://arxiv.org/html/2409.10913v3).
+
+**"Is this not talking down to people?"** No. It has nothing to do with how clever someone is. A professor may not know what a waiting period is, and a doctor may be lost in a page of code. Every one of us is the listener somewhere. Simple words also do not mean less: each lesson checks that the important points came across.
+
+**"A translator or a chatbot can do this."** They can change a text for you. They are not in the room when your mother asks what the doctor meant. Then it is you who has to find the words, and that takes practice.
+
+**"Why should I care? I am not a doctor."** Think of the last time you helped your parents with their phone, told someone how to take a medicine, or explained your work to a new colleague. Did they understand, or did they say yes?
+
+## What Akshara does
+
+It lets you see the part that you normally never see: what happened to your words after the yes.
+
+1. **You explain**, out loud, in your own language, to a patient, a customer or a grandmother played by AI.
+2. **You see what arrived.** The hard words are marked, she says back what she understood, and in three of the lessons you watch what she does next: she takes the tablet, or it stays in the box.
+3. **You say it again** in words she knows, and practise those words until they come first.
+
+When you are stuck, an agent shows how it would say it, and checks its own work. When you are ready, you send the same message to a real person, who says back what they understood.
+
+**It is for** health workers, insurance agents, anyone who helps their parents with a phone, people who know technology but not the English it is explained in, and parents who want to pass their language on.
 
 ## Six problems, one gap
 
@@ -100,17 +153,14 @@ Paste the link of a public project on GitHub or GitLab.
 - **It brings back the hard words you used yourself,** until the easy ones come first.
 - **For code**: there are good tools that draw a repository as a map or write a wiki about it, and [CodeVaani](https://arxiv.org/abs/2511.20654v1) at IIT Bombay lets students ask about code by voice in Indian languages. We put the map, the voice, single lines and saying it back in one place, in ten Indian languages.
 
-## Why this is a real problem
+## More evidence, and its limits
 
-When someone does not understand, often nobody notices it. The page [How a lesson goes](https://akshara.biditsadhukhan.in/how) shows the first two as "Did you know?".
+[Why it matters](#i-explain-things-clearly-everyone-thinks-so) has the main studies. The page [How a lesson goes](https://akshara.biditsadhukhan.in/how) shows two of them as "Did you know?". Two more, for two of the six problems:
 
-- **The speaker does not.** [88% of 82 young doctors](https://pubmed.ncbi.nlm.nih.gov/23577746/) said that they use plain language. With a patient, they then used about two medical terms every minute (USA, 2013).
-- **The listener does not.** When patients had not fully understood what they were told, [they noticed it only 20% of the time](https://pubmed.ncbi.nlm.nih.gov/18619710/) (USA, 2009).
-- **A native word can be the hard one.** In a trial of a WhatsApp helper for Indian health workers, pilot users found its Hindi ["too pure"](https://arxiv.org/html/2409.10913v3).
 - **Insurance**: in a Capgemini study, [40% of Indian consumers](https://www.businesstoday.in/personal-finance/story/insurance-jargon-complex-products-drive-consumer-confusion-and-purchase-drop-offs-in-india-report-554483-2026-09-10) found insurance content too technical or full of jargon.
 - **Code**: programmers who are not native speakers of English [named reading the instructions, talking about code and learning English at the same time](https://pg.ucsd.edu/publications/non-native-english-speakers-learning-programming_CHI-2018.txt) as what holds them back (CHI 2018).
 
-These show that the problem exists. They do not show that Akshara solves it: that has not been measured yet.
+These studies show that the problem exists. They do not show that Akshara solves it: that has not been measured yet. Most of them come from the USA. The hospital study is about written prescriptions, not about what was said.
 
 ## Try it in two minutes, without a microphone or a keyboard
 
