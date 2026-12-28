@@ -16,6 +16,7 @@ const HOW: Record<Exclude<Place, "guide">, readonly [Text, Text, Text]> = {
   stories: ["Choose a picture.", "Listen together, and follow the line that lights up.", "Or make a story from what your child did today."],
   mirror: ["Talk for half a minute, the way you always do.", "See which words you borrowed, and from where.", "Hear an older word for each, and make a clip to share."],
   words: ["Read the hard word.", "Say an easier word for it out loud.", "The words you miss come back sooner."],
+  code: ["Paste the link of a project on GitHub or GitLab.", "Follow the work through the map, and open any file.", "Tap a line to hear it explained, or ask a question."],
   practise: ["Listen to the word.", "Say it out loud.", "When you get it right, the next one comes by itself."],
   games: ["Choose a game.", "Say the word before the time runs out.", "See your points on the leaderboard."],
 };

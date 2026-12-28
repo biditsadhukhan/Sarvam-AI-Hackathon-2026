@@ -10,6 +10,10 @@ export const PROBLEMS: Record<string, Text> = {
   bad_file: "This file could not be read. Try an mp3, m4a or wav.",
   too_long: "The recording is longer than 3 minutes. Choose a shorter one.",
   no_db: "The leaderboard is not set up yet.",
+  bad_link: "This is not the link of a project on GitHub or GitLab.",
+  no_repo: "This project did not open. Is the link right, and is the project public?",
+  too_big: "This project is too big to open here. Try a smaller one.",
+  no_code: "No code was found in this project.",
   other: "That did not work. Try again in a moment.",
 };
 

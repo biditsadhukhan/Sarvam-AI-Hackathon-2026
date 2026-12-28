@@ -4,7 +4,7 @@ import { hush, play } from "@/lib/audio";
 import type { Heard } from "@/lib/explain/ask";
 import { BY, once, type Listener } from "@/lib/explain/find";
 import { gaps, took, type Gap, type Verdict } from "@/lib/explain/gaps";
-import type { Topic } from "@/lib/explain/topics";
+import { SAY_BACK, type Topic } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
 import { close, openEar, openMic, record, untilSaid, type Ear } from "@/lib/game/mic";
 import type { Text } from "@/lib/messages";
@@ -19,15 +19,15 @@ import "./talk.css";
 
 type Said = { say: string; audio: string | null; english?: string | null };
 type Turn = { me?: boolean; text: string; english?: string | null; audio?: string | null; note?: Text; warn?: boolean; mood?: Mood };
-type Phase = "waiting" | "yours" | "agree" | "listening" | "writing" | "end" | "stuck";
+type Phase = "waiting" | "nod" | "yours" | "agree" | "listening" | "writing" | "end" | "stuck";
 const TRIES = 2, SILENCE_MS = 12_000, PAUSE_MS = 1_800;
 
 /**
- * The listener talks back. She asks out loud about a word she did not know or a point that was left out, the speaker answers, and at the end she
+ * The listener talks back. First she only nods, as nearly everyone does, and the speaker has to ask what she understood. Then she asks out loud about a word she did not know or a point that was left out, the speaker answers, and at the end she
  * says what she understood. That shows more than a list of hard words does: whether the speaker can put it right when someone does not follow.
  */
-export function Talk({ who, listener, topic, heard, agreed, onAgree, children }: { who: Person; listener: Listener; topic?: Topic; heard: Heard; agreed: boolean; onAgree: () => void; /** What to do next, shown at the end. */ children: ReactNode }) {
-  const { screens, language, t } = useSettings(), tag = LANGUAGES[language].tag, said = heard.words.join(" ");
+export function Talk({ who, listener, topic, heard, agreed, onAgree, onEnd, children }: { who: Person; listener: Listener; topic?: Topic; heard: Heard; agreed: boolean; onAgree: () => void; /** How many points came across, and whether the app gave any of the answers. */ onEnd: (points: number, helped: boolean) => void; /** What to do next, shown at the end. */ children: ReactNode }) {
+  const { screens, language, t, num } = useSettings(), tag = LANGUAGES[language].tag, said = heard.words.join(" ");
   const [asks] = useState(() => gaps(heard)), [at, setAt] = useState(0), [tries, setTries] = useState(0);
   const [turns, setTurns] = useState<Turn[]>([]), [phase, setPhase] = useState<Phase>("waiting"), [problem, setProblem] = useState("");
   const [cleared, setCleared] = useState<Gap[]>([]), [help, setHelp] = useState<string | null>(null), [draft, setDraft] = useState(""), [stream, setStream] = useState<MediaStream | null>(null);
@@ -62,12 +62,21 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, children }:
     if (asks[i + 1]) get(i + 1).catch(() => {});
     asked.current = out.say; setAt(i); setTries(0); setHelp(out.help); setDraft(""); add(hers(out, "puzzled")); setPhase("yours"); hear(out.audio);
   });
-  const mine = useRef<string[]>([]);
+  /** The first question is made while she nods, so that it is there when it is asked for. */
+  const nod = () => step(async () => {
+    if (asks.length) get(0).catch(() => {});
+    const out = await post<Said>({ step: "nod" });
+    if (!live.current) return;
+    add(hers(out, "glad")); setPhase("nod"); hear(out.audio);
+  });
+  const askBack = () => { hush(); add({ me: true, text: SAY_BACK[language], english: "I want to be sure that I explained it well. What did you understand?" }); ask(0, []); };
+  const mine = useRef<string[]>([]), helped = useRef(false);
   async function finish(done: Gap[]) {
     const words = asks.flatMap((g) => ("word" in g && !done.includes(g) ? [g.word] : []));
     const out = await post<Said>({ step: "back", said: [said, ...mine.current].join(" ").slice(0, 1500), unclear: JSON.stringify(words), ...(topic && heard.points ? { points: JSON.stringify(took(topic, heard.points, done)) } : {}) });
     if (!live.current) return;
     if (out.say) add(hers(out, done.length < asks.length ? "puzzled" : "glad"));
+    onEnd(topic && heard.points ? took(topic, heard.points, done).filter(Boolean).length : 0, helped.current);
     setPhase("end"); hear(out.audio);
   }
   const answer = (how: { text: string; ai?: boolean } | { audio: Blob }) => step(async () => {
@@ -76,6 +85,7 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, children }:
     if (!live.current) return;
     if (!out.heard) throw new Error("bad_audio");
     if (out.verdict === "clear") mine.current.push(out.heard);
+    if ("text" in how && how.ai) helped.current = true;
     const clear = out.verdict === "clear", last = tries + 1 >= TRIES, done = clear ? [...cleared, asks[at]] : cleared;
     add({ me: true, text: out.heard, english: out.heardEnglish, ...("text" in how && how.ai && { note: BY.ai }), ...(out.verdict === "wrong" && { note: "This says the opposite of what they need to know.", warn: true }) });
     add(hers(out, clear ? "glad" : "puzzled")); setCleared(done); setDraft("");
@@ -104,7 +114,7 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, children }:
 
   useEffect(() => {
     live.current = true;
-    ask(0, []);
+    nod();
     const hidden = () => { if (document.hidden) { hush(); off.current(); setPhase((p) => (p === "listening" ? "yours" : p)); } }; // the microphone never stays on behind another app
     document.addEventListener("visibilitychange", hidden);
     return () => { live.current = false; document.removeEventListener("visibilitychange", hidden); off.current(); hush(); };
@@ -121,7 +131,7 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, children }:
       {phase === "waiting" && <li className="them now waits"><span className="portrait"><Face of={who} mood="listening" /></span><div><p aria-label={t("They are thinking…")}><i /><i /><i /></p></div></li>}</ol>
 
     {phase === "end" && <div className="took">
-      {points && <><h2>{t("What they took away")}</h2><ul className="points">{topic!.points.map((p, i) => <li key={p}>{points[i]
+      {points && <><h2>{t("What they took away")}: {num(points.filter(Boolean).length)}/{num(points.length)}</h2><ul className="points">{topic!.points.map((p, i) => <li key={p}>{points[i]
         ? <svg className="yes" viewBox="0 0 24 24" role="img" aria-label={t("Understood")}><path d="M4 13l5 5L20 6" /></svg>
         : <svg className="no" viewBox="0 0 24 24" role="img" aria-label={t("Not understood")}><path d="M6 6l12 12M18 6L6 18" /></svg>}<span>{t(p)}</span></li>)}</ul></>}
       {silent.length > 0 && <p>{t("They did not ask about these hard words. Real people often stay silent too:")} <b lang={tag}>{silent.map((h) => h.said).join(", ")}</b></p>}
@@ -129,11 +139,13 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, children }:
       <div className="next">{children}</div></div>}
 
     <div className="desk" ref={end}>
+      {phase === "nod" && <><h2>{t("They nodded. But did they understand?")}</h2><p>{t("Many people say yes to be polite. So do not ask “Did you understand?”. Ask them to say it back.")}</p></>}
       {phase === "listening" && <><VoiceGraph stream={stream} /><p className="hint" aria-live="polite"><span className="dot" />{t("Listening… answer them")}</p></>}
       {phase === "agree" && <p>{t("I am 18 or older, or my parent has agreed. The recording and its text go to Sarvam AI. This app keeps neither.")}</p>}
       {phase === "writing" && <label className="field">{t("Your answer")}<textarea lang={tag} rows={2} maxLength={400} value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus /></label>}
       <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem])}</p>}</div>
       {phase === "listening" && <button className="main" onClick={() => { early.current = true; }}>{t("Done")}</button>}
+      {phase === "nod" && <button className="main" onClick={askBack}>{t("Ask what they understood")}</button>}
       {phase === "agree" && <button className="main" onClick={() => { onAgree(); listen(true); }}>{t("I agree, start talking")}</button>}
       {phase === "writing" && <button className="main" disabled={!draft.trim()} onClick={() => answer({ text: draft.trim() })}>{t("Answer")}</button>}
       {phase === "stuck" && <button className="main" onClick={() => retry.current()}>{t("Try again")}</button>}

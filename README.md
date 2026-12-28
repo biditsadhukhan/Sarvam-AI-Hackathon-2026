@@ -1,40 +1,85 @@
 # Akshara
 
-**You said it. But did they understand it?** Explaining something simply is a skill, and Akshara helps you learn it, a few minutes a day. It is for health workers, insurance agents, and anyone whose New Year resolution is to be understood by the people they talk to.
+**You explained it. Did they understand?**
 
-**[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the demo, 3 min](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · Track: Learn a new skill · Ten Indian languages · Every bit of AI runs on Sarvam
+Many people nod even when they did not follow. Akshara teaches you to explain things so that they really understand. You practise out loud, in your own language, with someone who nods first and only then tells you what they did not get.
 
-[![A message about high blood pressure with 7 hard words marked; the patient asks what one means, gets an answer, and says back what she understood](docs/demo.gif)](https://akshara.biditsadhukhan.in/demo.mp4)
+**[Open the app](https://akshara.biditsadhukhan.in)** · [Demo video, 3 min](https://akshara.biditsadhukhan.in/demo.mp4), recorded before the new first page
 
-## How you learn it
+**Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Ten Indian languages. Every bit of AI runs on Sarvam.
 
-1. **Say it.** Choose who it is for, and explain something out loud in your language, or write it.
-2. **See it.** The words that may be hard for this person are marked, with everyday ones beside them, and so is anything you left out.
-3. **Answer them.** Now the person you were talking to talks back. She asks out loud about a word she did not know, or about something you left out ("If I feel fine, can I stop the medicine?"). You answer by voice. If it helped, she says what she now understands; if you said the opposite of what she needs to know, the app tells you. At the end she says back what she will take away.
-4. **Remember it.** The hard words you said come back in **My practice**: the same day, then after 1, 3, 7, 21 and 60 days. You say the easier word from memory, and Saaras checks it. A word you miss, or say again later, starts over.
+[![The first page: a sentence with three hard words, what the patient thinks, and what she says: yes, yes, all right](docs/first-page.png)](https://akshara.biditsadhukhan.in)
 
-**How you can tell it works for you**: My practice shows how many hard words each *first* try had. A second try is always better, because the answers were just on the screen. The first try is the skill, and that is the number that should go down.
+## Six problems, one cause
 
-## Try it in one minute, without a microphone or a keyboard
+Each time, someone is left out by words they do not know. So there are six things to learn here.
 
-1. Open [the app](https://akshara.biditsadhukhan.in). **A patient** is already chosen. Tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
-2. Tap **Hear what they ask**. The patient asks her first question out loud, with the English under it. Tap **Give me an answer**, or answer yourself. After three questions she says what she understood.
-3. Tap **See it said simply** to see the same message without the hard words, and **Make a voice note** to get it as a sound file to send.
-4. Tap **Hear what they understood**, then **Practise 7 words** (the number differs). Tap **Show me** to see each answer, or **Say it** if you have a microphone.
-5. Then [explain a prescription](https://akshara.biditsadhukhan.in/health): tap **Try an example**, tick each medicine, and **Only make the plan**. With a microphone, start the talk instead and answer as the patient.
-6. Go back and choose someone else. **A customer** has insurance terms, **My grandmother** has [the challenge](https://akshara.biditsadhukhan.in/challenge), **My child** has letters and [stories](https://akshara.biditsadhukhan.in/letters?stories), and **Just me** shows which words you borrow.
+| | The problem | What you learn | Where |
+| --- | --- | --- | --- |
+| **1. At the clinic** | The patient nods. At home they do not know which medicine to take, or why. | Explain an illness and its medicines | [Four lessons](https://akshara.biditsadhukhan.in/#lessons), [Explain a prescription](https://akshara.biditsadhukhan.in/health) |
+| **2. Selling insurance** | The customer signs. What is not covered comes out only when they need the money. | Explain a policy before it is signed | [Three lessons](https://akshara.biditsadhukhan.in/#lessons) |
+| **3. With your grandmother** | She does not know what an OTP is for. The caller who asks for it knows that. | Explain fake calls, phone payments and AI | [Three lessons](https://akshara.biditsadhukhan.in/#lessons), [the challenge](https://akshara.biditsadhukhan.in/challenge) |
+| **4. When code is explained in English** | You can think like a programmer, but almost every explanation of code is in English. | Read a real project, line by line | [Read code in your own language](https://akshara.biditsadhukhan.in/code) |
+| **5. With your child** | The child speaks your language at home, but cannot read its letters. | Teach the first letters, from your own day | [Letters](https://akshara.biditsadhukhan.in/letters), [Story time](https://akshara.biditsadhukhan.in/letters?stories) |
+| **6. In your own words** | You start a sentence in your language, and English words slip in. | Find your own everyday words again | [Which words do I borrow?](https://akshara.biditsadhukhan.in/mirror) |
 
-Lost? Tap **Talk to me**, the glowing button at the top, or in the corner on a phone, and ask out loud in your own language.
+## How a lesson goes
 
-## Who it is for
+There are ten lessons. Each has three things the listener should know afterwards.
 
-**Health workers and health message writers.** A native word can be harder than the English one: a formal message says उच्च रक्तचाप where a patient may say "high BP". In a trial of a WhatsApp helper for Indian health workers, pilot users found its Hindi ["too pure"](https://arxiv.org/html/2409.10913v3). So the question is not "is this word Hindi?" but "will this person know it?"
+1. **Say it.** Explain it out loud, as you normally would, or write it.
+2. **See it.** The words that may be hard for this person are marked in orange, with everyday ones beside them, and so is anything you left out.
+3. **Answer them.** First she nods: "Yes, yes, all right." So you ask what she understood. Now she asks about a word she did not know, or about something you left out ("If I feel fine, can I stop the medicine?"), and you answer by voice. At the end she says back what she will take away.
+4. **Remember it.** The hard words you said come back in **My practice**: the same day, then after 1, 3, 7, 21 and 60 days. You say the easier word from memory.
 
-**Insurance agents.** In a Capgemini study, [40% of Indian consumers](https://www.businesstoday.in/personal-finance/story/insurance-jargon-complex-products-drive-consumer-confusion-and-purchase-drop-offs-in-india-report-554483-2026-09-10) found insurance content too technical or full of jargon. Terms such as premium and waiting period stand in the policy, so Akshara keeps them and offers a plain way to say what each one means. Amounts and dates are locked.
+A lesson counts as learned when all three things came across and the app gave you none of the answers.
 
-**People who write messages.** Type the message, say it, or photograph a leaflet. Make it simpler, then check that nothing was lost.
+## Read code in your own language
 
-**Everyone else, for fun.** The language mirror asks how much of your Hindi is Hindi. Talk for half a minute, see which words came from English, Persian or Portuguese, and share the animation.
+Paste the link of a public project on GitHub or GitLab.
+
+[![A project as a map of its files, with the steps of how it works in Hindi beside it](docs/code.png)](https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd)
+
+- **A map**: its parts, with an arrow from each part to what it uses. The arrows are read from the import lines, not guessed by AI.
+- **A walk**: what the project is and how it works, step by step, read out loud while the map follows.
+- **Every line**: open a file and hear it from top to bottom, or tap one line to hear what it does.
+- **Questions**: ask by voice or in writing. The answer names the files and lines it comes from, and a tap opens them.
+- **Now you explain it**: say in your own words what the file does, and see what you left out. It is the same skill as in the lessons.
+
+## What is different here
+
+| A tool like this | asks |
+| --- | --- |
+| A speaking coach | How do I sound? |
+| A translator | How do I say it in another language? |
+| A study app | Do I know it? |
+| **Akshara** | **Did they understand me?** |
+
+- **It listens for one person.** A word can be easy for a customer and hard for your grandmother. औषधि is pure Hindi and hard for many patients; "BP" is English and easy.
+- **It gives you an everyday word in the same language,** not a translation.
+- **It brings back the hard words you used yourself,** until the easy ones come first.
+- **For code**: there are good tools that draw a repository as a map or write a wiki about it, and [CodeVaani](https://arxiv.org/abs/2511.20654v1) at IIT Bombay lets students ask about code by voice in Indian languages. We put the map, the voice, single lines and saying it back in one place, in ten Indian languages.
+
+## Why this is a real problem
+
+Neither side notices it.
+
+- **The speaker does not.** [88% of 82 young doctors](https://pubmed.ncbi.nlm.nih.gov/23577746/) said that they use plain language. With a patient, they then used about two medical terms every minute (USA, 2013).
+- **The listener does not.** When patients had not fully understood what they were told, [they noticed it only 20% of the time](https://pubmed.ncbi.nlm.nih.gov/18619710/) (USA, 2009).
+- **A native word can be the hard one.** In a trial of a WhatsApp helper for Indian health workers, pilot users found its Hindi ["too pure"](https://arxiv.org/html/2409.10913v3).
+- **Insurance**: in a Capgemini study, [40% of Indian consumers](https://www.businesstoday.in/personal-finance/story/insurance-jargon-complex-products-drive-consumer-confusion-and-purchase-drop-offs-in-india-report-554483-2026-09-10) found insurance content too technical or full of jargon.
+- **Code**: programmers who are not native speakers of English [named reading the instructions, talking about code and learning English at the same time](https://pg.ucsd.edu/publications/non-native-english-speakers-learning-programming_CHI-2018.txt) as what holds them back (CHI 2018).
+
+These show that the problem exists. They do not show that Akshara solves it: that has not been measured yet.
+
+## Try it in two minutes, without a microphone or a keyboard
+
+1. Open [the first lesson](https://akshara.biditsadhukhan.in/?to=patient&lesson=bp) and tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
+2. Tap **Did they understand?** She nods. Tap **Ask what they understood**, and she asks her first question, with the English under it. Tap **Give me an answer**, or answer yourself.
+3. At the end you see what she took away. **Practise** brings back the hard words.
+4. Open [a small AI project in Hindi](https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd). Tap **Listen to the walk**, then a part of the map, a file, and a line.
+
+Lost? Tap **Talk to me**, the button at the top, or in the corner on a phone, and ask out loud in your own language.
 
 ## Sarvam inside
 
@@ -45,10 +90,10 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 | Model | What it does here | Where in the app | Code |
 | --- | --- | --- | --- |
 | **Bulbul v4 Pro** `bulbul:v4-pro` | Acts out children's stories: it laughs, whispers, gets scared and calls out | Story time, the family's own story | `lib/story/write.ts`, `scripts/stories.ts` |
-| **Bulbul v4 Flash** `bulbul:v4-flash` | Everything that must answer at once: words, letters, the talk with a patient, the voice guide | Explain, Mirror, Letters, Games, Health, Guide | `app/api/speak`, `app/health/speak`, `lib/guide/ask.ts` |
+| **Bulbul v4 Flash** `bulbul:v4-flash` | Everything that must answer at once: words, letters, the talk with a patient, code explained out loud, the voice guide | Explain, Code, Mirror, Letters, Games, Health, Guide | `app/api/speak`, `app/health/speak`, `lib/guide/ask.ts` |
 | **Saaras v4** `saaras:v4` | Hears every recording. Code-mixed mode keeps English words in Latin letters, the first clue to a borrowed word. For the guide it also finds out which language was spoken | Everywhere you speak | `lib/game/hear.ts`, `lib/guide/ask.ts` |
 | **Sarvam 105B** `sarvam-105b` | Picks a child's letter of the day, writes its rhyme, checks that a new story is safe for a child, and translated most of the screens | Letters, Story time | `app/api/page`, `lib/story/write.ts`, `scripts/translate.ts` |
-| **Gemma 4**, on Sarvam's API `gemma4` | Plays the listener who asks and judges your answers, finds hard words and easier ones, writes the stories, understands the patient's answers, and picks the guide's topic | Mirror, Explain, Story time, Health, Guide | `lib/explain/ask.ts`, `lib/mirror/ask.ts`, `lib/health/ask.ts`, `lib/guide/ask.ts` |
+| **Gemma 4**, on Sarvam's API `gemma4` | Explains code, plays the listener who asks and judges your answers, finds hard words and easier ones, writes the stories, understands the patient's answers, and picks the guide's topic | Code, Mirror, Explain, Story time, Health, Guide | `lib/code/ask.ts`, `lib/explain/ask.ts`, `lib/mirror/ask.ts`, `lib/health/ask.ts`, `lib/guide/ask.ts` |
 | **Prism** `sarvam-prism` | Labels where each word came from, and checks that a simpler message still says the same | Mirror, Explain | `lib/mirror/ask.ts`, `lib/message/ask.ts` |
 | **Mayura** `mayura:v1` | Translates an English message into everyday words | Explain | `lib/message/ask.ts` |
 | **Sarvam Translate** `sarvam-translate:v1` | Shows the first and the latest message in English, to compare them | Explain | `lib/message/ask.ts` |
@@ -75,28 +120,16 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 - The listener is played by AI. In the test runs of 26 December 2026 she asked sensible questions in all ten languages, but a real person may understand more or less. Once she turned salt into pickle in Kannada, so what she says back is now checked against the points before it is shown.
 - The app never rewrites a message, and never touches numbers or the words beside them, so it cannot change a dose. A person decides.
 - The example messages of all ten languages went through the app on 26 December 2026: the formal ones had 4 to 8 hard words, the simple ones none, and all their points were found. We wrote them, so this shows that the path works, not how well it judges your words.
+- **Code**: the explanations are written by AI and can be wrong; the page says so. We read what it said about four projects in Hindi, Bengali and Tamil on 27 December 2026, and no one who teaches programming in these languages has checked it. The map follows import lines, so what a framework wires together by itself has no arrow. Very large projects are refused.
 - Nobody has used My practice for weeks yet, so we do not know how fast people improve.
 - Tested with generated voices in Chromium, not yet with real speakers, on a real phone or in Safari.
 - Recordings and texts go to Sarvam. This app stores neither. The words you practise stay in your browser.
 
-## Everything in the app
+## The name
 
 Akshara (अक्षर, অক্ষর, అక్షరం, அட்சரம், ಅಕ್ಷರ) means "letter" in nearly every Indian language.
 
-The app asks one question, **who are you talking to?**, and every part belongs to one of the answers.
-
-| Who | What you can do |
-| --- | --- |
-| **A patient** | Explain a health topic or check a message (`/`). Explain a prescription (`/health`): a voice goes through it and asks the patient to say it back |
-| **A customer** | Explain an insurance policy (`/`) |
-| **My grandmother** | The challenge (`/challenge`): half a minute without English words, and a score. Or explain something to her (`/`) |
-| **My child** | Letters (`/letters`): a letter a day for children of 3 to 5, from what they did that day. Story time (`/letters?stories`): very short stories, acted out by Bulbul v4 Pro |
-| **Radio listeners** | Say the news without English words (`/`) |
-| **Just me** | My practice (`/practice`): the hard words you said come back until the easy ones come first. The language mirror (`/mirror`): talk, and see which languages your words came from. Listen and repeat (`/learn`) and Word games (`/game/play`) are built, but hidden on the live site until a native speaker has reviewed their words |
-
-**Talk to me**, the voice agent on every first screen, and the guide at `/guide` answer questions about the app out loud.
-
-All of them have Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
+Everything works in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for. Listen and repeat (`/learn`) and Word games (`/game/play`) are built too, but hidden on the live site until a native speaker has reviewed their words.
 
 # How it is built
 
@@ -127,19 +160,21 @@ Every call to Sarvam counts against three limits in `lib/server.ts`: one for eac
 ## Checking words, and testing with people
 
 - **Checking**: `/review` lists the health and insurance words in Hindi, Bengali and Malayalam. A speaker who knows the field marks each as right, corrects it or calls it wrong, and saves a file. `npm run review -- file.json` puts their name, and their corrections, into `data/`. What they called wrong is printed and stays unchecked. The words for the games are not on it yet.
+- **Hackathon texts**: `docs/submission.md` has the pitch, ready to copy.
 - **Testing**: `docs/user-test.md` is the plan for 5 to 10 people on their own phones. `/results` shows the first tries kept in a browser as lines for a spreadsheet. No session has been held yet.
 
 ## Look
 
 `components/Listener.tsx` draws the six people, with a face that shows whether they follow, and `components/Sketch.tsx` has the drawings of the prescription and practice pages.
 
-The people, and the parts that belong to each, are listed once in `components/places.tsx`: the first page, the menu and the line under the bar all come from it.
+The people, the parts and the six problems are listed once in `components/places.tsx`: the first page, the menu and the line under the bar all come from it. The listeners speak with women's voices, so they are drawn as women.
 
 The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange always marks a word that may be hard for the listener, and green the word to say instead. The one button to press next is green in the light look and white in the dark one, which is a neutral charcoal. The app follows the device, and the sun or moon in the bar changes it by hand; `components/theme.ts` does that, and every colour is named twice at the top of `app/globals.css`. Shared type and buttons are in the same file, and the game's own parts are in `app/game/game.css`. A picture is a list of flat shapes in `components/Picture.tsx` or `components/game/GamePicture.tsx`, drawn by `components/Strokes.tsx`. The type is Anek by Ek Type (OFL, from Google Fonts), one design for English and all ten scripts. The two signatures in the footer are set in Allura (also OFL).
 
 ## Flow
 
-- **First page** (`components/explain/Tour.tsx`): shows what the app is before asking for anything. Six things to do, each with the person it is for (`does` in `components/places.tsx`), the four steps shown as a short demo that plays by itself (not with reduced motion), a tile for every part, and what happens to your voice.
+- **First page** (`components/explain/Tour.tsx`): the question, the six problems, how a lesson goes as a short demo that plays by itself (not with reduced motion), the ten lessons, what is different, and what happens to your voice.
+- **Lessons** (`components/explain/Lesson.tsx`) open at `/?to=patient&lesson=bp`. The course is `COURSE` in `lib/explain/topics.ts`. What came across the first time and the best time is kept in the browser (`understood` in `lib/practice/deck.ts`).
 - **Explaining to someone** (`components/explain/Home.tsx`) opens at `/?to=grandmother`: who you are talking to, what you want to do, and one button. An example (`components/Example.tsx`, with the sentences of `lib/explain/hero.ts`) shows one sentence with hard words and again with everyday ones; no native speaker has checked it.
 - **How to use it** (`components/HowTo.tsx`): three steps for every part, on its tile and at the top of its page, with **Hear it** to have the part explained aloud. The card opens by itself the first time someone visits a part; the browser remembers which were seen.
 - **One path** (`components/explain/Explain.tsx`): say it, see it, answer them, remember it. `components/Steps.tsx` shows where you are, here and in the prescription helper.
@@ -183,7 +218,7 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Hard is not the same as borrowed**: औषधि is hard for a patient and BP is not. For news it is the other way round: formal words stay, and English ones are marked.
 - **Insurance terms are explained, not replaced**: premium or waiting period stands in the policy, so it has to be said. A term stops counting as hard once the speaker also says what it means. The explanations are in `data/insurance-words.json` (Hindi and Bengali). A model may mark further words for a customer but its wording is never shown, and the amounts and dates are shown as locked.
 - **Did you say it all?** Each topic has points the listener has to take away (`lib/explain/topics.ts`), so dropping half the message does not count as a better try.
-- **She talks back** (`components/explain/Talk.tsx`, `POST /explain/talk`): plain code in `lib/explain/gaps.ts` picks up to three gaps, a word and then what was left out. `gemma4` puts each into a question and says whether the answer was clear, unclear or the opposite of the point (`lib/explain/listener.ts`). Saaras hears the answer and Bulbul speaks for her. An unclear answer can be tried twice. Radio listeners cannot answer, so they do not ask.
+- **She talks back** (`components/explain/Talk.tsx`, `POST /explain/talk`): she nods first (`NOD`, a fixed sentence), and the speaker asks her to say it back (`SAY_BACK`). Then plain code in `lib/explain/gaps.ts` picks up to three gaps, a word and then what was left out. `gemma4` puts each into a question and says whether the answer was clear, unclear or the opposite of the point (`lib/explain/listener.ts`). Saaras hears the answer and Bulbul speaks for her. An unclear answer can be tried twice. Radio listeners cannot answer, so they do not ask.
 - **Suggested answers** are marked as AI. One with a number in it is never offered, and neither is one that mixes in another language. What she takes away is ticked from which points were said or came across, not from what the model says.
 - **Voice note** (`components/explain/Note.tsx`, `POST /explain/voice`): a message without hard words can be read out by Bulbul and shared or saved. It reads the speaker's own words and changes nothing.
 - **Numbers left out**: an amount, dose or date in digits that was in the first try and is missing from a later one is pointed out.
@@ -193,6 +228,18 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 - **Limits kept in code** (`lib/explain/find.ts`): numbers and the words next to them are never touched, so no dose changes, and the app never rewrites a message by itself.
 - **Privacy**: `POST /explain/check` passes the recording or the text to Sarvam and stores neither. The same goes for `/explain/read`, `/explain/same`, `/explain/talk` and `/explain/voice`. Sarvam itself keeps documents: its pages on Document AI say 45 days in one place and 8 in another, so the app says up to 45 and asks for printed pages without patient details. The browser shrinks a photo first, which also drops its location.
 - **Check**: `npm run explain-test` reads 20 typed sentences and reports hard words missed and words marked for nothing. It needs `SARVAM_API_KEY`.
+
+## Code: read a project in your own language
+
+`/code?repo=…` (`components/code/`, `app/code/`, `lib/code/`). The address also holds the file and the line, so a place in a project can be shared.
+
+- **Which links work** is in `lib/code/link.ts`: public projects on github.com and gitlab.com, and nothing else. The server asks those two hosts only, and follows no redirect.
+- **Reading it** (`lib/code/unpack.ts`): one download of the archive, unpacked in memory, with limits on what comes over the wire (40 MB), what it unpacks to and what is kept. Nothing is written to disk and nothing in it is run. Folders of other people's code and generated files are left out. The last six projects stay in memory for 15 minutes.
+- **The map** (`lib/code/graph.ts`) is plain code: it reads the import lines of JavaScript, TypeScript, Python, Go, Java, Kotlin, Rust, C, PHP, Ruby, Dart and more, groups the files into at most nine parts, and puts what starts things above what it uses. A small project is shown file by file. Tests are left out.
+- **The words** (`lib/code/ask.ts`) are Gemma 4's, on Sarvam. It is given the map and explains it; it does not draw it. Code is handed over as data, and an answer in the wrong script or without the asked shape is thrown away and asked for once more. Sarvam 105B was tried on the same files: as fast, but it left out lines and explained less simply.
+- **Places in an answer** are checked: a line that does not exist is dropped.
+- **Speaking and hearing**: Bulbul v4 Flash and Saaras v4, as everywhere (`POST /code/tell`). Recordings are not stored.
+- **Check**: `tests/code.test.ts`.
 
 ## My practice
 

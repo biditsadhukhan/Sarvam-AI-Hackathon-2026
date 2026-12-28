@@ -8,8 +8,10 @@ import type { Language } from "@/lib/game/languages";
 export type Card = { language: Language; hard: string; easy: Easy; by: By; /** How often in a row it was known. */ box: number; /** The day it comes back, yyyy-mm-dd. */ due: string };
 /** The first try at explaining something: the number that should go down. */
 export type First = { language: Language; listener: Listener; /** Empty when it was about something else. */ topic: string; day: string; hard: number };
-export type Deck = { cards: Card[]; firsts: First[]; /** The days on which words were practised. */ days: string[] };
-export const EMPTY: Deck = { cards: [], firsts: [], days: [] };
+/** How much of a lesson the listener could say back: the first time, and the best time. */
+export type Took = { language: Language; listener: Listener; topic: string; /** How many points there are. */ of: number; first: number; best: number; day: string };
+export type Deck = { cards: Card[]; firsts: First[]; /** The days on which words were practised. */ days: string[]; took: Took[] };
+export const EMPTY: Deck = { cards: [], firsts: [], days: [], took: [] };
 
 /** Days until a word comes back, by how often in a row it was known. */
 const GAPS = [0, 1, 3, 7, 21, 60], MOST_CARDS = 300, MOST_FIRSTS = 60, ROUND = 8;
@@ -21,6 +23,14 @@ const swap = (deck: Deck, cards: Card[]): Deck => { const now = new Set(cards.ma
 export const keep = (deck: Deck, hard: Hard[], language: Language, day: string) =>
   swap(deck, hard.flatMap((h) => (h.easy ? [{ language, hard: h.said, easy: h.easy, by: h.by, box: 0, due: day }] : [])));
 export const addFirst = (deck: Deck, first: First): Deck => ({ ...deck, firsts: [...deck.firsts, first].slice(-MOST_FIRSTS) });
+
+/** After a talk. The first time stays as it was, so that it can be compared with the best. */
+export function understood(deck: Deck, now: Omit<Took, "first" | "best">, n: number): Deck {
+  const had = result(deck, now.language, now.listener, now.topic);
+  return { ...deck, took: [...deck.took.filter((x) => x !== had), { ...now, first: had?.first ?? n, best: Math.max(had?.best ?? 0, n) }] };
+}
+export const result = (deck: Deck, language: Language, listener: Listener, topic: string) => deck.took.find((x) => x.language === language && x.listener === listener && x.topic === topic);
+export const learned = (took?: Took) => !!took && took.best >= took.of;
 
 /** After an answer. A word that was missed comes back the same day. */
 export function answered(deck: Deck, card: Card, knew: boolean, day: string): Deck {
@@ -50,6 +60,7 @@ export function parse(text: string | null): Deck {
   try {
     const x = JSON.parse(text ?? "") as Partial<Deck>;
     const list = <V>(v: unknown, good: (i: V) => unknown) => (Array.isArray(v) ? (v as V[]).filter((i) => i && good(i)) : []);
-    return { cards: list<Card>(x.cards, (c) => typeof c.hard === "string" && typeof c.easy?.text === "string" && typeof c.due === "string" && c.box >= 0), firsts: list<First>(x.firsts, (f) => typeof f.day === "string" && f.hard >= 0), days: list<string>(x.days, (d) => typeof d === "string") };
+    return { cards: list<Card>(x.cards, (c) => typeof c.hard === "string" && typeof c.easy?.text === "string" && typeof c.due === "string" && c.box >= 0), firsts: list<First>(x.firsts, (f) => typeof f.day === "string" && f.hard >= 0), days: list<string>(x.days, (d) => typeof d === "string"),
+      took: list<Took>(x.took, (r) => typeof r.topic === "string" && r.of > 0 && r.first >= 0 && r.best >= r.first) };
   } catch { return EMPTY; }
 }

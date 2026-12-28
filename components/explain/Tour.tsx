@@ -1,34 +1,42 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import { APP_NAME } from "@/lib/brand";
 import { hero } from "@/lib/explain/hero";
+import { LESSONS, NOD } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 import { TOPICS } from "@/lib/guide/topics";
-import { ABC } from "@/lib/letters";
 import type { Text } from "@/lib/messages";
-import { surprises } from "@/lib/mirror/loans";
 import { due } from "@/lib/practice/deck";
 import { today } from "@/lib/store";
-import { GamePicture } from "../game/GamePicture";
-import { MicIcon, openGuide } from "../guide/Guide";
-import { HowTo } from "../HowTo";
 import { Listener } from "../Listener";
-import { hasPicture, Picture } from "../Picture";
-import { homeOf, part, person, PERSONS, type Place } from "../places";
+import { homeOf, lessonOf, needs, part, person, PersonIcon, PlaceIcon } from "../places";
 import { useDeck } from "../practice/useDeck";
-import { Fading, Prescription } from "../Sketch";
+import { Fading } from "../Sketch";
 import { Top } from "../Top";
-import { useAlso } from "../useAlso";
+import { useShown } from "../useAlso";
 import { choose, useSettings } from "../useSettings";
+import { Course, learnedCount, nextLesson } from "./Lesson";
 
 const STEPS: readonly (readonly [Text, Text])[] = [
   ["Say it", "Explain it out loud, as you normally would."],
   ["See it", "Words that may be hard for them are marked in orange."],
-  ["Answer them", "The app asks you questions, like your listener would. Answer with the easier words, marked in green."],
+  ["Answer them", "They nod first. Ask what they understood, and answer their questions with easier words."],
   ["Remember it", "Practise the easier words, until they are the first ones you think of."],
 ];
 const EACH_MS = 4500;
 
-/** The way through the app, played once when it comes into view. A tap on a step shows that one and stops the rest. */
+/** The problem in one look: a formal sentence, a polite yes, and what stayed unclear behind it. */
+function Nod() {
+  const { language, t } = useSettings(), tag = LANGUAGES[language].tag, words = hero(language), end = /[\s।,.!?]+$/u;
+  return <figure className="nod hue-teal" aria-label={t("They nod. But did they understand?")}>
+    <blockquote className="mine"><small>{t("You said")}</small><p lang={tag}>{words.map((w, i) => <span key={i}>{w.to ? <mark>{w.text}</mark> : w.text} </span>)}</p></blockquote>
+    <div className="hers"><div className="thought"><small>{t("What they were thinking")}</small><p lang={tag}>{words.filter((w) => w.to).slice(0, 3).map((w) => <span key={w.text}>{w.text.replace(end, "")}?</span>)}</p></div>
+      <Listener of="patient" mood="puzzled" />
+      <blockquote><small>{t("What they said")}</small><p lang={tag}>{NOD[language]}</p></blockquote></div>
+  </figure>;
+}
+
+/** The way through a lesson, played once when it comes into view. A tap on a step shows that one and stops the rest. */
 function Demo() {
   const { language, t, num } = useSettings(), tag = LANGUAGES[language].tag, words = hero(language);
   const [at, setAt] = useState(0), [playing, setPlaying] = useState(false), box = useRef<HTMLDivElement>(null);
@@ -53,41 +61,47 @@ function Demo() {
         <p lang={tag}>{words.map((w, i) => <span key={i}>{w.to && at ? <mark key={at}>{easy ? w.to : w.text}</mark> : w.text} </span>)}</p></blockquote></>}</div></div>;
 }
 
-/** What each part looks like. The words and pictures are in the language being learned. */
-function Look({ of }: { of: Place }) {
-  const { language } = useSettings(), tag = LANGUAGES[language].tag, starters = ABC[language].starters.flatMap((s) => { const word = s.words.find(hasPicture); return word ? [{ letter: s.letter, word }] : []; });
-  if (of === "health") return <Prescription />;
-  if (of === "challenge") return <Listener of="grandmother" mood="glad" />;
-  if (of === "words") return <Fading />;
-  if (of === "mirror") return <ul className="pairs" lang={tag}>{surprises(language).slice(0, 3).map((l) => <li key={l.text}><mark>{l.text}</mark><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg><mark className="easy">{l.native.text}</mark></li>)}</ul>;
-  if (of === "letters") return <div className="blocks" lang={tag}>{starters.slice(0, 3).map((s) => <span key={s.letter}><b>{s.letter}</b><Picture word={s.word} /></span>)}</div>;
-  if (of === "stories") return <div className="blocks">{starters.slice(-2).map((s) => <span key={s.letter}><Picture word={s.word} /></span>)}</div>;
-  return <div className="blocks"><span><GamePicture id={of === "games" ? "chair" : "phone"} label="" /></span></div>;
-}
+/** Both figures stand in the summaries of the two studies on PubMed. */
+const FOUND: readonly { figure: string; text: Text; from: Text; href: string }[] = [
+  { figure: "88%", text: "of 82 young doctors said that they use plain words. With a patient, they then used about two medical terms every minute.", from: "Study in the USA, 2013", href: "https://pubmed.ncbi.nlm.nih.gov/23577746/" },
+  { figure: "20%", text: "is how often patients noticed it themselves, when they had not fully understood what they were told.", from: "Study in the USA, 2009", href: "https://pubmed.ncbi.nlm.nih.gov/18619710/" },
+];
+/** What sets the app apart, as the question that each kind of tool answers. */
+const OTHERS: readonly (readonly [Text, Text])[] = [["A speaking coach", "How do I sound?"], ["A translator", "How do I say it in another language?"], ["A study app", "Do I know it?"]];
 
-/** The first page: what the app does, who it is for, and every part with a picture and a way in. Choosing a person leads to the screen where you start. */
+/** The first page: the problem in one look, the six places it shows up and what you learn in each, how a lesson goes, the lessons, and what is different. */
 export function Tour() {
-  const { language, t, num } = useSettings(), [deck] = useDeck(), again = deck ? due(deck, language, today()).length : 0, also = useAlso();
-  const tile = (p: Place): ReactNode => <article key={p} className={`tile-${p} hue-${part(p).hue}`}>
-    <div><h3>{t(part(p).title)}</h3><p>{t(part(p).about)}</p>
-      <div className="tile-do"><a className="main link" href={part(p).href} aria-label={`${t("Open")}: ${t(part(p).title)}`}>{t("Open")}</a><HowTo of={p} /></div></div>
-    <div className="look" aria-hidden="true"><Look of={p} /></div></article>;
+  const { language, t, num } = useSettings(), [deck] = useDeck(), again = deck ? due(deck, language, today()).length : 0, shown = useShown();
+  const next = nextLesson(deck, language), done = learnedCount(deck, language), begun = done > 0 || !!deck?.took.some((x) => x.language === language);
+  useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, []); // the page is drawn after the browser looked for it
   return <main className="scene on-tour">
     <Top />
     <section className="opening">
-      <h1>{t("Explain things in simple words")}</h1>
-      <p className="lead">{t("Speak in your own language. The app shows which of your words are hard to understand, and gives you easier ones.")}</p>
-      <div className="opening-do"><a className="wide link" href="#how">{t("See how it works")}</a>{again > 0 && <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a>}</div>
-      <h2>{t("What do you want to do?")}</h2>
-      <nav className="lineup" aria-label={t("What do you want to do?")}>{PERSONS.map((p) => <a key={p} className={`hue-${person(p).hue}`} href={homeOf(p)}><Listener of={p} mood="glad" /><p><b>{t(person(p).does)}</b><span>{t(person(p).about)}</span></p></a>)}</nav>
+      <div><p className="track"><b>Sarvam Year-End Hackathon</b><span>{t("Track: Learn a new skill")}</span></p>
+        <h1>{t("You explained it. Did they understand?")}</h1>
+        <p className="lead">{t("Many people nod even when they did not follow. {app} teaches you to explain so that they really understand. You practise out loud, in your own language.", { app: APP_NAME })}</p>
+        <div className="opening-do"><a className="main link" href={next < 0 ? "#lessons" : lessonOf(LESSONS[next])}>{t(next < 0 ? "All lessons" : begun ? "Next lesson" : "Start the first lesson")}</a>
+          {again > 0 ? <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a> : <a className="wide link" href="#problems">{t("See the six problems")}</a>}</div></div>
+      <Nod />
     </section>
-    <section id="how"><h2>{t("How it works")}</h2><Demo /></section>
-    <section><h2>{t("What you can do here")}</h2><div className="bento">{PERSONS.flatMap(also).map(tile)}</div></section>
+    <section id="problems"><h2>{t("Six problems, one cause")}</h2>
+      <p className="lead">{t("Each time, someone is left out by words they do not know. So there are six things to learn here.")}</p>
+      <div className="needs">{needs.map((x, i) => <article key={x.id} className={`hue-${x.hue}`}>
+        <div className="need-head">{x.id === "code" ? <PlaceIcon of="code" /> : <PersonIcon of={x.of} />}<h3><b aria-hidden="true">{num(i + 1)}</b>{t(x.title)}</h3></div>
+        <p>{t(x.problem)}</p>
+        <p className="skill"><small>{t("What you learn")}</small>{t(x.skill)}</p>
+        <div className="need-do">{x.talk && <a href={homeOf(x.of)}>{t(person(x.of).does)}</a>}{shown(x.parts).map((p) => <a key={p} href={part(p).href}>{t(part(p).title)}</a>)}</div></article>)}</div></section>
+    <section id="how"><h2>{t("How a lesson goes")}</h2><Demo /></section>
+    <section id="lessons"><h2>{t("Choose a lesson")}</h2>
+      <div className="so-far"><i style={{ "--part": done / LESSONS.length } as React.CSSProperties} /><span>{t("Learned: {n} of {all}", { n: num(done), all: num(LESSONS.length) })}</span></div>
+      <Course /></section>
+    <section id="different"><h2>{t("What is different here")}</h2>
+      <div className="asks"><dl>{OTHERS.map(([who, asks]) => <div key={who}><dt>{t(who)}</dt><dd>{t(asks)}</dd></div>)}<div className="ours"><dt>{APP_NAME}</dt><dd>{t("Did they understand me?")}</dd></div></dl>
+        <ul>{(["It listens for one person. A word can be easy for a customer and hard for your grandmother.", "It gives you an everyday word in the same language, not a translation.", "It brings back the hard words you used yourself, until the easy ones come first."] as const).map((x) => <li key={x}>{t(x)}</li>)}</ul></div>
+      <h3 className="found-head">{t("Neither side notices it")}</h3>
+      <div className="found">{FOUND.map((f) => <div key={f.figure}><strong>{f.figure.replace(/\d+/, (n) => num(Number(n)))}</strong><p>{t(f.text)}</p><a href={f.href} target="_blank" rel="noreferrer">{t(f.from)}</a></div>)}</div></section>
     <section><h2>{t("Good to know")}</h2>
       <div className="facts">{(["privacy", "board", "trust"] as const).map((id) => <div key={id}><h3>{t(TOPICS[id].title)}</h3><p>{t(TOPICS[id].body)}</p></div>)}
         <div className="tongues"><h3>{t("In ten Indian languages")}</h3><p className="names">{LANGUAGE_LIST.map((l) => <span key={l} lang={LANGUAGES[l].tag}>{LANGUAGES[l].name}</span>)}</p><button className="text" onClick={choose}>{t("Changing the language")}</button></div></div></section>
-    <section className="closing"><h2>{t("Not sure where to start? Just ask.")}</h2>
-      <p>{t("The voice guide understands ten Indian languages and English, and answers in the one you speak.")}</p>
-      <button className="main" onClick={openGuide}><span className="with-mic"><MicIcon />{t("Ask the voice guide")}</span></button></section>
   </main>;
 }

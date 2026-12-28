@@ -4,15 +4,16 @@ import { APP_NAME } from "@/lib/brand";
 import { useAccount } from "./account/useAccount";
 import { Languages } from "./FirstRun";
 import { HowTo } from "./HowTo";
-import { homeOf, part, person, PERSONS, PersonIcon, personOf, type Place } from "./places";
-import { useAlso } from "./useAlso";
+import { homeOf, needs, part, person, PersonIcon, personOf, PlaceIcon, type Place } from "./places";
+import { useShown } from "./useAlso";
 import { flip, useTheme } from "./theme";
 import { useSettings } from "./useSettings";
 
 /** The bar on the first screen of every part. Without `at` it is the home page. Elsewhere a line under it says who the part is for, leads back to choosing, and says how to use it. */
 export function Top({ at }: { at?: Place }) {
-  const { t } = useSettings(), also = useAlso(), me = useAccount(), menu = useRef<HTMLDialogElement>(null);
+  const { t } = useSettings(), shown = useShown(), me = useAccount(), menu = useRef<HTMLDialogElement>(null);
   const shut = () => menu.current?.close(), who = me?.player?.nickname || t("Log in"), to = at && personOf(at);
+  const link = (x: Place) => <a key={x} href={part(x).href} aria-current={x === at ? "page" : undefined}>{t(part(x).title)}</a>;
   return <><header className="top">
     <a className="brand" href="/"><Logo />{APP_NAME}</a>
     <Languages />
@@ -21,10 +22,10 @@ export function Top({ at }: { at?: Place }) {
     <button className="burger" aria-haspopup="dialog" onClick={() => menu.current?.showModal()} aria-label={t("Menu")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>{t("Menu")}</span></button>
     {/* A tap beside the list lands on the dialog itself and closes it. */}
     <dialog className="menu" ref={menu} aria-label={t("Menu")} onClick={(e) => { if (e.target === e.currentTarget) shut(); }}><div>
-      <div className="menu-head"><b>{t("What do you want to do?")}</b><button className="burger" onClick={shut} aria-label={t("Close")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
-      <nav>{PERSONS.map((p) => <section key={p} className={`hue-${person(p).hue}`}><PersonIcon of={p} /><div><b>{t(person(p).title)}</b>
-        {person(p).listener && <a href={homeOf(p)}>{t("Explain something")}</a>}
-        {also(p).map((x) => <a key={x} href={part(x).href} aria-current={x === at ? "page" : undefined}>{t(part(x).title)}</a>)}</div></section>)}</nav>
+      <div className="menu-head"><b>{t("Menu")}</b><button className="burger" onClick={shut} aria-label={t("Close")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+      <nav><p className="menu-learn"><a href="/#lessons" onClick={shut}>{t("All lessons")}</a>{link("words")}</p>
+        {needs.map((x) => <section key={x.id} className={`hue-${x.hue}`}>{x.id === "code" ? <PlaceIcon of="code" /> : <PersonIcon of={x.of} />}<div><b>{t(x.title)}</b>
+          {x.talk && <a href={homeOf(x.of)}>{t(person(x.of).does)}</a>}{shown(x.parts).map(link)}</div></section>)}</nav>
       <div className="menu-end"><a className="wide link" href="/guide">{t("Guide")}</a>
         {me?.open && <a className="wide link" href="/login">{who}</a>}</div>
     </div></dialog>
