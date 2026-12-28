@@ -1,7 +1,7 @@
 import "server-only";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { sarvam } from "@/lib/server";
-import { listed, merge, once, proposed, split, verdicts, type Hard, type Listener } from "./find";
+import { LINE, listed, merge, once, proposed, split, verdicts, type Hard, type Listener } from "./find";
 import type { Topic } from "./topics";
 
 const WHO: Record<Exclude<Listener, "news">, (name: string) => string> = {
@@ -50,9 +50,9 @@ async function more(words: string[], language: Language, listener: Listener): Pr
   const { en, letters } = LANGUAGES[language], news = listener === "news";
   const look = () => ask(news ? NEWS(en) : FIND(en, listener), words.map((w, i) => `${i + 1} ${w}`).join("\n"));
   // An empty answer must not pass for "nothing is hard". Nor may "none" for news with English words in it: that is asked once more.
-  const answered = (out: string) => /\d\s*\|/.test(out) || /none/i.test(out);
+  const answered = (out: string) => LINE.test(out) || /none/i.test(out);
   let text = await look();
-  if (!answered(text) || (news && !/\d\s*\|/.test(text) && words.some((w) => /\p{Script=Latin}/u.test(w)))) text = await look();
+  if (!answered(text) || (news && !LINE.test(text) && words.some((w) => /\p{Script=Latin}/u.test(w)))) text = await look();
   if (!answered(text)) throw new Error("no answer");
   const found = proposed(text, words, letters, news);
   // A model must not reword a policy: for a customer it marks words, and only our list explains them.

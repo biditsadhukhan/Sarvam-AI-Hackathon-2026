@@ -1,5 +1,5 @@
 /* The colours of the pictures. A picture is a list of shapes: with a `tint` a shape is filled, without one it is a line. */
-export const M = { ink: "#33454f", grey: "#93a4ab", blue: "#3f8fe0", teal: "#1fa39a", green: "#5aa845", yellow: "#f0b323", gold: "#ee8a3a", red: "#e5574e", purple: "#9166d6" };
+export const M = { ink: "#33454f", grey: "#93a4ab", blue: "#3f8fe0", teal: "#1fa39a", green: "#5aa845", yellow: "#f0b323", gold: "#ee8a3a", red: "#e5574e", purple: "#9166d6", /** White in the dark too, for milk and rice; ink with a tint is the colour of the page. */ white: "#d3dce0" };
 export type Stroke = [d: string, color: string, tint?: number];
 
 export const box = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}z`;

@@ -106,9 +106,9 @@ async function swaps(words: Word[], language: Language) {
   const sentence = words.map((w) => w.text).join(" ");
   const own = new RegExp(`^[${LANGUAGES[language].letters}]+( [${LANGUAGES[language].letters}]+)?$`);
   const found = new Map<number, { text: string; roman: string }>();
-  for (const m of (await ask(GEMMA, PROPOSE(name, school, some(language, "fa")), `Sentence: ${sentence}\nWords:\n${listed(open)}`)).matchAll(/^\s*(\d+)\s*\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|?\s*$/gm)) {
-    const i = Number(m[1]) - 1, text = m[2], roman = m[3];
-    if (open[i] && own.test(text) && text.length <= 24 && text !== open[i] && !same(open[i], roman) && /^[\p{Script=Latin}\p{M} '-]{2,30}$/u.test(roman)) { const own = older({ text, roman }, language); if (own && own.text !== open[i]) found.set(i, own); }
+  for (const m of (await ask(GEMMA, PROPOSE(name, school, some(language, "fa")), `Sentence: ${sentence}\nWords:\n${listed(open)}`)).matchAll(/^\s*(\d+)(?:[ \t.):]+([^|\n]*?))?\s*\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|?\s*$/gm)) {
+    const i = Number(m[1]) - 1, again = m[2], text = m[3], roman = m[4]; // the word is sometimes repeated after its number
+    if (open[i] && (!again || again.toLowerCase() === open[i].toLowerCase()) && own.test(text) && text.length <= 24 && text !== open[i] && !same(open[i], roman) && /^[\p{Script=Latin}\p{M} '-]{2,30}$/u.test(roman)) { const own = older({ text, roman }, language); if (own && own.text !== open[i]) found.set(i, own); }
   }
   if (!found.size) return;
   const verdict = letters<"Y" | "N">(await ask(GEMMA, CHECK(name), `Sentence: ${sentence}\nEntries:\n${[...found].map(([i, f]) => `${i + 1} ${open[i]} → ${f.text}`).join("\n")}`), "YN");

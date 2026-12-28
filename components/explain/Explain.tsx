@@ -62,7 +62,7 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
   const take = useRef<ReturnType<typeof record> | null>(null);
   const timer = useRef(0);
   const visit = useRef(0); // goes up when a try is dropped, so that late answers are too
-  const topic = find(about, listener), sample = example(language, listener), tag = LANGUAGES[language].tag;
+  const topic = find(about, listener), sample = example(language, listener, own), tag = LANGUAGES[language].tag;
   const trouble = (e: unknown) => { const m = (e as Error).message; setProblem(PROBLEMS[m] ? m : "other"); };
 
   function shut() {
@@ -149,8 +149,8 @@ export function Explain({ problem: id, slug }: { problem: NeedId; slug: string }
   const task = <div className="ask"><p className="said">{topic ? t(topic.title) : t("Explain it the way you would to them.")}</p>
     {topic && <><p>{t("Say these in your own words:")}</p><ul className="points">{topic.points.map((p) => <li key={p}><span aria-hidden="true">·</span>{t(p)}</li>)}</ul></>}</div>;
 
-  /** The example is about the first topic, so that its points can be ticked off. */
-  const trySample = () => { setAbout(topicsFor(listener)[0].id); setDraft(sample!.formal); setSource(""); setProblem(""); setPhase("write"); };
+  /** The example of a lesson is about the first topic, so that its points can be ticked off. */
+  const trySample = () => { if (!own) setAbout(topicsFor(listener)[0].id); setDraft(sample!.formal); setSource(""); setProblem(""); setPhase("write"); };
 
   const doors = { problem: id, alert, agreed, onTalk: talk, onWrite: () => { setProblem(""); setPhase("write"); }, onSample: sample && (!topic || topic.id === topicsFor(listener)[0].id) ? trySample : undefined, onForget: () => agree(false) };
   if (phase === "ready") return own ? <Yours {...doors} /> : <Lesson at={lessonAt(listener, slug)} {...doors} />;

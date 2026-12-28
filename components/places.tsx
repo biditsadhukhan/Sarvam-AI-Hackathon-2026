@@ -69,3 +69,6 @@ export const homeOf = (p: Person) => HOMES[p];
 export const lessonOf = ({ listener, topic }: Lesson) => `${homeOf(listener)}/${topic.id}`;
 export const PersonIcon = Portrait;
 export const NeedIcon = ({ of }: { of: Need }) => (of.id === "code" ? <PlaceIcon of="code" /> : <PersonIcon of={of.of} />);
+
+/** Something is done: a lesson learned, a letter met. */
+export const Tick = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7" /></svg>;

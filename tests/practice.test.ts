@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { once, type Hard } from "@/lib/explain/find";
-import { example, lessonAt, LESSONS, NOD, SAY_BACK, topicsFor } from "@/lib/explain/topics";
+import { example, lessonAt, LESSONS, nod, SAY_BACK, topicsFor } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 import { repeated } from "@/lib/game/repeat";
 import { addFirst, after, answered, due, EMPTY, firsts, forms, keep, known, learned, nextDay, parse, result, starters, understood } from "@/lib/practice/deck";
@@ -54,6 +54,14 @@ test("either half of an answer with an or in it counts, and the hard word does n
 test("every language has a formal example and a simple one, in its own letters", () => {
   for (const l of LANGUAGE_LIST) { const x = example(l, "patient")!, own = new RegExp(`[${LANGUAGES[l].letters}]`); assert.ok(own.test(x.formal) && own.test(x.simple) && x.formal !== x.simple, l); }
 });
+test("something of your own has an example in every language, and never the one of a lesson or of another listener", () => {
+  for (const l of LANGUAGE_LIST) {
+    const own = (["patient", "customer", "grandmother", "news"] as const).map((who) => example(l, who, true)!), lessons = (["patient", "customer", "grandmother"] as const).flatMap((who) => example(l, who)?.formal ?? []);
+    const texts = [...own.map((x) => x.formal), ...lessons];
+    assert.equal(new Set(texts).size, texts.length, l);
+    assert.ok(own.every((x) => x.formal !== x.simple), l);
+  }
+});
 test("a lesson is learned when everything came across, and the first time stays as it was", () => {
   const at = { language: "hi", listener: "patient", topic: "bp", of: 3, day: DAY } as const;
   let deck = understood(EMPTY, at, 1);
@@ -70,5 +78,9 @@ test("the lessons are the topics of all three listeners, each once, and she can 
   assert.equal(new Set(LESSONS.map((l) => `${l.listener} ${l.topic.id}`)).size, LESSONS.length);
   LESSONS.forEach((l, i) => assert.equal(lessonAt(l.listener, l.topic.id), i));
   assert.equal(lessonAt("patient", "nothing"), -1);
-  for (const l of LANGUAGE_LIST) for (const x of [NOD[l], SAY_BACK[l]]) assert.match(x, new RegExp(`[${LANGUAGES[l].letters}]`));
+  for (const l of LANGUAGE_LIST) {
+    const nods = ["start", "patient", "customer", "grandmother"].map((who) => nod(l, who));
+    assert.equal(new Set(nods).size, 4, `${l}: two people answer with the same words`);
+    for (const x of [...nods, SAY_BACK[l]]) assert.match(x, new RegExp(`[${LANGUAGES[l].letters}]`));
+  }
 });

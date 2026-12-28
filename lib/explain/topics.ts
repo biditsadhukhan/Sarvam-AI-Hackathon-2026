@@ -1,6 +1,7 @@
 import type { Language } from "@/lib/game/languages";
 import type { Text } from "@/lib/messages";
 import type { Listener } from "./find";
+import { hero } from "./hero";
 
 /** Things a health worker explains, and what the listener has to take away. Fewer hard words only count as better if these are still said. */
 export const TOPICS = [
@@ -32,7 +33,7 @@ export const lessonAt = (listener: Listener, id: string) => LESSONS.findIndex((l
 
 /**
  * A message the way offices write it, and the same said simply, to go through the whole path without a microphone or a keyboard: one on high blood
- * pressure, one on a fake call from the bank, and one on a waiting period (Hindi and Bengali only). Each is about the first lesson for that listener. Claude wrote these and no native speaker has checked them.
+ * pressure, one on a fake call from the bank, and one on a waiting period (Hindi and Bengali only). Each is about the first lesson for that listener. What is not a lesson has its example in hero.ts. Claude wrote these and no native speaker has checked them.
  */
 export type Example = { formal: string; simple: string };
 const HEALTH: Record<Language, Example> = {
@@ -86,10 +87,27 @@ const HOME: Record<Language, Example> = {
   pa: { formal: "ਬੈਂਕ ਦੇ ਪ੍ਰਤੀਨਿਧ ਕਦਾਚਿਤ ਤੁਹਾਡਾ ਪਿੰਨ ਜਾਂ ਓਟੀਪੀ ਨਹੀਂ ਮੰਗਦੇ। ਵਿੱਤੀ ਨੁਕਸਾਨ ਹੋਣ ਉਪਰੰਤ ਤਤਕਾਲ 1930 'ਤੇ ਸੂਚਿਤ ਕਰੋ।",
     simple: "ਬੈਂਕ ਤੋਂ ਕੋਈ ਵੀ ਫ਼ੋਨ ਕਰਕੇ ਪਿੰਨ ਜਾਂ ਓਟੀਪੀ ਨਹੀਂ ਮੰਗਦਾ। ਕੋਈ ਮੰਗੇ ਤਾਂ ਫ਼ੋਨ ਕੱਟ ਦਿਓ। ਪੈਸੇ ਚਲੇ ਜਾਣ ਤਾਂ ਉਸੇ ਵੇਲੇ 1930 'ਤੇ ਫ਼ੋਨ ਕਰੋ।" },
 };
-export const example = (language: Language, listener: Listener): Example | undefined => (listener === "customer" ? INSURANCE : listener === "grandmother" ? HOME : HEALTH)[language];
+/** The example to go through: in the first lesson for that listener one about its topic, and for something of your own the sentence that page shows. */
+export function example(language: Language, listener: Listener, own = listener === "news"): Example | undefined {
+  if (!own) return (listener === "customer" ? INSURANCE : listener === "grandmother" ? HOME : HEALTH)[language];
+  const words = hero(language, listener);
+  return { formal: words.map((w) => w.text).join(" "), simple: words.map((w) => w.to ?? w.text).join(" ") };
+}
 
-/** What nearly everyone says when they are asked whether they understood: "Yes, yes. All right." */
-export const NOD: Record<Language, string> = { hi: "हाँ हाँ, ठीक है।", bn: "হ্যাঁ হ্যাঁ, ঠিক আছে।", mr: "हो हो, ठीक आहे.", te: "సరే సరే, అర్థమైంది.", ta: "சரி சரி, புரிஞ்சுது.", gu: "હા હા, સમજાઈ ગયું.", kn: "ಸರಿ ಸರಿ, ಅರ್ಥ ಆಯ್ತು.", ml: "ശരി ശരി, മനസ്സിലായി.", od: "ହଁ ହଁ, ବୁଝିଗଲି।", pa: "ਹਾਂ ਹਾਂ, ਠੀਕ ਹੈ।" };
+/** What nearly everyone says when they are asked whether they understood, on the first page and then in the words of whoever is asked. All of it comes down to "Yes, yes, all right." */
+const NOD: Record<Language, Record<"start" | "patient" | "customer" | "grandmother", string>> = {
+  hi: { start: "हाँ हाँ, ठीक है।", patient: "जी, समझ में आ गया।", customer: "अच्छा अच्छा, चलो ठीक है।", grandmother: "हाँ बेटा, समझ गई।" },
+  bn: { start: "হ্যাঁ হ্যাঁ, ঠিক আছে।", patient: "আচ্ছা, বুঝেছি।", customer: "ও আচ্ছা, বেশ বেশ।", grandmother: "হ্যাঁ বাবা, বুঝলাম।" },
+  mr: { start: "हो हो, ठीक आहे.", patient: "बरं, समजलं.", customer: "अच्छा, चालेल चालेल.", grandmother: "हो बाळा, कळलं." },
+  te: { start: "సరే సరే, అర్థమైంది.", patient: "అలాగేనండి, తెలిసింది.", customer: "ఓహో, బాగుంది, సరే.", grandmother: "సరే నాన్నా, అర్థమైంది." },
+  ta: { start: "சரி சரி, புரிஞ்சுது.", patient: "ம், சரிங்க.", customer: "ஓ அப்படியா, சரி.", grandmother: "சரிப்பா, புரிஞ்சுது." },
+  gu: { start: "હા હા, સમજાઈ ગયું.", patient: "સારું, ખબર પડી ગઈ.", customer: "અચ્છા, ચાલો ઠીક છે.", grandmother: "હા બેટા, સમજી ગઈ." },
+  kn: { start: "ಸರಿ ಸರಿ, ಅರ್ಥ ಆಯ್ತು.", patient: "ಆಯ್ತು, ಗೊತ್ತಾಯ್ತು.", customer: "ಓ ಹೌದಾ, ಸರಿ ಬಿಡಿ.", grandmother: "ಹೂಂ ಮಗಾ, ತಿಳೀತು." },
+  ml: { start: "ശരി ശരി, മനസ്സിലായി.", patient: "ആ, അങ്ങനെ ചെയ്യാം.", customer: "ഓ, അതു ശരി.", grandmother: "ആ മക്കളേ, മനസ്സിലായി." },
+  od: { start: "ହଁ ହଁ, ବୁଝିଗଲି।", patient: "ଆଜ୍ଞା, ଠିକ୍ ଅଛି।", customer: "ଓହୋ, ହଉ ହଉ।", grandmother: "ହଁ ବାପା, ବୁଝିଲି।" },
+  pa: { start: "ਹਾਂ ਹਾਂ, ਠੀਕ ਹੈ।", patient: "ਜੀ, ਸਮਝ ਆ ਗਈ।", customer: "ਅੱਛਾ ਅੱਛਾ, ਚੰਗਾ ਜੀ।", grandmother: "ਹਾਂ ਪੁੱਤ, ਸਮਝ ਗਈ।" },
+};
+export const nod = (language: Language, who: string = "start") => (NOD[language] as Record<string, string>)[who] ?? NOD[language].start;
 /** What to ask then. It puts the blame for anything unclear on whoever explained: "I want to be sure I explained it well. What did you understand?" */
 export const SAY_BACK: Record<Language, string> = {
   hi: "मैंने ठीक से समझाया या नहीं, यह जानना है। आपने क्या समझा?", bn: "আমি ঠিকমতো বোঝাতে পারলাম কি না, দেখতে চাই। আপনি কী বুঝলেন, একটু বলুন তো?",

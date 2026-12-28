@@ -56,17 +56,20 @@ const said = (words: string[], from: number, to: number) => words.slice(from, to
 /**
  * Reads a model's lines, "3-4 | easier words | in English letters", and keeps what is safe to show.
  * Numbers are never touched, so that no dose changes, and a name or measure next to one is not either.
- * For news only words in English letters count.
+ * For news only words in English letters count. A model may repeat the word after its number, "2 heavy | ভারী | bhari"; a line whose word is
+ * not the one with that number is left out.
  */
+export const LINE = /^\W*(\d+)(?:\s*[-–]\s*(\d+))?(?:[ \t.):]+([^|\n]*?))?\s*\|/m;
 export function proposed(text: string, words: string[], letters: string, news = false): Hard[] {
   const own = new RegExp(`[${letters}]`), out: Hard[] = [], digit = (i: number) => /\p{N}/u.test(words[i] ?? "");
-  for (const m of text.matchAll(/^\W*(\d+)(?:\s*[-–]\s*(\d+))?\s*\|\s*([^|\n]*?)\s*(?:\|\s*([^|\n]*?)\s*\|?\s*)?$/gm)) {
+  for (const m of text.matchAll(new RegExp(`${LINE.source}\\s*([^|\\n]*?)\\s*(?:\\|\\s*([^|\\n]*?)\\s*\\|?\\s*)?$`, "gm"))) {
     const from = Number(m[1]) - 1, to = Number(m[2] ?? m[1]) - 1;
     if (from < 0 || to >= words.length || to < from || to - from > 3) continue;
     if (Array.from({ length: to - from + 3 }, (_, k) => from - 1 + k).some(digit)) continue;
     const span = words.slice(from, to + 1);
     if (news ? !span.some((w) => /\p{Script=Latin}/u.test(w)) : span.every((w) => EVERYDAY.has(root(w)))) continue;
-    const easy = m[3], roman = m[4] ?? "", heard = said(words, from, to);
+    const easy = m[4], roman = m[5] ?? "", heard = said(words, from, to);
+    if (m[3] && plain(m[3]) !== plain(heard)) continue;
     const good = own.test(easy) && easy.length <= 60 && !/\p{N}/u.test(easy) && plain(easy) !== plain(heard) && /\p{Script=Latin}/u.test(roman);
     out.push({ from, to, said: heard, ...(good ? { easy: { text: easy.normalize("NFC"), roman } } : {}), by: "ai" });
   }

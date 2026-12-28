@@ -1,15 +1,15 @@
 "use client";
 import type { CSSProperties } from "react";
-import { LESSONS, NOD } from "@/lib/explain/topics";
+import { LESSONS, nod } from "@/lib/explain/topics";
 import { LANGUAGES } from "@/lib/game/languages";
 import { learned, result } from "@/lib/practice/deck";
 import { Listener } from "../Listener";
-import { lessonOf, lessonsOf, need, NeedIcon, needs, part, person, PersonIcon, PlaceIcon, type Need, type NeedId } from "../places";
+import { lessonOf, lessonsOf, need, NeedIcon, needs, part, person, PersonIcon, PlaceIcon, Tick, type Need, type NeedId } from "../places";
 import { useDeck } from "../practice/useDeck";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 import { useShown } from "../useShown";
-import { learnedIn, nextLesson, Tick } from "./Lesson";
+import { learnedIn, nextLesson } from "./Lesson";
 
 /** The page of one of the six problems: what goes wrong, what you learn, the lessons, and the other things to do about it. Nothing here belongs to another problem. */
 export function Problem({ id }: { id: NeedId }) {
@@ -23,7 +23,7 @@ export function Problem({ id }: { id: NeedId }) {
         <p className="lead">{t(x.problem)}</p>
         <p className="skill"><small>{t("What you learn")}</small>{t(x.skill)}</p>
         {next >= 0 && <a className="main link" href={lessonOf(LESSONS[next])}>{t(begun ? "Next lesson" : "Start the first lesson")}</a>}</div>
-      <figure aria-hidden="true">{talks && <blockquote><small>{t("What they said")}</small><p lang={LANGUAGES[language].tag}>{NOD[language]}</p></blockquote>}<Listener of={x.of} mood={x.of === "child" ? "glad" : "puzzled"} /></figure>
+      <figure aria-hidden="true">{talks && <blockquote><small>{t("What they said")}</small><p lang={LANGUAGES[language].tag}>{nod(language, x.of)}</p></blockquote>}<Listener of={x.of} mood={x.of === "child" ? "glad" : "puzzled"} /></figure>
     </section>
     {talks && <section className="part-of"><h2>{t("Choose a lesson")}</h2>
       {done > 0 && <div className="so-far"><i style={{ "--part": done / lessons.length } as CSSProperties} /><span>{t("Learned: {n} of {all}", { n: num(done), all: num(lessons.length) })}</span></div>}
