@@ -17,7 +17,7 @@ export function Landing({ from, alert, agreed, onTalk, onUpload, onSample, onFor
     <Top at="mirror" />
     <section className="first">
       <h1>{t("How much of your {language} is {language}?")}</h1>
-      <Example words={example(language).map((w) => ({ ...w, to: native(w, language) }))} of="me" label={t("Example: the borrowed words of a sentence turn into {language}")} />
+      <Example words={example(language).map((w) => ({ ...w, to: native(w, language) }))} of="me" borrowed label={t("Example: the borrowed words of a sentence turn into {language}")} />
       <div className="act">
         {alert}
         <div className="doors"><button className="main" onClick={onTalk}><span className="with-mic"><MicIcon />{t("Start talking")}</span></button>

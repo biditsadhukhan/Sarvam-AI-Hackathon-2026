@@ -124,7 +124,7 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, onEnd, chil
   const points = topic && heard.points ? took(topic, heard.points, cleared) : null, last = turns.findLastIndex((x) => !x.me), silent = once(heard.hard).filter((h) => !asks.some((g) => "word" in g && g.word === h.said));
   return <section className={`meet hue-${person(who).hue}`}>
     <ol ref={list} aria-live="polite">{turns.map((x, i) => <li key={i} className={x.me ? "me" : i === last && phase !== "waiting" ? "them now" : "them"}>
-      {!x.me && (i === last && phase !== "waiting" ? <span className="portrait"><Face of={who} mood={phase === "listening" ? "listening" : x.mood!} /></span> : <PersonIcon of={who} />)}
+      {!x.me && (i === last && phase !== "waiting" ? <span className="portrait"><Face of={who} mood={phase === "listening" ? "listening" : x.mood!} nods={phase === "nod"} /></span> : <PersonIcon of={who} />)}
       <div><p lang={tag}>{x.text}</p>{screens === "en" && x.english && <p className="gloss" lang="en">{x.english}</p>}
         {x.audio && <button className="plain" onClick={() => hear(x.audio)}>{t("Hear it again")}</button>}
         {x.note && <small className={x.warn ? "warn" : undefined}>{t(x.note)}</small>}</div></li>)}

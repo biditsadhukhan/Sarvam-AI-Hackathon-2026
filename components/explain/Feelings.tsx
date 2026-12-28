@@ -28,7 +28,7 @@ export function Feelings({ scene }: { scene: SceneId }) {
     <p className="lead">{scene === "did" ? home : t("People do not understand by the words alone.")} {t("Tap a feeling, and hear how the same sentence means something else.")}</p>
     <div className="felt"><blockquote><p lang={tag}>{said.said[language]}</p>{screens !== language && <small>{t(said.english)}</small>}</blockquote>
       <ul>{FEELINGS.map((f) => <li key={f.id} className={`hue-${f.hue}`}><button aria-pressed={on === f.id} onClick={() => hear(f.id)}>
-        <svg className="feel-face" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />{FACES[f.id]}</svg>
+        <svg className={`feel-face as-${f.id}`} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />{FACES[f.id]}</svg>
         <span><b>{t(f.name)}</b>{t(said.means[f.id])}</span>
         <svg className="sound" viewBox="0 0 24 24" aria-hidden="true">{on === f.id ? <path className="bars" d="M5 10v4M9.7 6v12M14.3 8v8M19 10v4" /> : <path d="M8 5.500v13l10.5-6.500z" />}</svg></button></li>)}</ul></div>
     {scene === "came" && <p className="so">{home}</p>}
