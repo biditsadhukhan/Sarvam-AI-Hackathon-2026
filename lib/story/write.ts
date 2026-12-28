@@ -2,7 +2,7 @@ import "server-only";
 import { nfc } from "@/lib/letters";
 import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { sarvam } from "@/lib/server";
-import { clean, ending, FEELS, has, type Part, script, SOUNDS } from "./parts";
+import { type Acted, clean, ending, FEELS, has, type Part, script, SOUNDS } from "./parts";
 
 const NARRATOR = "ritu_hi_kids"; // one of Pro's voices for children's stories; it reads all ten languages
 const TRIES = 3;
@@ -50,9 +50,9 @@ export async function write(words: readonly string[], note: string, language: La
 }
 
 /** The line performed by Bulbul v4 Pro, about 2 seconds. Pro is in limited access and takes few calls at once, so Flash, which reads without acting, stands in. */
-export async function perform(part: Part, language: Language) {
+export async function perform(part: Acted, language: Language, speaker = NARRATOR) {
   const call = async (model: string, text: string) => {
-    const { audios } = await sarvam("/text-to-speech", { model, text, language_code: LANGUAGES[language].code, speaker: NARRATOR, pace: .9, output_audio_codec: "mp3" }, 40_000);
+    const { audios } = await sarvam("/text-to-speech", { model, text, language_code: LANGUAGES[language].code, speaker, pace: .9, output_audio_codec: "mp3" }, 40_000);
     return Buffer.from(audios[0], "base64");
   };
   try { return { audio: await call("bulbul:v4-pro", script(part)), acted: true }; }

@@ -4,21 +4,21 @@ Ready to copy into the update form, the submission and posts. Track: **Learn a N
 
 ## One line
 
-You explained it. Did they understand? Akshara teaches you to explain things so that people really follow you, out loud and in ten Indian languages.
+Understanding starts in your own language. Akshara teaches you to say things so that people understand what you mean, out loud and in ten Indian languages.
 
 ## The problem
 
-Many people nod even when they did not follow. The patient goes home without knowing which medicine to take. The customer signs, and learns what is not covered when they need the money. A grandmother does not know what an OTP is for, but the caller who asks for it does. Neither side notices it. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute.
+We speak, and believe that others understand it the way we mean it. Often they do not, even in the same language, and many people nod all the same. The patient goes home without knowing which medicine to take. The customer signs, and learns what is not covered when they need the money. A grandmother does not know what an OTP is for, but the caller who asks for it does. Someone who knows technology opens a project on GitHub and cannot follow it, because it is explained in English. A child speaks its mother tongue but cannot read it. Often nobody notices. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute.
 
 ## What we built
 
-A tutor for one skill: explaining. It covers six problems with one cause, which is that someone is left out by words they do not know.
+A tutor for one skill: explaining. It covers six problems with one cause: the knowledge or the feeling is there, but the words do not reach the person.
 
 1. At the clinic: explain an illness and its medicines
 2. Selling insurance: explain a policy before it is signed
 3. With your grandmother: explain fake calls, phone payments and AI
 4. When code is explained in English: read a real GitHub or GitLab project in your own language, line by line
-5. With your child: teach the first letters, from your own day
+5. With your child: teach the first letters, from your own day, and hear one sentence in four feelings, acted by Bulbul v4 Pro
 6. In your own words: find the everyday words you have replaced with English ones
 
 You explain something out loud. The words that this listener may not know are marked. Then the listener, played by AI, nods, as people do. You ask what she understood, she asks back, and you answer. The hard words you used come back as practice until the easy ones come first.

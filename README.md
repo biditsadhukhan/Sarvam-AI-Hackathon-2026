@@ -1,8 +1,8 @@
 # Akshara
 
-**You explained it. Did they understand?**
+**Understanding starts in your own language.**
 
-Many people nod even when they did not follow. Akshara teaches you to explain things so that they really understand. You practise out loud, in your own language, with someone who nods first and only then tells you what they did not get.
+You explained it. Did they understand? We speak, and believe that others understand it the way we mean it. Often they do not, even in the same language. Akshara teaches you to say it in words they understand. You practise out loud, in your own language, with someone who nods first and only then tells you what they did not get.
 
 **[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 1:42](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp)
 
@@ -14,7 +14,13 @@ Many people nod even when they did not follow. Akshara teaches you to explain th
 
 ## Six problems, one cause
 
-Each time, someone is left out by words they do not know. So there are six things to learn here, each on a page of its own.
+The knowledge is there. The feeling is there. But the words do not reach the person. That happens in three ways:
+
+- **You explain to someone** (1 to 3). You know what you mean. They may understand something else.
+- **Someone explains to you** (4). What stops you is not the subject. It is the language: you know technology, but the project you open is explained in English.
+- **You pass your language on** (5 and 6). We first heard love, worry and anger in our mother tongue. Letters, stories and everyday words keep it close.
+
+Each of the six has a page of its own.
 
 [![The first page: a sentence with three hard words, what the patient thinks, and what she says: yes, yes, all right](docs/first-page.png)](https://akshara.biditsadhukhan.in)
 
@@ -26,6 +32,10 @@ Each time, someone is left out by words they do not know. So there are six thing
 | [**4. When code is explained in English**](https://akshara.biditsadhukhan.in/code) | You can think like a programmer, but almost every explanation of code is in English. | Read a real project, line by line | [Read code in your own language](https://akshara.biditsadhukhan.in/code) |
 | [**5. With your child**](https://akshara.biditsadhukhan.in/child) | The child speaks your language at home, but cannot read its letters. | Teach the first letters, from your own day | [Letters](https://akshara.biditsadhukhan.in/letters), [Story time](https://akshara.biditsadhukhan.in/stories) |
 | [**6. In your own words**](https://akshara.biditsadhukhan.in/own-words) | You start a sentence in your language, and English words slip in. | Find your own everyday words again | [Which words do I borrow?](https://akshara.biditsadhukhan.in/mirror) |
+
+### Same words, four feelings
+
+What people understand is in the voice too, and a child picks that up at home. On the first page, "Oh, you came." is said happy, sad, angry and scared, in all ten languages, with what it means each time. [With your child](https://akshara.biditsadhukhan.in/child) does the same with what a parent says: "What did you do?" Bulbul v4 Pro acts it. The app lets you hear a feeling. It does not judge the feeling in your own voice, because speech to text gives it only the words.
 
 ## How a lesson goes
 
@@ -66,7 +76,7 @@ Paste the link of a public project on GitHub or GitLab.
 
 ## Why this is a real problem
 
-Neither side notices it.
+When someone does not understand, often nobody notices it. The first page shows the first two as "Did you know?".
 
 - **The speaker does not.** [88% of 82 young doctors](https://pubmed.ncbi.nlm.nih.gov/23577746/) said that they use plain language. With a patient, they then used about two medical terms every minute (USA, 2013).
 - **The listener does not.** When patients had not fully understood what they were told, [they noticed it only 20% of the time](https://pubmed.ncbi.nlm.nih.gov/18619710/) (USA, 2009).
@@ -93,7 +103,7 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 
 | Model | What it does here | Where in the app | Code |
 | --- | --- | --- | --- |
-| **Bulbul v4 Pro** `bulbul:v4-pro` | Acts out children's stories: it laughs, whispers, gets scared and calls out | Story time, the family's own story | `lib/story/write.ts`, `scripts/stories.ts` |
+| **Bulbul v4 Pro** `bulbul:v4-pro` | Acts out children's stories: it laughs, whispers, gets scared and calls out. Says one sentence in four feelings | Story time, the family's own story, Same words, four feelings | `lib/story/write.ts`, `lib/feelings.ts`, `scripts/stories.ts` |
 | **Bulbul v4 Flash** `bulbul:v4-flash` | Everything that must answer at once: words, letters, the talk with a patient, code explained out loud, the voice guide | Explain, Code, Mirror, Letters, Games, Health, Guide | `app/api/speak`, `app/health/speak`, `lib/guide/ask.ts` |
 | **Saaras v4** `saaras:v4` | Hears every recording. Code-mixed mode keeps English words in Latin letters, the first clue to a borrowed word. For the guide it also finds out which language was spoken | Everywhere you speak | `lib/game/hear.ts`, `lib/guide/ask.ts` |
 | **Sarvam 105B** `sarvam-105b` | Picks a child's letter of the day, writes its rhyme, checks that a new story is safe for a child, and translated most of the screens | Letters, Story time | `app/api/page`, `lib/story/write.ts`, `scripts/translate.ts` |
@@ -185,7 +195,7 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 <details>
 <summary><b>Flow</b></summary>
 
-- **First page** (`components/explain/Tour.tsx`): the question, the six problems as six cards, how a lesson goes as a short demo that plays by itself (not with reduced motion), what is different, and what happens to your voice.
+- **First page** (`components/explain/Tour.tsx`): the motto and the question, the six problems as six cards in three groups (`WAYS` in `components/places.tsx`), one sentence in four feelings (`components/explain/Feelings.tsx`), two facts, how a lesson goes as a short demo that plays by itself (not with reduced motion), what is different, and what happens to your voice.
 - **A page for each problem** (`components/explain/Problem.tsx`): `/clinic`, `/insurance`, `/grandmother`, `/code`, `/child` and `/own-words`. What goes wrong, what you learn, its lessons with your progress, and what else there is for it. Nothing on it belongs to another problem. Below are the problems before and after it.
 - **Where you are**: a line under the bar on every other page, from the first page down, such as Home › 1. At the clinic › High blood pressure. On a phone it is one step, back to the page above.
 - **Lessons** (`components/explain/Lesson.tsx`) open below their problem, as in `/clinic/bp`. The course is `LESSONS` in `lib/explain/topics.ts`. What came across the first time and the best time is kept in the browser (`understood` in `lib/practice/deck.ts`).
@@ -311,7 +321,7 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 
 - **Ready stories** are in `data/stories.json`. `npm run stories` has Bulbul v4 Pro perform each line, has Saaras listen to the take, and keeps the closest of up to three. The recordings are in `public/stories`, so playing them needs no call and no wait.
 - **The family's own story**: when a parent tells what the child did today, the app also writes a story around the two words of the page. The parent reads and can change it before the child hears it. Pro performs it line by line while the lesson runs. If Pro is busy, Flash reads the line plainly.
-- **Six feelings and two sounds** are used: happy, sad, fear, confused, whisper, shout, a laugh and a sigh. Pro's other tags never reach it (`lib/story/parts.ts`), and tags typed into a story are refused.
+- **Six feelings and two sounds** are used: happy, sad, fear, confused, whisper, shout, a laugh and a sigh. Pro's other tags never reach a story (`lib/story/parts.ts`), and tags typed into one are refused. Only the two sentences in `lib/feelings.ts`, which `npm run stories` records too, are also said in anger.
 - Pro is in limited access: the API key needs it switched on by Sarvam. Without it, new stories are read by Flash, and the ready ones play as they are.
 - **Not checked yet**: AI helped write the stories, and no native speaker has read them.
 
