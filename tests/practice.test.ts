@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { once, type Hard } from "@/lib/explain/find";
-import { COURSE, example, lessonAt, LESSONS, NOD, SAY_BACK, topicsFor } from "@/lib/explain/topics";
+import { example, lessonAt, LESSONS, NOD, SAY_BACK, topicsFor } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 import { repeated } from "@/lib/game/repeat";
 import { addFirst, after, answered, due, EMPTY, firsts, forms, keep, known, learned, nextDay, parse, result, starters, understood } from "@/lib/practice/deck";
@@ -66,7 +66,7 @@ test("a lesson is learned when everything came across, and the first time stays 
   assert.deepEqual(parse(JSON.stringify({ cards: [], firsts: [], days: [] })).took, []); // what a browser kept before there were lessons
 });
 test("the lessons are the topics of all three listeners, each once, and she can nod in every language", () => {
-  assert.equal(LESSONS.length, COURSE.reduce((n, c) => n + topicsFor(c.listener).length, 0));
+  assert.equal(LESSONS.length, (["patient", "customer", "grandmother"] as const).reduce((n, who) => n + topicsFor(who).length, 0));
   assert.equal(new Set(LESSONS.map((l) => `${l.listener} ${l.topic.id}`)).size, LESSONS.length);
   LESSONS.forEach((l, i) => assert.equal(lessonAt(l.listener, l.topic.id), i));
   assert.equal(lessonAt("patient", "nothing"), -1);

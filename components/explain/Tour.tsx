@@ -9,13 +9,12 @@ import type { Text } from "@/lib/messages";
 import { due } from "@/lib/practice/deck";
 import { today } from "@/lib/store";
 import { Listener } from "../Listener";
-import { homeOf, lessonOf, needs, part, person, PersonIcon, PlaceIcon } from "../places";
+import { lessonOf, lessonsOf, NeedIcon, needs, part } from "../places";
 import { useDeck } from "../practice/useDeck";
 import { Fading } from "../Sketch";
 import { Top } from "../Top";
-import { useShown } from "../useAlso";
 import { choose, useSettings } from "../useSettings";
-import { Course, learnedCount, nextLesson } from "./Lesson";
+import { learnedIn, nextLesson } from "./Lesson";
 
 const STEPS: readonly (readonly [Text, Text])[] = [
   ["Say it", "Explain it out loud, as you normally would."],
@@ -69,32 +68,30 @@ const FOUND: readonly { figure: string; text: Text; from: Text; href: string }[]
 /** What sets the app apart, as the question that each kind of tool answers. */
 const OTHERS: readonly (readonly [Text, Text])[] = [["A speaking coach", "How do I sound?"], ["A translator", "How do I say it in another language?"], ["A study app", "Do I know it?"]];
 
-/** The first page: the problem in one look, the six places it shows up and what you learn in each, how a lesson goes, the lessons, and what is different. */
+/** The first page: the problem in one look, the six places it shows up, each with a page of its own, how a lesson goes, and what is different. */
 export function Tour() {
-  const { language, t, num } = useSettings(), [deck] = useDeck(), again = deck ? due(deck, language, today()).length : 0, shown = useShown();
-  const next = nextLesson(deck, language), done = learnedCount(deck, language), begun = done > 0 || !!deck?.took.some((x) => x.language === language);
-  useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, []); // the page is drawn after the browser looked for it
+  const { language, t, num } = useSettings(), [deck] = useDeck(), again = deck ? due(deck, language, today()).length : 0;
+  // Whoever has begun goes on with the same problem, and only then to the next one.
+  const last = deck?.took.findLast((x) => x.language === language)?.listener, same = last ? nextLesson(deck, language, last) : -1, next = same < 0 ? nextLesson(deck, language) : same;
+  useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1).replace("lessons", "problems"))?.scrollIntoView(); }, []); // the page is drawn after the browser looked for it, and the lessons used to be here
   return <main className="scene on-tour">
     <Top />
     <section className="opening">
       <div><p className="track"><b>Sarvam Year-End Hackathon</b><span>{t("Track: Learn a new skill")}</span></p>
         <h1>{t("You explained it. Did they understand?")}</h1>
         <p className="lead">{t("Many people nod even when they did not follow. {app} teaches you to explain so that they really understand. You practise out loud, in your own language.", { app: APP_NAME })}</p>
-        <div className="opening-do"><a className="main link" href={next < 0 ? "#lessons" : lessonOf(LESSONS[next])}>{t(next < 0 ? "All lessons" : begun ? "Next lesson" : "Start the first lesson")}</a>
+        <div className="opening-do"><a className="main link" href={next < 0 ? "#problems" : lessonOf(LESSONS[next])}>{t(next < 0 ? "All six problems" : last ? "Next lesson" : "Start the first lesson")}</a>
           {again > 0 ? <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a> : <a className="wide link" href="#problems">{t("See the six problems")}</a>}</div></div>
       <Nod />
     </section>
     <section id="problems"><h2>{t("Six problems, one cause")}</h2>
       <p className="lead">{t("Each time, someone is left out by words they do not know. So there are six things to learn here.")}</p>
-      <div className="needs">{needs.map((x, i) => <article key={x.id} className={`hue-${x.hue}`}>
-        <div className="need-head">{x.id === "code" ? <PlaceIcon of="code" /> : <PersonIcon of={x.of} />}<h3><b aria-hidden="true">{num(i + 1)}</b>{t(x.title)}</h3></div>
+      <div className="needs">{needs.map((x, i) => { const done = learnedIn(deck, language, x.of); return <a key={x.id} className={`hue-${x.hue}`} href={`/${x.id}`}>
+        <div className="need-head"><NeedIcon of={x} /><h3><b aria-hidden="true">{num(i + 1)}</b>{t(x.title)}</h3></div>
         <p>{t(x.problem)}</p>
         <p className="skill"><small>{t("What you learn")}</small>{t(x.skill)}</p>
-        <div className="need-do">{x.talk && <a href={homeOf(x.of)}>{t(person(x.of).does)}</a>}{shown(x.parts).map((p) => <a key={p} href={part(p).href}>{t(part(p).title)}</a>)}</div></article>)}</div></section>
+        <p className="need-do"><span>{t("Open")}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>{done > 0 && <small>{t("Learned: {n} of {all}", { n: num(done), all: num(lessonsOf(x).length) })}</small>}</p></a>; })}</div></section>
     <section id="how"><h2>{t("How a lesson goes")}</h2><Demo /></section>
-    <section id="lessons"><h2>{t("Choose a lesson")}</h2>
-      <div className="so-far"><i style={{ "--part": done / LESSONS.length } as React.CSSProperties} /><span>{t("Learned: {n} of {all}", { n: num(done), all: num(LESSONS.length) })}</span></div>
-      <Course /></section>
     <section id="different"><h2>{t("What is different here")}</h2>
       <div className="asks"><dl>{OTHERS.map(([who, asks]) => <div key={who}><dt>{t(who)}</dt><dd>{t(asks)}</dd></div>)}<div className="ours"><dt>{APP_NAME}</dt><dd>{t("Did they understand me?")}</dd></div></dl>
         <ul>{(["It listens for one person. A word can be easy for a customer and hard for your grandmother.", "It gives you an everyday word in the same language, not a translation.", "It brings back the hard words you used yourself, until the easy ones come first."] as const).map((x) => <li key={x}>{t(x)}</li>)}</ul></div>
