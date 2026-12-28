@@ -27,13 +27,13 @@ export function Top({ at, problem, here }: { at?: Place; problem?: NeedId; here?
     <dialog className="menu" ref={menu} aria-label={t("Menu")} onClick={(e) => { if (e.target === e.currentTarget) shut(); }}><div>
       <div className="menu-head"><b>{t("Menu")}</b><button className="burger" onClick={shut} aria-label={t("Close")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
       <nav>{needs.map((x, i) => <a key={x.id} className={`hue-${x.hue}`} href={`/${x.id}`} aria-current={x !== of ? undefined : last ? "true" : "page"}><NeedIcon of={x} /><span><b>{num(i + 1)}. {t(x.title)}</b><small>{t(x.skill)}</small></span></a>)}</nav>
-      <div className="menu-end">{link("words")}{link("guide")}
+      <div className="menu-end">{link("agent")}{link("words")}{link("guide")}
         {me?.open && <a className="wide link" href="/login">{who}</a>}</div>
     </div></dialog>
   </header>
   {(of || last) && <div className={`where hue-${of?.hue ?? "blue"}`}><nav aria-label={t("You are here")}><ol><li><a href="/">{t("Home")}</a></li>
     {title && <li>{last ? <a href={`/${of!.id}`}>{title}</a> : <span aria-current="page">{title}</span>}</li>}{last && <li><span aria-current="page">{last}</span></li>}</ol></nav>
-    {at && <HowTo key={at} of={at} greet />}</div>}</>;
+    {at && <HowTo key={at} of={at} greet={at !== "agent"} />}</div>}</>;
 }
 /** A sun or a moon in the bar. */
 function ThemeButton() {

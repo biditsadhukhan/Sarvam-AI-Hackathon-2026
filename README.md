@@ -4,15 +4,15 @@
 
 She said "yes". At home, the tablets are still in the box.
 
-Nobody lied, and nobody was careless. One person explained, the other said yes, and both believed that it had worked. Akshara is a place to practise that moment before it counts. You explain something out loud in your own language, see what the other person really understood and what they would do next, and say it again in words they know.
+Nobody lied, and nobody was careless. One person explained, the other said yes, and both believed that it had worked. Akshara is a place to practise that moment before it counts. You explain something out loud in your own language, see what the other person really understood and what they would do next, and say it again in words they know. And when you cannot be there, its agent talks to the real person for you, and keeps explaining until they can say it back.
 
-**[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 2 min 19 s](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp)
+**[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 2 min 19 s](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp) · [Let the agent explain it](https://akshara.biditsadhukhan.in/agent)
 
 [![A quick test: she says "Yes, understood", and you have three seconds to guess whether she did. Nope. One sentence said four ways has four meanings. Nine in ten young doctors said that they use simple words. Asked again, the patient takes high blood pressure for a lack of blood. The agent finds a hard word in its own version, and tries again](docs/demo.gif)](https://akshara.biditsadhukhan.in/demo.mp4)
 
 **Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Six everyday problems, ten lessons, ten Indian languages. Every bit of AI runs on Sarvam.
 
-[Why it matters](#i-explain-things-clearly-everyone-thinks-so) · [Fair questions](#fair-questions) · [What it does](#what-akshara-does) · [Six problems](#six-problems-one-gap) · [How a lesson goes](#how-a-lesson-goes) · [The agent](#the-agent-shows-its-work) · [A real person](#then-ask-a-real-person) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [For developers](docs/technical.md)
+[Why it matters](#i-explain-things-clearly-everyone-thinks-so) · [Fair questions](#fair-questions) · [What it does](#what-akshara-does) · [Six problems](#six-problems-one-gap) · [How a lesson goes](#how-a-lesson-goes) · [The agent](#the-agent-shows-its-work) · [The agent talks to a real person](#the-agent-explains-it-to-a-real-person) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [For developers](docs/technical.md)
 
 ## "I explain things clearly." Everyone thinks so
 
@@ -51,7 +51,9 @@ So hardly anyone complains, and hardly anyone practises. We learn to read, to wr
 
 **"Is this not talking down to people?"** No. It has nothing to do with how clever someone is. A professor may not know what a waiting period is, and a doctor may be lost in a page of code. Every one of us is the listener somewhere. Simple words also do not mean less: each lesson checks that the important points came across.
 
-**"A translator or a chatbot can do this."** They can change a text for you. They are not in the room when your mother asks what the doctor meant. Then it is you who has to find the words, and that takes practice.
+**"A translator or a chatbot can do this."** They can change a text for you. They are not in the room when your mother asks what the doctor meant. Then it is you who has to find the words, and that takes practice. A chatbot also stops when it has answered. It does not ask your mother what she understood.
+
+**"Should a computer explain a medicine to someone?"** Only what a person has written and approved. Our agent reads out your sentences and adds nothing. It says at the start that it is a computer, it gives no advice, and a question that your sentences do not answer comes back to you.
 
 **"Why should I care? I am not a doctor."** Think of the last time you helped your parents with their phone, told someone how to take a medicine, or explained your work to a new colleague. Did they understand, or did they say yes?
 
@@ -63,7 +65,7 @@ It lets you see the part that you normally never see: what happened to your word
 2. **You see what arrived.** The hard words are marked, she says back what she understood, and in three of the lessons you watch what she does next: she takes the tablet, or it stays in the box.
 3. **You say it again** in words she knows, and practise those words until they come first.
 
-When you are stuck, an agent shows how it would say it, and checks its own work. When you are ready, you send the same message to a real person, who says back what they understood.
+When you are stuck, an agent shows how it would say it, and checks its own work. When you are ready, you send the same message to a real person, who says back what they understood. And when the nurse, the insurance agent or the grandchild has no time to sit down with someone, the agent does it for them.
 
 **It is for** health workers, insurance agents, anyone who helps their parents with a phone, people who know technology but not the English it is explained in, and parents who want to pass their language on.
 
@@ -118,13 +120,29 @@ After your own try, and never before it, you can ask how the agent would say it.
 3. **It tries again** when something is wrong, up to three times. In the picture it finds that its own माह is still hard, and says महीने instead. You see every version, and what was wrong with it.
 4. **You decide.** Say it yourself, or use its text. What you left out is named, not added. If it cannot keep the meaning, it offers nothing.
 
-### Then ask a real person
+### The agent explains it to a real person
 
-AI only plays the listener. So send the same message to someone you know, on WhatsApp. They hear it, say back what they understood, and send you the answer. You see which of the three things reached them.
+A nurse sees the next patient. A grandson lives in another city. [The agent](https://akshara.biditsadhukhan.in/agent) takes over the part that nobody has time for: it stays until the other person has understood.
+
+[![You check the sentences, the agent explains them on a call, and you see point by point what came across](docs/agent-call.png)](https://akshara.biditsadhukhan.in/agent)
+
+1. **You write it once**, in English or in one of the ten languages, typed or spoken. The agent puts it in their language and in easier words. Under each line you read in English what it really says, and a sentence that may have changed is named.
+2. **You send it** through WhatsApp, Telegram, email or any other app on your phone, or you show a QR code across the desk.
+3. **They pick up.** It looks and sounds like a phone call, in their language, with no account and nothing to install. The agent says who sent it and that it is a computer, and explains your points.
+4. **It asks what they understood**, in their own words. A "yes, yes" does not count. What is missing or wrong is explained and asked again, up to two more times for each point.
+5. **Their answer comes back to you**: what was clear at once, what took another try, what is still not clear, and what they want to know from you.
+
+They can also answer in writing. Nothing is stored: the message and the answer are inside the links themselves. A sender can start from a lesson, from a message shared into Akshara from another app, or from the page itself.
+
+**A real phone call**, for someone without a smartphone, is built with Sarvam Voice Agents and switched off. It needs a rented number, and we have not rung a phone with it yet. [How to turn it on](docs/phone.md).
+
+### Or practise first, and then ask them yourself
+
+In a lesson, AI only plays the listener. So send the same message to someone you know, on WhatsApp. They hear it, say back what they understood, and send you the answer. You see which of the three things reached them.
 
 [![What a listener understood: 2 of 3. That the medicine has to be taken every day did not come across](docs/real-person.png)](https://akshara.biditsadhukhan.in/clinic/bp)
 
-They need no account, and the page is in their language. The app stores nothing: the message and the answer are inside the links themselves.
+They need no account, and the page is in their language.
 
 ## Read code in your own language
 
@@ -148,6 +166,7 @@ Paste the link of a public project on GitHub or GitLab.
 | **Akshara** | **Did they understand me?** |
 
 - **Its agent does not get the last word.** It shows what was wrong with its own versions, and offers nothing when none of them keeps the meaning.
+- **It does not stop at saying it.** The agent asks for their own words, explains the missing part again, and tells you what did not come across.
 - **It listens for one person.** A word can be easy for a customer and hard for your grandmother. औषधि is pure Hindi and hard for many patients; "BP" is English and easy.
 - **It gives you an everyday word in the same language,** not a translation.
 - **It brings back the hard words you used yourself,** until the easy ones come first.
@@ -169,7 +188,8 @@ These studies show that the problem exists. They do not show that Akshara solves
 3. Tap **Did they understand?** She nods. Tap **Ask what they understood**, and she asks her first question, with the English under it. Tap **Give me an answer**, or answer yourself.
 4. At the end you see what she took away. **Practise** brings back the hard words.
 5. To see the agent, open [the lesson](https://akshara.biditsadhukhan.in/clinic/bp) again, tap **Write it instead** and paste उच्च रक्तचाप के रोगियों को नियमित रूप से औषधि का सेवन करना चाहिए और नमक कम खाना चाहिए। पुनः जाँच हेतु अगले माह आएं। Tap **Check it**, then **Show me**.
-6. Open [a small AI project in Hindi](https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd). Tap **Listen to the walk**, then a part of the map, a file, and a line.
+6. To hear the agent talk to a real person, open [Let the agent explain it](https://akshara.biditsadhukhan.in/agent), choose who it is for, and tap **Fill in an example**, then **Get it ready**. Write your name and tap **Hear it first, as they will**. Answer in writing, say only half of it, and see what the agent does.
+7. Open [a small AI project in Hindi](https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd). Tap **Listen to the walk**, then a part of the map, a file, and a line.
 
 Lost? Tap **Talk to me**, the button at the top, or in the corner on a phone, and ask out loud in your own language.
 
@@ -182,7 +202,7 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 - **It plays the listener**: Gemma 4, on Sarvam, finds the hard words, asks back, and explains code.
 - **It takes care of a child's page**: Sarvam 105B picks the letter of the day and checks that a new story is safe for a child.
 - **It checks that nothing was lost**: Prism and Sarvam Translate compare the simple message with the first one.
-- **It drives the agent**: Gemma 4 writes each version, and Prism has to agree that nothing was lost.
+- **It drives the agent**: Gemma 4 writes each version, and Prism has to agree that nothing was lost. With a real person, Bulbul speaks, Saaras listens, and Gemma 4 decides point by point what came across.
 - **It reads paper**: Document AI copies prescriptions and leaflets.
 - **And more**: Mayura, Dictate, Language ID, Transliterate and instant voice cloning.
 
@@ -192,6 +212,7 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 - **We wrote those tests ourselves. No health worker, insurance expert or native speaker has checked the word lists yet.** Each suggestion shows whether it came from a person, our own list or AI.
 - We gave the agent 16 formal messages in eight languages. 14 came out clear, 1 was offered with its hard words named, and for 1 it offered nothing. AI made these checks too, and they can let a changed meaning or bad grammar through. No native speaker has read its versions yet.
 - The listener is played by AI. A real person may understand more, or less. You can ask one, but AI also compares their answer with the lesson, and it can be wrong. On 11 answers we wrote ourselves in Hindi, Bengali and Tamil it was right each time.
+- The agent that talks to real people judged 24 other answers in these three languages as we expected, "yes, I understood" and wrong times of day among them. On its first try in Hindi, a translation turned "even when you feel well" into "until you feel well". So every translated sentence is now put back into English and compared. In 20 pairs we wrote, it found all 10 changes and doubted none of the 10 good ones. That is a small test, and the sender still has to read every line. **It has not yet explained anything to a patient or a customer.**
 - What the app says about code is written by AI and can be wrong. The page says so.
 - The app never changes your message by itself. The agent offers another version when you ask for it, and only one with the same numbers, checked by plain code. It does not reword insurance policies or prescriptions. The other checks are made by AI and can miss something, so read it first. A person decides.
 - It was tested with generated voices, not yet with real speakers or on a real phone. Nobody has used it for weeks yet, so we do not know how fast people improve.

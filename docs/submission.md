@@ -29,6 +29,8 @@ It starts with a story you play. She says yes, you guess what she will do, and y
 
 In a lesson you explain something out loud yourself. The words that this listener may not know are marked. Then the listener, played by AI, nods, as people do. You ask what she understood, she asks back, and you answer. The hard words you used come back as practice until the easy ones come first. At the end you see what she does with what you told her, and your first time beside this time. An agent can show how it would say it: it drafts, checks its own work for lost meaning, changed numbers and hard words, tries again, and offers nothing when it is not sure. And you can send the same message to a real person on WhatsApp, who says back what they understood.
 
+When the nurse, the insurance agent or the grandchild cannot be there, the agent does it for them. They write the message once and send a link through WhatsApp, Telegram, email or a QR code. The other person picks up, as on a phone call, and hears it in their language. The agent asks what they understood, explains the missing part again, and sends the answer back, point by point. It says that it is a computer, adds nothing of its own, and passes questions on.
+
 ## What is different
 
 A speaking coach asks how you sound. A translator asks how to say it in another language. A study app asks whether you know it. Akshara asks whether they understood you.
@@ -45,5 +47,6 @@ No study has shown yet that Akshara makes people easier to understand. No doctor
 
 - App: https://akshara.biditsadhukhan.in
 - Film, 2 min 19 s: https://akshara.biditsadhukhan.in/demo.mp4
+- The agent for a real person: https://akshara.biditsadhukhan.in/agent
 - First lesson: https://akshara.biditsadhukhan.in/clinic/bp
 - A project explained in your language: https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd

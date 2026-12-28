@@ -14,12 +14,14 @@
     "mirror-test": "tsx --conditions=react-server scripts/mirror_test.ts",
     "explain-test": "tsx --conditions=react-server scripts/explain_test.ts",
     "message-test": "tsx --conditions=react-server scripts/message_test.ts",
-    "clear-test": "tsx --conditions=react-server scripts/clear_test.ts"
+    "clear-test": "tsx --conditions=react-server scripts/clear_test.ts",
+    "agent-test": "tsx --conditions=react-server scripts/agent_test.ts"
   },
   "dependencies": {
     "mediabunny": "^1.66.8",
     "next": "^16.5.3",
     "pg": "^8.23.1",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1"
