@@ -10,6 +10,7 @@ import { due } from "@/lib/practice/deck";
 import { today } from "@/lib/store";
 import { Listener } from "../Listener";
 import { lessonOf, lessonsOf, NeedIcon, needs, part } from "../places";
+import { Powered } from "../Powered";
 import { useDeck } from "../practice/useDeck";
 import { Fading } from "../Sketch";
 import { Top } from "../Top";
@@ -77,7 +78,7 @@ export function Tour() {
   return <main className="scene on-tour">
     <Top />
     <section className="opening">
-      <div><p className="track"><b>Sarvam Year-End Hackathon</b><span>{t("Track: Learn a new skill")}</span></p>
+      <div><Powered plain />
         <h1>{t("You explained it. Did they understand?")}</h1>
         <p className="lead">{t("Many people nod even when they did not follow. {app} teaches you to explain so that they really understand. You practise out loud, in your own language.", { app: APP_NAME })}</p>
         <div className="opening-do"><a className="main link" href={next < 0 ? "#problems" : lessonOf(LESSONS[next])}>{t(next < 0 ? "All six problems" : last ? "Next lesson" : "Start the first lesson")}</a>
