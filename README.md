@@ -12,16 +12,16 @@ Many people nod even when they did not follow. Akshara teaches you to explain th
 
 ## Six problems, one cause
 
-Each time, someone is left out by words they do not know. So there are six things to learn here.
+Each time, someone is left out by words they do not know. So there are six things to learn here, each on a page of its own.
 
 | | The problem | What you learn | Where |
 | --- | --- | --- | --- |
-| **1. At the clinic** | The patient nods. At home they do not know which medicine to take, or why. | Explain an illness and its medicines | [Four lessons](https://akshara.biditsadhukhan.in/#lessons), [Explain a prescription](https://akshara.biditsadhukhan.in/health) |
-| **2. Selling insurance** | The customer signs. What is not covered comes out only when they need the money. | Explain a policy before it is signed | [Three lessons](https://akshara.biditsadhukhan.in/#lessons) |
-| **3. With your grandmother** | She does not know what an OTP is for. The caller who asks for it knows that. | Explain fake calls, phone payments and AI | [Three lessons](https://akshara.biditsadhukhan.in/#lessons), [the challenge](https://akshara.biditsadhukhan.in/challenge) |
-| **4. When code is explained in English** | You can think like a programmer, but almost every explanation of code is in English. | Read a real project, line by line | [Read code in your own language](https://akshara.biditsadhukhan.in/code) |
-| **5. With your child** | The child speaks your language at home, but cannot read its letters. | Teach the first letters, from your own day | [Letters](https://akshara.biditsadhukhan.in/letters), [Story time](https://akshara.biditsadhukhan.in/letters?stories) |
-| **6. In your own words** | You start a sentence in your language, and English words slip in. | Find your own everyday words again | [Which words do I borrow?](https://akshara.biditsadhukhan.in/mirror) |
+| [**1. At the clinic**](https://akshara.biditsadhukhan.in/clinic) | The patient nods. At home they do not know which medicine to take, or why. | Explain an illness and its medicines | [Four lessons](https://akshara.biditsadhukhan.in/clinic), [Explain a prescription](https://akshara.biditsadhukhan.in/health) |
+| [**2. Selling insurance**](https://akshara.biditsadhukhan.in/insurance) | The customer signs. What is not covered comes out only when they need the money. | Explain a policy before it is signed | [Three lessons](https://akshara.biditsadhukhan.in/insurance) |
+| [**3. With your grandmother**](https://akshara.biditsadhukhan.in/grandmother) | She does not know what an OTP is for. The caller who asks for it knows that. | Explain fake calls, phone payments and AI | [Three lessons](https://akshara.biditsadhukhan.in/grandmother), [the challenge](https://akshara.biditsadhukhan.in/challenge) |
+| [**4. When code is explained in English**](https://akshara.biditsadhukhan.in/code) | You can think like a programmer, but almost every explanation of code is in English. | Read a real project, line by line | [Read code in your own language](https://akshara.biditsadhukhan.in/code) |
+| [**5. With your child**](https://akshara.biditsadhukhan.in/child) | The child speaks your language at home, but cannot read its letters. | Teach the first letters, from your own day | [Letters](https://akshara.biditsadhukhan.in/letters), [Story time](https://akshara.biditsadhukhan.in/stories) |
+| [**6. In your own words**](https://akshara.biditsadhukhan.in/own-words) | You start a sentence in your language, and English words slip in. | Find your own everyday words again | [Which words do I borrow?](https://akshara.biditsadhukhan.in/mirror) |
 
 ## How a lesson goes
 
@@ -74,7 +74,7 @@ These show that the problem exists. They do not show that Akshara solves it: tha
 
 ## Try it in two minutes, without a microphone or a keyboard
 
-1. Open [the first lesson](https://akshara.biditsadhukhan.in/?to=patient&lesson=bp) and tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
+1. Open [the first lesson](https://akshara.biditsadhukhan.in/clinic/bp) and tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
 2. Tap **Did they understand?** She nods. Tap **Ask what they understood**, and she asks her first question, with the English under it. Tap **Give me an answer**, or answer yourself.
 3. At the end you see what she took away. **Practise** brings back the hard words.
 4. Open [a small AI project in Hindi](https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd). Tap **Listen to the walk**, then a part of the map, a file, and a line.
@@ -167,24 +167,26 @@ Every call to Sarvam counts against three limits in `lib/server.ts`: one for eac
 
 `components/Listener.tsx` draws the six people, with a face that shows whether they follow, and `components/Sketch.tsx` has the drawings of the prescription and practice pages.
 
-The people, the parts and the six problems are listed once in `components/places.tsx`: the first page, the menu and the line under the bar all come from it. The listeners speak with women's voices, so they are drawn as women.
+The people, the parts and the six problems are listed once in `components/places.tsx`: the first page, the page of each problem, its addresses, the menu and the line under the bar all come from it. The listeners speak with women's voices, so they are drawn as women.
 
 The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange always marks a word that may be hard for the listener, and green the word to say instead. The one button to press next is green in the light look and white in the dark one, which is a neutral charcoal. The app follows the device, and the sun or moon in the bar changes it by hand; `components/theme.ts` does that, and every colour is named twice at the top of `app/globals.css`. Shared type and buttons are in the same file, and the game's own parts are in `app/game/game.css`. A picture is a list of flat shapes in `components/Picture.tsx` or `components/game/GamePicture.tsx`, drawn by `components/Strokes.tsx`. The type is Anek by Ek Type (OFL, from Google Fonts), one design for English and all ten scripts. The two signatures in the footer are set in Allura (also OFL).
 
 ## Flow
 
-- **First page** (`components/explain/Tour.tsx`): the question, the six problems, how a lesson goes as a short demo that plays by itself (not with reduced motion), the ten lessons, what is different, and what happens to your voice.
-- **Lessons** (`components/explain/Lesson.tsx`) open at `/?to=patient&lesson=bp`. The course is `COURSE` in `lib/explain/topics.ts`. What came across the first time and the best time is kept in the browser (`understood` in `lib/practice/deck.ts`).
-- **Explaining to someone** (`components/explain/Home.tsx`) opens at `/?to=grandmother`: who you are talking to, what you want to do, and one button. An example (`components/Example.tsx`, with the sentences of `lib/explain/hero.ts`) shows one sentence with hard words and again with everyday ones; no native speaker has checked it.
-- **How to use it** (`components/HowTo.tsx`): three steps for every part, on its tile and at the top of its page, with **Hear it** to have the part explained aloud. The card opens by itself the first time someone visits a part; the browser remembers which were seen.
+- **First page** (`components/explain/Tour.tsx`): the question, the six problems as six cards, how a lesson goes as a short demo that plays by itself (not with reduced motion), what is different, and what happens to your voice.
+- **A page for each problem** (`components/explain/Problem.tsx`): `/clinic`, `/insurance`, `/grandmother`, `/code`, `/child` and `/own-words`. What goes wrong, what you learn, its lessons with your progress, and what else there is for it. Nothing on it belongs to another problem. Below are the problems before and after it.
+- **Where you are**: a line under the bar on every other page, from the first page down, such as Home › 1. At the clinic › High blood pressure. On a phone it is one step, back to the page above.
+- **Lessons** (`components/explain/Lesson.tsx`) open below their problem, as in `/clinic/bp`. The course is `LESSONS` in `lib/explain/topics.ts`. What came across the first time and the best time is kept in the browser (`understood` in `lib/practice/deck.ts`).
+- **Something of your own** opens at `/clinic/own`, `/insurance/own` or `/grandmother/own`, so the page already knows who listens, and the news at `/own-words/news`. An example (`components/Example.tsx`, with the sentences of `lib/explain/hero.ts`) shows one sentence with hard words and again with everyday ones; no native speaker has checked it.
+- **How to use it** (`components/HowTo.tsx`): three steps for every part, at the top of its page, with **Hear it** to have the part explained aloud. The card opens by itself the first time someone visits a part; the browser remembers which were seen.
 - **One path** (`components/explain/Explain.tsx`): say it, see it, answer them, remember it. `components/Steps.tsx` shows where you are, here and in the prescription helper.
 - **Every part leads on** (`components/Onward.tsx`): from a clear message to practising its words and the prescription, from the mirror to someone who would miss those words, from the challenge back to explaining.
 - **The mirror's first screen** (`components/mirror/Landing.tsx`): a question, an example sentence with its borrowed words marked and again with native ones, and one button. The native words need endings to fit; those are in `lib/mirror/speech.ts` and no native speaker has checked them.
 - **Try an example** in the mirror sends `public/samples`, a generated recording of that sentence, through the same `POST /game/mirror` as a real one. `npm run samples` makes the recordings again after a change to the sentences.
 - **Talking**: the first time, one screen shows a question to talk about and asks for agreement. After that the button starts at once. The browser's back button returns to the first screen of the part.
-- **The bar at the top** (`components/Top.tsx`) is the same everywhere. Under it, each part says who it is for, with **Change** to choose someone else. Listen and repeat and Word games are left out while a language has no reviewed words.
+- **The bar at the top** (`components/Top.tsx`) is the same everywhere. Its menu has the six problems, your practice and the guide. Listen and repeat and Word games are left out while a language has no reviewed words.
 - **One yellow button** (`.main`) on a screen: the thing to do next.
-- Old links still work: `/explain` goes to the first page and `/game` to the mirror.
+- Old links still work: `/explain` goes to the first page, `/game` to the mirror, `/?to=patient&lesson=bp` to `/clinic/bp` and `/letters?stories` to `/stories`.
 
 ## Languages
 
@@ -268,7 +270,7 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 
 ## Story time
 
-`/letters?stories` has three tiny stories in each of the ten languages, about the two words of a letter: a spoon that cannot see until it puts on the glasses, a fox that meets itself in the river. The picture of whoever is speaking bounces, shivers or droops with the voice, and the letter's words are lit up in the text.
+`/stories` has three tiny stories in each of the ten languages, about the two words of a letter: a spoon that cannot see until it puts on the glasses, a fox that meets itself in the river. The picture of whoever is speaking bounces, shivers or droops with the voice, and the letter's words are lit up in the text.
 
 - **Ready stories** are in `data/stories.json`. `npm run stories` has Bulbul v4 Pro perform each line, has Saaras listen to the take, and keeps the closest of up to three. The recordings are in `public/stories`, so playing them needs no call and no wait.
 - **The family's own story**: when a parent tells what the child did today, the app also writes a story around the two words of the page. The parent reads and can change it before the child hears it. Pro performs it line by line while the lesson runs. If Pro is busy, Flash reads the line plainly.

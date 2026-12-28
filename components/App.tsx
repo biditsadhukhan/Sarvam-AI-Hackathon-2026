@@ -47,8 +47,9 @@ async function post(path: string, body: object) {
 
 const paper = (letter: string) => `paper-${(letter.codePointAt(0) ?? 0) % 6}`;
 
-export function App() {
-  const [screen, setScreen] = useState<Screen>("home");
+/** The letters, or with `stories` the stories: two pages that share the pages a family has made. */
+export function App({ stories }: { stories?: true }) {
+  const first: Screen = stories ? "stories" : "home", [screen, setScreen] = useState<Screen>(first);
   const { language, t, num, date } = useSettings();
   const abc = ABC[language], tag = LANGUAGES[language].tag;
   const [all, setAll] = useState<Page[]>([]); // the pages of every language
@@ -71,12 +72,12 @@ export function App() {
   const top = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!stories && new URLSearchParams(location.search).has("stories")) return location.replace("/stories"); // where the stories used to be
     const s = load();
     setAll(s.pages); setWarmed(s.warmedUp); setLoaded(true);
-    if (new URLSearchParams(location.search).has("stories")) setScreen("stories");
   }, []);
 
-  function go(to: Screen) { hush(); setProblem(""); setScreen(to); top.current?.scrollTo(0, 0); window.scrollTo(0, 0); }
+  function go(to: Screen) { hush(); setProblem(""); setScreen(to === "home" ? first : to); top.current?.scrollTo(0, 0); window.scrollTo(0, 0); }
   const play = (text: string) => say(text, language).catch((e: Error) => { if (e.name !== "NotAllowedError" && e.name !== "AbortError") setProblem(e.message === "Failed to fetch" ? "offline" : e.message); });
   function keep(next: Page[], warm = warmed) {
     setAll(next); setWarmed(warm);
@@ -188,7 +189,7 @@ export function App() {
         {loaded && <button className="main" onClick={startToday}>
           {needsWarmUp ? <>{t("Start today")} · <span lang={tag}>{latest!.letter}</span></> : t("Tell today's story")}</button>}
         {loaded && needsWarmUp && <p className="small">{t("First, last time's letter")}</p>}
-        <button className="wide" onClick={() => go("stories")}>{t("Story time")}</button>
+        <a className="wide link" href="/stories">{t("Story time")}</a>
         <button className="text" onClick={() => { setOpen(null); go("book"); }}>{t("Letter book")}{pages.length > 0 && ` · ${num(pages.length)}`}</button>
         </div>
         <div className="half">
@@ -286,7 +287,8 @@ export function App() {
       </>}
 
       {screen === "stories" && <>
-        <header>{back()}<h1>{t("Story time")}</h1></header>
+        <Top at="stories" />
+        <h1>{t("Story time")}</h1>
         <p className="lead">{t("Very short stories, told by a voice that laughs, whispers and calls out.")}</p>
         <div className="tiles">{[...pages.filter((p) => p.story?.length).reverse().map((p) => ({ id: p.id, page: p, story: storyOf(p)! })), ...ready(language).map((s) => ({ id: s.letter, page: undefined, story: s }))].map(({ id, page, story }) => {
           const pic = story.words.find((w) => hasPicture(w) || page?.words.find((x) => x.text === w)?.drawing);

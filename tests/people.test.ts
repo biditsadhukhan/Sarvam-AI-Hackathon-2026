@@ -1,16 +1,22 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { isPlace, person, PERSONS, personOf, PLACES, type Place } from "@/components/places";
+import { homeOf, lessonOf, lessonsOf, NEEDS, needOf, needs, PAGES, PERSONS, PLACES, slugsOf, type Place } from "@/components/places";
 import { hero } from "@/lib/explain/hero";
-import { topicsFor } from "@/lib/explain/topics";
+import { LESSONS } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 
-test("every part but the guide belongs to one person", () => {
-  for (const p of Object.keys(PLACES) as Place[]) assert.equal(PERSONS.filter((x) => person(x).also.includes(p)).length, p === "guide" ? 0 : 1, p);
-  assert.equal(personOf("health"), "patient");
+const PARTS = Object.keys(PLACES) as Place[];
+test("every part but the practice and the guide belongs to one problem", () => {
+  for (const p of PARTS) assert.equal(needs.filter((x) => x.parts.includes(p)).length, p === "guide" || p === "words" ? 0 : 1, p);
+  assert.equal(needOf("health")?.id, "clinic");
 });
-test("what is chosen first is something that person has", () => {
-  for (const p of PERSONS) { const { first, also, listener } = person(p); assert.ok(isPlace(first) ? also.includes(first) : listener && topicsFor(listener).some((t) => t.id === first), p); }
+test("every problem, lesson and part has an address of its own", () => {
+  const all: string[] = [...NEEDS.map((x) => `/${x.id}`), ...needs.flatMap((x) => slugsOf(x).map((slug) => `/${x.id}/${slug}`)), ...PARTS.filter((p) => p !== "code").map((p) => PLACES[p].href)];
+  assert.equal(new Set(all).size, all.length);
+  for (const to of [...LESSONS.map(lessonOf), ...PERSONS.map(homeOf)]) assert.ok(all.includes(to), to);
+  assert.equal(needs.flatMap(lessonsOf).length, LESSONS.length);
+  for (const id of PAGES) assert.ok(!existsSync(`app/${id}`), `a folder of that name would hide the page of ${id}`);
 });
 test("the home page has a sentence with hard words to turn in every language", () => {
   for (const l of LANGUAGE_LIST) {

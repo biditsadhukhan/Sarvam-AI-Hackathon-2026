@@ -7,6 +7,7 @@ import { linkOf, pageOf, readLink, type Repo } from "@/lib/code/link";
 import { LANGUAGES } from "@/lib/game/languages";
 import type { Text } from "@/lib/messages";
 import { PROBLEMS } from "../game/shared";
+import { Around } from "../explain/Problem";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 import { CodeMap, folderOf, nameOf, shortOf } from "./CodeMap";
@@ -50,7 +51,8 @@ export function Code() {
         <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem])}</p>}</div>
         <button className="main" disabled={busy || !draft.trim()}>{t(busy ? "Reading the project…" : "Open the project")}</button>
         <div className="tries-code"><span>{t("Or try one of these:")}</span>{TRY.map(([x, name]) => <button type="button" className="wide" key={x} disabled={busy} onClick={() => { setProblem(""); go(x); }}>{t(name)}</button>)}</div></form>
-    </section></main>;
+    </section>
+    <Around id="code" /></main>;
 }
 
 function Project({ link, repo, plan, file, line }: { link: string; repo: Repo; plan: Plan; file: string | null; line: number | null }) {

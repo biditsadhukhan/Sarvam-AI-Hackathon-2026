@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { LANGUAGE_LIST } from "@/lib/game/languages";
+import { needs, slugsOf } from "@/components/places";
 import { goes, isTopic, TOPIC_LIST, topicOf } from "@/lib/guide/topics";
 import { clean, has, script } from "@/lib/story/parts";
 import { ready } from "@/lib/story/ready";
@@ -36,7 +37,7 @@ test("a written story counts only with four good lines and both words", () => {
 });
 
 test("the voice guide knows which part a page belongs to, and its links are real pages", () => {
-  assert.equal(topicOf("/"), "explain"); assert.equal(topicOf("/mirror"), "mirror"); assert.equal(topicOf("/health"), "health"); assert.equal(topicOf("/challenge"), "challenge"); assert.equal(topicOf("/letters"), "letters"); assert.equal(topicOf("/login"), "board"); assert.equal(topicOf("/guide"), "app");
-  for (const id of TOPIC_LIST) { const to = goes(id)?.split("?")[0]; assert.ok(!to || existsSync(`app${to === "/" ? "" : to}/page.tsx`), id); }
+  assert.equal(topicOf("/"), "app"); assert.equal(topicOf("/clinic/bp"), "clinic"); assert.equal(topicOf("/clinic/own"), "explain"); assert.equal(topicOf("/insurance/own"), "explain"); assert.equal(topicOf("/child"), "letters"); assert.equal(topicOf("/stories"), "stories"); assert.equal(topicOf("/own-words"), "mirror"); assert.equal(topicOf("/mirror"), "mirror"); assert.equal(topicOf("/health"), "health"); assert.equal(topicOf("/challenge"), "challenge"); assert.equal(topicOf("/letters"), "letters"); assert.equal(topicOf("/login"), "board"); assert.equal(topicOf("/guide"), "app");
+  for (const id of TOPIC_LIST) { const to = goes(id); assert.ok(!to || existsSync(`app${to}/page.tsx`) || needs.some((x) => to === `/${x.id}` || slugsOf(x).some((slug) => to === `/${x.id}/${slug}`)), id); }
   assert.equal(isTopic("toString"), false);
 });

@@ -8,7 +8,7 @@ export function Onward({ to }: { to: Place | Person | (Place | Person)[] }) {
   const { t } = useSettings();
   return <section className="onward"><h2>{t("What next?")}</h2>
     <div className="cards">{[to].flat().map((x) => { const place = isPlace(x); return <a key={x} className={`hue-${place ? part(x).hue : person(x).hue}`} href={place ? part(x).href : homeOf(x)}>{place ? <PlaceIcon of={x} /> : <PersonIcon of={x} />}
-      <b>{t(place ? part(x).title : "Explain something to them")}</b><span>{t(place ? part(x).about : "See which of your words may be hard for your listener, and get easier ones.")}</span></a>; })}</div></section>;
+      <b>{t(place ? part(x).title : person(x).does!)}</b><span>{t(place ? part(x).about : "See which of your words may be hard for your listener, and get easier ones.")}</span></a>; })}</div></section>;
 }
 
 /** From how you speak to who has to understand it. */

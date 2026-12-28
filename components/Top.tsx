@@ -4,16 +4,19 @@ import { APP_NAME } from "@/lib/brand";
 import { useAccount } from "./account/useAccount";
 import { Languages } from "./FirstRun";
 import { HowTo } from "./HowTo";
-import { homeOf, needs, part, person, PersonIcon, personOf, PlaceIcon, type Place } from "./places";
-import { useShown } from "./useAlso";
+import { need, NeedIcon, needOf, needs, part, type NeedId, type Place } from "./places";
 import { flip, useTheme } from "./theme";
 import { useSettings } from "./useSettings";
 
-/** The bar on the first screen of every part. Without `at` it is the home page. Elsewhere a line under it says who the part is for, leads back to choosing, and says how to use it. */
-export function Top({ at }: { at?: Place }) {
-  const { t } = useSettings(), shown = useShown(), me = useAccount(), menu = useRef<HTMLDialogElement>(null);
-  const shut = () => menu.current?.close(), who = me?.player?.nickname || t("Log in"), to = at && personOf(at);
-  const link = (x: Place) => <a key={x} href={part(x).href} aria-current={x === at ? "page" : undefined}>{t(part(x).title)}</a>;
+/**
+ * The bar on the first screen of every page. Without `at` or `problem` it is the home page. Elsewhere a line under it says where you are, from the home page
+ * down, and every step but the last leads back there. `at` is a part of the app; `here` names something below a problem.
+ */
+export function Top({ at, problem, here }: { at?: Place; problem?: NeedId; here?: string }) {
+  const { t, num } = useSettings(), me = useAccount(), menu = useRef<HTMLDialogElement>(null);
+  const shut = () => menu.current?.close(), who = me?.player?.nickname || t("Log in"), of = problem ? need(problem) : at && needOf(at);
+  const last = here ?? (at && of?.id !== at ? t(part(at).title) : undefined), title = of && `${num(needs.indexOf(of) + 1)}. ${t(of.title)}`;
+  const link = (x: Place) => <a className="wide link" href={part(x).href} aria-current={x === at ? "page" : undefined}>{t(part(x).title)}</a>;
   return <><header className="top">
     <a className="brand" href="/"><Logo />{APP_NAME}</a>
     <Languages />
@@ -23,14 +26,14 @@ export function Top({ at }: { at?: Place }) {
     {/* A tap beside the list lands on the dialog itself and closes it. */}
     <dialog className="menu" ref={menu} aria-label={t("Menu")} onClick={(e) => { if (e.target === e.currentTarget) shut(); }}><div>
       <div className="menu-head"><b>{t("Menu")}</b><button className="burger" onClick={shut} aria-label={t("Close")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
-      <nav><p className="menu-learn"><a href="/#lessons" onClick={shut}>{t("All lessons")}</a>{link("words")}</p>
-        {needs.map((x) => <section key={x.id} className={`hue-${x.hue}`}>{x.id === "code" ? <PlaceIcon of="code" /> : <PersonIcon of={x.of} />}<div><b>{t(x.title)}</b>
-          {x.talk && <a href={homeOf(x.of)}>{t(person(x.of).does)}</a>}{shown(x.parts).map(link)}</div></section>)}</nav>
-      <div className="menu-end"><a className="wide link" href="/guide">{t("Guide")}</a>
+      <nav>{needs.map((x, i) => <a key={x.id} className={`hue-${x.hue}`} href={`/${x.id}`} aria-current={x !== of ? undefined : last ? "true" : "page"}><NeedIcon of={x} /><span><b>{num(i + 1)}. {t(x.title)}</b><small>{t(x.skill)}</small></span></a>)}</nav>
+      <div className="menu-end">{link("words")}{link("guide")}
         {me?.open && <a className="wide link" href="/login">{who}</a>}</div>
     </div></dialog>
   </header>
-  {to && <div className={`for-whom hue-${person(to).hue}`}><p className="talking"><PersonIcon of={to} /><span>{t(person(to).title)}</span><a href={homeOf(to)}>{t("Change")}</a></p><HowTo key={at} of={at!} greet /></div>}</>;
+  {(of || last) && <div className={`where hue-${of?.hue ?? "blue"}`}><nav aria-label={t("You are here")}><ol><li><a href="/">{t("Home")}</a></li>
+    {title && <li>{last ? <a href={`/${of!.id}`}>{title}</a> : <span aria-current="page">{title}</span>}</li>}{last && <li><span aria-current="page">{last}</span></li>}</ol></nav>
+    {at && <HowTo key={at} of={at} greet />}</div>}</>;
 }
 /** A sun or a moon in the bar. */
 function ThemeButton() {

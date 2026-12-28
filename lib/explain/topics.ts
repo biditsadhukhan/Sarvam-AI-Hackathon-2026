@@ -27,8 +27,7 @@ export const topic = (id: unknown, listener: Listener): Topic | undefined => top
 
 /** The course: every topic is a lesson, learned when the listener can say all of it back. Radio listeners cannot answer, so there is none for them. */
 export type Lesson = { listener: Exclude<Listener, "news">; topic: Topic };
-export const COURSE = [{ listener: "patient", title: "At the clinic" }, { listener: "customer", title: "Selling insurance" }, { listener: "grandmother", title: "With your grandmother" }] as const satisfies readonly { listener: Lesson["listener"]; title: Text }[];
-export const LESSONS: readonly Lesson[] = COURSE.flatMap(({ listener }) => topicsFor(listener).map((topic) => ({ listener, topic })));
+export const LESSONS: readonly Lesson[] = (["patient", "customer", "grandmother"] as const).flatMap((listener) => topicsFor(listener).map((topic) => ({ listener, topic })));
 export const lessonAt = (listener: Listener, id: string) => LESSONS.findIndex((l) => l.listener === listener && l.topic.id === id);
 
 /**

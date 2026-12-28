@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import { Explain } from "@/components/explain/Explain";
+import { Tour } from "@/components/explain/Tour";
 import "./game/game.css";
 
-export default function Home() { return <Suspense><Explain /></Suspense>; }
+export default function Home() { return <Tour />; }
