@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { APP_MOTTO, APP_NAME } from "@/lib/brand";
 import { hero } from "@/lib/explain/hero";
-import { LESSONS, nod } from "@/lib/explain/topics";
+import { LESSONS } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 import { TOPICS } from "@/lib/guide/topics";
 import type { Text } from "@/lib/messages";
@@ -17,6 +17,7 @@ import { Top } from "../Top";
 import { choose, useSettings } from "../useSettings";
 import { Feelings } from "./Feelings";
 import { learnedIn, nextLesson } from "./Lesson";
+import { Quick } from "./Quick";
 
 const STEPS: readonly (readonly [Text, Text])[] = [
   ["Say it", "Explain it out loud, as you normally would."],
@@ -25,17 +26,6 @@ const STEPS: readonly (readonly [Text, Text])[] = [
   ["Remember it", "Practise the easier words, until they are the first ones you think of."],
 ];
 const EACH_MS = 4500;
-
-/** The problem in one look: a formal sentence, a polite yes, and what stayed unclear behind it. */
-function Nod() {
-  const { language, t } = useSettings(), tag = LANGUAGES[language].tag, words = hero(language, "start"), end = /[\s।,.!?]+$/u;
-  return <figure className="nod hue-teal" aria-label={t("They nod. But did they understand?")}>
-    <blockquote className="mine"><small>{t("You said")}</small><p lang={tag}>{words.map((w, i) => <span key={i}>{w.to ? <mark>{w.text}</mark> : w.text} </span>)}</p></blockquote>
-    <div className="hers"><div className="thought"><small>{t("What they were thinking")}</small><p lang={tag}>{words.filter((w) => w.to).slice(0, 3).map((w) => <span key={w.text}>{w.text.replace(end, "")}?</span>)}</p></div>
-      <Listener of="patient" mood="puzzled" />
-      <blockquote><small>{t("What they said")}</small><p lang={tag}>{nod(language)}</p></blockquote></div>
-  </figure>;
-}
 
 /** The way through a lesson, with papers for an office as its example, played once when it comes into view. A tap on a step shows that one and stops the rest. */
 function Demo() {
@@ -72,7 +62,7 @@ const FACTS: readonly { of: number; hue: string; who: Text; text: Text; but: Tex
 /** What sets the app apart, as the question that each kind of tool answers. */
 const OTHERS: readonly (readonly [Text, Text])[] = [["A speaking coach", "How do I sound?"], ["A translator", "How do I say it in another language?"], ["A study app", "Do I know it?"]];
 
-/** The first page: the problem in one look, the six places it shows up, each with a page of its own, what the voice adds to the words, two facts, how a lesson goes, and what is different. */
+/** The first page: the problem to feel in a quick test, the six places it shows up, each with a page of its own, what the voice adds to the words, two facts, how a lesson goes, and what is different. */
 export function Tour() {
   const { language, t, num } = useSettings(), [deck] = useDeck(), again = deck ? due(deck, language, today()).length : 0;
   // Whoever has begun goes on with the same problem, and only then to the next one.
@@ -81,13 +71,13 @@ export function Tour() {
   return <main className="scene on-tour">
     <Top />
     <section className="opening">
-      <div><Powered />
+      <div className="say"><Powered />
         <p className="motto">{t(APP_MOTTO)}</p>
-        <h1>{t("You explained it. Did they understand?")}</h1>
-        <p className="lead">{t("You feel you explained it. They feel they understood. But there is often a gap between the two, even in the same language. {app} helps you see that gap and close it, in your own language.", { app: APP_NAME })}</p>
+        <h1>{t("You explained it. Did they understand?")}</h1></div>
+      <Quick />
+      <div className="more"><p className="lead">{t("You feel you explained it. They feel they understood. But there is often a gap between the two, even in the same language. {app} helps you see that gap and close it, in your own language.", { app: APP_NAME })}</p>
         <div className="opening-do"><a className="main link" href={next < 0 ? "#problems" : lessonOf(LESSONS[next])}>{t(next < 0 ? "All six problems" : last ? "Next lesson" : "Start the first lesson")}</a>
           {again > 0 ? <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a> : <a className="wide link" href="#problems">{t("See the six problems")}</a>}</div></div>
-      <Nod />
     </section>
     <section id="problems"><h2>{t("Six problems, one gap")}</h2>
       <p className="lead">{t("What one person means and what the other understands are not the same.")}</p>

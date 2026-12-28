@@ -85,6 +85,7 @@ const HERO: Record<Place, Record<Language, string>> = {
   },
 };
 export const HERO_PLACES = Object.keys(HERO) as Place[];
-/** The sentence for the animation. A hard word is marked the way the mirror marks a borrowed one, so that both are drawn alike. */
-export const hero = (language: Language, place: Place): (Word & { to?: string })[] => [...HERO[place][language].normalize("NFC").matchAll(/\[(.+?)=(.+?)\](\S*)|\S+/g)].map((m): Word & { to?: string } =>
+/** A sentence word by word, from [hard=everyday]. A hard word is marked the way the mirror marks a borrowed one, so that both are drawn alike. */
+export const marked = (text: string): (Word & { to?: string })[] => [...text.normalize("NFC").matchAll(/\[(.+?)=(.+?)\](\S*)|\S+/g)].map((m): Word & { to?: string } =>
   m[1] ? { text: m[1] + m[3], kind: "loan", from: "en", to: m[2] + m[3] } : { text: m[0], kind: "native" });
+export const hero = (language: Language, place: Place) => marked(HERO[place][language]);
