@@ -47,7 +47,7 @@ export function Clear({ text, listener, topic, left, onUse, onSpeak }: { text: s
 
   const done = steps.find((s): s is Of<"done"> => s.step === "done"), last = steps.at(-1), rounds = steps.filter((s): s is Of<"draft"> => s.step === "draft");
   const now = !last ? t("Looking for hard words…") : last.step === "draft" ? t("Checking version {n}…", { n: num(last.round) }) : last.step === "find" ? t("Writing version {n}…", { n: num(1) })
-    : last.step === "check" && !last.hard.length && !last.lost.length && !last.added.length && last.numbers ? t("She is saying back what she understood…") : t("Trying again…");
+    : last.step === "check" && !last.hard.length && !last.lost.length && !last.added.length && last.numbers || last.step === "listen" && !last.missed.length ? t("She is saying back what she understood…") : t("Trying again…");
   return <section className="clear"><h2>{t("How would the agent say it?")}</h2>
     <ol className="work" aria-live="polite">{rounds.map((d) => {
       const c = steps.find((s): s is Of<"check"> => s.step === "check" && s.round === d.round), h = steps.find((s): s is Of<"listen"> => s.step === "listen" && s.round === d.round);
