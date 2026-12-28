@@ -297,7 +297,7 @@ Pro performs a script instead of reading it, takes about two seconds a line, and
 - On 28 December 2026 the 40 examples for something of your own (four listeners, ten languages) went through the check too, and hard words were found in each.
 - **Code**: the explanations are written by AI and can be wrong; the page says so. We read what it said about four projects in Hindi, Bengali and Tamil on 27 December 2026, and no one who teaches programming in these languages has checked it. The map follows import lines, so what a framework wires together by itself has no arrow. Very large projects are refused.
 - Nobody has used My practice for weeks yet, so we do not know how fast people improve.
-- **The film** shows the real app and its real answers, cut for length; the scenes before the name of the app, and the closing question, are drawn for the film. Everyone you hear in it, the health worker too, is a voice made with Bulbul.
+- **The film** shows the real app and its real answers, cut for length; the scenes before the name of the app, and the closing question, are drawn for the film. Everyone you hear in it, the health worker and the “real person” too, is a voice made with Bulbul.
 - Tested with generated voices in Chromium, not yet with real speakers, on a real phone or in Safari.
 - Recordings and texts go to Sarvam. This app stores neither. The words you practise stay in your browser.
 
