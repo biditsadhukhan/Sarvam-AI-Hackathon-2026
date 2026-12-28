@@ -84,13 +84,13 @@ export function Tour() {
       <div><Powered />
         <p className="motto">{t(APP_MOTTO)}</p>
         <h1>{t("You explained it. Did they understand?")}</h1>
-        <p className="lead">{t("We speak, and believe that others understand it the way we mean it. Often they do not, even in the same language. {app} teaches you to say it in words they understand, out loud and in your own language.", { app: APP_NAME })}</p>
+        <p className="lead">{t("You feel you explained it. They feel they understood. But there is often a gap between the two, even in the same language. {app} helps you see that gap and close it, in your own language.", { app: APP_NAME })}</p>
         <div className="opening-do"><a className="main link" href={next < 0 ? "#problems" : lessonOf(LESSONS[next])}>{t(next < 0 ? "All six problems" : last ? "Next lesson" : "Start the first lesson")}</a>
           {again > 0 ? <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a> : <a className="wide link" href="#problems">{t("See the six problems")}</a>}</div></div>
       <Nod />
     </section>
-    <section id="problems"><h2>{t("Six problems, one cause")}</h2>
-      <p className="lead">{t("The knowledge is there. The feeling is there. But the words do not reach the person.")}</p>
+    <section id="problems"><h2>{t("Six problems, one gap")}</h2>
+      <p className="lead">{t("What one person means and what the other understands are not the same.")}</p>
       <div className="ways">{WAYS.map((way) => <div key={way.title} data-of={way.of.length}><div><h3>{t(way.title)}</h3><p>{t(way.about)}</p></div>
         <div className="needs">{way.of.map(need).map((x) => { const done = learnedIn(deck, language, x.of); return <a key={x.id} className={`hue-${x.hue}`} href={`/${x.id}`}>
           <div className="need-head"><NeedIcon of={x} /><h4><b aria-hidden="true">{num(needs.indexOf(x) + 1)}</b>{t(x.title)}</h4></div>

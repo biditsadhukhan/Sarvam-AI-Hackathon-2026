@@ -4,15 +4,15 @@ Ready to copy into the update form, the submission and posts. Track: **Learn a N
 
 ## One line
 
-Understanding starts in your own language. Akshara teaches you to say things so that people understand what you mean, out loud and in ten Indian languages.
+Understanding starts in your own language. Akshara helps you see and close the gap between what you mean and what people understand, out loud and in ten Indian languages.
 
 ## The problem
 
-We speak, and believe that others understand it the way we mean it. Often they do not, even in the same language, and many people nod all the same. The patient goes home without knowing which medicine to take. The customer signs, and learns what is not covered when they need the money. A grandmother does not know what an OTP is for, but the caller who asks for it does. Someone who knows technology opens a project on GitHub and cannot follow it, because it is explained in English. A child speaks its mother tongue but cannot read it. Often nobody notices. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute.
+The communication gap. You feel you explained it. They feel they understood, and they nod. But there is often a gap between the two, even in the same language. The patient goes home without knowing which medicine to take. The customer signs, and learns what is not covered when they need the money. A grandmother does not know what an OTP is for, but the caller who asks for it does. Someone who knows technology opens a project on GitHub and cannot follow it, because it is explained in English. A child speaks its mother tongue but cannot read it. Often nobody notices. In a study of 82 young doctors, 88% said that they use plain language, and then used about two medical terms every minute.
 
 ## What we built
 
-A tutor for one skill: explaining. It covers six problems with one cause: the knowledge or the feeling is there, but the words do not reach the person.
+A tutor for one skill: explaining. It covers six problems with one gap: what one person means and what the other understands are not the same.
 
 1. At the clinic: explain an illness and its medicines
 2. Selling insurance: explain a policy before it is signed
