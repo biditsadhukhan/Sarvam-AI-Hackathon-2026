@@ -78,7 +78,7 @@ export function Tour() {
   return <main className="scene on-tour">
     <Top />
     <section className="opening">
-      <div><Powered plain />
+      <div><Powered />
         <h1>{t("You explained it. Did they understand?")}</h1>
         <p className="lead">{t("Many people nod even when they did not follow. {app} teaches you to explain so that they really understand. You practise out loud, in your own language.", { app: APP_NAME })}</p>
         <div className="opening-do"><a className="main link" href={next < 0 ? "#problems" : lessonOf(LESSONS[next])}>{t(next < 0 ? "All six problems" : last ? "Next lesson" : "Start the first lesson")}</a>
