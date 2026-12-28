@@ -38,5 +38,6 @@ No study has shown yet that Akshara makes people easier to understand. No doctor
 ## Links
 
 - App: https://akshara.biditsadhukhan.in
+- Film, 1:45: https://akshara.biditsadhukhan.in/demo.mp4
 - First lesson: https://akshara.biditsadhukhan.in/clinic/bp
 - A project explained in your language: https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd
