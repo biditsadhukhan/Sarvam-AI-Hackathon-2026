@@ -2,7 +2,9 @@
 
 **Understanding starts in your own language.**
 
-You explained it. Did they understand? You feel you explained it. They feel they understood. But there is often a gap between the two, even in the same language. Akshara helps you see that gap and close it. You practise out loud, in your own language, with someone who nods first and only then tells you what they did not get. When you are stuck, an agent shows how it would say it, and checks its own work. When you are ready, you test it on a real person.
+She said "yes". At home, the tablets are still in the box.
+
+You feel you explained it. They feel they understood. Often nobody notices the gap, until the tablets stay in the box, the PIN is told to a caller, or the insurance does not pay. Akshara lets you practise first, with someone who nods the way people do. You explain it out loud in your own language, see what she understood and what she does next, and say it again in words she knows. When you are stuck, an agent shows how it would say it, and checks its own work. When you are ready, you test it on a real person.
 
 **[Open the app](https://akshara.biditsadhukhan.in)** · **[Watch the film, 2 min 19 s](https://akshara.biditsadhukhan.in/demo.mp4)** ([file](public/demo.mp4)) · [Start the first lesson](https://akshara.biditsadhukhan.in/clinic/bp)
 
@@ -20,18 +22,18 @@ What one person means and what the other understands are not the same. That happ
 - **Someone explains to you** (4). What stops you is not the subject. It is the language: you know technology, but the project you open is explained in English.
 - **You pass your language on** (5 and 6). We first heard love, worry and anger in our mother tongue. Letters, stories and everyday words keep it close.
 
-Each of the six has a page of its own.
+Each of the six has a page of its own. The first page starts with three of them as short scenes with voices. She says yes. You guess what she will do. Then you see her do it.
 
-[![The first page, with the quick test: a patient hears a sentence in Hindi and says yes, yes, all right. Did she understand? Yes or no](docs/first-page.png)](https://akshara.biditsadhukhan.in)
+[![The first page: a patient is told in Hindi to take her medicine, and says yes. What will she do now? She takes a tablet every day, or the tablets stay in the box](docs/first-page.png)](https://akshara.biditsadhukhan.in)
 
 | | The problem | What you learn | Where |
 | --- | --- | --- | --- |
-| [**1. At the clinic**](https://akshara.biditsadhukhan.in/clinic) | The patient nods. At home they do not know which medicine to take, or why. | Explain an illness and its medicines | [Four lessons](https://akshara.biditsadhukhan.in/clinic), [Explain a prescription](https://akshara.biditsadhukhan.in/health) |
-| [**2. Selling insurance**](https://akshara.biditsadhukhan.in/insurance) | The customer signs. What is not covered comes out only when they need the money. | Explain a policy before it is signed | [Three lessons](https://akshara.biditsadhukhan.in/insurance) |
-| [**3. With your grandmother**](https://akshara.biditsadhukhan.in/grandmother) | She does not know what an OTP is for. The caller who asks for it knows that. | Explain fake calls, phone payments and AI | [Three lessons](https://akshara.biditsadhukhan.in/grandmother), [the challenge](https://akshara.biditsadhukhan.in/challenge) |
-| [**4. When code is explained in English**](https://akshara.biditsadhukhan.in/code) | You can think like a programmer, but almost every explanation of code is in English. | Read a real project, line by line | [Read code in your own language](https://akshara.biditsadhukhan.in/code) |
-| [**5. With your child**](https://akshara.biditsadhukhan.in/child) | The child speaks your language at home, but cannot read its letters. | Teach the first letters, from your own day | [Letters](https://akshara.biditsadhukhan.in/letters), [Story time](https://akshara.biditsadhukhan.in/stories) |
-| [**6. In your own words**](https://akshara.biditsadhukhan.in/own-words) | You start a sentence in your language, and English words slip in. | Find your own everyday words again | [Which words do I borrow?](https://akshara.biditsadhukhan.in/mirror) |
+| [**1. At the clinic**](https://akshara.biditsadhukhan.in/clinic) | At the clinic she said yes. At home, the tablets are still in the box. | Explain an illness and its medicines | [Four lessons](https://akshara.biditsadhukhan.in/clinic), [Explain a prescription](https://akshara.biditsadhukhan.in/health) |
+| [**2. Selling insurance**](https://akshara.biditsadhukhan.in/insurance) | They signed without asking anything. Then the company did not pay the first hospital bill. | Explain a policy before it is signed | [Three lessons](https://akshara.biditsadhukhan.in/insurance) |
+| [**3. With your grandmother**](https://akshara.biditsadhukhan.in/grandmother) | “I am calling from the bank.” Will she remember what you told her? | Explain fake calls, phone payments and AI | [Three lessons](https://akshara.biditsadhukhan.in/grandmother), [the challenge](https://akshara.biditsadhukhan.in/challenge) |
+| [**4. When code is explained in English**](https://akshara.biditsadhukhan.in/code) | The whole project is open to everyone. It is explained only in English. | Read a real project, line by line | [Read code in your own language](https://akshara.biditsadhukhan.in/code) |
+| [**5. With your child**](https://akshara.biditsadhukhan.in/child) | Your child understands every word you say, and cannot read one of them. | Teach the first letters, from your own day | [Letters](https://akshara.biditsadhukhan.in/letters), [Story time](https://akshara.biditsadhukhan.in/stories) |
+| [**6. In your own words**](https://akshara.biditsadhukhan.in/own-words) | How many English words were in your last sentence? | Find your own everyday words again | [Which words do I borrow?](https://akshara.biditsadhukhan.in/mirror) |
 
 ### Same words, four feelings
 
@@ -45,6 +47,8 @@ There are ten lessons. Each has three things the listener should know afterwards
 2. **See it.** The words that may be hard for this person are marked in orange, with everyday ones beside them, and so is anything you left out.
 3. **Answer them.** First she nods: "Yes, yes, all right." So you ask what she understood. Now she asks about a word she did not know, or about something you left out ("If I feel fine, can I stop the medicine?"), and you answer by voice. At the end she says back what she will take away.
 4. **Remember it.** The hard words you said come back in **My practice**: the same day, then after 1, 3, 7, 21 and 60 days. You say the easier word from memory.
+
+The first lesson of the clinic, of insurance and with your grandmother ends with the scene from the first page. If your main point came across, she takes her tablet. If not, the tablets stay in the box.
 
 A lesson counts as learned when all three things came across and the app gave you none of the answers.
 
@@ -98,7 +102,7 @@ Paste the link of a public project on GitHub or GitLab.
 
 ## Why this is a real problem
 
-When someone does not understand, often nobody notices it. The first page shows the first two as "Did you know?".
+When someone does not understand, often nobody notices it. The page [How a lesson goes](https://akshara.biditsadhukhan.in/how) shows the first two as "Did you know?".
 
 - **The speaker does not.** [88% of 82 young doctors](https://pubmed.ncbi.nlm.nih.gov/23577746/) said that they use plain language. With a patient, they then used about two medical terms every minute (USA, 2013).
 - **The listener does not.** When patients had not fully understood what they were told, [they noticed it only 20% of the time](https://pubmed.ncbi.nlm.nih.gov/18619710/) (USA, 2009).
@@ -110,7 +114,7 @@ These show that the problem exists. They do not show that Akshara solves it: tha
 
 ## Try it in two minutes, without a microphone or a keyboard
 
-1. Take the quick test at the top of [the first page](https://akshara.biditsadhukhan.in). Three people say yes. Guess who understood. Then tap the orange words: each one turns into the everyday word, and her face shows the difference.
+1. Play the three scenes at the top of [the first page](https://akshara.biditsadhukhan.in). Someone says yes. Guess what she will do, and watch. Then tap the orange words: each one turns into the everyday word, and the scene ends differently.
 2. Open [the first lesson](https://akshara.biditsadhukhan.in/clinic/bp) and tap **Try an example**, then **Check it**. The hard words are marked. This works in all ten languages.
 3. Tap **Did they understand?** She nods. Tap **Ask what they understood**, and she asks her first question, with the English under it. Tap **Give me an answer**, or answer yourself.
 4. At the end you see what she took away. **Practise** brings back the hard words.

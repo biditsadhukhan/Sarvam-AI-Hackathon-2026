@@ -10,6 +10,7 @@ import { close, openEar, openMic, record, untilSaid, type Ear } from "@/lib/game
 import type { Text } from "@/lib/messages";
 import { VoiceGraph } from "../game/Scene";
 import { PROBLEMS } from "../game/shared";
+import { Ending } from "./Stage";
 import { follow } from "../follow";
 import { MicIcon } from "../guide/Guide";
 import { person, PersonIcon, type Person } from "../places";
@@ -31,7 +32,7 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, onEnd, chil
   const [asks] = useState(() => gaps(heard)), [at, setAt] = useState(0), [tries, setTries] = useState(0);
   const [turns, setTurns] = useState<Turn[]>([]), [phase, setPhase] = useState<Phase>("waiting"), [problem, setProblem] = useState("");
   const [cleared, setCleared] = useState<Gap[]>([]), [help, setHelp] = useState<string | null>(null), [draft, setDraft] = useState(""), [stream, setStream] = useState<MediaStream | null>(null);
-  const live = useRef(true), early = useRef(false), asked = useRef(""), retry = useRef(() => {}), off = useRef(() => {}), list = useRef<HTMLOListElement>(null), end = useRef<HTMLDivElement>(null), ready = useRef(new Map<number, Promise<Said & { help: string | null }>>());
+  const live = useRef(true), early = useRef(false), asked = useRef(""), retry = useRef(() => {}), off = useRef(() => {}), list = useRef<HTMLOListElement>(null), end = useRef<HTMLDivElement>(null), result = useRef<HTMLDivElement>(null), ready = useRef(new Map<number, Promise<Said & { help: string | null }>>());
 
   async function post<T>(fields: Record<string, string>, audio?: Blob): Promise<T> {
     const form = new FormData();
@@ -119,7 +120,7 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, onEnd, chil
     document.addEventListener("visibilitychange", hidden);
     return () => { live.current = false; document.removeEventListener("visibilitychange", hidden); off.current(); hush(); };
   }, []);
-  useEffect(() => { if (turns.length > 1 || phase === "listening") follow(list.current, end.current, phase === "end" ? "nearest" : "end"); }, [turns, phase]);
+  useEffect(() => { if (turns.length > 1 || phase === "listening") phase === "end" ? follow(list.current, result.current, "start") : follow(list.current, end.current); }, [turns, phase]);
 
   const points = topic && heard.points ? took(topic, heard.points, cleared) : null, last = turns.findLastIndex((x) => !x.me), silent = once(heard.hard).filter((h) => !asks.some((g) => "word" in g && g.word === h.said));
   return <section className={`meet hue-${person(who).hue}`}>
@@ -130,7 +131,8 @@ export function Talk({ who, listener, topic, heard, agreed, onAgree, onEnd, chil
         {x.note && <small className={x.warn ? "warn" : undefined}>{t(x.note)}</small>}</div></li>)}
       {phase === "waiting" && <li className="them now waits"><span className="portrait"><Face of={who} mood="listening" /></span><div><p aria-label={t("They are thinking…")}><i /><i /><i /></p></div></li>}</ol>
 
-    {phase === "end" && <div className="took">
+    {phase === "end" && <div className="took" ref={result}>
+      {points && <Ending lesson={topic!.id} points={points} />}
       {points && <><h2>{t("What they took away")}: {num(points.filter(Boolean).length)}/{num(points.length)}</h2><ul className="points">{topic!.points.map((p, i) => <li key={p}>{points[i]
         ? <svg className="yes" viewBox="0 0 24 24" role="img" aria-label={t("Understood")}><path d="M4 13l5 5L20 6" /></svg>
         : <svg className="no" viewBox="0 0 24 24" role="img" aria-label={t("Not understood")}><path d="M6 6l12 12M18 6L6 18" /></svg>}<span>{t(p)}</span></li>)}</ul></>}

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type SVGProps } from "react";
 import type { Person } from "./places";
 
 export type Mood = "listening" | "puzzled" | "glad";
@@ -55,10 +55,10 @@ function useLook() {
   return svg;
 }
 
-/** Whoever you are talking to. The face follows how much of it they got: it says nothing that the words beside it do not. `nods`: with the yes that is written beside it. */
-export function Listener({ of, mood, nods }: { of: Person; mood: Mood; nods?: boolean }) {
+/** Whoever you are talking to. The face follows how much of it they got: it says nothing that the words beside it do not. `nods`: with the yes that is written beside it. The rest is its place inside a larger drawing. */
+export function Listener({ of, mood, nods, ...place }: { of: Person; mood: Mood; nods?: boolean } & Pick<SVGProps<SVGSVGElement>, "x" | "y" | "width" | "height">) {
   const svg = useLook();
-  return <svg ref={svg} className={`listener is-${mood}${nods ? " nods" : ""}`} viewBox="0 0 160 160" aria-hidden="true"><Figure key={of} of={of} mood={mood} /></svg>;
+  return <svg ref={svg} {...place} className={`listener is-${mood}${nods ? " nods" : ""}`} viewBox="0 0 160 160" aria-hidden="true"><Figure key={of} of={of} mood={mood} /></svg>;
 }
 /** The same person as a small round portrait. */
 export const Portrait = ({ of }: { of: Person }) => <svg className="portrait-icon" viewBox="0 0 160 160" aria-hidden="true">

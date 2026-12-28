@@ -46,20 +46,14 @@ export const person = (p: Person): Someone => PEOPLE[p];
 export type Need = { id: string; title: Text; problem: Text; skill: Text; of: Person; hue: string; parts: readonly Place[]; free?: { slug: string; to: Person; title: Text; about: Text } };
 const YOURS = { slug: "own", title: "Explain something of your own", about: "Say or write what you want to tell someone. The app marks the words they may not know and offers easier ones." } as const;
 export const NEEDS = [
-  { id: "clinic", title: "At the clinic", problem: "The patient nods. At home they do not know which medicine to take, or why.", skill: "Explain an illness and its medicines", of: "patient", hue: "teal", parts: ["health"], free: { ...YOURS, to: "patient" } },
-  { id: "insurance", title: "Selling insurance", problem: "The customer signs. What is not covered comes out only when they need the money.", skill: "Explain a policy before it is signed", of: "customer", hue: "blue", parts: [], free: { ...YOURS, to: "customer" } },
-  { id: "grandmother", title: "With your grandmother", problem: "She does not know what an OTP is for. The caller who asks for it knows that.", skill: "Explain fake calls, phone payments and AI", of: "grandmother", hue: "pink", parts: ["challenge"], free: { ...YOURS, to: "grandmother" } },
-  { id: "code", title: "When code is explained in English", problem: "You can think like a programmer, but almost every explanation of code is in English.", skill: "Read a real project, line by line", of: "me", hue: "blue", parts: ["code"] },
-  { id: "child", title: "With your child", problem: "The child speaks {language} at home, but cannot read its letters.", skill: "Teach the first letters, from your own day", of: "child", hue: "purple", parts: ["letters", "stories"] },
-  { id: "own-words", title: "In your own words", problem: "You start a sentence in {language}, and English words slip in.", skill: "Find your own everyday words again", of: "me", hue: "green", parts: ["mirror", "practise", "games"], free: { slug: "news", to: "news", title: "Explain the news", about: "News that everyone can follow" } },
+  { id: "clinic", title: "At the clinic", problem: "At the clinic she said yes. At home, the tablets are still in the box.", skill: "Explain an illness and its medicines", of: "patient", hue: "teal", parts: ["health"], free: { ...YOURS, to: "patient" } },
+  { id: "insurance", title: "Selling insurance", problem: "They signed without asking anything. Then the company did not pay the first hospital bill.", skill: "Explain a policy before it is signed", of: "customer", hue: "blue", parts: [], free: { ...YOURS, to: "customer" } },
+  { id: "grandmother", title: "With your grandmother", problem: "“I am calling from the bank.” Will she remember what you told her?", skill: "Explain fake calls, phone payments and AI", of: "grandmother", hue: "pink", parts: ["challenge"], free: { ...YOURS, to: "grandmother" } },
+  { id: "code", title: "When code is explained in English", problem: "The whole project is open to everyone. It is explained only in English.", skill: "Read a real project, line by line", of: "me", hue: "blue", parts: ["code"] },
+  { id: "child", title: "With your child", problem: "Your child understands every word you say, and cannot read one of them.", skill: "Teach the first letters, from your own day", of: "child", hue: "purple", parts: ["letters", "stories"] },
+  { id: "own-words", title: "In your own words", problem: "How many English words were in your last sentence?", skill: "Find your own everyday words again", of: "me", hue: "green", parts: ["mirror", "practise", "games"], free: { slug: "news", to: "news", title: "Explain the news", about: "News that everyone can follow" } },
 ] as const satisfies readonly Need[];
 export type NeedId = (typeof NEEDS)[number]["id"];
-/** The same six, by which way the words go: from you to someone, from someone to you, and on to the next one who will speak your language. */
-export const WAYS: readonly { title: Text; about: Text; of: readonly NeedId[] }[] = [
-  { title: "You explain to someone", about: "You know the subject. They may not know your words.", of: ["clinic", "insurance", "grandmother"] },
-  { title: "Someone explains to you", about: "What stops you is not the subject. It is the language.", of: ["code"] },
-  { title: "You pass your language on", about: "We first heard love, worry and anger in our mother tongue. Keep it close, for you and your child.", of: ["child", "own-words"] },
-];
 export const needs: readonly Need[] = NEEDS;
 export const need = (id: NeedId): Need => needs.find((x) => x.id === id)!;
 export const needOf = (at: Place) => needs.find((x) => x.parts.includes(at));
