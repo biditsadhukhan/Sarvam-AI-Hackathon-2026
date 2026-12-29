@@ -47,6 +47,7 @@ No study has shown yet that Akshara makes people easier to understand. No doctor
 
 - App: https://akshara.biditsadhukhan.in
 - Film, 2 min 19 s: https://akshara.biditsadhukhan.in/demo.mp4
+- Code: https://github.com/biditsadhukhan/Sarvam-AI-Hackathon-2026
 - The agent for a real person: https://akshara.biditsadhukhan.in/agent
 - First lesson: https://akshara.biditsadhukhan.in/clinic/bp
 - A project explained in your language: https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd
