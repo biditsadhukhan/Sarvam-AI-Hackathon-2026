@@ -81,8 +81,9 @@ export async function reached(told: string, said: string, language: Language, to
 
 /** A woman's voice for each language, other than the app's own where there is one. Punjabi has none, so a Hindi voice that reads it stands in. */
 const VOICES: Partial<Record<Language, string>> = { hi: "suman_hi_companion", ta: "meenakshi_ta_narration", pa: "suman_hi_companion" };
+export const womanOf = (language: Language) => VOICES[language] ?? LANGUAGES[language].voice;
 /** What she says, out loud. Null when that fails: the talk can go on in writing. */
 export async function aloud(text: string, language: Language): Promise<string | null> {
-  try { return (await sarvam("/text-to-speech", { text, language_code: LANGUAGES[language].code, model: "bulbul:v4-flash", speaker: VOICES[language] ?? LANGUAGES[language].voice, pitch: -.15, temperature: .4, output_audio_codec: "mp3" })).audios[0]; }
+  try { return (await sarvam("/text-to-speech", { text, language_code: LANGUAGES[language].code, model: "bulbul:v4-flash", speaker: womanOf(language), pitch: -.15, temperature: .4, output_audio_codec: "mp3" })).audios[0]; }
   catch (e) { console.error("talk voice", (e as Error).message); return null; }
 }

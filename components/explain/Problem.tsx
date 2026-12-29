@@ -10,6 +10,7 @@ import { useDeck } from "../practice/useDeck";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
 import { useShown } from "../useShown";
+import { Helpline } from "../agent/Helpline";
 import { Feelings } from "./Feelings";
 import { learnedIn, nextLesson } from "./Lesson";
 import { Stage } from "./Stage";
@@ -28,7 +29,9 @@ export function Problem({ id }: { id: NeedId }) {
         <h1>{t(x.title)}</h1>
         <p className="lead">{t(x.problem)}</p>
         <p className="skill"><small>{t("What you learn")}</small>{t(x.skill)}</p>
-        {next >= 0 && <a className="main link" href={lessonOf(LESSONS[next])}>{t(begun ? "Next lesson" : "Start the first lesson")}</a>}</div>
+        <p className="one-do">{next >= 0 && <a className="main link" href={lessonOf(LESSONS[next])}>{t(begun ? "Next lesson" : "Start the first lesson")}</a>}
+        {talks && <a className="wide link" href={`${part("agent").href}#${x.of}`}>{t(part("agent").title)}</a>}</p>
+        {id === "grandmother" && <Helpline />}</div>
       {scene ? <figure className="cinema"><Stage who={scene.who} good={false} step={scene.caller ? 0 : 1} /></figure> : <figure aria-hidden="true">{talks && <blockquote><small>{t("What they said")}</small><p lang={LANGUAGES[language].tag}>{nod(language, x.of)}</p></blockquote>}<Listener of={x.of} mood={mood} nods={talks} /></figure>}
     </section>
     {talks && <section className="part-of"><h2>{t("Choose a lesson")}</h2>

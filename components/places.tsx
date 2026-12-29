@@ -7,6 +7,7 @@ import { Portrait } from "./Listener";
 /** Every part of the app besides the lessons. A new part is added here, and to the problem it belongs to below. */
 type Part = { href: string; title: Text; about: Text; hue: string; icon: ReactNode; /** Waits for words a speaker has checked. */ waits?: true; };
 export const PLACES = {
+  agent: { href: "/agent", title: "Let the agent explain it", about: "Tell it once. A voice explains it to them, asks what they understood, and tells you.", hue: "teal", icon: <><path d="M8 9h32v22H24l-10 8v-8H8z" /><path d="M18 17v6M24 14v12M30 17v6" /></> },
   mirror: { href: "/mirror", title: "Which words do I borrow?", about: "Talk for half a minute. See which words you borrowed, and from where.", hue: "blue", icon: <><circle cx="24" cy="18" r="13" /><path d="M24 31v11M15 42h18M18 14c2-3 5-4 8-4" /></> },
   challenge: { href: "/challenge", title: "The grandmother challenge", about: "Half a minute, only {language}. Can you do it?", hue: "pink", icon: <path d="M14 6h20v12a10 10 0 0 1-20 0zM14 10H6c0 8 3 11 8 11M34 10h8c0 8-3 11-8 11M24 28v8M15 42h18M18 42c0-4 2-6 6-6s6 2 6 6" /> },
   health: { href: "/health", title: "Explain a prescription", about: "For health workers. A voice explains the medicines and checks that the patient understood.", hue: "teal", icon: <path d="M10 5h20l8 8v30H10zM30 5v8h8M24 19v12M18 25h12M17 37h14" /> },

@@ -9,6 +9,7 @@ import { Powered } from "../Powered";
 import { useDeck } from "../practice/useDeck";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
+import { Handover } from "../agent/Handover";
 import { Feelings } from "./Feelings";
 import { learnedIn, nextLesson } from "./Lesson";
 import { Quick } from "./Quick";
@@ -31,6 +32,7 @@ export function Tour() {
         <div className="opening-do"><a className="main link" href={to}>{go}</a>
           {again > 0 ? <a className="wide link" href={part("words").href}>{t("Words to say today")}: {num(again)}</a> : <a className="wide link" href="/how">{t("How a lesson goes")}</a>}</div></div>
     </section>
+    <Handover />
     <section id="problems"><h2>{t("Six problems, one gap")}</h2>
       <p className="lead">{t("What one person means and what the other understands are not the same.")}</p>
       <div className="needs">{needs.map((x, i) => { const done = learnedIn(deck, language, x.of); return <a key={x.id} className={`hue-${x.hue}`} href={`/${x.id}`}>

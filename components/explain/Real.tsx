@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { toldLink, type Told } from "@/lib/explain/link";
 import { LANGUAGES } from "@/lib/game/languages";
 import { useSettings } from "../useSettings";
-import { inTheirs, Send } from "./Send";
+import { inTheirs, Ways } from "../agent/Ways";
 
 /** The AI only plays the listener. This sends the same message to a real one, who says back what they understood. */
 export function Real(told: Told) {
@@ -13,6 +13,6 @@ export function Real(told: Told) {
     <p>{t("Send it to someone you know. They hear your message and say back what they understood. Their answer comes to you as a link.")}</p>
     {!open || text === null ? <button className="wide" disabled={text === null} onClick={() => setOpen(true)}>{t("Send it to someone")}</button> : <>
       <p className="small">{t("This is what they will hear:")}</p><blockquote lang={LANGUAGES[language].tag}>{told.text}</blockquote>
-      <Send text={text} link={toldLink(told)} t={t} />
+      <Ways text={text} subject={t(told.topic.title)} link={toldLink(told)} near t={t} />
       <p className="small">{t("The link holds your message, and anyone who has the link can hear it. Leave out names and anything private.")}</p></>}</section>;
 }

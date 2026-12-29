@@ -7,8 +7,8 @@ import { LESSONS } from "@/lib/explain/topics";
 import { LANGUAGE_LIST, LANGUAGES } from "@/lib/game/languages";
 
 const PARTS = Object.keys(PLACES) as Place[];
-test("every part but the practice and the guide belongs to one problem", () => {
-  for (const p of PARTS) assert.equal(needs.filter((x) => x.parts.includes(p)).length, p === "guide" || p === "words" ? 0 : 1, p);
+test("every part but the agent, the practice and the guide belongs to one problem", () => {
+  for (const p of PARTS) assert.equal(needs.filter((x) => x.parts.includes(p)).length, p === "guide" || p === "words" || p === "agent" ? 0 : 1, p);
   assert.equal(needOf("health")?.id, "clinic");
 });
 test("every problem, lesson and part has an address of its own", () => {

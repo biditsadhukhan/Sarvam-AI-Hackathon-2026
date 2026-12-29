@@ -5,6 +5,7 @@ import { goes, TOPIC_LIST, TOPICS, type TopicId } from "@/lib/guide/topics";
 import { PROBLEMS } from "../game/shared";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
+import { Install } from "../agent/Install";
 import { MicIcon, openGuide, tell } from "./Guide";
 
 /** The written guide. Every text can also be heard, for people who would rather listen than read. */
@@ -27,6 +28,7 @@ export function GuidePage() {
       <p className="small">{t("For example: “Open a story for my daughter.” or “Is my voice being saved?”")}</p>
       <button className="main" onClick={openGuide}><span className="with-mic"><MicIcon />{t("Ask the voice guide")}</span></button></section>
     <div role="alert">{problem && <p className="problem">{t(PROBLEMS[problem])}</p>}</div>
+    <Install />
     <section><h2>{t("What you can do here")}</h2><ul className="topics">{parts.map(entry)}</ul></section>
     <section><h2>{t("Good to know")}</h2><ul className="topics">{rest.map(entry)}</ul></section>
   </main>;

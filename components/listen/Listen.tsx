@@ -14,7 +14,10 @@ import { Listener } from "../Listener";
 import { lessonOf, person } from "../places";
 import { Top } from "../Top";
 import { useSettings } from "../useSettings";
-import { inTheirs, Send } from "../explain/Send";
+import { Call } from "../agent/Call";
+import { Result } from "../agent/Result";
+import { inTheirs, Ways } from "../agent/Ways";
+import "../explain/talk.css";
 import "./listen.css";
 
 /** Where a link that was sent leads: to a message to hear, or to what someone understood of it. All of it is in the link. */
@@ -22,6 +25,8 @@ export function Listen() {
   const { t } = useSettings(), [hash, setHash] = useState(() => location.hash);
   useEffect(() => { const on = () => setHash(location.hash); addEventListener("hashchange", on); return () => removeEventListener("hashchange", on); }, []);
   const it = open(hash);
+  if (it && "ask" in it) return <Call key={hash} {...it.ask} />;
+  if (it && "done" in it) return <Result key={hash} {...it.done} />;
   if (it && "told" in it) return <Hear key={hash} {...it.told} />;
   if (it) return <Answer key={hash} {...it.back} />;
   return <main className="scene on-explain on-listen"><Top /><h1>{t("This link is not whole.")}</h1><p className="lead">{t("Part of it was cut off on the way. Ask them to send it again.")}</p>
@@ -119,7 +124,7 @@ function Hear(told: Told) {
     : out && <>
       <div className="listen-who"><Listener of={listener} mood="glad" /><div><h1>{t("Thank you. Now send your answer back.")}</h1><p className="lead">{t("They only see it when you send it.")}</p></div></div>
       <section className="listen-card"><h2>{t("You said")}</h2><p className="told" lang={tag}>{out.said}</p>
-        <Send text={words} link={backLink({ ...told, text: out.said, got: out.got, english: out.english })} t={t} />
+        <Ways text={words} subject={words} link={backLink({ ...told, text: out.said, got: out.got, english: out.english })} t={t} />
         <p className="small">{t("The link holds what you said, and anyone who has the link can read it.")}</p>
         <button className="text" onClick={() => { setOut(null); setPhase("start"); }}>{t("Say it again")}</button></section>
       {missed.length > 0 && <section className="listen-card"><h2>{t("Good to know as well")}</h2><ul className="aims">{missed.map((p) => <li key={p}><b aria-hidden="true">·</b>{t(p)}</li>)}</ul></section>}</>}

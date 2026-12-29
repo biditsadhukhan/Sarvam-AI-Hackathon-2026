@@ -10,6 +10,7 @@ import { useSettings } from "./useSettings";
 
 /** How each part is used, in three steps. A new part needs its own. */
 const HOW: Record<Exclude<Place, "guide">, readonly [Text, Text, Text]> = {
+  agent: ["Write or say what they should know.", "Read every line the agent will say, and send them the link.", "Their answer comes back to you: what is clear, and what is not."],
   health: ["Take a photo of the prescription", "Compare what was read with the paper", "A voice explains it in {language} and asks the patient to say it back"],
   challenge: ["Read the funny task.", "Talk for half a minute without English words.", "See your score, and challenge a friend."],
   letters: ["Hold the button and tell what your child did today.", "The app finds a letter and two words from it.", "Your child hears them, says them and finds the letter."],
