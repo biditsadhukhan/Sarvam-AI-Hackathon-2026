@@ -33,7 +33,7 @@ export const lessonAt = (listener: Listener, id: string) => LESSONS.findIndex((l
 
 /**
  * A message the way offices write it, and the same said simply, to go through the whole path without a microphone or a keyboard: one on high blood
- * pressure, one on a fake call from the bank, and one on a waiting period (Hindi and Bengali only). Each is about the first lesson for that listener. What is not a lesson has its example in hero.ts. Claude wrote these and no native speaker has checked them.
+ * pressure, one on a fake call from the bank, and one on a waiting period. Each is about the first lesson for that listener. What is not a lesson has its example in hero.ts. Claude wrote these and no native speaker has checked them.
  */
 export type Example = { formal: string; simple: string };
 const HEALTH: Record<Language, Example> = {
@@ -58,11 +58,27 @@ const HEALTH: Record<Language, Example> = {
   pa: { formal: "ਉੱਚ ਰਕਤਚਾਪ ਦੇ ਮਰੀਜ਼ਾਂ ਨੂੰ ਨਿਯਮਿਤ ਰੂਪ ਵਿੱਚ ਔਸ਼ਧੀ ਦਾ ਸੇਵਨ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਲੂਣ ਘੱਟ ਖਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਪੁਨਰ ਜਾਂਚ ਲਈ ਅਗਲੇ ਮਹੀਨੇ ਆਓ।",
     simple: "ਤੁਹਾਨੂੰ ਹਾਈ ਬੀਪੀ ਹੈ। ਠੀਕ ਲੱਗੇ ਤਾਂ ਵੀ ਦਵਾਈ ਰੋਜ਼ ਲਓ। ਲੂਣ ਘੱਟ ਖਾਓ। ਅਗਲੇ ਮਹੀਨੇ ਫਿਰ ਬੀਪੀ ਚੈੱਕ ਕਰਵਾਉਣ ਆਓ।" },
 };
-const INSURANCE: Partial<Record<Language, Example>> = {
+const INSURANCE: Record<Language, Example> = {
   hi: { formal: "इस policy में pre-existing disease के लिए 2 साल का waiting period है। Sum insured 5 लाख रुपये है और premium हर साल 1 अप्रैल तक देना है।",
     simple: "जो बीमारी आपको पहले से है, यानी pre-existing disease, वह हमें अभी बता दीजिए। इस policy में 2 साल का waiting period है, यानी उस बीमारी के इलाज का पैसा पहले 2 साल नहीं मिलेगा। Sum insured 5 लाख रुपये है, यानी कंपनी साल में इससे ज़्यादा पैसा नहीं देगी। Premium हर साल 1 अप्रैल तक देना है, यानी बीमा चालू रखने का पैसा।" },
   bn: { formal: "এই policy-তে pre-existing disease এর জন্য 2 বছরের waiting period আছে। Sum insured 5 লাখ টাকা, আর premium প্রতি বছর 1 এপ্রিলের মধ্যে দিতে হবে।",
     simple: "যে অসুখ আপনার আগে থেকেই আছে, মানে pre-existing disease, সেটা আমাদের এখনই জানান। এই policy-তে 2 বছরের waiting period আছে, মানে সেই অসুখের চিকিৎসার টাকা প্রথম 2 বছর পাবেন না। Sum insured 5 লাখ টাকা, মানে কোম্পানি বছরে এর বেশি টাকা দেবে না। Premium প্রতি বছর 1 এপ্রিলের মধ্যে দিতে হবে, মানে বিমা চালু রাখার টাকা।" },
+  mr: { formal: "या policy मध्ये pre-existing disease साठी 2 वर्षांचा waiting period आहे. Sum insured 5 लाख रुपये आहे आणि premium दरवर्षी 1 एप्रिलपर्यंत भरायचा आहे.",
+    simple: "तुम्हाला आधीपासून असलेला आजार, म्हणजे pre-existing disease, आम्हाला आत्ताच सांगा. या policy मध्ये 2 वर्षांचा waiting period आहे, म्हणजे त्या आजाराच्या उपचाराचे पैसे पहिली 2 वर्षं मिळणार नाहीत. Sum insured 5 लाख रुपये आहे, म्हणजे कंपनी वर्षाला यापेक्षा जास्त पैसे देणार नाही. Premium दरवर्षी 1 एप्रिलपर्यंत भरायचा आहे, म्हणजे विमा चालू ठेवायचे पैसे." },
+  te: { formal: "ఈ policy లో pre-existing disease కు 2 సంవత్సరాల waiting period ఉంది. Sum insured 5 లక్షల రూపాయలు, premium ప్రతి సంవత్సరం ఏప్రిల్ 1 లోపు చెల్లించాలి.",
+    simple: "మీకు ఇప్పటికే ఉన్న జబ్బు, అంటే pre-existing disease, దాని గురించి మాకు ఇప్పుడే చెప్పండి. ఈ policy లో 2 సంవత్సరాల waiting period ఉంది, అంటే ఆ జబ్బు వైద్యానికి మొదటి 2 సంవత్సరాలు డబ్బు రాదు. Sum insured 5 లక్షల రూపాయలు, అంటే కంపెనీ సంవత్సరానికి అంతకంటే ఎక్కువ ఇవ్వదు. Premium ప్రతి సంవత్సరం ఏప్రిల్ 1 లోపు కట్టాలి, అంటే బీమా ఆగకుండా ఉండటానికి కట్టే డబ్బు." },
+  ta: { formal: "இந்த policy-ல் pre-existing disease-க்கு 2 வருட waiting period உள்ளது. Sum insured 5 லட்சம் ரூபாய், premium ஒவ்வொரு வருடமும் ஏப்ரல் 1-க்குள் செலுத்த வேண்டும்.",
+    simple: "உங்களுக்கு ஏற்கனவே இருக்கும் நோய், அதாவது pre-existing disease, அதை இப்போதே எங்களிடம் சொல்லுங்கள். இந்த policy-ல் 2 வருட waiting period உள்ளது, அதாவது அந்த நோயின் சிகிச்சைக்கு முதல் 2 வருடம் பணம் கிடைக்காது. Sum insured 5 லட்சம் ரூபாய், அதாவது கம்பெனி ஒரு வருடத்தில் இதற்கு மேல் பணம் தராது. Premium ஒவ்வொரு வருடமும் ஏப்ரல் 1-க்குள் கட்ட வேண்டும், அதாவது இன்ஷூரன்ஸ் நிற்காமல் இருக்கக் கட்டும் பணம்." },
+  gu: { formal: "આ policy માં pre-existing disease માટે 2 વર્ષનો waiting period છે. Sum insured 5 લાખ રૂપિયા છે અને premium દર વર્ષે 1 એપ્રિલ સુધીમાં ભરવાનું છે.",
+    simple: "જે બીમારી તમને પહેલેથી છે, એટલે કે pre-existing disease, તે અમને અત્યારે જ જણાવો. આ policy માં 2 વર્ષનો waiting period છે, એટલે કે તે બીમારીની સારવારના પૈસા પહેલાં 2 વર્ષ નહીં મળે. Sum insured 5 લાખ રૂપિયા છે, એટલે કે કંપની વર્ષમાં આનાથી વધારે પૈસા નહીં આપે. Premium દર વર્ષે 1 એપ્રિલ સુધીમાં ભરવાનું છે, એટલે કે વીમો ચાલુ રાખવાના પૈસા." },
+  kn: { formal: "ಈ policy ಯಲ್ಲಿ pre-existing disease ಗೆ 2 ವರ್ಷಗಳ waiting period ಇದೆ. Sum insured 5 ಲಕ್ಷ ರೂಪಾಯಿ, premium ಪ್ರತಿ ವರ್ಷ ಏಪ್ರಿಲ್ 1 ರೊಳಗೆ ಪಾವತಿಸಬೇಕು.",
+    simple: "ನಿಮಗೆ ಈಗಾಗಲೇ ಇರುವ ಕಾಯಿಲೆ, ಅಂದರೆ pre-existing disease, ಅದನ್ನು ನಮಗೆ ಈಗಲೇ ಹೇಳಿ. ಈ policy ಯಲ್ಲಿ 2 ವರ್ಷಗಳ waiting period ಇದೆ, ಅಂದರೆ ಆ ಕಾಯಿಲೆಯ ಚಿಕಿತ್ಸೆಗೆ ಮೊದಲ 2 ವರ್ಷ ಹಣ ಸಿಗುವುದಿಲ್ಲ. Sum insured 5 ಲಕ್ಷ ರೂಪಾಯಿ, ಅಂದರೆ ಕಂಪನಿ ಒಂದು ವರ್ಷದಲ್ಲಿ ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಹಣ ಕೊಡುವುದಿಲ್ಲ. Premium ಪ್ರತಿ ವರ್ಷ ಏಪ್ರಿಲ್ 1 ರೊಳಗೆ ಕಟ್ಟಬೇಕು, ಅಂದರೆ ವಿಮೆ ನಿಲ್ಲದಂತೆ ಇರಲು ಕಟ್ಟುವ ಹಣ." },
+  ml: { formal: "ഈ policy-യിൽ pre-existing disease-ന് 2 വർഷത്തെ waiting period ഉണ്ട്. Sum insured 5 ലക്ഷം രൂപയാണ്, premium എല്ലാ വർഷവും ഏപ്രിൽ 1-നകം അടയ്ക്കണം.",
+    simple: "നിങ്ങൾക്ക് ഇപ്പോൾത്തന്നെയുള്ള അസുഖം, അതായത് pre-existing disease, അത് ഞങ്ങളോട് ഇപ്പോൾ പറയണം. ഈ policy-യിൽ 2 വർഷത്തെ waiting period ഉണ്ട്, അതായത് ആ അസുഖത്തിന്റെ ചികിത്സയ്ക്ക് ആദ്യത്തെ 2 വർഷം പണം കിട്ടില്ല. Sum insured 5 ലക്ഷം രൂപയാണ്, അതായത് കമ്പനി ഒരു വർഷം അതിൽ കൂടുതൽ പണം തരില്ല. Premium എല്ലാ വർഷവും ഏപ്രിൽ 1-നകം അടയ്ക്കണം, അതായത് ഇൻഷുറൻസ് നിന്നുപോകാതിരിക്കാൻ അടയ്ക്കുന്ന പണം." },
+  od: { formal: "ଏହି policy ରେ pre-existing disease ପାଇଁ 2 ବର୍ଷର waiting period ଅଛି। Sum insured 5 ଲକ୍ଷ ଟଙ୍କା ଏବଂ premium ପ୍ରତି ବର୍ଷ 1 ଏପ୍ରିଲ ସୁଦ୍ଧା ଦେବାକୁ ହେବ।",
+    simple: "ଆପଣଙ୍କର ଆଗରୁ ଯେଉଁ ରୋଗ ଅଛି, ମାନେ pre-existing disease, ତାହା ଆମକୁ ଏବେ ହିଁ କୁହନ୍ତୁ। ଏହି policy ରେ 2 ବର୍ଷର waiting period ଅଛି, ମାନେ ସେହି ରୋଗର ଚିକିତ୍ସା ପାଇଁ ପ୍ରଥମ 2 ବର୍ଷ ଟଙ୍କା ମିଳିବ ନାହିଁ। Sum insured 5 ଲକ୍ଷ ଟଙ୍କା, ମାନେ କମ୍ପାନୀ ବର୍ଷକୁ ଏହାଠାରୁ ଅଧିକ ଟଙ୍କା ଦେବ ନାହିଁ। Premium ପ୍ରତି ବର୍ଷ 1 ଏପ୍ରିଲ ସୁଦ୍ଧା ଦେବାକୁ ହେବ, ମାନେ ବୀମା ଚାଲୁ ରଖିବାର ଟଙ୍କା।" },
+  pa: { formal: "ਇਸ policy ਵਿੱਚ pre-existing disease ਲਈ 2 ਸਾਲ ਦਾ waiting period ਹੈ। Sum insured 5 ਲੱਖ ਰੁਪਏ ਹੈ ਅਤੇ premium ਹਰ ਸਾਲ 1 ਅਪ੍ਰੈਲ ਤੱਕ ਦੇਣਾ ਹੈ।",
+    simple: "ਜਿਹੜੀ ਬਿਮਾਰੀ ਤੁਹਾਨੂੰ ਪਹਿਲਾਂ ਤੋਂ ਹੈ, ਯਾਨੀ pre-existing disease, ਉਹ ਸਾਨੂੰ ਹੁਣੇ ਦੱਸ ਦਿਓ। ਇਸ policy ਵਿੱਚ 2 ਸਾਲ ਦਾ waiting period ਹੈ, ਯਾਨੀ ਉਸ ਬਿਮਾਰੀ ਦੇ ਇਲਾਜ ਦੇ ਪੈਸੇ ਪਹਿਲੇ 2 ਸਾਲ ਨਹੀਂ ਮਿਲਣਗੇ। Sum insured 5 ਲੱਖ ਰੁਪਏ ਹੈ, ਯਾਨੀ ਕੰਪਨੀ ਸਾਲ ਵਿੱਚ ਇਸ ਤੋਂ ਵੱਧ ਪੈਸੇ ਨਹੀਂ ਦੇਵੇਗੀ। Premium ਹਰ ਸਾਲ 1 ਅਪ੍ਰੈਲ ਤੱਕ ਦੇਣਾ ਹੈ, ਯਾਨੀ ਬੀਮਾ ਚਾਲੂ ਰੱਖਣ ਦੇ ਪੈਸੇ।" },
 };
 /** These leave out what to do when such a call comes, so that there is something for her to ask. */
 const HOME: Record<Language, Example> = {
@@ -88,7 +104,7 @@ const HOME: Record<Language, Example> = {
     simple: "ਬੈਂਕ ਤੋਂ ਕੋਈ ਵੀ ਫ਼ੋਨ ਕਰਕੇ ਪਿੰਨ ਜਾਂ ਓਟੀਪੀ ਨਹੀਂ ਮੰਗਦਾ। ਕੋਈ ਮੰਗੇ ਤਾਂ ਫ਼ੋਨ ਕੱਟ ਦਿਓ। ਪੈਸੇ ਚਲੇ ਜਾਣ ਤਾਂ ਉਸੇ ਵੇਲੇ 1930 'ਤੇ ਫ਼ੋਨ ਕਰੋ।" },
 };
 /** The example to go through: in the first lesson for that listener one about its topic, and for something of your own the sentence that page shows. */
-export function example(language: Language, listener: Listener, own = listener === "news"): Example | undefined {
+export function example(language: Language, listener: Listener, own = listener === "news"): Example {
   if (!own) return (listener === "customer" ? INSURANCE : listener === "grandmother" ? HOME : HEALTH)[language];
   const words = hero(language, listener);
   return { formal: words.map((w) => w.text).join(" "), simple: words.map((w) => w.to ?? w.text).join(" ") };
