@@ -43,9 +43,23 @@ Every bit of AI runs on Sarvam: Saaras v4 hears, Bulbul v4 Pro and Flash speak, 
 
 No study has shown yet that Akshara makes people easier to understand. No doctor, insurance expert or native speaker has checked all of its words. The app says where a suggestion comes from, and that it can be wrong.
 
+## Login details, or steps to try it
+
+No login is needed. Use Chrome or Safari and allow the microphone, or tap **Try an example**, which works without one.
+
+1. Open https://akshara.biditsadhukhan.in and tap **Start the first lesson**.
+2. Tap **Start talking** and explain in Hindi that the medicine must be taken every day, or tap **Try an example**.
+3. See the hard words in orange, the easier ones beside them, and what was forgotten.
+4. Tap **Did they understand?**, then **Ask what they understood**, and answer the questions.
+5. To see the agent, open https://akshara.biditsadhukhan.in/agent, tap **Fill in an example**, then **Get it ready**. Write a name, and tap **Hear it first, as they will**.
+6. To hear code explained, open https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd
+
+An account is only needed for a place on the leaderboard of the challenge.
+
 ## Links
 
 - App: https://akshara.biditsadhukhan.in
+- Guide video, how to use it step by step, 3 min 28 s: https://akshara.biditsadhukhan.in/how-to-use.mp4
 - Film, 2 min 19 s: https://akshara.biditsadhukhan.in/demo.mp4
 - Code: https://github.com/biditsadhukhan/Sarvam-AI-Hackathon-2026
 - The agent for a real person: https://akshara.biditsadhukhan.in/agent
