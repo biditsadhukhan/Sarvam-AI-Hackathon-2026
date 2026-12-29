@@ -10,6 +10,21 @@ Nobody lied, and nobody was careless. One person explained, the other said yes, 
 
 [![A quick test: she says "Yes, understood", and you have three seconds to guess whether she did. Nope. One sentence said four ways has four meanings. Nine in ten young doctors said that they use simple words. Asked again, the patient takes high blood pressure for a lack of blood. The agent finds a hard word in its own version, and tries again](docs/demo.gif)](https://akshara.biditsadhukhan.in/demo.mp4)
 
+### How to use it, step by step
+
+[![The guide video: choose your language, explain it out loud, see the hard words, ask her what she understood, see what reached her, and practise. Then the agent explains a message to a real person on the phone](docs/guide.gif)](https://akshara.biditsadhukhan.in/how-to-use.mp4)
+
+**[Watch the guide, 3 min 28 s](https://akshara.biditsadhukhan.in/how-to-use.mp4)** ([file](public/how-to-use.mp4)). It is recorded in the real app, with English subtitles. It shows who can use Akshara, one whole lesson, and the agent that explains your message to a real person for you.
+
+1. [Open the app](https://akshara.biditsadhukhan.in) and choose your language. You do not need an account.
+2. [Open the first lesson](https://akshara.biditsadhukhan.in/clinic/bp), tap **Start talking**, and explain it the way you always do. **Try an example** works without a microphone.
+3. See which words she may not understand, the easier words for them, and what you forgot to say.
+4. Tap **Did they understand?** First she only nods. Ask what she understood, and answer her questions out loud.
+5. See what reached her, and what she does with it at home.
+6. Practise your own hard words until the easy ones come first.
+
+When you cannot be there yourself, [let the agent explain it](https://akshara.biditsadhukhan.in/agent). Write your message once and send the link. The other person needs no app and no account.
+
 **Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Six everyday problems, ten lessons, ten Indian languages. Every bit of AI runs on Sarvam.
 
 [Why it matters](#i-explain-things-clearly-everyone-thinks-so) · [Fair questions](#fair-questions) · [What it does](#what-akshara-does) · [Six problems](#six-problems-one-gap) · [How a lesson goes](#how-a-lesson-goes) · [The agent](#the-agent-shows-its-work) · [The agent talks to a real person](#the-agent-explains-it-to-a-real-person) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [Run it](#run-it) · [For developers](docs/technical.md)
@@ -218,6 +233,7 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 - It was tested with generated voices, not yet with real speakers or on a real phone. Nobody has used it for weeks yet, so we do not know how fast people improve.
 - Recordings and texts go to Sarvam. This app stores neither. The words you practise stay in your browser.
 - **The film** shows the real app and its real answers, cut for length. The scenes before the name of the app, and the closing question, are drawn for the film. Everyone you hear in it is a voice made with Bulbul, the “real person” too.
+- **The guide video** shows the real app and its real answers. Waiting times are cut or sped up, and parts of the lesson and of the call are left out. The first two scenes, the title and the cards are made for the video. All voices in it are made with Bulbul, also the health worker and the person on the phone.
 
 ## The name
 
