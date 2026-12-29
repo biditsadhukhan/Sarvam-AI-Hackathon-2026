@@ -12,9 +12,20 @@ Nobody lied, and nobody was careless. One person explained, the other said yes, 
 
 ### How to use it, step by step
 
-[![The guide video: choose your language, explain it out loud, see the hard words, ask her what she understood, see what reached her, and practise. Then the agent explains a message to a real person on the phone](docs/guide.gif)](https://akshara.biditsadhukhan.in/how-to-use.mp4)
+[![The guide video: choose your language, explain it out loud, see the hard words, ask her what she understood, see what reached her, and practise. Then the agent explains a message to a real person on the phone. After that come insurance, code and the first letters](docs/guide.gif)](https://akshara.biditsadhukhan.in/how-to-use.mp4)
 
-**[Watch the guide, 3 min 28 s](https://akshara.biditsadhukhan.in/how-to-use.mp4)** ([file](public/how-to-use.mp4)). It is recorded in the real app, with English subtitles. It shows who can use Akshara, one whole lesson, and the agent that explains your message to a real person for you.
+**[Watch the guide, 5 min](https://akshara.biditsadhukhan.in/how-to-use.mp4)** ([file](public/how-to-use.mp4)). It is recorded in the real app, with English subtitles. It shows who can use Akshara and what each of them does with it.
+
+| In the video | From |
+| --- | --- |
+| Who can use it | 0:25 |
+| One whole lesson in six steps, at the clinic | 0:33 |
+| The agent explains your message to a real person | 1:55 |
+| [Insurance](https://akshara.biditsadhukhan.in/insurance): the customer says yes and did not understand | 2:55 |
+| [Code](https://akshara.biditsadhukhan.in/code): a GitHub project as a map, explained in Hindi, and your own question | 3:34 |
+| [Your child](https://akshara.biditsadhukhan.in/child): one sentence with two feelings, a first letter and a story that laughs | 4:05 |
+
+The six steps of a lesson:
 
 1. [Open the app](https://akshara.biditsadhukhan.in) and choose your language. You do not need an account.
 2. [Open the first lesson](https://akshara.biditsadhukhan.in/clinic/bp), tap **Start talking**, and explain it the way you always do. **Try an example** works without a microphone.
@@ -233,7 +244,7 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 - It was tested with generated voices, not yet with real speakers or on a real phone. Nobody has used it for weeks yet, so we do not know how fast people improve.
 - Recordings and texts go to Sarvam. This app stores neither. The words you practise stay in your browser.
 - **The film** shows the real app and its real answers, cut for length. The scenes before the name of the app, and the closing question, are drawn for the film. Everyone you hear in it is a voice made with Bulbul, the “real person” too.
-- **The guide video** shows the real app and its real answers. Waiting times are cut or sped up, and parts of the lesson and of the call are left out. The first two scenes, the title and the cards are made for the video. All voices in it are made with Bulbul, also the health worker and the person on the phone.
+- **The guide video** shows the real app and its real answers. Waiting times are cut or sped up, and parts of the lessons, the call and the story are left out. The first two scenes, the title and the cards are made for the video. All voices in it are made with Bulbul, also the health worker, the insurance agent, the developer and the person on the phone.
 
 ## The name
 

@@ -52,14 +52,16 @@ No login is needed. Use Chrome or Safari and allow the microphone, or tap **Try 
 3. See the hard words in orange, the easier ones beside them, and what was forgotten.
 4. Tap **Did they understand?**, then **Ask what they understood**, and answer the questions.
 5. To see the agent, open https://akshara.biditsadhukhan.in/agent, tap **Fill in an example**, then **Get it ready**. Write a name, and tap **Hear it first, as they will**.
-6. To hear code explained, open https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd
+6. For insurance, open https://akshara.biditsadhukhan.in/insurance/waiting and tap **Try an example**.
+7. To hear code explained, open https://akshara.biditsadhukhan.in/code?repo=https://github.com/karpathy/micrograd
+8. For a small child, open https://akshara.biditsadhukhan.in/child, tap a feeling, then **Letters** or **Story time**.
 
 An account is only needed for a place on the leaderboard of the challenge.
 
 ## Links
 
 - App: https://akshara.biditsadhukhan.in
-- Guide video, how to use it step by step, 3 min 28 s: https://akshara.biditsadhukhan.in/how-to-use.mp4
+- Guide video, how to use it step by step, 5 min: https://akshara.biditsadhukhan.in/how-to-use.mp4
 - Film, 2 min 19 s: https://akshara.biditsadhukhan.in/demo.mp4
 - Code: https://github.com/biditsadhukhan/Sarvam-AI-Hackathon-2026
 - The agent for a real person: https://akshara.biditsadhukhan.in/agent
