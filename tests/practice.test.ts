@@ -52,11 +52,11 @@ test("either half of an answer with an or in it counts, and the hard word does n
   assert.equal(starters("hi", DAY).length, 5);
 });
 test("every language has a formal example and a simple one, in its own letters", () => {
-  for (const l of LANGUAGE_LIST) { const x = example(l, "patient")!, own = new RegExp(`[${LANGUAGES[l].letters}]`); assert.ok(own.test(x.formal) && own.test(x.simple) && x.formal !== x.simple, l); }
+  for (const l of LANGUAGE_LIST) for (const who of ["patient", "customer", "grandmother"] as const) { const x = example(l, who), own = new RegExp(`[${LANGUAGES[l].letters}]`); assert.ok(own.test(x.formal) && own.test(x.simple) && x.formal !== x.simple, `${l} ${who}`); }
 });
 test("something of your own has an example in every language, and never the one of a lesson or of another listener", () => {
   for (const l of LANGUAGE_LIST) {
-    const own = (["patient", "customer", "grandmother", "news"] as const).map((who) => example(l, who, true)!), lessons = (["patient", "customer", "grandmother"] as const).flatMap((who) => example(l, who)?.formal ?? []);
+    const own = (["patient", "customer", "grandmother", "news"] as const).map((who) => example(l, who, true)), lessons = (["patient", "customer", "grandmother"] as const).map((who) => example(l, who).formal);
     const texts = [...own.map((x) => x.formal), ...lessons];
     assert.equal(new Set(texts).size, texts.length, l);
     assert.ok(own.every((x) => x.formal !== x.simple), l);
