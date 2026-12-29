@@ -12,7 +12,7 @@ Nobody lied, and nobody was careless. One person explained, the other said yes, 
 
 **Sarvam Year-End Hackathon, track: Learn a New Skill.** The skill is explaining. Six everyday problems, ten lessons, ten Indian languages. Every bit of AI runs on Sarvam.
 
-[Why it matters](#i-explain-things-clearly-everyone-thinks-so) · [Fair questions](#fair-questions) · [What it does](#what-akshara-does) · [Six problems](#six-problems-one-gap) · [How a lesson goes](#how-a-lesson-goes) · [The agent](#the-agent-shows-its-work) · [A real person](#then-ask-a-real-person) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [For developers](docs/technical.md)
+[Why it matters](#i-explain-things-clearly-everyone-thinks-so) · [Fair questions](#fair-questions) · [What it does](#what-akshara-does) · [Six problems](#six-problems-one-gap) · [How a lesson goes](#how-a-lesson-goes) · [The agent](#the-agent-shows-its-work) · [A real person](#then-ask-a-real-person) · [Read code](#read-code-in-your-own-language) · [Try it](#try-it-in-two-minutes-without-a-microphone-or-a-keyboard) · [Sarvam inside](#sarvam-inside) · [What we know and do not know](#what-we-know-and-what-we-do-not) · [Run it](#run-it) · [For developers](docs/technical.md)
 
 ## "I explain things clearly." Everyone thinks so
 
@@ -204,9 +204,23 @@ Akshara (अक्षर, অক্ষর, అక్షరం, அட்சர�
 
 Everything works in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi, the languages Sarvam's Bulbul has voices for.
 
+## Run it
+
+You need [Node.js](https://nodejs.org) 22 or newer and a [Sarvam API key](https://dashboard.sarvam.ai).
+
+```
+git clone https://github.com/biditsadhukhan/Sarvam-AI-Hackathon-2026.git
+cd Sarvam-AI-Hackathon-2026
+npm install
+cp .env.example .env    # then put your key after SARVAM_API_KEY=
+npm run dev             # opens on http://localhost:3000
+```
+
+The Sarvam key is the only setting you need. The others, for accounts and the leaderboard, are optional and listed in [docs/technical.md](docs/technical.md#settings). `npm test` runs the tests and needs no key. The key stays on the server and is never in the code.
+
 ## For developers
 
-How to run it, how each part works, the models behind it and the tests: [docs/technical.md](docs/technical.md). To use the word checker from Indus Cowork: [docs/cowork.md](docs/cowork.md).
+How each part works, the models behind it and the tests: [docs/technical.md](docs/technical.md). To use the word checker from Indus Cowork: [docs/cowork.md](docs/cowork.md).
 
 ---
 
