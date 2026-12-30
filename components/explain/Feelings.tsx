@@ -32,5 +32,5 @@ export function Feelings({ scene }: { scene: SceneId }) {
         <span><b>{t(f.name)}</b>{t(said.means[f.id])}</span>
         <svg className="sound" viewBox="0 0 24 24" aria-hidden="true">{on === f.id ? <path className="bars" d="M5 10v4M9.7 6v12M14.3 8v8M19 10v4" /> : <path d="M8 5.500v13l10.5-6.500z" />}</svg></button></li>)}</ul></div>
     {scene === "came" && <p className="so">{home}</p>}
-    <p className="small">{t("The voice is Sarvam's Bulbul v4 Pro. It does not only read the words, it acts them.")}</p></section>;
+    <p className="small">{t("The voice is Sarvam's latest TTS model. It does not only read the words, it acts them.")}</p></section>;
 }

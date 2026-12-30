@@ -26,7 +26,7 @@ async function clip(id: string, key: string, path: string, body: object) {
 /** Where to play this text from: a fixed clip, a kept clip, or a new one from Bulbul. */
 const source = async (text: string, language: Lang) => (language === "bn" && fixed[text]?.file)
   || clip(language + text, `/voice/${language === "bn" ? "" : `${language}/`}${encodeURIComponent(text)}`, "/api/speak", { text, language });
-/** The same for a line of a story, which Bulbul v4 Pro performs. */
+/** The same for a line of a story, which Sarvam's latest TTS model performs. */
 export const line = (part: Part, language: Lang) => clip(`${language}${script(part)}`, `/story/${language}/${encodeURIComponent(script(part))}`, "/story/voice", { part, language });
 
 const spoken = (text: string) => text.replace(/\s+/g, " ").trim();

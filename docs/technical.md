@@ -56,7 +56,7 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 <summary><b>Flow</b></summary>
 
 - **First page** (`components/explain/Tour.tsx`): the motto, three short scenes to play (`components/explain/Quick.tsx`), the six problems as six cards, and one sentence in four feelings (`components/explain/Feelings.tsx`). Nothing else, so that it can be understood in a minute.
-- **The scenes** (`components/explain/Stage.tsx`, sentences in `lib/quick.ts`): she says yes, you guess what she will do, and the drawing shows her doing it. Tap the hard words, and each turns into the everyday word, until she does the right thing. One of the three did understand, so neither answer is always right. The voices are recorded once with Bulbul v4 Pro (`npm run stories` writes `public/quick`), so the page needs no login, no microphone and no call to Sarvam. The sound can be switched off, and all that is said stands under the picture. At the end you can send it to a friend, or say what you think in a post on X that opens with a short text. The account it names is `FEEDBACK` in `lib/brand.ts`.
+- **The scenes** (`components/explain/Stage.tsx`, sentences in `lib/quick.ts`): she says yes, you guess what she will do, and the drawing shows her doing it. Tap the hard words, and each turns into the everyday word, until she does the right thing. One of the three did understand, so neither answer is always right. The voices are recorded once with Sarvam's latest TTS model (`npm run stories` writes `public/quick`), so the page needs no login, no microphone and no call to Sarvam. The sound can be switched off, and all that is said stands under the picture. At the end you can send it to a friend, or say what you think in a post on X that opens with a short text. The account it names is `FEEDBACK` in `lib/brand.ts`.
 - **The same scene ends a real lesson** (`Ending` in `components/explain/Stage.tsx`): in the first lesson of the clinic, of insurance and with your grandmother, one point of the lesson decides it (`lesson` in `lib/quick.ts`), as the listener understood it at the end.
 - **How a lesson goes** (`/how`, `components/explain/How.tsx`): the four steps as a short demo that plays by itself (not with reduced motion), two facts to guess, and what is different.
 - **One gesture everywhere**: a hard word is orange, and a tap turns it into the everyday word in green, and back (`components/Swap.tsx`). It works in the scenes, in the examples and in the result of a lesson, on the sentence you said yourself. The listener's face follows: puzzled, listening, glad (`moodAt`).
@@ -195,10 +195,10 @@ The look is plain: cards on a quiet ground, one typeface, solid shapes. Orange a
 
 `/stories` has three tiny stories in each of the ten languages, about the two words of a letter: a spoon that cannot see until it puts on the glasses, a fox that meets itself in the river. The picture of whoever is speaking bounces, shivers or droops with the voice, and the letter's words are lit up in the text.
 
-- **Ready stories** are in `data/stories.json`. `npm run stories` has Bulbul v4 Pro perform each line, has Saaras listen to the take, and keeps the closest of up to three. The recordings are in `public/stories`, so playing them needs no call and no wait.
-- **The family's own story**: when a parent tells what the child did today, the app also writes a story around the two words of the page. The parent reads and can change it before the child hears it. Pro performs it line by line while the lesson runs. If Pro is busy, Flash reads the line plainly.
-- **Six feelings and two sounds** are used: happy, sad, fear, confused, whisper, shout, a laugh and a sigh. Pro's other tags never reach a story (`lib/story/parts.ts`), and tags typed into one are refused. Only the two sentences in `lib/feelings.ts`, which `npm run stories` records too, are also said in anger.
-- Pro is in limited access: the API key needs it switched on by Sarvam. Without it, new stories are read by Flash, and the ready ones play as they are.
+- **Ready stories** are in `data/stories.json`. `npm run stories` has Sarvam's latest TTS model perform each line, has Saaras listen to the take, and keeps the closest of up to three. The recordings are in `public/stories`, so playing them needs no call and no wait.
+- **The family's own story**: when a parent tells what the child did today, the app also writes a story around the two words of the page. The parent reads and can change it before the child hears it. Sarvam's latest TTS model performs it line by line while the lesson runs. If it is busy, Flash reads the line plainly.
+- **Six feelings and two sounds** are used: happy, sad, fear, confused, whisper, shout, a laugh and a sigh. The model's other tags never reach a story (`lib/story/parts.ts`), and tags typed into one are refused. Only the two sentences in `lib/feelings.ts`, which `npm run stories` records too, are also said in anger.
+- Sarvam's latest TTS model is in early access: the API key needs it switched on by Sarvam. Without it, new stories are read by Flash, and the ready ones play as they are.
 - **Not checked yet**: AI helped write the stories, and no native speaker has read them.
 
 </details>
@@ -273,7 +273,7 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 
 | Model | What it does here | Where in the app | Code |
 | --- | --- | --- | --- |
-| **Bulbul v4 Pro** `bulbul:v4-pro` | Acts out children's stories: it laughs, whispers, gets scared and calls out. Says one sentence in four feelings | Story time, the family's own story, Same words, four feelings | `lib/story/write.ts`, `lib/feelings.ts`, `scripts/stories.ts` |
+| **Sarvam's latest TTS model**, in early access | Acts out children's stories: it laughs, whispers, gets scared and calls out. Says one sentence in four feelings | Story time, the family's own story, Same words, four feelings | `lib/story/write.ts`, `lib/feelings.ts`, `scripts/stories.ts` |
 | **Bulbul v4 Flash** `bulbul:v4-flash` | Everything that must answer at once: words, letters, the talk with a patient, code explained out loud, the voice guide | Explain, Code, Mirror, Letters, Games, Health, Guide | `app/api/speak`, `app/health/speak`, `lib/guide/ask.ts` |
 | **Saaras v4** `saaras:v4` | Hears every recording. Code-mixed mode keeps English words in Latin letters, the first clue to a borrowed word. For the guide it also finds out which language was spoken | Everywhere you speak | `lib/game/hear.ts`, `lib/guide/ask.ts` |
 | **Sarvam 105B** `sarvam-105b` | Picks a child's letter of the day, writes its rhyme, checks that a new story is safe for a child, and translated most of the screens | Letters, Story time | `app/api/page`, `lib/story/write.ts`, `scripts/translate.ts` |
@@ -292,9 +292,9 @@ Every bit of AI in the app runs on Sarvam. No other AI service is used.
 | Language ID | Tells English from Hindi typed in English letters, and notices a message in another language than the one chosen | `lib/message/ask.ts` |
 | Transliterate | Turns "roz ek goli" into रोज़ एक गोली | `lib/message/ask.ts` |
 
-### Why Pro for stories and Flash for the rest
+### Why the latest TTS model for stories and Flash for the rest
 
-Pro performs a script instead of reading it, takes about two seconds a line, and allows only a few calls at once. That suits a story, which can be recorded before anyone listens. A word tapped in a lesson has to sound at once, and a patient hearing about medicines needs a calm voice, not an actor. Those stay on Flash.
+Sarvam's latest TTS model performs a script instead of reading it, takes about two seconds a line, and allows only a few calls at once. That suits a story, which can be recorded before anyone listens. A word tapped in a lesson has to sound at once, and a patient hearing about medicines needs a calm voice, not an actor. Those stay on Flash.
 
 ## How we know it works, and where it does not
 

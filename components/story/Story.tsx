@@ -26,7 +26,7 @@ export function Story({ story, drawings, onNext, onProblem }: { story: Tale; dra
       for (let i = from; i < parts.length; i++) {
         if (mine !== run.current) return;
         setAt(i);
-        // The next line is made while this one plays. One at a time, because Pro takes few calls at once.
+        // The next line is made while this one plays. One at a time, because the acting voice takes few calls at once.
         if (!files && !one && parts[i + 1]) line(parts[i + 1], language).catch(() => {});
         await play(clip(i));
         if (one) break;

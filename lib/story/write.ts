@@ -4,7 +4,7 @@ import { LANGUAGES, type Language } from "@/lib/game/languages";
 import { sarvam } from "@/lib/server";
 import { type Acted, clean, ending, FEELS, has, type Part, script, SOUNDS } from "./parts";
 
-const NARRATOR = "ritu_hi_kids"; // one of Pro's voices for children's stories; it reads all ten languages
+const NARRATOR = "ritu_hi_kids"; // one of the voices for children's stories; it reads all ten languages
 const TRIES = 3;
 
 const WRITE = (name: string) => `You write tiny plays in ${name} for children aged 3 to 5. A voice actor performs them, so the fun is in what the characters say out loud.
@@ -49,7 +49,7 @@ export async function write(words: readonly string[], note: string, language: La
   return null;
 }
 
-/** The line performed by Bulbul v4 Pro, about 2 seconds. Pro is in limited access and takes few calls at once, so Flash, which reads without acting, stands in. */
+/** The line performed by Sarvam's latest TTS model, about 2 seconds. It is in early access and takes few calls at once, so Flash, which reads without acting, stands in. */
 export async function perform(part: Acted, language: Language, speaker = NARRATOR) {
   const call = async (model: string, text: string) => {
     const { audios } = await sarvam("/text-to-speech", { model, text, language_code: LANGUAGES[language].code, speaker, pace: .9, output_audio_codec: "mp3" }, 40_000);

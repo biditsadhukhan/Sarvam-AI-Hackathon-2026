@@ -1,7 +1,7 @@
 import type { Language } from "@/lib/game/languages";
 import type { Text } from "@/lib/messages";
 
-/** The ways a sentence is said. `id` is also the tag that Bulbul v4 Pro acts by. */
+/** The ways a sentence is said. `id` is also the tag that Sarvam's latest TTS model acts by. */
 export const FEELINGS = [
   { id: "happy", name: "Happy", hue: "yellow" }, { id: "sad", name: "Sad", hue: "blue" }, { id: "angry", name: "Angry", hue: "red" }, { id: "fear", name: "Scared", hue: "purple" },
 ] as const satisfies readonly { id: string; name: Text; hue: string }[];

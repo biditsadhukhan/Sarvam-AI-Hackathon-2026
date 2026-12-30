@@ -5,7 +5,7 @@ import { perform } from "@/lib/story/write";
 
 export const maxDuration = 60;
 
-/** One line of a family's own story, performed. `X-Acted: 0` when Pro was busy and the plain voice read it, so the app does not keep that one. */
+/** One line of a family's own story, performed. `X-Acted: 0` when the acting voice was busy and the plain voice read it, so the app does not keep that one. */
 export async function POST(req: Request) {
   const no = guard(req, "perform");
   if (no) return no;

@@ -1,6 +1,6 @@
 /**
  * Makes public/stories, the ready stories in data/stories.json, public/feelings, the two sentences in lib/feelings.ts said in four ways, and public/quick, what is
- * heard in the story on the first page (lib/quick.ts). Bulbul v4 Pro performs them. Saaras listens to every take, and the one closest to the text is kept, because Pro can miss a word. Run it again after changing a story; a line that has its recording is left alone unless named.
+ * heard in the story on the first page (lib/quick.ts). Sarvam's latest TTS model performs them. Saaras listens to every take, and the one closest to the text is kept, because it can miss a word. Run it again after changing a story; a line that has its recording is left alone unless named.
  *
  *   npm run stories -- hi hi-2-3 bn-did-sad ta-patient-yes     (needs SARVAM_API_KEY and ffmpeg; every language when none is named, about 4 minutes)
  */
@@ -44,7 +44,7 @@ async function one({ l, part, file, speaker }: Job) {
     const heard = await listen(), score = close(part.text, heard);
     if (score > best.score) best = { score, heard, audio };
   }
-  if (best.score < 0) return console.log(`${file}: Pro did not answer`);
+  if (best.score < 0) return console.log(`${file}: the acting voice did not answer`);
   writeFileSync(`${file}.take`, best.audio);
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-f", "mp3", "-i", `${file}.take`, "-ac", "1", "-b:a", "40k", "-map_metadata", "-1", file]);
   rmSync(`${file}.take`);

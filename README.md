@@ -118,7 +118,7 @@ Each of the six has a page of its own. The first page starts with three of them 
 
 ### Same words, four feelings
 
-What people understand is in the voice too, and a child picks that up at home. On the first page, "Oh, you came." is said happy, sad, angry and scared, in all ten languages, with what it means each time. [With your child](https://akshara.biditsadhukhan.in/child) does the same with what a parent says: "What did you do?" Bulbul v4 Pro acts it. The app lets you hear a feeling. It does not judge the feeling in your own voice, because speech to text gives it only the words.
+What people understand is in the voice too, and a child picks that up at home. On the first page, "Oh, you came." is said happy, sad, angry and scared, in all ten languages, with what it means each time. [With your child](https://akshara.biditsadhukhan.in/child) does the same with what a parent says: "What did you do?" Sarvam's latest TTS model acts it. The app lets you hear a feeling. It does not judge the feeling in your own voice, because speech to text gives it only the words.
 
 ## How a lesson goes
 
@@ -224,7 +224,7 @@ Lost? Tap **Talk to me**, the button at the top, or in the corner on a phone, an
 Every bit of AI in the app runs on Sarvam. No other AI service is used.
 
 - **It hears you**: Saaras v4 writes down what you say, in ten languages, even when English slips in.
-- **It speaks, and acts**: Bulbul v4 is the voice of the patient, the grandmother and the stories. It laughs, whispers, and says one sentence in four feelings.
+- **It speaks, and acts**: Sarvam's latest TTS model is the voice of the stories. It laughs, whispers, and says one sentence in four feelings. Bulbul v4 Flash is the voice that answers in a lesson.
 - **It plays the listener**: Gemma 4, on Sarvam, finds the hard words, asks back, and explains code.
 - **It takes care of a child's page**: Sarvam 105B picks the letter of the day and checks that a new story is safe for a child.
 - **It checks that nothing was lost**: Prism and Sarvam Translate compare the simple message with the first one.
