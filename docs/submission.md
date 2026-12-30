@@ -22,7 +22,7 @@ A tutor for one skill: explaining. It covers six problems with one gap: what one
 2. Selling insurance: explain a policy before it is signed
 3. With your grandmother: explain fake calls, phone payments and AI
 4. When code is explained in English: read a real GitHub or GitLab project in your own language, line by line
-5. With your child: teach the first letters, from your own day, and hear one sentence in four feelings, acted by Bulbul v4 Pro
+5. With your child: teach the first letters, from your own day, and hear one sentence in four feelings, acted by Sarvam's latest TTS model
 6. In your own words: find the everyday words you have replaced with English ones
 
 It starts with a story you play. She says yes, you guess what she will do, and you see her do it. Then you tap the hard words, and the story ends well.
@@ -37,7 +37,7 @@ A speaking coach asks how you sound. A translator asks how to say it in another 
 
 ## Sarvam inside
 
-Every bit of AI runs on Sarvam: Saaras v4 hears, Bulbul v4 Pro and Flash speak, Gemma 4 plays the listener and explains code, Sarvam 105B writes a child's page, Prism, Mayura and Sarvam Translate check a message, Document AI reads prescriptions and leaflets, and Dictate, Language ID, Transliterate and instant voice cloning do the rest.
+Every bit of AI runs on Sarvam: Saaras v4 hears, Sarvam's latest TTS model and Bulbul v4 Flash speak, Gemma 4 plays the listener and explains code, Sarvam 105B writes a child's page, Prism, Mayura and Sarvam Translate check a message, Document AI reads prescriptions and leaflets, and Dictate, Language ID, Transliterate and instant voice cloning do the rest.
 
 ## What we do not claim
 
